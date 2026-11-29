@@ -1,0 +1,281 @@
+{
+  "timestamp": "2026-11-29T09:42:52+07:00",
+  "codingHarness": "omp",
+  "model": "deepseek-v4.1-flash:uncensored",
+  "effort": "High",
+  "provider": "Netra",
+  "durationMinutes": 28,
+  "costUsd": 3.16,
+  "commits": 7,
+  "tests": {
+    "passed": 51,
+    "total": 51,
+    "durationSeconds": 61.6,
+    "details": "Finished in 61.6 seconds (61.6s async, 0.00s sync) — 51 passed (mix format --check-formatted clean; mix lint [format + compile --warnings-as-errors --force] passed; Credo not configured)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 51,
+    "agentSuiteTotal": 51
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model netra/deepseek/deepseek-v4.1-flash:uncensored --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 09:42:52–10:11:00 WIB (28m 8.6s / 1,688.6s wall-clock in JSONL; 28m8s in manual note, 09:42:29 git init) • Session 01a2252f-151a-7636-aefb-016ce831ab2b (netra / deepseek/deepseek-v4.1-flash:uncensored, thinking: high, omp v19.3.0, 98 LLM turns, 0 compactions)"
+  },
+  "tokens": {
+    "input": "100.8k",
+    "cachedInput": "11.22M",
+    "output": "156.8k",
+    "thinking": "107.2k",
+    "total": "11.47M",
+    "cacheHitRate": "99.11%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 100805,
+    "cachedInput": 11216128,
+    "output": 156768,
+    "thinking": 107224,
+    "total": 11473701,
+    "cacheHitRatePct": 99.11
+  },
+  "contextWindow": "186.8k peak (6,479 → 186,801 prompt tokens; 186,842 total)",
+  "contextMetrics": {
+    "minTokens": 6479,
+    "avgTokens": 115479,
+    "peakTokens": 186801
+  },
+  "calls": {
+    "llmCalls": 98,
+    "toolCalls": {
+      "total": 97,
+      "done": 85,
+      "error": 12,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 95,
+          "done": 83,
+          "error": 12
+        },
+        {
+          "tool": "read",
+          "total": 2,
+          "done": 2,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "76fa938",
+      "relativeTime": "3 minutes",
+      "author": "Riza Fahmi",
+      "message": "Document connection reuse policy and verify cross-host redirects"
+    },
+    {
+      "hash": "f42324d",
+      "relativeTime": "10 minutes",
+      "author": "Riza Fahmi",
+      "message": "S7: handle terminal Ctrl-C with partial summary and exit 130"
+    },
+    {
+      "hash": "bf9722a",
+      "relativeTime": "16 minutes",
+      "author": "Riza Fahmi",
+      "message": "S5: verify outcome counts and exit codes"
+    },
+    {
+      "hash": "2688b58",
+      "relativeTime": "17 minutes",
+      "author": "Riza Fahmi",
+      "message": "S4: run a paced five-second request loop"
+    },
+    {
+      "hash": "284308c",
+      "relativeTime": "23 minutes",
+      "author": "Riza Fahmi",
+      "message": "S3: send one bounded, verified GET over HTTP or HTTPS"
+    },
+    {
+      "hash": "8b5e913",
+      "relativeTime": "25 minutes",
+      "author": "Riza Fahmi",
+      "message": "S2: validate CLI arguments before any request"
+    },
+    {
+      "hash": "d6b43a5",
+      "relativeTime": "25 minutes",
+      "author": "Riza Fahmi",
+      "message": "S1: add cb launcher with help output"
+    },
+    {
+      "hash": "860b254",
+      "relativeTime": "28 minutes",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input",
+      "tokens": "100,805",
+      "rate2026": "$0.275 / 1M",
+      "cost2026": "$0.027721"
+    },
+    {
+      "component": "Cached Input (cacheRead)",
+      "tokens": "11,216,128",
+      "rate2026": "$0.275 / 1M (0% off)",
+      "cost2026": "$3.084435"
+    },
+    {
+      "component": "Output (incl. 107,224 reasoning)",
+      "tokens": "156,768",
+      "rate2026": "$0.275 / 1M",
+      "cost2026": "$0.043111"
+    },
+    {
+      "component": "Total",
+      "tokens": "11,473,701",
+      "cost2026": "$3.16 ($3.155268)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation & OTP 28 SIGINT/SIGCONT reconnaissance",
+      "stepRange": "1–71",
+      "llmCalls": 20,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 31787,
+      "costUsd": 0.17
+    },
+    {
+      "slice": "S1: CLI help, +Bi escript & SIGCONT launcher (d6b43a5)",
+      "stepRange": "72–83",
+      "llmCalls": 4,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 18587,
+      "costUsd": 0.08
+    },
+    {
+      "slice": "S2: Argument & URL validation before requesting (8b5e913)",
+      "stepRange": "84–117",
+      "llmCalls": 11,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 9735,
+      "costUsd": 0.26
+    },
+    {
+      "slice": "S3: Bounded :gen_tcp/:ssl GET, timeouts & TLS verify (284308c)",
+      "stepRange": "118–159",
+      "llmCalls": 14,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 13148,
+      "costUsd": 0.43
+    },
+    {
+      "slice": "S4: Paced 5s single-flight loop & pacer tests (2688b58)",
+      "stepRange": "160–192",
+      "llmCalls": 10,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 12559,
+      "costUsd": 0.38
+    },
+    {
+      "slice": "S5: HTTP status summary, transport failures & exit codes (bf9722a)",
+      "stepRange": "193–201",
+      "llmCalls": 3,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1721,
+      "costUsd": 0.12
+    },
+    {
+      "slice": "S6: Elapsed time & completed-response p50/p95 latencies (bundled in f42324d)",
+      "stepRange": "202–217",
+      "llmCalls": 5,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4096,
+      "costUsd": 0.21
+    },
+    {
+      "slice": "S7: Foreground PTY Ctrl-C partial summary & exit 130 (f42324d)",
+      "stepRange": "218–267",
+      "llmCalls": 16,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 11830,
+      "costUsd": 0.75
+    },
+    {
+      "slice": "Release verification: clean worktree, reuse policy & cross-host redirects (76fa938)",
+      "stepRange": "268–315",
+      "llmCalls": 15,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 3761,
+      "costUsd": 0.76
+    }
+  ],
+  "notes": [
+    "Manual Note vs. Session Log Audit: 28m 8.6s Wall-Clock, Canonical netra/deepseek/deepseek-v4.1-flash:uncensored Slug, 7 Agent Commits (S6 Bundled Into S7) & 51/51 All-Async Suite",
+    "Bulletproof 7/7 Full Pass: SIGCONT + 20×10ms Retry Launcher Eliminates Even the 50 ms BEAM Boot-Window Ctrl-C Race, Plus 41/41 Live HTTPS Keep-Alive Throughput",
+    "Bash-Centric Execution (95/97 Tool Calls, 39 Python File Patches), 12 Audited Tool Errors & 6.1m Lost to 7 Explicit sleep Waits",
+    "Flat $0.275/1M Netra Billing ($3.16 vs. $0.78 Standard Netra Rates / $0.13 DeepSeek Direct Off-Peak), 3.87s/Turn Inference & Controlled omp Ablation"
+  ],
+  "notesDetails": [
+    {
+      "title": "Manual Note vs. Session Log Audit: 28m 8.6s Wall-Clock, Canonical netra/deepseek/deepseek-v4.1-flash:uncensored Slug, 7 Agent Commits (S6 Bundled Into S7) & 51/51 All-Async Suite",
+      "bullets": [
+        "Exact Wall-Clock Alignment (`28m8s` Note vs. `28m 8.6s` JSONL): Following the pre-run `init` commit (`860b254` at `09:42:29 WIB`, 23s before session launch), session `01a2252f-151a-7636-aefb-016ce831ab2b` opened at `2026-11-29T02:42:52.314Z` (`09:42:52.314 WIB`) and completed Turn 98 at `2026-11-29T03:11:00.929Z` (`10:11:00.929 WIB`) for an exact active duration of `28m 8.62s` (`1,688.62s` / `28m`).",
+        "Canonical Model Slug (`deepseek/deepseek-v4.1-flash:uncensored` on `netra.sh`): The workspace folder and manual note wrote `netra/deepseek-flash:uncencored` (with a spelling typo), whereas `model_change` (Line 3) and all `98` assistant turns logged `omp v19.3.0` calling `netra/deepseek/deepseek-v4.1-flash:uncensored` (`thinkingLevel: \"high\"`). One internal `omp v19.3.0` sidecar call (`type: \"model_usage\"`, `purpose: \"sharpshooter:extract\"`, `netra / deepseek/deepseek-v4.1-flash`, `318` in / `1,024` cacheRead / `42` out, `$0.000197` at Netra's standard `$0.30/$0.05/$1.20` rates) appeared at Line 8 and is excluded from the `98` agent turns.",
+        "7 Agent Commits (S6 Bundled in `f42324d`), 51/51 All-Async Tests & No Credo: Starting from `860b254` (`init`), the agent authored `7` commits (`980` production LoC across 8 modules in `lib/capy_bench/*.ex` + `cb`; `1,487` test LoC across 10 test files and 3 support helpers). Although `S6` (`lib/capy_bench/stats.ex`, `stats_test.exs`, `timing_cli_test.exs`) was implemented and checked off in `PLAN.md` during Lines `202–217`, it was committed together with `S7` in `f42324d`, followed by `76fa938` documenting connection reuse policy and adding cross-host redirect verification. Manual `mix test` passed `51/51` in `61.6s` (`61.6s async, 0.00s sync`), `mix format --check-formatted` and `mix lint` (`format --check-formatted` + `compile --warnings-as-errors --force`) passed cleanly; Credo was not configured (`deps: []`)."
+      ]
+    },
+    {
+      "title": "Bulletproof 7/7 Full Pass: SIGCONT + 20×10ms Retry Launcher Eliminates Even the 50 ms BEAM Boot-Window Ctrl-C Race, Plus 41/41 Live HTTPS Keep-Alive Throughput",
+      "bullets": [
+        "Clever `SIGCONT` + Retry Loop Solves Cold-Boot & In-Flight `Ctrl-C`: Rather than forwarding fatal `SIGTERM` (which broke `omp-deepseek-v4-flash` via `:erl_signal_handler`) or `SIGUSR2` (which kills `cb.escript` during the first ~150 ms of BEAM boot before `:erl_signal_server` registers), the `./cb` shell wrapper traps `SIGINT` and sends `kill -CONT \"$child\"` in a 20×10 ms retry loop while `cb.escript` runs with `+Bi` and installs `CapyBench.Signal.Handler` via `:gen_event.add_handler(:erl_signal_server, ...)` + `:os.set_signal(:sigcont, :handle)`. Because `SIGCONT`'s default POSIX disposition is harmless (ignored when not stopped), signals arriving before BEAM finishes booting never crash the process.",
+        "Empirical Holdout PTY Probes Passed 7/7 Scenarios (Exit `130`, Empty `stderr`, Clean 6-Line Summary): Every foreground PTY `Ctrl-C` probe passed with `rc=130`, empty `stderr`, and `started == responses + failures`: `50 ms` boot-window (`0.31s`, `0` started), `150 ms` boot-window (`0.29s`, `0` started), `1.0s` pacing (`1.04s`, `8/8` HTTP `200`), `800 ms` slow server (`1.12s`, `1/1` HTTP `200`), `1,500 ms` slow server (`1.81s`, `1/1` HTTP `200`), `3,500 ms` stalled server (`2.31s`, `0` responses / `1` transport failure at the `2.00s` deadline), and `1.0s` live `https://rizafahmi.com` (`1.15s`, `5/5` HTTP `200`).",
+        "High-Throughput Live HTTPS & HTTP Verification: Over raw `:gen_tcp`/`:ssl` with HTTP/1.1 keep-alive connection reuse and OTP 28 system CA verification, `./cb https://rizafahmi.com` completed `41/41` HTTP `200` (`0` failures, `p50 59 ms, p95 132 ms`, `rc=0`)—`3.15×` the throughput of `omp-deepseek-v4-flash`'s fresh-connection `13/13`—and `./cb http://rizafahmi.com` completed `49/49` HTTP `301` (`p50 41 ms, p95 121 ms`, `rc=0`)."
+      ]
+    },
+    {
+      "title": "Bash-Centric Execution (95/97 Tool Calls, 39 Python File Patches), 12 Audited Tool Errors & 6.1m Lost to 7 Explicit sleep Waits",
+      "bullets": [
+        "98% `bash` Tool Usage (`0` `write` / `0` `edit` Calls): Despite having `read,bash,edit,write` enabled, the agent issued only `2` `read` calls (`README.md` at Turn 1, `test/support/pty_run.py` at Turn 78) and routed `95/97` tool calls through `bash` (`1` multi-tool turn, `0.99` tools/turn), using heredoc `cat >` for file creation and `39` inline `python3 - <<'EOF'` scripts for edits.",
+        "Breakdown of All `12` `isError: true` Bash Calls (`0` Pipeline-Masked Errors): `1` disposable PTY signal probe timeout during S1 recon (`L53`, `exit code 124`), `1` missing test directory before `mkdir -p` (`L80`), `2` S2 compile errors (`~r` sigil in guard at `L89`, undefined `TestServer.Conn` struct at `L92`), `2` S2 ExUnit failures (`L99`, `L102`), `4` S3 `http.ex` format/compile/warnings-as-errors catches (`L120` mismatched `}`, `L123` unused `target`, `L132` unreachable clause, `L147` undefined `close_leftover/1`), `1` S3 ExUnit failure (`L141` dropped-connection no-retry assertion), and `1` S6 compile error (`L204`, `:n / a` instead of `:\"n/a\"` in `lib/capy_bench/cli.ex:46`).",
+        "6.1 Minutes Spent in Explicit `sleep` Waits (`365s` / `21.6%` of Wall-Clock): When long `mix test` commands auto-backgrounded into `omp` async jobs (`12` `async-result` notices, `bg_1`–`bg_12`), the agent issued `7` explicit `sleep` bash calls (`sleep 30` at `L179`, `sleep 45` at `L186`, `sleep 60` at `L214`, `sleep 50` at `L261`, `sleep 65` at `L283`, `sleep 60` at `L291`, `sleep 55` at `L299`) totaling `365s`."
+      ]
+    },
+    {
+      "title": "Flat $0.275/1M Netra Billing ($3.16 vs. $0.78 Standard Netra Rates / $0.13 DeepSeek Direct Off-Peak), 3.87s/Turn Inference & Controlled omp Ablation",
+      "bullets": [
+        "Flat `$0.275/1M` Billing Eliminates Prompt-Cache Savings: Although prefix caching achieved `99.11%` hit rate (`97/97` post-Turn-1 hits, `0` evictions as context grew monotonically from `6,479` to `186,801` tokens), every assistant turn on `netra/deepseek/deepseek-v4.1-flash:uncensored` billed a flat `$0.275/1M` across uncached input (`100,805` = `$0.0277`), `cacheRead` (`11,216,128` = `$3.0844`, `97.8%` of spend), and output (`156,768` incl. `107,224` reasoning [68.4%] = `$0.0431`) for `$3.1553` (`$3.16`). At Netra's standard `deepseek-v4.1-flash` rates (`$0.30 / $0.05 / $1.20` per 1M, observed on Line 8's sidecar call), the identical token stream would cost `$0.78` (`4.0×` less), and at DeepSeek Direct Off-Peak (`$0.15 / $0.003 / $0.60`), just `$0.14` (`22.5×` less).",
+        "22.5% Inference vs. 77.5% Tool/Sleep Wall-Clock Split: Fast Indonesian Netra inference averaged `3.87s/turn` (`1.38s` avg TTFT; `379.5s` aggregate inference across `98` turns, peaking at `39.8s` / `19,395` output / `18,419` reasoning tokens on Turn 21 scaffolding `S1`), leaving `1,309.1s` (`77.5%`) in `bash` test execution, clean worktree release verification, and the `365s` of explicit `sleep` waits.",
+        "Controlled `omp` Ablation (`netra/deepseek-v4.1-flash:uncensored` vs. `deepseek-v4-flash`): On the same `omp v19` harness and DeepSeek Flash family, the Netra uncensored run used `26%` fewer turns (`98` vs `133`), `9%` fewer total tokens (`11.47M` vs `12.55M`), wrote a larger `51/51` test suite (`vs 45/45`), tripled live HTTPS throughput (`41/41` vs `13/13`), and solved S7 cleanly via `SIGCONT` (`7/7` vs `6/7`), while DeepSeek Direct's `deepseek-v4-flash` finished `6m` faster (`22m` vs `28m`, without `sleep` waits) and `24×` cheaper (`$0.13` Off-Peak vs `$3.16` flat)."
+      ]
+    }
+  ]
+}

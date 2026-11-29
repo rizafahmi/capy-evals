@@ -255,6 +255,33 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'Legacy alias for deepseek-flash (DeepSeek-V4.1-Flash-1017), billed at Off-Peak rates (50% off Peak; ¥0.84 on CNY dashboard)',
   },
+  'deepseek-v4.1-flash:uncensored': {
+    modelKey: 'deepseek-v4.1-flash:uncensored',
+    displayName: 'deepseek-v4.1-flash:uncensored',
+    provider: 'Netra',
+    billedTier: {
+      label: '2026 Netra Uncensored Flat API (0% cache off)',
+      inputPerMillionUsd: 0.275,
+      cachedInputPerMillionUsd: 0.275,
+      outputPerMillionUsd: 0.275,
+      notes: 'Transcript-logged flat $0.275/1M across uncached, cached, and output tokens on netra.sh',
+    },
+    standardApiTier: {
+      label: '2026 Netra Uncensored Flat API',
+      inputPerMillionUsd: 0.275,
+      cachedInputPerMillionUsd: 0.275,
+      outputPerMillionUsd: 0.275,
+    },
+    comparisonTier: {
+      label: '2026 Netra Standard DeepSeek V4.1 Flash API',
+      inputPerMillionUsd: 0.3,
+      cachedInputPerMillionUsd: 0.05,
+      outputPerMillionUsd: 1.2,
+    },
+    pricingBadge: 'flat $0.275/1M (0% cache off)',
+    pricingStatusNote:
+      'Transcript-logged flat $0.275/1M across uncached, cached, and output tokens on netra.sh ($3.16 total vs. $0.78 at Netra standard $0.30/$0.05/$1.20 rates)',
+  },
   'inkling-2-small-free': {
     modelKey: 'inkling-2-small-free',
     displayName: 'inkling-2-small-free',

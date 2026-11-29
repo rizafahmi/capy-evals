@@ -858,6 +858,22 @@ export function discoverAblationPresets(runs: AnalyzedRun[]): AblationPreset[] {
   const ompDeepseekV4Flash = runs.find(
     (r) => r.displayHarness === 'omp' && r.data.model === 'deepseek-v4-flash'
   );
+  const ompNetraDeepseekUncensored = runs.find(
+    (r) => r.displayHarness === 'omp' && r.data.model === 'deepseek-v4.1-flash:uncensored'
+  );
+  if (ompNetraDeepseekUncensored && ompDeepseekV4Flash) {
+    presets.push({
+      id: 'model-omp-deepseek-v41-uncensored-vs-v4-flash',
+      category: 'model',
+      badge: 'MODEL & PROVIDER',
+      title: 'omp: deepseek-v4.1-flash:uncensored (Netra) vs. deepseek-v4-flash (High)',
+      subtitle:
+        'Same omp v19 harness & DeepSeek Flash family — SIGCONT + keep-alive (7/7, 98 turns) vs. SIGTERM race (6/7, 133 turns) & flat $0.275/1M vs. Off-Peak caching',
+      runAId: ompNetraDeepseekUncensored.id,
+      runBId: ompDeepseekV4Flash.id,
+      findingHeadline: `Netra's deepseek-v4.1-flash:uncensored cleared 7/7 in 26% fewer turns (${ompNetraDeepseekUncensored.llmCalls} vs ${ompDeepseekV4Flash.llmCalls}) with 51/51 tests, 41/41 live HTTPS keep-alive throughput, and 50 ms boot-window SIGCONT Ctrl-C immunity, while DeepSeek direct deepseek-v4-flash finished 6m faster (${ompDeepseekV4Flash.data.durationMinutes}m vs ${ompNetraDeepseekUncensored.data.durationMinutes}m) at 24x lower cost ($${ompDeepseekV4Flash.data.costUsd.toFixed(2)} Off-Peak with 98% cache discount vs $${ompNetraDeepseekUncensored.data.costUsd.toFixed(2)} flat $0.275/1M).`,
+    });
+  }
   if (ompDeepseekV4Flash && ompArgon) {
     presets.push({
       id: 'model-omp-deepseek-v4-flash-vs-argon',

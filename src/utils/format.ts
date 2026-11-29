@@ -127,6 +127,8 @@ const PROVIDER_DISPLAY_MAP: Record<string, string> = {
   gemini: 'Gemini',
   'google-antigravity': 'Gemini',
   meta: 'Meta',
+  netra: 'Netra',
+  'netra.sh': 'Netra',
   'openai-codex': 'OpenAI Codex',
   openrouter: 'OpenRouter',
   opencode: 'OpenCode',

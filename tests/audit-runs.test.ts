@@ -553,9 +553,13 @@ test('Value & Execution Frontier separates paid vs $0 promos cleanly across all 
       !paidFrontier.frontierIds.includes('opencode-inkling-2-small-free-high-20261111-0745'),
       `${lens}: $0 promo inkling-2-small-free must not be in default paid frontier`
     );
+    const expectedBudgetChampion =
+      lens === 'uncached'
+        ? 'omp-deepseek-v4-1-flash-uncensored-high-20261129-0942'
+        : 'pi-muse-spark-1-3-contrib-high-20261026-0535';
     assert.ok(
-      paidFrontier.frontierIds.includes('pi-muse-spark-1-3-contrib-high-20261026-0535'),
-      `${lens}: paid budget champion pi-muse-spark must be on paid frontier`
+      paidFrontier.frontierIds.includes(expectedBudgetChampion),
+      `${lens}: paid budget champion ${expectedBudgetChampion} must be on paid frontier`
     );
     assert.ok(
       paidFrontier.frontierIds.includes('codex-cli-gpt-6-sol-high-20261025-1935'),
