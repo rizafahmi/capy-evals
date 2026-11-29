@@ -134,6 +134,7 @@ const PROVIDER_DISPLAY_MAP: Record<string, string> = {
   opencode: 'OpenCode',
   subq: 'SubQ',
   tencent: 'Tencent',
+  terarouter: 'TeraRouter',
   'thinking machines': 'Thinking Machines',
   'z.ai': 'Z.ai',
 };

@@ -861,6 +861,22 @@ export function discoverAblationPresets(runs: AnalyzedRun[]): AblationPreset[] {
   const ompNetraDeepseekUncensored = runs.find(
     (r) => r.displayHarness === 'omp' && r.data.model === 'deepseek-v4.1-flash:uncensored'
   );
+  const ompTeraDeepseekUncensored = runs.find(
+    (r) => r.displayHarness === 'omp' && r.data.model === 'deepseek-v4.1-flash-1017-uncensored'
+  );
+  if (ompNetraDeepseekUncensored && ompTeraDeepseekUncensored) {
+    presets.push({
+      id: 'provider-omp-deepseek-v41-uncensored-netra-vs-terarouter',
+      category: 'model',
+      badge: 'PROVIDER ABLATION',
+      title: 'omp: DeepSeek V4.1 Flash Uncensored — Netra vs. TeraRouter (High)',
+      subtitle:
+        'Same omp v19.3.0 harness & uncensored DeepSeek V4.1 Flash family — 98 turns / 28m / 7/7 SIGCONT vs. 427 turns / 76m / 6/7 SIGUSR2 + 402 wallet-empty abort',
+      runAId: ompNetraDeepseekUncensored.id,
+      runBId: ompTeraDeepseekUncensored.id,
+      findingHeadline: `On identical omp v19.3.0 settings, Netra finished 2.7x faster (${ompNetraDeepseekUncensored.data.durationMinutes}m vs ${ompTeraDeepseekUncensored.data.durationMinutes}m) in 4.4x fewer turns (${ompNetraDeepseekUncensored.llmCalls} vs ${ompTeraDeepseekUncensored.llmCalls}) and 3.9x fewer tokens (11.47M vs 45.27M) to pass 7/7 via SIGCONT, whereas TeraRouter spent 198 turns probing escript signals, hit the 150 ms SIGUSR2 boot-window race (6/7), and aborted on HTTP 402 Wallet empty—yet cost 10% less ($${ompTeraDeepseekUncensored.data.costUsd.toFixed(2)} with $0.05/1M cache reads vs $${ompNetraDeepseekUncensored.data.costUsd.toFixed(2)} flat $0.275/1M).`,
+    });
+  }
   if (ompNetraDeepseekUncensored && ompDeepseekV4Flash) {
     presets.push({
       id: 'model-omp-deepseek-v41-uncensored-vs-v4-flash',

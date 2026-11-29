@@ -282,6 +282,33 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'Transcript-logged flat $0.275/1M across uncached, cached, and output tokens on netra.sh ($3.16 total vs. $0.78 at Netra standard $0.30/$0.05/$1.20 rates)',
   },
+  'deepseek-v4.1-flash-1017-uncensored': {
+    modelKey: 'deepseek-v4.1-flash-1017-uncensored',
+    displayName: 'deepseek-v4.1-flash-1017-uncensored',
+    provider: 'TeraRouter',
+    billedTier: {
+      label: '2026 TeraRouter API (92.3% cache off)',
+      inputPerMillionUsd: 0.65,
+      cachedInputPerMillionUsd: 0.05,
+      outputPerMillionUsd: 1.4,
+      notes: 'Transcript-logged TeraRouter rates ($0.65/$0.05/$1.40 per 1M)',
+    },
+    standardApiTier: {
+      label: '2026 TeraRouter API',
+      inputPerMillionUsd: 0.65,
+      cachedInputPerMillionUsd: 0.05,
+      outputPerMillionUsd: 1.4,
+    },
+    comparisonTier: {
+      label: '2026 DeepSeek Flash API — Peak (98% cache off)',
+      inputPerMillionUsd: 0.3,
+      cachedInputPerMillionUsd: 0.006,
+      outputPerMillionUsd: 1.2,
+    },
+    pricingBadge: '92.3% cache off ($0.05/1M)',
+    pricingStatusNote:
+      'Transcript-logged TeraRouter rates ($0.65/$0.05/$1.40 per 1M; session terminated at Turn 427 with HTTP 402 Wallet empty at $2.83)',
+  },
   'inkling-2-small-free': {
     modelKey: 'inkling-2-small-free',
     displayName: 'inkling-2-small-free',
