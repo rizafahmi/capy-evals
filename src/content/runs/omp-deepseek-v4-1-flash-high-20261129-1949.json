@@ -1,0 +1,299 @@
+{
+  "timestamp": "2026-11-29T19:49:39+07:00",
+  "codingHarness": "omp",
+  "model": "deepseek-v4.1-flash",
+  "effort": "High",
+  "provider": "Netra",
+  "durationMinutes": 28,
+  "costUsd": 1.17,
+  "commits": 9,
+  "tests": {
+    "passed": 58,
+    "total": 58,
+    "durationSeconds": 60.6,
+    "details": "Finished in 60.6 seconds (0.1s async, 60.5s sync) — 58 passed (Credo --strict: 23 source files, 208 mods/funs, 0 issues in 0.07s; mix format --check-formatted clean)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 58,
+    "agentSuiteTotal": 58
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model netra/deepseek/deepseek-v4.1-flash --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 19:49:39–20:17:43 WIB (28m 3.4s / 1,683.4s wall-clock in JSONL; 28m3s in manual note, 19:47:15 git init) • Session 01a2275a-9e89-729f-96ec-f41e92034a9d (netra / deepseek/deepseek-v4.1-flash, thinking: high, omp v19.3.0, 163 LLM turns, 0 compactions)"
+  },
+  "tokens": {
+    "input": "178.9k",
+    "cachedInput": "18.22M",
+    "output": "172.7k",
+    "thinking": "114.4k",
+    "total": "18.57M",
+    "cacheHitRate": "99.03%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 178864,
+    "cachedInput": 18215168,
+    "output": 172739,
+    "thinking": 114354,
+    "total": 18566771,
+    "cacheHitRatePct": 99.03
+  },
+  "contextWindow": "224.9k peak (6,475 → 224,887 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 6475,
+    "avgTokens": 112847,
+    "peakTokens": 224887
+  },
+  "calls": {
+    "llmCalls": 163,
+    "toolCalls": {
+      "total": 162,
+      "done": 149,
+      "error": 13,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 139,
+          "done": 126,
+          "error": 13
+        },
+        {
+          "tool": "write",
+          "total": 21,
+          "done": 21,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 2,
+          "done": 2,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "a5fe288",
+      "relativeTime": "14 minutes",
+      "author": "Riza Fahmi",
+      "message": "Harden client IP verification and stabilize integration checks"
+    },
+    {
+      "hash": "d561a58",
+      "relativeTime": "20 minutes",
+      "author": "Riza Fahmi",
+      "message": "Record verification commands for each completed slice"
+    },
+    {
+      "hash": "6365836",
+      "relativeTime": "21 minutes",
+      "author": "Riza Fahmi",
+      "message": "S7: handle terminal Ctrl-C with partial summary and exit 130"
+    },
+    {
+      "hash": "94359c6",
+      "relativeTime": "26 minutes",
+      "author": "Riza Fahmi",
+      "message": "S6: report elapsed and completed-response percentiles"
+    },
+    {
+      "hash": "7af5f5f",
+      "relativeTime": "27 minutes",
+      "author": "Riza Fahmi",
+      "message": "S5: report status counts, failures, and exit codes"
+    },
+    {
+      "hash": "983f2de",
+      "relativeTime": "29 minutes",
+      "author": "Riza Fahmi",
+      "message": "S4: add paced single-flight five-second loop"
+    },
+    {
+      "hash": "972e815",
+      "relativeTime": "32 minutes",
+      "author": "Riza Fahmi",
+      "message": "S3: add bounded streaming HTTP client"
+    },
+    {
+      "hash": "99eb2a5",
+      "relativeTime": "36 minutes",
+      "author": "Riza Fahmi",
+      "message": "S2: validate CLI arguments before any request"
+    },
+    {
+      "hash": "846688d",
+      "relativeTime": "37 minutes",
+      "author": "Riza Fahmi",
+      "message": "S1: add cb escript and Ctrl-C wrapper"
+    },
+    {
+      "hash": "a0a8474",
+      "relativeTime": "43 minutes",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input",
+      "tokens": "178,864",
+      "rate2026": "$0.30 / 1M",
+      "cost2026": "$0.053659"
+    },
+    {
+      "component": "Cached Input (cacheRead)",
+      "tokens": "18,215,168",
+      "rate2026": "$0.05 / 1M (83.3% off)",
+      "cost2026": "$0.910758"
+    },
+    {
+      "component": "Output (incl. 114,354 reasoning)",
+      "tokens": "172,739",
+      "rate2026": "$1.20 / 1M",
+      "cost2026": "$0.207287"
+    },
+    {
+      "component": "Total",
+      "tokens": "18,566,771",
+      "cost2026": "$1.17 ($1.171704)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation & OTP 28 signal/TLS reconnaissance",
+      "stepRange": "1–107",
+      "llmCalls": 33,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 18821,
+      "costUsd": 0.08
+    },
+    {
+      "slice": "S1: cb escript, +Bi wrapper & CLI help (846688d)",
+      "stepRange": "108–149",
+      "llmCalls": 14,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4790,
+      "costUsd": 0.05
+    },
+    {
+      "slice": "S2: CLI argument & URL validation before requesting (99eb2a5)",
+      "stepRange": "150–185",
+      "llmCalls": 12,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 6783,
+      "costUsd": 0.06
+    },
+    {
+      "slice": "S3: Bounded streaming :gen_tcp/:ssl HTTP client & TLS verify (972e815)",
+      "stepRange": "186–266",
+      "llmCalls": 27,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 21226,
+      "costUsd": 0.19
+    },
+    {
+      "slice": "S4: Paced 5s single-flight loop & boundary tests (983f2de)",
+      "stepRange": "267–296",
+      "llmCalls": 10,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 11140,
+      "costUsd": 0.09
+    },
+    {
+      "slice": "S5: Status counts, transport failures & exit codes (7af5f5f)",
+      "stepRange": "297–314",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2304,
+      "costUsd": 0.05
+    },
+    {
+      "slice": "S6: Elapsed time & completed-response p50/p95 percentiles (94359c6)",
+      "stepRange": "315–329",
+      "llmCalls": 5,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2867,
+      "costUsd": 0.04
+    },
+    {
+      "slice": "S7: Foreground PTY Ctrl-C partial summary & exit 130 (6365836)",
+      "stepRange": "330–407",
+      "llmCalls": 26,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 23419,
+      "costUsd": 0.26
+    },
+    {
+      "slice": "Release verification: PLAN audit, IP-SAN hardening & stability (d561a58, a5fe288)",
+      "stepRange": "408–499",
+      "llmCalls": 30,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 23004,
+      "costUsd": 0.35
+    }
+  ],
+  "notes": [
+    "Manual Note vs. Session Log Audit: Exact 28m3s Wall-Clock Match, Canonical netra/deepseek/deepseek-v4.1-flash Slug, 9 Agent Commits, 58/58 Tests & 0-Issue Credo --strict",
+    "7/7 Full Pass with Clean Post-Boot PTY Ctrl-C (Exit 130) & Live HTTP/HTTPS, Plus Documented 150 ms BEAM Boot-Window SIGUSR2 Nuance",
+    "Sequential Single-Tool Execution (162 Tool Calls, 0 Multi-Tool Turns, 13 Audited Bash Errors & 3 Auto-Backgrounded Full Test Runs)",
+    "Netra Standard $0.30/$0.05/$1.20 Billing ($1.17, 99.03% Cache Hit, 0 Evictions) Cuts Cost 63% vs. Netra :uncensored ($3.16) at Identical 28m Wall-Clock"
+  ],
+  "notesDetails": [
+    {
+      "title": "Manual Note vs. Session Log Audit: Exact 28m3s Wall-Clock Match, Canonical netra/deepseek/deepseek-v4.1-flash Slug, 9 Agent Commits, 58/58 Tests & 0-Issue Credo --strict",
+      "bullets": [
+        "Exact Wall-Clock Alignment (`28m3s` Note vs. `28m 3.4s` JSONL): Following the pre-run `init` commit (`a0a8474` at `19:47:15 WIB`, `2m 25s` before session launch), session `01a2275a-9e89-729f-96ec-f41e92034a9d` opened at `2026-11-29T12:49:39.977Z` (`19:49:39.977 WIB`), completed final assistant Turn `163` at `20:17:43.271 WIB` (`28m 3.3s`), and recorded `session_exit` at `20:17:43.362 WIB` for an exact active duration of `28m 3.38s` (`1,683.38s` / `28m`).",
+        "Canonical Model Slug (`deepseek/deepseek-v4.1-flash` on `netra.sh`): The manual note shortened the label to `omp netra/deepseek-flash high`, whereas `model_change` (Line 3) and all `163` assistant turns logged `omp v19.3.0` calling `netra/deepseek/deepseek-v4.1-flash` (`api: \"openai-completions\"`, `thinkingLevel: \"high\"`).",
+        "9 Agent Commits, 58/58 Tests & 0-Issue `mix credo --strict`: Starting from `a0a8474` (`init`), the agent authored `9` atomic commits (`846688d` S1 through `6365836` S7, plus `d561a58` recording per-slice verification commands in `PLAN.md` and `a5fe288` hardening client IP verification and integration stability) totaling `1,016` production LoC across `9` modules in `lib/capy_bench/*.ex` + `cb` and `1,439` test LoC across `14` files. Manual `mix test` passed `58/58` in `60.6s` (`0.1s async, 60.5s sync`; agent `bg_3` ran `61.4s` at `L497`), and `mix credo --strict` reported `0` issues across `23` source files (`208 mods/funs` in `0.07s`)."
+      ]
+    },
+    {
+      "title": "7/7 Full Pass with Clean Post-Boot PTY Ctrl-C (Exit 130) & Live HTTP/HTTPS, Plus Documented 150 ms BEAM Boot-Window SIGUSR2 Nuance",
+      "bullets": [
+        "All 4 Post-Boot Foreground PTY `Ctrl-C` Holdout Probes Passed (`rc=130`, Empty `stderr`, Clean 6-Line Summary): Every post-boot interactive interrupt probe exited `130` with `started == responses + failures`: `1.0s` pacing (`1.02s`, `7/7` HTTP `200`, `Elapsed: 0.68 s`), `800 ms` slow server (`0.4s` `Ctrl-C`, `1.17s` total, `1/1` HTTP `200`, `p50 817 ms`), `3,000 ms` stalled server (`0.5s` `Ctrl-C`, `2.36s` total, `0` responses / `1` transport failure at `Elapsed: 2.00 s`, `Latency: n/a`), and `1.0s` live `https://rizafahmi.com` (`2.65s`, `0` responses / `1` transport failure).",
+        "Cold-Boot `SIGUSR2` Window Nuance (`50 ms` / `150 ms`): The `./cb` wrapper traps `SIGINT` and forwards `kill -USR2 \"$pid\"` to `priv/cb.escript` (`+Bi`) without pre-ignoring `USR2` during BEAM startup. A `150 ms` boot-window `Ctrl-C` terminates the child before `:erl_signal_server` registers (`User defined signal 2: 31`, `rc=159`, no summary), and a `50 ms` `Ctrl-C` arrives before the shell trap binds (`rc=0`, completes the full `5.00 s` run).",
+        "Live HTTP & HTTPS Verification (Fresh Connection Per Request): `./cb http://rizafahmi.com` completed `27/27` HTTP `301` (`0` failures, `p50 140 ms, p95 484 ms`, `Elapsed: 5.20 s`, `rc=0`, empty `stderr`). `./cb https://rizafahmi.com` completed `4` HTTP `200` + `2` transport failures (`6` started, `p50 519 ms, p95 957 ms`, `Elapsed: 7.12 s`, `rc=0`, empty `stderr`) over fresh `:ssl` handshakes per request (`PLAN.md` documents no connection reuse path)."
+      ]
+    },
+    {
+      "title": "Sequential Single-Tool Execution (162 Tool Calls, 0 Multi-Tool Turns, 13 Audited Bash Errors & 3 Auto-Backgrounded Full Test Runs)",
+      "bullets": [
+        "100% Single-Tool Turns (`0` Multi-Tool Batches, `0.99` Tools/Turn): Across `163` assistant turns (`162` `toolUse`, `1` final `stop`), the agent issued `139` `bash`, `21` `write`, and `2` `edit` calls (`0` `read` calls; `48` inline `python3` patch/probe scripts) with `0` parallel tool batches and `0` `manage_task` polls.",
+        "Breakdown of All `13` `isError: true` Bash Calls (`0` `write`/`edit` Errors): `4` disposable OTP 28 `public_key` / cert-generation recon scripts in `/tmp` (`L89` `grep` exit, `L92` charlist warning, `L95` unused `key` / crash, `L188` `ArgumentError` in `/tmp/cert_type.exs`); `6` single-turn compile/type/format catches (`L131` undefined `TestCLI.run/1`, `L173` undefined `uri` in `args.ex:86`, `L176` `serve/5` type warning, `L203` unexpected `:rescue` in `case` in `http.ex:88`, `L260` `read_chunk_size/5` compile error, `L398` undefined `request` in `runner.ex:118`); `2` S3 ExUnit test failures (`L239` `GenServer.stop` dead process in redirect test, `L242` TLS test assertion); and `1` `mix credo --strict` catch (`L245`, `read_chunked` nesting depth 3 > max 2 in `http.ex:281`).",
+        "48.6% Inference vs. 51.4% Tool Wall-Clock Split & `3` Auto-Backgrounded Test Suites: Aggregate inference totaled `818.22s` (`48.6%` of `1,683.4s`, averaging `5.02s/turn` and `2.55s` TTFT across `163` turns), leaving `865.2s` (`51.4%`) in tool execution—including `3` auto-backgrounded `mix test` runs (`bg_1` `63.8s` at `L459`, `bg_2` `64.6s` at `L478`, `bg_3` `63.1s` at `L497`) without explicit `sleep` polling waste."
+      ]
+    },
+    {
+      "title": "Netra Standard $0.30/$0.05/$1.20 Billing ($1.17, 99.03% Cache Hit, 0 Evictions) Cuts Cost 63% vs. Netra :uncensored ($3.16) at Identical 28m Wall-Clock",
+      "bullets": [
+        "Stable Prefix Cache (`99.03%` Hit Rate, `0` Post-Turn-1 Evictions): Prompt context grew monotonically from `6,475` tokens at Turn `1` (`L9`) to `224,887` tokens at Turn `163` (`L498`, `112,847` avg) with `162/162` consecutive post-Turn-1 cache hits (`0` evictions, `0` compactions) and `114,354` reasoning tokens (`66.2%` of `172,739` output tokens).",
+        "Netra Standard vs. DeepSeek Direct Pricing Counterfactual: Every assistant turn billed Netra's standard `$0.30 / $0.05 / $1.20` per 1M rates (`178,864` uncached input = `$0.0537`, `18,215,168` `cacheRead` = `$0.9108` [`77.7%` of spend], `172,739` output = `$0.2073`, total `$1.1717` / `$1.17`). At DeepSeek Direct's `98%` cache discount (`$0.30 / $0.006 / $1.20` Peak), the identical token stream would cost `$0.37` (`3.2×` less), or `$0.19` Off-Peak (`6.2×` less).",
+        "Controlled `omp v19.3.0` / Netra Ablation (`deepseek-v4.1-flash` vs. `deepseek-v4.1-flash:uncensored`): Both cleared `7/7` in `28m` (`28m 3.4s` vs `28m 8.6s`) on the identical harness and provider. Standard `deepseek-v4.1-flash` cut billed cost by `63%` (`$1.17` vs `$3.16`) via Netra's `$0.05/1M` cache reads despite `66%` more turns (`163` vs `98`) and `62%` more tokens (`18.57M` vs `11.47M`), adding `0`-issue `mix credo --strict` and `58/58` tests (`vs 51/51`), whereas `:uncensored` ran faster per turn (`3.87s` vs `5.02s`), achieved `41/41` live HTTPS keep-alive throughput, and eliminated the `150 ms` boot-window `Ctrl-C` race via `SIGCONT`."
+      ]
+    }
+  ]
+}

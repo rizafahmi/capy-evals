@@ -255,6 +255,33 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'Legacy alias for deepseek-flash (DeepSeek-V4.1-Flash-1017), billed at Off-Peak rates (50% off Peak; ¥0.84 on CNY dashboard)',
   },
+  'deepseek-v4.1-flash': {
+    modelKey: 'deepseek-v4.1-flash',
+    displayName: 'deepseek-v4.1-flash',
+    provider: 'Netra',
+    billedTier: {
+      label: '2026 Netra Standard API (83.3% cache off)',
+      inputPerMillionUsd: 0.3,
+      cachedInputPerMillionUsd: 0.05,
+      outputPerMillionUsd: 1.2,
+      notes: 'Transcript-logged Netra rates ($0.30/$0.05/$1.20 per 1M) on netra.sh',
+    },
+    standardApiTier: {
+      label: '2026 Netra Standard API',
+      inputPerMillionUsd: 0.3,
+      cachedInputPerMillionUsd: 0.05,
+      outputPerMillionUsd: 1.2,
+    },
+    comparisonTier: {
+      label: '2026 DeepSeek Flash API — Peak (98% cache off)',
+      inputPerMillionUsd: 0.3,
+      cachedInputPerMillionUsd: 0.006,
+      outputPerMillionUsd: 1.2,
+    },
+    pricingBadge: '83.3% cache off ($0.05/1M)',
+    pricingStatusNote:
+      'Transcript-logged Netra standard rates ($0.30/$0.05/$1.20 per 1M; $1.17 total vs. $0.37 DeepSeek Direct Peak / $0.19 Off-Peak)',
+  },
   'deepseek-v4.1-flash:uncensored': {
     modelKey: 'deepseek-v4.1-flash:uncensored',
     displayName: 'deepseek-v4.1-flash:uncensored',

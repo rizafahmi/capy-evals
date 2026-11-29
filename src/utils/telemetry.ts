@@ -858,12 +858,28 @@ export function discoverAblationPresets(runs: AnalyzedRun[]): AblationPreset[] {
   const ompDeepseekV4Flash = runs.find(
     (r) => r.displayHarness === 'omp' && r.data.model === 'deepseek-v4-flash'
   );
+  const ompNetraDeepseekStandard = runs.find(
+    (r) => r.displayHarness === 'omp' && r.data.model === 'deepseek-v4.1-flash'
+  );
   const ompNetraDeepseekUncensored = runs.find(
     (r) => r.displayHarness === 'omp' && r.data.model === 'deepseek-v4.1-flash:uncensored'
   );
   const ompTeraDeepseekUncensored = runs.find(
     (r) => r.displayHarness === 'omp' && r.data.model === 'deepseek-v4.1-flash-1017-uncensored'
   );
+  if (ompNetraDeepseekStandard && ompNetraDeepseekUncensored) {
+    presets.push({
+      id: 'model-omp-netra-deepseek-v41-standard-vs-uncensored',
+      category: 'model',
+      badge: 'MODEL & BILLING',
+      title: 'omp: Netra deepseek-v4.1-flash vs. :uncensored (High)',
+      subtitle:
+        'Same omp v19.3.0 harness, Netra provider & 28m wall-clock — $0.30/$0.05/$1.20 cached rates + 58/58 tests + Credo vs. flat $0.275/1M + 51/51 tests + SIGCONT',
+      runAId: ompNetraDeepseekStandard.id,
+      runBId: ompNetraDeepseekUncensored.id,
+      findingHeadline: `Both cleared 7/7 in 28m on omp v19.3.0 / Netra; standard deepseek-v4.1-flash cut billed cost by 63% ($${ompNetraDeepseekStandard.data.costUsd.toFixed(2)} vs $${ompNetraDeepseekUncensored.data.costUsd.toFixed(2)}) thanks to Netra's $0.05/1M cache reads despite 66% more turns (${ompNetraDeepseekStandard.llmCalls} vs ${ompNetraDeepseekUncensored.llmCalls}) and 62% more tokens (18.57M vs 11.47M), adding 0-issue Credo --strict and 58/58 tests, while :uncensored achieved 3.87s/turn inference, 41/41 live HTTPS keep-alive throughput, and 50 ms boot-window SIGCONT immunity.`,
+    });
+  }
   if (ompNetraDeepseekUncensored && ompTeraDeepseekUncensored) {
     presets.push({
       id: 'provider-omp-deepseek-v41-uncensored-netra-vs-terarouter',
