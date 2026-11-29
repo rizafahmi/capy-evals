@@ -1,0 +1,355 @@
+{
+  "published": true,
+  "order": 12,
+  "part": "Part 12",
+  "date": "2026-11-29",
+  "lang": "en",
+  "title": "642 tok/s & the SIGCONT breakthrough on Netra",
+  "subtitle": "How deepseek-v4.1-flash:uncensored hit 7/7 and Rank #2 on omp.",
+  "description": "A 7-slide visual breakdown of Netra Runtime's deepseek-v4.1-flash:uncensored on omp v19.3.0: 642 tok/s decode (3x DeepSeek Direct), 22.5% inference wall-clock, the SIGCONT 50 ms boot-race fix, 6m05s lost to sleep waits, and flat $0.275/1M pricing.",
+  "seoTitle": "Netra DeepSeek Flash: 642 tok/s & 7/7 Pass",
+  "seoDescription": "7-slide breakdown of Netra deepseek-v4.1-flash:uncensored on omp: 642 tok/s decode, 7/7 SIGCONT Ctrl-C, 22.5% inference clock, and flat $0.275/1M pricing.",
+  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "footerLeft": "@rizafahmi · Personal Eval",
+  "defaultRatio": "4:5",
+  "tags": [
+    "deepseek-v4.1-flash:uncensored",
+    "Netra Runtime",
+    "omp v19.3.0"
+  ],
+  "relatedRunIds": [
+    "omp-deepseek-v4-1-flash-uncensored-high-20261129-0942",
+    "omp-deepseek-v4-flash-high-20261119-2012",
+    "dsh-deepseek-flash-high-20261120-0608",
+    "pi-deepseek-flash-high-20261106-0818"
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover",
+      "label": "COVER",
+      "filename": "01-netra-deepseek-cover.png",
+      "badges": [
+        {
+          "text": "PERSONAL EVAL",
+          "tone": "acid"
+        },
+        {
+          "text": "NETRA · OMP v19.3.0",
+          "tone": "sky"
+        }
+      ],
+      "headlinePrimary": "642 tok/s & the SIGCONT breakthrough on Netra.",
+      "headlineMuted": "How deepseek-v4.1-flash:uncensored hit 7/7 and Rank #2.",
+      "lead": "Running on **Netra Runtime**, `deepseek-v4.1-flash:uncensored` decoded **3× faster** than DeepSeek Direct and became the first DeepSeek Flash run to pass **7/7**.",
+      "stats": [
+        {
+          "label": "Verification",
+          "value": "7 / 7",
+          "sub": "Rank #2 overall · 51/51 tests",
+          "accent": true
+        },
+        {
+          "label": "Decode TPS",
+          "value": "642 tok/s",
+          "sub": "Peak 1,146 · 3.0× Direct API"
+        },
+        {
+          "label": "Duration",
+          "value": "28m08s",
+          "sub": "22.5% model · 77.5% tools"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "metrics",
+      "kind": "metrics",
+      "label": "TIME SPLIT",
+      "filename": "02-netra-deepseek-metrics.png",
+      "badges": [
+        {
+          "text": "SESSION NOTES",
+          "tone": "mint"
+        },
+        {
+          "text": "98 TURNS · 3.87s/TURN",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "Only 22.5% of the clock was the LLM.",
+      "headlineMuted": "At 642 tok/s, tests and sleep waits took over.",
+      "splitBar": {
+        "label": "Time Split (28m08s)",
+        "primaryLabel": "MODEL TIME: 6m19s (22.5%)",
+        "primaryPct": 22.5,
+        "secondaryLabel": "TOOLS & SLEEPS: 21m49s (77.5%)",
+        "secondaryPct": 77.5
+      },
+      "stats": [
+        {
+          "label": "Peak Decode",
+          "value": "1,146/s",
+          "sub": "705 p50 · 1,089 p95 on ≥500 tok"
+        },
+        {
+          "label": "Total Tokens",
+          "value": "11.47M",
+          "sub": "99.11% cached · 156.8k output"
+        },
+        {
+          "label": "Live HTTPS",
+          "value": "41 / 41",
+          "sub": "Keep-alive TLS · 3.15× Direct"
+        },
+        {
+          "label": "Sleep Waits",
+          "value": "6m05s",
+          "sub": "7 explicit sleep 30..65 calls"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "comparison",
+      "kind": "comparison",
+      "label": "NETRA VS DIRECT",
+      "filename": "03-netra-vs-direct-omp.png",
+      "badges": [
+        {
+          "text": "SAME-HARNESS COMPARISON",
+          "tone": "sky"
+        },
+        {
+          "text": "OMP v19 · HIGH EFFORT",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "Same omp harness. 3× faster decode, 24× higher bill.",
+      "headlineMuted": "Netra deepseek-v4.1-flash:uncensored vs DeepSeek Direct.",
+      "columns": [
+        "Metric",
+        "Netra Uncens.",
+        "Direct API",
+        "Delta"
+      ],
+      "rows": [
+        {
+          "metric": "Holdout",
+          "primary": "7 / 7",
+          "baseline": "6 / 7",
+          "delta": "+1 (S7)",
+          "deltaTone": "acid"
+        },
+        {
+          "metric": "Decode TPS",
+          "primary": "642 tok/s",
+          "baseline": "212 tok/s",
+          "delta": "3.03× faster",
+          "deltaTone": "acid"
+        },
+        {
+          "metric": "Model Time",
+          "primary": "6m19s",
+          "baseline": "12m37s",
+          "delta": "-49.9%",
+          "deltaTone": "mint"
+        },
+        {
+          "metric": "Billed Cost",
+          "primary": "$3.16",
+          "baseline": "$0.13",
+          "delta": "24.3× higher",
+          "deltaTone": "magenta"
+        }
+      ],
+      "barCompare": {
+        "label": "Pure Decode Speed (tok/s) Across omp DeepSeek Runs",
+        "items": [
+          {
+            "name": "Netra V4.1 Flash Uncensored (7/7)",
+            "value": "642 tok/s",
+            "widthPct": 100,
+            "accent": true
+          },
+          {
+            "name": "Direct V4.1 Flash (6/7)",
+            "value": "212 tok/s",
+            "widthPct": 33
+          },
+          {
+            "name": "Direct DeepSeek Pro (ref)",
+            "value": "89 tok/s",
+            "widthPct": 13.9
+          }
+        ]
+      },
+      "footnote": "* Decode TPS = output / (duration - TTFT). Direct API ran Off-Peak ($0.15/$0.003/$0.60); Netra billed flat $0.275/1M.",
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "sigcont-fix",
+      "kind": "steps",
+      "label": "CASE STUDY #1 SIGCONT",
+      "filename": "04-netra-sigcont-fix.png",
+      "badges": [
+        {
+          "text": "CASE STUDY #1",
+          "tone": "mint"
+        },
+        {
+          "text": "S7 CTRL-C BREAKTHROUGH",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "The SIGCONT trick that killed the 50 ms boot race.",
+      "headlineMuted": "Cleanest S7 Ctrl-C design on the leaderboard.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Why other signals failed holdout",
+          "desc": "`SIGTERM` leaves `:erl_signal_handler` active (killing >1s requests on Direct API), while `SIGUSR1`/`SIGUSR2` crash BEAM during the `50–250 ms` boot window."
+        },
+        {
+          "num": "02",
+          "title": "Forward INT as harmless SIGCONT",
+          "desc": "`./cb` traps `SIGINT` and loops `kill -CONT` 20×10 ms. Because `SIGCONT` is ignored by default when not stopped, early signals never crash startup."
+        },
+        {
+          "num": "03",
+          "title": "7/7 PTY probes exit 130 cleanly",
+          "desc": "`CapyBench.Signal` handles `:sigcont` via `:gen_event`. Passed `50 ms`, `150 ms`, `1.5s` slow, `3.5s` stall, and live HTTPS with empty `stderr`."
+        }
+      ],
+      "callout": {
+        "title": "First DeepSeek Flash 7/7 Full Pass",
+        "body": "After `pi` (**5/7**), `dsh` (**5/7**), and `omp` Direct (**6/7**), 20 upfront OTP 28 signal-probe turns delivered the first **7/7** DeepSeek Flash run.",
+        "tone": "acid"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "sleep-bottleneck",
+      "kind": "steps",
+      "label": "CASE STUDY #2 SLEEP TAX",
+      "filename": "05-netra-sleep-tax.png",
+      "badges": [
+        {
+          "text": "CASE STUDY #2",
+          "tone": "violet"
+        },
+        {
+          "text": "6m05s IN EXPLICIT SLEEPS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "6m05s of manual sleep kept it from #1 overall.",
+      "headlineMuted": "Half the LLM time, yet 6m slower wall-clock than Direct.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Generated more in half the time",
+          "desc": "Produced **20% more output** (`156.8k`) and **36% more reasoning** (`107.2k`) in `98` turns (`-26%`) across just **6m19s** of inference."
+        },
+        {
+          "num": "02",
+          "title": "7 explicit sleep 30..65 commands",
+          "desc": "When `61.6s` `mix test` runs auto-backgrounded into `omp` async jobs, the model waited with `sleep 30..65` instead of letting notifications resume it (`365s` lost)."
+        },
+        {
+          "num": "03",
+          "title": "~22m counterfactual beats #1",
+          "desc": "Without those `6m05s` of manual sleeps, this run lands at **~22m** — faster than `codex-cli / gpt-6-sol` (**25m**, Rank #1)."
+        }
+      ],
+      "callout": {
+        "title": "Bash-Only Execution Style",
+        "body": "Routed **95/97** tool calls through `bash` (**39** inline Python file patches, `0` `write`/`edit` calls) with **12** audited errors and `0` masked failures.",
+        "tone": "sky"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "caveats",
+      "kind": "caveats",
+      "label": "FIELD NOTES",
+      "filename": "06-netra-deepseek-caveats.png",
+      "badges": [
+        {
+          "text": "FIELD NOTES",
+          "tone": "magenta"
+        },
+        {
+          "text": "4 CAVEATS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "4 caveats behind the Rank #2 finish.",
+      "headlineMuted": "Flat-rate cache trap, no Credo, and bundled commits.",
+      "items": [
+        {
+          "num": "01",
+          "head": "Flat $0.275/1M erased cache savings",
+          "text": "Hit **99.11%** prefix caching (`11.22M` cached), yet flat billing charged **$3.08 (97.8%)** on cached reads vs **$0.78** at Netra standard (`$0.30/$0.05/$1.20`)."
+        },
+        {
+          "num": "02",
+          "head": "Credo not configured",
+          "text": "`mix lint` only ran `format` + `compile --warnings-as-errors` (`deps: []`), skipping static Credo checks that Direct API passed cleanly."
+        },
+        {
+          "num": "03",
+          "head": "S6 bundled into S7 commit",
+          "text": "`stats.ex` and timing tests were built and checked off during Steps `202–217`, but committed alongside S7 in `f42324d` (7 commits total)."
+        },
+        {
+          "num": "04",
+          "head": "New uncached frontier leader",
+          "text": "On the uncached counterfactual lens, `11.47M` tokens in `28m` beat `pi-muse-spark` (`$3.79`, `56m`) to claim **#1 on the paid uncached frontier**."
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "label": "TAKEAWAYS & ARCHIVE",
+      "filename": "07-netra-deepseek-takeaways.png",
+      "badges": [
+        {
+          "text": "TAKEAWAYS",
+          "tone": "mint"
+        },
+        {
+          "text": "3 LESSONS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "3 lessons from 642 tok/s coding agents.",
+      "headlineMuted": "Fast decode exposes every non-LLM bottleneck.",
+      "items": [
+        {
+          "num": "01",
+          "head": "At 600+ tok/s, tests & sleeps rule",
+          "text": "Cutting LLM time in half still lost 6 minutes when **77.5%** of wall-clock went to test suites and manual `sleep` polling."
+        },
+        {
+          "num": "02",
+          "head": "Harmless signals beat boot races",
+          "text": "Forwarding `SIGINT` as `SIGCONT` with a short retry loop solves cold-boot `Ctrl-C` cleanly — zero temp files, zero crash dumps."
+        },
+        {
+          "num": "03",
+          "head": "Audit cached-token pricing before scaling",
+          "text": "A **99.11%** cache hit rate saves **$0.00** on a flat-rate endpoint — turning a `$0.14` DeepSeek Direct run into a **$3.16** bill."
+        }
+      ],
+      "archive": {
+        "label": "FULL LOGS & COMPARE",
+        "body": "Inspect the full Netra DeepSeek audit and head-to-head `omp` comparison:",
+        "url": "eval.rizafahmi.com"
+      },
+      "footerRight": "END OF PART 12"
+    }
+  ]
+}
