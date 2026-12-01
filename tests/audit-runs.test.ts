@@ -565,7 +565,7 @@ test('Value & Execution Frontier separates paid vs $0 promos cleanly across all 
       paidFrontier.frontierIds.includes('codex-cli-gpt-6-sol-high-20261025-1935'),
       `${lens}: fastest 7/7 codex-cli gpt-6-sol must be on paid frontier`
     );
-    assert.equal(paidFrontier.promoFullPassIds.length, 2, `${lens}: expected 2 promo 7/7 runs`);
+    assert.equal(paidFrontier.promoFullPassIds.length, 3, `${lens}: expected 3 promo 7/7 runs`);
     assert.ok(
       paidFrontier.thresholds.medianPaid7of7CostUsd !== null &&
         Number.isFinite(paidFrontier.thresholds.medianPaid7of7CostUsd) &&

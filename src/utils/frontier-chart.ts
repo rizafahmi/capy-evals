@@ -107,7 +107,8 @@ export function formatShortModelLabel(harness: string, model: string): string {
   const compactModel = model
     .replace('-contributor', '')
     .replace('gemini-3.8-flash-high', 'gemini-3.8-flash')
-    .replace('inkling-2-small-free', 'inkling-2-small');
+    .replace('inkling-2-small-free', 'inkling-2-small')
+    .replace('ernie-5.5-flash-preview:free', 'ernie-5.5-flash:free');
   const compactHarness = harness
     .replace('Antigravity CLI', 'Antigravity')
     .replace('DeepSeek Harness', 'DSH');

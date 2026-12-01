@@ -867,6 +867,22 @@ export function discoverAblationPresets(runs: AnalyzedRun[]): AblationPreset[] {
   const ompTeraDeepseekUncensored = runs.find(
     (r) => r.displayHarness === 'omp' && r.data.model === 'deepseek-v4.1-flash-1017-uncensored'
   );
+  const ompErnieFlashFree = runs.find(
+    (r) => r.displayHarness === 'omp' && r.data.model === 'ernie-5.5-flash-preview:free'
+  );
+  if (ompErnieFlashFree && ompNetraDeepseekStandard) {
+    presets.push({
+      id: 'model-omp-ernie-55-flash-free-vs-deepseek-v41-flash',
+      category: 'model',
+      badge: 'MODEL & QUOTA',
+      title: 'omp: ernie-5.5-flash-preview:free vs. deepseek-v4.1-flash (High)',
+      subtitle:
+        'Same omp harness, High effort, 7/7 full pass & 0-issue Credo --strict — $0.00 OpenRouter :free (10 daily-quota resumes, 72m active) vs. $1.17 Netra single-session (28m)',
+      runAId: ompErnieFlashFree.id,
+      runBId: ompNetraDeepseekStandard.id,
+      findingHeadline: `Both cleared 7/7 with 0-issue Credo --strict and clean post-boot SIGUSR2 Ctrl-C; ernie-5.5-flash-preview:free finished for $0.00 on OpenRouter :free with 42/42 live HTTPS keep-alive throughput (51/51 tests in 30.9s), while daily 50-request quota resets stretched execution across 10 active sessions (72m active, 535 turns, 24.51M tokens) vs. Netra deepseek-v4.1-flash's uninterrupted 28m single-session run ($1.17, 163 turns, 18.57M tokens, 58/58 tests).`,
+    });
+  }
   if (ompNetraDeepseekStandard && ompNetraDeepseekUncensored) {
     presets.push({
       id: 'model-omp-netra-deepseek-v41-standard-vs-uncensored',

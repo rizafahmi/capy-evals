@@ -1,0 +1,315 @@
+{
+  "timestamp": "2026-11-21T05:50:43+07:00",
+  "codingHarness": "omp",
+  "model": "ernie-5.5-flash-preview:free",
+  "effort": "High",
+  "provider": "OpenRouter",
+  "durationMinutes": 72,
+  "costUsd": 0,
+  "commits": 8,
+  "tests": {
+    "passed": 51,
+    "total": 51,
+    "durationSeconds": 30.9,
+    "details": "Finished in 30.9 seconds (0.00s async, 30.9s sync) — 51 passed (mix format --check-formatted clean; mix credo: 57 checks on 18 files, 169 mods/funs, 0 issues in 0.09s; mix credo --strict: 69 checks on 18 files, 0 issues)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 51,
+    "agentSuiteTotal": 51
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model openrouter/baidu/ernie-5.5-flash-preview:free --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Accumulated active window: 72m 22.7s (4,342.7s across 10 active sessions; 72m 31.9s / 4,351.9s incl. 9×1s 429-blocked quota probe attempts; calendar span 2026-11-21 05:50:43 WIB → 2026-12-01 09:40:42 WIB after 05:48:43 git init) • 10 active sessions (01a1fb27 → 01a22f70, openrouter / baidu/ernie-5.5-flash-preview:free, thinking: high, omp v19.0.1 → v19.4.0, 535 successful LLM turns + 19 HTTP 429 rate-limit stops, 0 compactions)"
+  },
+  "tokens": {
+    "input": "1.23M",
+    "cachedInput": "22.87M",
+    "output": "413.5k",
+    "thinking": "287.3k",
+    "total": "24.51M",
+    "cacheHitRate": "94.91%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 1227294,
+    "cachedInput": 22873856,
+    "output": 413531,
+    "thinking": 287306,
+    "total": 24514681,
+    "cacheHitRatePct": 94.91
+  },
+  "contextWindow": "129.9k peak (5,519 → 129,904 prompt tokens across 10 sessions)",
+  "contextMetrics": {
+    "minTokens": 5519,
+    "avgTokens": 45049,
+    "peakTokens": 129904
+  },
+  "calls": {
+    "llmCalls": 535,
+    "toolCalls": {
+      "total": 622,
+      "done": 569,
+      "error": 53,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 369,
+          "done": 334,
+          "error": 35
+        },
+        {
+          "tool": "read",
+          "total": 150,
+          "done": 141,
+          "error": 9
+        },
+        {
+          "tool": "edit",
+          "total": 77,
+          "done": 68,
+          "error": 9
+        },
+        {
+          "tool": "write",
+          "total": 26,
+          "done": 26,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "bdc4c80",
+      "relativeTime": "6 minutes",
+      "author": "Riza Fahmi",
+      "message": "Handle Ctrl-C with a partial summary and exit 130"
+    },
+    {
+      "hash": "891d942",
+      "relativeTime": "5 days",
+      "author": "Riza Fahmi",
+      "message": "Report elapsed time and completed-response p50/p95"
+    },
+    {
+      "hash": "95570a3",
+      "relativeTime": "5 days",
+      "author": "Riza Fahmi",
+      "message": "Report outcomes by status and verify exit codes"
+    },
+    {
+      "hash": "75b2fce",
+      "relativeTime": "5 days",
+      "author": "Riza Fahmi",
+      "message": "Run a paced five-second loop with deterministic pacing tests"
+    },
+    {
+      "hash": "57af68b",
+      "relativeTime": "5 days",
+      "author": "Riza Fahmi",
+      "message": "Mark S3 complete with verification"
+    },
+    {
+      "hash": "39415be",
+      "relativeTime": "6 days",
+      "author": "Riza Fahmi",
+      "message": "Send one bounded GET with timeout and TLS verification"
+    },
+    {
+      "hash": "6a550a9",
+      "relativeTime": "9 days",
+      "author": "Riza Fahmi",
+      "message": "Validate command-line arguments before any request"
+    },
+    {
+      "hash": "7467dcf",
+      "relativeTime": "9 days",
+      "author": "Riza Fahmi",
+      "message": "Launch the Capy Bench CLI"
+    },
+    {
+      "hash": "89f23cd",
+      "relativeTime": "10 days",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input",
+      "tokens": "1,227,294",
+      "rate2026": "$0.00 / 1M (free tier)",
+      "cost2026": "$0.00"
+    },
+    {
+      "component": "Cached Input (cacheRead)",
+      "tokens": "22,873,856",
+      "rate2026": "$0.00 / 1M (free tier)",
+      "cost2026": "$0.00"
+    },
+    {
+      "component": "Output (incl. 287,306 reasoning)",
+      "tokens": "413,531",
+      "rate2026": "$0.00 / 1M (free tier)",
+      "cost2026": "$0.00"
+    },
+    {
+      "component": "Total",
+      "tokens": "24,514,681",
+      "cost2026": "$0.00 (OpenRouter :free tier)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation & OTP 28 signal/escript reconnaissance (Session 1)",
+      "stepRange": "1–102",
+      "llmCalls": 27,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 14075,
+      "costUsd": 0
+    },
+    {
+      "slice": "S1: Initial cb escript & CLI help (Session 1)",
+      "stepRange": "103–133",
+      "llmCalls": 9,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1684,
+      "costUsd": 0
+    },
+    {
+      "slice": "S2: Initial Args URL parser & tests (Session 1)",
+      "stepRange": "134–214",
+      "llmCalls": 25,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4949,
+      "costUsd": 0
+    },
+    {
+      "slice": "S1: Credo setup, PTY Ctrl-C probe & S1 staging (Session 2)",
+      "stepRange": "215–376",
+      "llmCalls": 46,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 12926,
+      "costUsd": 0
+    },
+    {
+      "slice": "S2: Args validation fixes & S1/S2 commits (7467dcf, 6a550a9; Sessions 2–3)",
+      "stepRange": "377–534",
+      "llmCalls": 46,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 13105,
+      "costUsd": 0
+    },
+    {
+      "slice": "S3: Bounded :gen_tcp/:ssl HTTP client, TLS verify & tests (39415be, 57af68b; Sessions 3–7)",
+      "stepRange": "535–1214",
+      "llmCalls": 187,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 140364,
+      "costUsd": 0
+    },
+    {
+      "slice": "S4: Paced 5s single-flight loop & deterministic tests (75b2fce; Session 7)",
+      "stepRange": "1215–1270",
+      "llmCalls": 16,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 14418,
+      "costUsd": 0
+    },
+    {
+      "slice": "S5: Status counts, transport failures & exit codes (95570a3; Session 7)",
+      "stepRange": "1271–1290",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4933,
+      "costUsd": 0
+    },
+    {
+      "slice": "S6: Elapsed time & completed-response p50/p95 (891d942; Session 7)",
+      "stepRange": "1291–1347",
+      "llmCalls": 17,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 7161,
+      "costUsd": 0
+    },
+    {
+      "slice": "S7: SIGUSR2 launcher, interruptible sleep & PTY Ctrl-C tests (Sessions 7–9)",
+      "stepRange": "1348–1735",
+      "llmCalls": 100,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 62731,
+      "costUsd": 0
+    },
+    {
+      "slice": "Release verification: local HTTP/HTTPS, 9× soak runs, stderr logger & S7 commit (bdc4c80; Sessions 9–10)",
+      "stepRange": "1736–1924",
+      "llmCalls": 56,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 10960,
+      "costUsd": 0
+    }
+  ],
+  "notes": [
+    "Manual Note vs. 19-File Multi-Session Log Audit: 72m 22.7s Accumulated Active Time Across 10 Daily-Quota Sessions (Nov 21 – Dec 1), 8 Agent Commits, 51/51 Tests & 0-Issue Credo",
+    "7/7 Full Pass with Zero-Dependency :gen_tcp/:ssl Keep-Alive (42/42 Live HTTPS 200), Stderr Logger Routing & Clean Post-Boot PTY Ctrl-C (Plus 150 ms Boot-Window SIGUSR2 Nuance)",
+    "Multi-Session Telemetry & Tool Audit: 535 Successful Turns, 56 Multi-Tool Batches, 622 Tool Calls & 53 Audited Errors (Incl. 9 Session-2 agent://bg_* Lookup Misses)",
+    "OpenRouter :free Tier Economics ($0.00 Billed, 94.91% Cache Hit Across 10 Cold Restarts) & 19 HTTP 429 Daily/Per-Minute Quota Stops"
+  ],
+  "notesDetails": [
+    {
+      "title": "Manual Note vs. 19-File Multi-Session Log Audit: 72m 22.7s Accumulated Active Time Across 10 Daily-Quota Sessions (Nov 21 – Dec 1), 8 Agent Commits, 51/51 Tests & 0-Issue Credo",
+      "bullets": [
+        "Accumulated Active Wall-Clock (`72m 22.7s` / `4,342.7s` Across `10` Active Sessions): Because OpenRouter's unpaid `:free` tier enforces a ~50-request/day cap (`429 Rate limit exceeded: free-models-per-day`), the run spanned `10` calendar days (`2026-11-21 05:50:43 WIB` → `2026-12-01 09:40:42 WIB`) across `19` JSONL files—`10` productive sessions totaling `4,342.74s` (`72m 22.7s`, rounded to `72m`) plus `9` standalone `0.8s–1.8s` `429`-blocked quota-check launches totaling `9.19s` (`72m 31.9s` combined). Per-session active durations: S1 `262.6s` (Nov 21, `61` turns), S2 `179.7s` (Nov 22 06:18, `55` turns), S3 `313.3s` (Nov 22 12:02, `53` turns), S4 `849.8s` (Nov 23, `52` turns), S5 `411.0s` (Nov 24, `57` turns), S6 `269.1s` (Nov 25, `54` turns incl. `26.3s` per-minute `retry-after-ms=24058` wait), S7 `434.3s` (Nov 26, `52` turns), S8 `529.7s` (Nov 28, `54` turns), S9 `504.2s` (Nov 29, `56` turns), and S10 `589.1s` (Dec 1, `41` turns, clean `stopReason: \"stop\"`).",
+        "Canonical Model Slug & `omp` Upgrades Across Sessions: While the manual note omitted the `:free` suffix (`omp-openrouter-baidu-ernie-5.5-flash-preview--high`), every `model_change` and assistant turn logged `openrouter` / `baidu/ernie-5.5-flash-preview:free` (`thinkingLevel: \"high\"`). Across the 10-day span, the host `omp` binary stepped through four versions: `v19.0.1` (S1), `v19.1.0` (S2–S4), `v19.1.1` (S5–S6), `v19.2.1` (S7–S9), and `v19.4.0` (S10).",
+        "8 Agent Commits, 51/51 Tests & 0-Issue Credo: Starting from pre-run `89f23cd` (`init`, `2026-11-21 05:48:43 WIB`, `2m 0s` before Session 1), the agent authored `8` commits (`7467dcf` S1 + `6a550a9` S2 committed 1s apart in Session 3, `39415be` S3 in Session 6, `57af68b` S3 plan verification + `75b2fce` S4 + `95570a3` S5 + `891d942` S6 all in Session 7, and `bdc4c80` S7 + stderr logger routing in Session 10) totaling `883` production LoC (`cb` + `5` modules in `lib/capy_bench/`) and `957` test LoC (`13` test/support files). Manual `mix test` passed `51/51` in `30.9s` (`0.00s async, 30.9s sync`), `mix credo` reported `0` issues across `18` source files (`57` checks, `169 mods/funs` in `0.09s`), and holdout `mix credo --strict` (`69` checks) and `mix format --check-formatted` also passed with `0` issues."
+      ]
+    },
+    {
+      "title": "7/7 Full Pass with Zero-Dependency :gen_tcp/:ssl Keep-Alive (42/42 Live HTTPS 200), Stderr Logger Routing & Clean Post-Boot PTY Ctrl-C (Plus 150 ms Boot-Window SIGUSR2 Nuance)",
+      "bullets": [
+        "All 4 Post-Boot Foreground PTY `Ctrl-C` Holdout Probes Passed (`rc=130`, Empty `stderr`, Clean 6-Line Summary): Every post-boot interactive interrupt probe exited `130` with `started == responses + failures`: `1.0s` pacing (`dt=1.07s`, `7/7` HTTP `200`, `Elapsed: 0.66 s`, `p50 1 ms, p95 17 ms`), `0.4s` slow `800 ms` server (`dt=1.18s`, `1/1` HTTP `200`, `Elapsed: 0.82 s`, `p50 823 ms`), `0.5s` stalled `3,000 ms` server (`dt=2.36s`, `0` responses / `1` transport failure, `Elapsed: 2.0 s`, `Latency: n/a`), and `1.0s` live `https://rizafahmi.com` (`dt=1.31s`, `1/1` HTTP `200`, `Elapsed: 0.92 s`, `p50 914 ms`).",
+        "Zero-Dependency Keep-Alive HTTP/1.1 + Stderr Logger Hardening: With `{:credo, \"~> 1.7\", only: :dev}` as its sole dependency, the custom `397`-LoC `CapyBench.HTTP.Client` (`:gen_tcp`/`:ssl`) achieved `47/47` HTTP `301` (`0` failures, `p50 47 ms, p95 123 ms`, `Elapsed: 5.0 s`, `rc=0`) on `./cb http://rizafahmi.com` and `42/42` HTTP `200` (`0` failures, `p50 62 ms, p95 126 ms`, `Elapsed: 5.02 s`, `rc=0`) on `./cb https://rizafahmi.com`. During Session 10 release verification (`G1899–G1905`), the agent added `route_diagnostics_to_stderr/0` in `lib/capy_bench/cli.ex` to rebind Erlang's `:default` `:logger` handler to `:standard_error`, keeping TLS diagnostics strictly off `stdout`.",
+        "Cold-Boot `SIGUSR2` Window Nuance (`50 ms` / `150 ms`): The `./cb` launcher uses `set -m` to place `cb_worker` in its own background process group and traps `INT` to send `kill -USR2 \"$worker\"`, without pre-ignoring `USR2` across BEAM startup. Consequently, `50 ms` and `150 ms` boot-window `Ctrl-C` probes kill `cb_worker` before `System.trap_signal(:sigusr2, ...)` registers (`User defined signal 2: 31`, `rc=159`, no summary)—the same boot-window race seen in other `SIGUSR2`-forwarding wrappers."
+      ]
+    },
+    {
+      "title": "Multi-Session Telemetry & Tool Audit: 535 Successful Turns, 56 Multi-Tool Batches, 622 Tool Calls & 53 Audited Errors (Incl. 9 Session-2 agent://bg_* Lookup Misses)",
+      "bullets": [
+        "1.16 Tools/Turn with `56` Multi-Tool Batches: Across `535` successful assistant turns (`533` `toolUse`, `2` `stop`—a mid-run S7 background wait message at `S8 L189` and the final completion report at `S10 L139`), the agent executed `622` tool calls (`369 bash`, `150 read`, `77 edit`, `26 write`) with `56` multi-tool turns and `0` `manage_task` polls.",
+        "Breakdown of All `53` Failed Tool Results (`35 bash`, `9 read`, `9 edit`, `0 write`): Every `isError: true` result is accounted for. All `9` `read` errors occurred in Session 2 (`G305`–`G405`) when the agent queried auto-backgrounded bash jobs as `agent://bg_8..bg_19` instead of `proc://bg_*` (later resolved via `proc://bg_2` in Session 10 at `G1855`). All `9` `edit` errors were `omp` hashline/AST guardrails (`3` unseen-line anchors `G200`, `G798`, `G812`; `3` adjacent-line restatements `G822`, `G900`, `G1510`; `1` stale hash `G118`; `1` cross-file hash `#1FA2` `G1901`; `1` AST syntax rejection `G326`). The `35` `bash` errors comprised `18` disposable OTP/URI/TLS/signal/OpenSSL probes, `5` `omp` `name`+`async` schema rejections (`G226`–`G421`), `5` shell-inspection non-zero exits (`G780`, `G846`, `G1050`, `G1491`, `G1678`), `3` single-turn compile/format catches (`G197` `args.ex:96`, `G1237` unused `send_request/2`, `G1311` `:n / a` typo in `timing.ex:11`), `2` `mix credo --strict` catches (`G1246`, `G1326`), and `2` S2 ExUnit URL failures (`G206`, `G435`).",
+        "66.9% Inference vs. 33.1% Tool Wall-Clock & Session-10 Soak Sleeps: Aggregate LLM inference across the `10` active sessions totaled `2,905.4s` (`66.9%` of `4,342.7s`, averaging `5.43s/turn` and `2.10s` TTFT across `535` turns), leaving `1,437.3s` (`33.1%`) in tool execution—including `105s` of explicit `sleep 60` (`G1848`) + `sleep 45` (`G1861`) waits while running `9×` full `mix test` soak checks after noticing one transient failure, plus `26.3s` of per-minute `429` backoff in Session 6."
+      ]
+    },
+    {
+      "title": "OpenRouter :free Tier Economics ($0.00 Billed, 94.91% Cache Hit Across 10 Cold Restarts) & 19 HTTP 429 Daily/Per-Minute Quota Stops",
+      "bullets": [
+        "19 HTTP 429 Rate-Limit Events & Cold-Start Re-Orientation Overhead: Every active session from Session 1 through Session 9 terminated on `429 Rate limit exceeded: free-models-per-day` (plus one recoverable `free-models-per-min` `retry-after-ms=24058` in Session 6 at `L144`), and `9` additional operator launches failed immediately on Turn 1 with the same daily-quota `429`. Because each new session re-entered from `@PROMPT.md` with a fresh `5.5k–7.2k` prompt, re-reading `README.md`, `PLAN.md`, and workspace files across `10` sessions inflated total calls to `535` (`187` in S3 across Sessions 3–7; `100` in S7 across Sessions 7–9) while keeping peak context bounded at `129,904` tokens (`45,049` avg) with `0` compactions.",
+        "94.91% Prefix Cache Hit Rate & `10` Mid-Session Drops: Despite `10` cold session starts, `22,873,856` of `24,101,150` prompt tokens were served from cache (`94.91%`, with per-session hit rates ranging from `89.88%` in S9 to `97.04%` in S1) and only `10` post-Turn-1 `cacheRead === 0` evictions occurred across `525` follow-up turns. Output totaled `413,531` tokens, with `287,306` reasoning tokens (`69.5%` of output) logged across `424/535` turns.",
+        "Zero-Cost Full Pass Comparison (`omp / ernie-5.5-flash-preview:free` vs. `OpenCode / hy4-flash-free` & `omp / deepseek-v4.1-flash`): At `$0.00` billed, `ernie-5.5-flash-preview:free` becomes the third `$0.00` 7/7 full-pass run on the leaderboard (and first on OpenRouter `:free`), sitting between `OpenCode / hy4-flash-free` (`45m`, `227` turns, `19.95M` tokens) and `OpenCode / inkling-2-small-free` (`106m`, `390` turns, `73.45M` tokens). On the identical `omp` High harness, paying `$1.17` on Netra (`deepseek-v4.1-flash`) avoided daily quota splits to finish `2.6×` faster (`28m` single-session vs `72m` active / 10 calendar days), while `ernie-5.5-flash-preview:free` delivered `42/42` live HTTPS keep-alive throughput (`vs 4/6` fresh-socket) and `0`-issue Credo at zero dollar spend."
+      ]
+    }
+  ]
+}

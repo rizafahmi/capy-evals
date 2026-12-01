@@ -153,6 +153,27 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingBadge: 'free tier',
     pricingStatusNote: 'OpenRouter shared :free pool ($0.00 billed at time of run)',
   },
+  'ernie-5.5-flash-preview:free': {
+    modelKey: 'ernie-5.5-flash-preview:free',
+    displayName: 'ernie-5.5-flash-preview:free',
+    provider: 'OpenRouter',
+    billedTier: {
+      label: 'OpenRouter :free Tier',
+      inputPerMillionUsd: 0,
+      cachedInputPerMillionUsd: 0,
+      outputPerMillionUsd: 0,
+      notes: 'OpenRouter shared :free pool ($0.00 billed; capped at 50 free requests/day without $10 credits)',
+    },
+    standardApiTier: {
+      label: 'OpenRouter :free Tier',
+      inputPerMillionUsd: 0,
+      cachedInputPerMillionUsd: 0,
+      outputPerMillionUsd: 0,
+    },
+    pricingBadge: 'free tier',
+    pricingStatusNote:
+      'OpenRouter shared :free pool ($0.00 billed across 10 active daily-quota sessions, Nov 21 – Dec 1 2026)',
+  },
   'muse-spark-1.3-contributor': {
     modelKey: 'muse-spark-1.3-contributor',
     displayName: 'muse-spark-1.3-contributor',
