@@ -174,6 +174,27 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'OpenRouter shared :free pool ($0.00 billed across 10 active daily-quota sessions, Nov 21 – Dec 1 2026)',
   },
+  'tinsel-alpha': {
+    modelKey: 'tinsel-alpha',
+    displayName: 'tinsel-alpha',
+    provider: 'OpenRouter',
+    billedTier: {
+      label: 'OpenRouter Stealth Alpha Tier',
+      inputPerMillionUsd: 0,
+      cachedInputPerMillionUsd: 0,
+      outputPerMillionUsd: 0,
+      notes: 'Stealth alpha model (openrouter/stealth/tinsel-alpha), billed $0.00 during free testing (Dec 2026); standard API pricing TBD',
+    },
+    standardApiTier: {
+      label: 'OpenRouter Stealth Alpha Tier',
+      inputPerMillionUsd: 0,
+      cachedInputPerMillionUsd: 0,
+      outputPerMillionUsd: 0,
+    },
+    pricingBadge: 'free (stealth alpha)',
+    pricingStatusNote:
+      'OpenRouter stealth alpha model (openrouter/stealth/tinsel-alpha) billed $0.00 across all 231 turns (Dec 2026); permanent API pricing TBD',
+  },
   'muse-spark-1.3-contributor': {
     modelKey: 'muse-spark-1.3-contributor',
     displayName: 'muse-spark-1.3-contributor',

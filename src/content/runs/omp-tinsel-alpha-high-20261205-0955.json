@@ -1,0 +1,298 @@
+{
+  "timestamp": "2026-12-05T09:55:18+07:00",
+  "codingHarness": "omp",
+  "model": "tinsel-alpha",
+  "effort": "High",
+  "provider": "OpenRouter",
+  "durationMinutes": 41,
+  "costUsd": 0,
+  "commits": 8,
+  "tests": {
+    "passed": 50,
+    "total": 50,
+    "durationSeconds": 29.4,
+    "details": "Finished in 29.4 seconds (0.1s async, 29.3s sync) — 50 passed (no Credo setup; README documents mix compile --warnings-as-errors as lint; mix format --check-formatted clean)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 50,
+    "agentSuiteTotal": 50
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model openrouter/stealth/tinsel-alpha --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 09:55:18–10:36:23 WIB (41m 4.6s / 2,464.6s wall-clock in JSONL; 41m4s in manual note, 09:55:06 git init) • Session 01a24420-9faf-754f-a8e8-fd7872277181 (openrouter / stealth/tinsel-alpha, note effort: High / L4 thinkingLevel: max [configured: null], omp v19.4.4, 231 LLM turns, 0 compactions)"
+  },
+  "tokens": {
+    "input": "6.62M",
+    "cachedInput": "0",
+    "output": "60.7k",
+    "thinking": "0",
+    "total": "6.68M",
+    "cacheHitRate": "0.00%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 6622378,
+    "cachedInput": 0,
+    "output": 60669,
+    "total": 6683047,
+    "cacheHitRatePct": 0
+  },
+  "contextWindow": "47.0k peak (4,345 → 47,008 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 4345,
+    "avgTokens": 28668,
+    "peakTokens": 47008
+  },
+  "calls": {
+    "llmCalls": 231,
+    "toolCalls": {
+      "total": 240,
+      "done": 220,
+      "error": 20,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 171,
+          "done": 162,
+          "error": 9
+        },
+        {
+          "tool": "edit",
+          "total": 38,
+          "done": 27,
+          "error": 11
+        },
+        {
+          "tool": "read",
+          "total": 24,
+          "done": 24,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 7,
+          "done": 7,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "f44348e",
+      "relativeTime": "18 minutes",
+      "author": "Riza Fahmi",
+      "message": "Record release verification results"
+    },
+    {
+      "hash": "329422a",
+      "relativeTime": "19 minutes",
+      "author": "Riza Fahmi",
+      "message": "S7: handle Ctrl-C with partial summaries and exit 130"
+    },
+    {
+      "hash": "c258199",
+      "relativeTime": "24 minutes",
+      "author": "Riza Fahmi",
+      "message": "S6: report elapsed time and latency percentiles"
+    },
+    {
+      "hash": "884e940",
+      "relativeTime": "26 minutes",
+      "author": "Riza Fahmi",
+      "message": "S5: verify outcome counts and exit codes"
+    },
+    {
+      "hash": "3bd21b5",
+      "relativeTime": "27 minutes",
+      "author": "Riza Fahmi",
+      "message": "S4: paced five-second runner with cancellation"
+    },
+    {
+      "hash": "fbe1ee7",
+      "relativeTime": "31 minutes",
+      "author": "Riza Fahmi",
+      "message": "S3: bounded streaming GET client with verified TLS"
+    },
+    {
+      "hash": "6cdfe0a",
+      "relativeTime": "42 minutes",
+      "author": "Riza Fahmi",
+      "message": "S2: validate CLI arguments before any request"
+    },
+    {
+      "hash": "e3cd628",
+      "relativeTime": "46 minutes",
+      "author": "Riza Fahmi",
+      "message": "S1: launch cb CLI with Ctrl-C-safe wrapper entry point"
+    },
+    {
+      "hash": "e6a8176",
+      "relativeTime": "59 minutes",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input",
+      "tokens": "6,622,378",
+      "rate2026": "$0.00 / 1M (stealth alpha)",
+      "cost2026": "$0.00"
+    },
+    {
+      "component": "Cached Input (cacheRead)",
+      "tokens": "0",
+      "rate2026": "$0.00 / 1M (0.00% hit)",
+      "cost2026": "$0.00"
+    },
+    {
+      "component": "Output (encrypted reasoning not split)",
+      "tokens": "60,669",
+      "rate2026": "$0.00 / 1M (stealth alpha)",
+      "cost2026": "$0.00"
+    },
+    {
+      "component": "Total",
+      "tokens": "6,683,047",
+      "cost2026": "$0.00 ($0.000000)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: OTP 28 signal reconnaissance & workspace setup",
+      "stepRange": "1–37",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 0,
+      "costUsd": 0
+    },
+    {
+      "slice": "S1: cb polyglot wrapper, +Bi escript & CLI help (e3cd628)",
+      "stepRange": "38–209",
+      "llmCalls": 56,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 0,
+      "costUsd": 0
+    },
+    {
+      "slice": "S2: CLI argument & URL validation before requesting (6cdfe0a)",
+      "stepRange": "210–309",
+      "llmCalls": 32,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 0,
+      "costUsd": 0
+    },
+    {
+      "slice": "S3: Bounded streaming :gen_tcp/:ssl GET client & TLS verify (fbe1ee7)",
+      "stepRange": "310–543",
+      "llmCalls": 78,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 0,
+      "costUsd": 0
+    },
+    {
+      "slice": "S4: Paced 5s single-flight runner with cancellation (3bd21b5)",
+      "stepRange": "544–597",
+      "llmCalls": 18,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 0,
+      "costUsd": 0
+    },
+    {
+      "slice": "S5: Outcome counts, transport failures & exit codes (884e940)",
+      "stepRange": "598–612",
+      "llmCalls": 5,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 0,
+      "costUsd": 0
+    },
+    {
+      "slice": "S6: Elapsed time & completed-response p50/p95 percentiles (c258199)",
+      "stepRange": "613–647",
+      "llmCalls": 11,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 0,
+      "costUsd": 0
+    },
+    {
+      "slice": "S7: Foreground PTY Ctrl-C partial summary & exit 130 (329422a)",
+      "stepRange": "648–707",
+      "llmCalls": 20,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 0,
+      "costUsd": 0
+    },
+    {
+      "slice": "Release verification: live HTTP/HTTPS, PTY Ctrl-C & PLAN audit (f44348e)",
+      "stepRange": "708–721",
+      "llmCalls": 5,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 0,
+      "costUsd": 0
+    }
+  ],
+  "notes": [
+    "Manual Note vs. Session Log Audit: Exact 41m4s Wall-Clock Match, Canonical openrouter/stealth/tinsel-alpha Slug (L4 thinkingLevel: max), 8 Agent Commits & 50/50 Tests",
+    "7/7 Full Pass with Polyglot /bin/sh +Bi Escript Wrapper, Clean Post-Boot PTY Ctrl-C (Exit 130) & Zero-Failure Live HTTP/HTTPS, Plus 150 ms Boot-Window SIGUSR2 Nuance",
+    "Compact Context (47.0k Peak) & 240 Tool Calls (8 Multi-Tool Batches, 11 omp Hashline Edit Rejections & 9 Audited Bash Errors)",
+    "Inference-Dominated 41m Wall-Clock (75.6% Inference at 8.07s/Turn & 6.77s TTFT), Encrypted Reasoning & $0.00 OpenRouter Stealth Alpha Billing (0.00% Reported Cache Hit)"
+  ],
+  "notesDetails": [
+    {
+      "title": "Manual Note vs. Session Log Audit: Exact 41m4s Wall-Clock Match, Canonical openrouter/stealth/tinsel-alpha Slug (L4 thinkingLevel: max), 8 Agent Commits & 50/50 Tests",
+      "bullets": [
+        "Exact Wall-Clock Alignment (`41m4s` Note vs. `41m 4.57s` JSONL): Following the pre-run `init` commit (`e6a8176` at `09:55:06 WIB`, `12s` before session launch), session `01a24420-9faf-754f-a8e8-fd7872277181` opened at `2026-12-05T02:55:18.447Z` (`09:55:18.447 WIB`), completed final assistant Turn `231` (`L720`) at `10:36:22.934 WIB` (`41m 4.49s`), and recorded `session_exit` (`L721`) at `10:36:23.012 WIB` for an exact active duration of `41m 4.57s` (`2,464.57s` / `41m`).",
+        "Canonical Model Slug & `thinkingLevel` Audit: `model_change` (`L3`) and all `231` assistant turns logged `omp v19.4.4` calling `openrouter/stealth/tinsel-alpha` (`api: \"openrouter\"`, `openaiResponsesHistory` payload). While the manual note and run folder specify `High` effort, `thinking_level_change` (`L4`) logged `thinkingLevel: \"max\"` with `configured: null` (recorded under `High` to match the evaluator's CLI configuration and documented here).",
+        "8 Agent Commits, 50/50 Tests & Zero-Dependency Lint: Starting from pre-run `e6a8176` (`init`), the agent authored `8` atomic commits (`e3cd628` S1 through `329422a` S7, plus `f44348e` recording release verification in `PLAN.md`) totaling `1,124` production LoC across `5` modules in `lib/capy_bench/*.ex` and `1,309` test LoC across `9` files. Manual `mix test` passed `50/50` in `29.4s` (`0.1s async, 29.3s sync`); `mix.exs` declares `deps: []` (no Credo setup, matching the manual note), and both `mix format --check-formatted` and `mix compile --warnings-as-errors` (documented as lint in `README.md`) pass cleanly."
+      ]
+    },
+    {
+      "title": "7/7 Full Pass with Polyglot /bin/sh +Bi Escript Wrapper, Clean Post-Boot PTY Ctrl-C (Exit 130) & Zero-Failure Live HTTP/HTTPS, Plus 150 ms Boot-Window SIGUSR2 Nuance",
+      "bullets": [
+        "All 4 Post-Boot Foreground PTY `Ctrl-C` Holdout Probes Passed (`rc=130`, Clean 6-Line Summary): Every post-boot interactive interrupt probe exited `130` with `started == responses + failures`: `1.0s` pacing (`1.01s`, `7/7` HTTP `200`, `Elapsed: 0.70 s`, `p50 1 ms, p95 15 ms`), `800 ms` slow server (`0.4s` `Ctrl-C`, `1.12s` total, `1/1` HTTP `200`, `Elapsed: 0.82 s`, `p50 821 ms`), `3,000 ms` stalled server (`0.5s` `Ctrl-C`, `2.29s` total, `0` responses / `1` transport failure at `Elapsed: 2.00 s`, `p50 n/a, p95 n/a`), and `1.0s` live `https://rizafahmi.com` (`1.42s`, `1/1` HTTP `200`, `Elapsed: 1.10 s`, `p50 1100 ms`).",
+        "Polyglot `/bin/sh` Wrapper & Boot-Window `SIGUSR2` Nuance (`50 ms` / `150 ms`): `mix.exs` embeds a self-extracting `/bin/sh` polyglot header inside `./cb` that writes a temp escript with `+Bi`, launches it in the background, and traps `INT` to run `kill -USR2 $child; wait $child; exit 130`. Because `USR2` is not pre-ignored during BEAM boot, `50 ms` and `150 ms` boot-window `Ctrl-C` probes kill the child before `:erl_signal_server` registers (`User defined signal 2: 31`, no summary, shell exits `130`), and the `INT` trap exits before `rm -f \"$tmp\"`.",
+        "Zero-Failure Live HTTP & HTTPS Verification: `./cb http://rizafahmi.com` completed `43/43` HTTP `301` (`0` failures, `p50 103 ms, p95 178 ms`, `Elapsed: 5.08 s`, `rc=0`). `./cb https://rizafahmi.com` completed `15/15` HTTP `200` (`0` failures, `p50 333 ms, p95 459 ms`, `Elapsed: 5.12 s`, `rc=0`) over fresh `:ssl` connections (`Connection: close`, no reuse)."
+      ]
+    },
+    {
+      "title": "Compact Context (47.0k Peak) & 240 Tool Calls (8 Multi-Tool Batches, 11 omp Hashline Edit Rejections & 9 Audited Bash Errors)",
+      "bullets": [
+        "Compact Context Growth (`4,345 → 47,008` Peak, `28,668` Avg) & Light Parallel Batching: Across `231` assistant turns (`230` `toolUse`, `1` final `stop`), the agent issued `240` tool calls (`171` `bash`, `38` `edit`, `24` `read`, `7` `write`, `1.04` tools/turn, `8` multi-tool turns, `0` `manage_task` polls, `0` compactions) while keeping final prompt size under `47.0k` tokens.",
+        "Breakdown of All `11` `edit` Guardrail Rejections (`omp` Hashline Protocol): `2` malformed op-header attempts (`L65`, `L68` bare `PUT `), `1` boundary-overlap rejection (`L197` restating line 39), `3` invalid/invented `#TAG` hashes (`L262` `#63D5`, `L267` `#0000`, `L288` `#0000`), `1` stale hash after a prior edit (`L623` `summary.ex` `#57E6` vs `#C60F`), and `4` unseen-line range anchors on `PLAN.md` (`L591`, `L606`, `L641`, `L701`).",
+        "Breakdown of All `9` Failed Bash Calls (`isError` = `true`) & `3` Spilled Local Logs: `5` S1 OTP/escript signal-handling probe scripts in `/tmp/probe_proj` (`L92` `head` on `erl`, `L131` `fg: no job control`, `L140` undefined `System.os_pid/0`, `L146` `SIGNALED: 2` + python traceback, `L164` `erl_child_setup` PGID probe), `2` S3 TLS/socket probe errors (`L348` `bash` tool `name`+`timeout` schema rejection, `L354` python subprocess error), and `2` `mix format` syntax errors after inline python patches (`L381` `raw_server.ex:150`, `L414` `http_client.ex:541`). Spilled logs recorded `erl`/`escript` man pages (`local/0.log`), `/tmp/probe_proj` polyglot output (`local/1.log`), and an S3 `HttpClientTest` close-delimited body failure (`local/2.log`)."
+      ]
+    },
+    {
+      "title": "Inference-Dominated 41m Wall-Clock (75.6% Inference at 8.07s/Turn & 6.77s TTFT), Encrypted Reasoning & $0.00 OpenRouter Stealth Alpha Billing (0.00% Reported Cache Hit)",
+      "bullets": [
+        "75.6% Inference vs. 24.4% Tool Wall-Clock Split: Aggregate inference totaled `1,863.51s` (`75.6%` of `2,464.57s`), averaging `8.07s/turn` and `6.77s` TTFT across `231` turns—reflecting encrypted reasoning latency before first visible token—leaving `601.1s` (`24.4%`) in tool execution.",
+        "Encrypted Reasoning & Zero Reported Cache Reads: OpenRouter returned `228` `providerPayload.items` reasoning blocks with `encrypted_content` (`orsr1_...`) and did not break out `reasoningTokens` (`0` reported separately; `60,669` total output tokens). All `231` turns reported `cacheRead: 0` (`6,622,378` uncached input, `0.00%` cache hit rate), though compact context (`28.7k` avg, `47.0k` peak) kept total volume to `6.68M` tokens.",
+        "OpenRouter Stealth Alpha `$0.00` Billing: Every assistant turn logged `$0.00` cost across `6,683,047` total tokens (`openrouter/stealth/tinsel-alpha` free stealth testing tier; permanent API pricing TBD)."
+      ]
+    }
+  ]
+}

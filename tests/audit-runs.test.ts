@@ -165,11 +165,11 @@ test('Pareto frontier, stage bottleneck matrix, and ablation presets compute det
     assert.equal(fRun.dominatedBy.length, 0);
   }
 
-  // OpenCode hy4-flash-free ($0.00, 45m) and Codex CLI gpt-6-sol ($3.14, 25m) must both be on the frontier
+  // omp tinsel-alpha ($0.00, 41m) and Codex CLI gpt-6-sol ($3.14, 25m) must both be on the frontier
   const frontierIds = new Set(frontier.map((r) => r.id));
   assert.ok(
-    frontierIds.has('opencode-hy4-flash-free-high-20261117-0755'),
-    'Lowest cost 7/7 run (OpenCode hy4-flash-free: $0.00, 45m) must be on the Pareto frontier'
+    frontierIds.has('omp-tinsel-alpha-high-20261205-0955'),
+    'Lowest cost 7/7 run (omp tinsel-alpha: $0.00, 41m) must be on the Pareto frontier'
   );
   assert.ok(
     frontierIds.has('codex-cli-gpt-6-sol-high-20261025-1935'),
@@ -546,6 +546,10 @@ test('Value & Execution Frontier separates paid vs $0 promos cleanly across all 
     const paidFrontier = computeLensFrontier(analyzed, { lens, includeZeroCostPromos: false });
     assert.ok(paidFrontier.frontierIds.length >= 2, `${lens}: expected >= 2 paid frontier runs`);
     assert.ok(
+      !paidFrontier.frontierIds.includes('omp-tinsel-alpha-high-20261205-0955'),
+      `${lens}: $0 promo tinsel-alpha must not be in default paid frontier`
+    );
+    assert.ok(
       !paidFrontier.frontierIds.includes('opencode-hy4-flash-free-high-20261117-0755'),
       `${lens}: $0 promo hy4-flash-free must not be in default paid frontier`
     );
@@ -565,7 +569,7 @@ test('Value & Execution Frontier separates paid vs $0 promos cleanly across all 
       paidFrontier.frontierIds.includes('codex-cli-gpt-6-sol-high-20261025-1935'),
       `${lens}: fastest 7/7 codex-cli gpt-6-sol must be on paid frontier`
     );
-    assert.equal(paidFrontier.promoFullPassIds.length, 3, `${lens}: expected 3 promo 7/7 runs`);
+    assert.equal(paidFrontier.promoFullPassIds.length, 4, `${lens}: expected 4 promo 7/7 runs`);
     assert.ok(
       paidFrontier.thresholds.medianPaid7of7CostUsd !== null &&
         Number.isFinite(paidFrontier.thresholds.medianPaid7of7CostUsd) &&
@@ -573,15 +577,15 @@ test('Value & Execution Frontier separates paid vs $0 promos cleanly across all 
       `${lens}: median paid 7/7 cost must be finite and > 0`
     );
 
-    // 2. Including $0 promos puts hy4-flash-free ($0, 45m) on the frontier and dominates slower paid runs
+    // 2. Including $0 promos puts omp tinsel-alpha ($0, 41m) on the frontier and dominates slower paid runs
     const withPromos = computeLensFrontier(analyzed, { lens, includeZeroCostPromos: true });
     assert.ok(
-      withPromos.frontierIds.includes('opencode-hy4-flash-free-high-20261117-0755'),
-      `${lens}: hy4-flash-free must enter frontier when promos included`
+      withPromos.frontierIds.includes('omp-tinsel-alpha-high-20261205-0955'),
+      `${lens}: tinsel-alpha must enter frontier when promos included`
     );
     assert.ok(
       !withPromos.frontierIds.includes('pi-muse-spark-1-3-contrib-high-20261026-0535'),
-      `${lens}: hy4-flash-free ($0, 45m) must dominate pi-muse-spark (56m) when promos included`
+      `${lens}: tinsel-alpha ($0, 41m) must dominate pi-muse-spark (56m) when promos included`
     );
 
     // 3. Paired value bars have zero NaN/Infinity and separate $0 promo runs cleanly
