@@ -165,15 +165,15 @@ test('Pareto frontier, stage bottleneck matrix, and ablation presets compute det
     assert.equal(fRun.dominatedBy.length, 0);
   }
 
-  // omp tinsel-alpha ($0.00, 41m) and Codex CLI gpt-6-sol ($3.14, 25m) must both be on the frontier
+  // omp tinsel-alpha ($0.00, 41m) and omp muse-ember-1.1 ($0.06, 13m) must both be on the frontier
   const frontierIds = new Set(frontier.map((r) => r.id));
   assert.ok(
     frontierIds.has('omp-tinsel-alpha-high-20261205-0955'),
     'Lowest cost 7/7 run (omp tinsel-alpha: $0.00, 41m) must be on the Pareto frontier'
   );
   assert.ok(
-    frontierIds.has('codex-cli-gpt-6-sol-high-20261025-1935'),
-    'Fastest 7/7 run (Codex CLI gpt-6-sol) must be on the Pareto frontier'
+    frontierIds.has('omp-muse-ember-1-1-high-20261218-1334'),
+    'Fastest 7/7 run (omp muse-ember-1.1: $0.06, 13m) must be on the Pareto frontier'
   );
 
   const matrix = computeStageBottleneckMatrix(analyzed);
@@ -544,7 +544,7 @@ test('Value & Execution Frontier separates paid vs $0 promos cleanly across all 
   for (const lens of lenses) {
     // 1. Default paid frontier excludes $0.00 limited-time promos
     const paidFrontier = computeLensFrontier(analyzed, { lens, includeZeroCostPromos: false });
-    assert.ok(paidFrontier.frontierIds.length >= 2, `${lens}: expected >= 2 paid frontier runs`);
+    assert.ok(paidFrontier.frontierIds.length >= 1, `${lens}: expected >= 1 paid frontier run`);
     assert.ok(
       !paidFrontier.frontierIds.includes('omp-tinsel-alpha-high-20261205-0955'),
       `${lens}: $0 promo tinsel-alpha must not be in default paid frontier`
@@ -557,17 +557,9 @@ test('Value & Execution Frontier separates paid vs $0 promos cleanly across all 
       !paidFrontier.frontierIds.includes('opencode-inkling-2-small-free-high-20261111-0745'),
       `${lens}: $0 promo inkling-2-small-free must not be in default paid frontier`
     );
-    const expectedBudgetChampion =
-      lens === 'uncached'
-        ? 'omp-deepseek-v4-1-flash-uncensored-high-20261129-0942'
-        : 'pi-muse-spark-1-3-contrib-high-20261026-0535';
     assert.ok(
-      paidFrontier.frontierIds.includes(expectedBudgetChampion),
-      `${lens}: paid budget champion ${expectedBudgetChampion} must be on paid frontier`
-    );
-    assert.ok(
-      paidFrontier.frontierIds.includes('codex-cli-gpt-6-sol-high-20261025-1935'),
-      `${lens}: fastest 7/7 codex-cli gpt-6-sol must be on paid frontier`
+      paidFrontier.frontierIds.includes('omp-muse-ember-1-1-high-20261218-1334'),
+      `${lens}: fastest & cheapest paid 7/7 run omp muse-ember-1.1 must be on paid frontier`
     );
     assert.equal(paidFrontier.promoFullPassIds.length, 4, `${lens}: expected 4 promo 7/7 runs`);
     assert.ok(

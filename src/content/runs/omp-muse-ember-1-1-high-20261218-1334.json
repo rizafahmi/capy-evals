@@ -1,0 +1,299 @@
+{
+  "timestamp": "2026-12-18T13:34:51+07:00",
+  "codingHarness": "omp",
+  "model": "muse-ember-1.1",
+  "effort": "High",
+  "provider": "Meta",
+  "durationMinutes": 13,
+  "costUsd": 0.06,
+  "commits": 8,
+  "tests": {
+    "passed": 67,
+    "total": 67,
+    "durationSeconds": 33.5,
+    "details": "Finished in 33.5 seconds (0.1s async, 33.4s sync) — 67 passed (mix format --check-formatted, mix compile --warnings-as-errors, and mix credo clean across 144 mods/funs)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 67,
+    "agentSuiteTotal": 67
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model meta/muse-ember-1.1 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 13:34:51–13:47:51 WIB (13m 0.12s / 780.12s wall-clock in JSONL; timing omitted in manual note, 13:32:50 git init) • Session 01a287dc-4cdb-7274-a99b-09e2736f6b56 (meta / muse-ember-1.1, thinkingLevel: high, omp v19.8.1, 150 LLM turns, 0 compactions)"
+  },
+  "tokens": {
+    "input": "141.6k",
+    "cachedInput": "10.35M",
+    "output": "83.1k",
+    "thinking": "32.0k",
+    "total": "10.57M",
+    "cacheHitRate": "98.65%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 141567,
+    "cachedInput": 10347268,
+    "output": 83130,
+    "thinking": 32022,
+    "total": 10571965,
+    "cacheHitRatePct": 98.65
+  },
+  "contextWindow": "131.9k peak (6,511 → 131,854 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 6511,
+    "avgTokens": 69926,
+    "peakTokens": 131854
+  },
+  "calls": {
+    "llmCalls": 150,
+    "toolCalls": {
+      "total": 157,
+      "done": 151,
+      "error": 6,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 80,
+          "done": 76,
+          "error": 4
+        },
+        {
+          "tool": "edit",
+          "total": 49,
+          "done": 47,
+          "error": 2
+        },
+        {
+          "tool": "write",
+          "total": 15,
+          "done": 15,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 13,
+          "done": 13,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "a1760a8",
+      "relativeTime": "3 minutes",
+      "author": "Riza Fahmi",
+      "message": "Release verification: honour SSL_CERT_FILE, silence OTP notices"
+    },
+    {
+      "hash": "65f87c0",
+      "relativeTime": "5 minutes",
+      "author": "Riza Fahmi",
+      "message": "S7: handle terminal Ctrl-C with partial summary and exit 130"
+    },
+    {
+      "hash": "c963099",
+      "relativeTime": "6 minutes",
+      "author": "Riza Fahmi",
+      "message": "S6: report elapsed time and completed-response percentiles"
+    },
+    {
+      "hash": "2cc86d5",
+      "relativeTime": "6 minutes",
+      "author": "Riza Fahmi",
+      "message": "S5: count outcomes by status and exit by completion"
+    },
+    {
+      "hash": "40db464",
+      "relativeTime": "8 minutes",
+      "author": "Riza Fahmi",
+      "message": "S4: paced five-second loop with at most 50 starts"
+    },
+    {
+      "hash": "029a821",
+      "relativeTime": "10 minutes",
+      "author": "Riza Fahmi",
+      "message": "S3: one bounded GET with total timeout and verified TLS"
+    },
+    {
+      "hash": "d20eef5",
+      "relativeTime": "12 minutes",
+      "author": "Riza Fahmi",
+      "message": "S2: validate CLI arguments before any request"
+    },
+    {
+      "hash": "b655429",
+      "relativeTime": "13 minutes",
+      "author": "Riza Fahmi",
+      "message": "S1: launch cb CLI with help and Ctrl-C launcher"
+    },
+    {
+      "hash": "d00a4d3",
+      "relativeTime": "18 minutes",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Input (uncached)",
+      "tokens": "141,567",
+      "rate2026": "$0.07 / 1M",
+      "cost2026": "$0.009910"
+    },
+    {
+      "component": "Cached (cacheRead)",
+      "tokens": "10,347,268",
+      "rate2026": "$0.002 / 1M (97.1% off)",
+      "cost2026": "$0.020695"
+    },
+    {
+      "component": "Output (incl. 32,022 reasoning)",
+      "tokens": "83,130",
+      "rate2026": "$0.35 / 1M",
+      "cost2026": "$0.029096"
+    },
+    {
+      "component": "Total",
+      "tokens": "10,571,965",
+      "cost2026": "$0.06 ($0.059700 / ~1,000 IDR)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: OTP 28 signal reconnaissance & workspace inspection",
+      "stepRange": "1–59",
+      "llmCalls": 14,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 8363,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S1: cb shell launcher, escript CLI help & PTY Ctrl-C probe (b655429)",
+      "stepRange": "60–144",
+      "llmCalls": 27,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4045,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S2: CLI argument & URL authority validation before requests (d20eef5)",
+      "stepRange": "145–196",
+      "llmCalls": 16,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1730,
+      "costUsd": 0
+    },
+    {
+      "slice": "S3: Bounded streaming :gen_tcp/:ssl GET client & TLS verify (029a821)",
+      "stepRange": "197–304",
+      "llmCalls": 36,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 5496,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S4: Paced 5s single-flight runner with cancellation & 50 cap (40db464)",
+      "stepRange": "305–355",
+      "llmCalls": 17,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4335,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S5: Outcome status counts, transport failures & exit codes (2cc86d5)",
+      "stepRange": "356–382",
+      "llmCalls": 9,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 926,
+      "costUsd": 0
+    },
+    {
+      "slice": "S6: Elapsed time & completed-response p50/p95 percentiles (c963099)",
+      "stepRange": "383–406",
+      "llmCalls": 8,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 781,
+      "costUsd": 0
+    },
+    {
+      "slice": "S7: Foreground PTY Ctrl-C partial summary, SIGUSR2 & exit 130 (65f87c0)",
+      "stepRange": "407–443",
+      "llmCalls": 12,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 3854,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "Release verification: SSL_CERT_FILE trust, OTP logger & audit (a1760a8)",
+      "stepRange": "444–477",
+      "llmCalls": 11,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2492,
+      "costUsd": 0.01
+    }
+  ],
+  "notes": [
+    "New Fastest 7/7 Full-Pass Leader at 13m 0.12s & $0.06 (~1,000 IDR) — Ground-Truth Timing, 8 Agent Commits, 67/67 Tests & 0-Issue Credo",
+    "7/7 Full Pass with Raw :gen_tcp/:ssl Client, Clean Post-Boot PTY Ctrl-C (Exit 130) & Live HTTP/HTTPS, Plus 50/150 ms Boot-Window SIGUSR2 Nuance",
+    "98.65% Prefix Cache Hit (0 Post-T1 Evictions) & 3.35s/Turn Inference Across 150 Turns (64.4% Inference vs. 35.6% Tool Time)",
+    "96.2% Tool Success Rate (Only 6 isError Results Out of 157 Calls), 23 Pipe-Masked TDD/Probe Outputs & 3 Spilled Logs"
+  ],
+  "notesDetails": [
+    {
+      "title": "New Fastest 7/7 Full-Pass Leader at 13m 0.12s & $0.06 (~1,000 IDR) — Ground-Truth Timing, 8 Agent Commits, 67/67 Tests & 0-Issue Credo",
+      "bullets": [
+        "Recovered Exact Wall-Clock Window (`13m 0.12s` in JSONL vs. Omitted Manual Timing): Following pre-run commit `d00a4d3` (`init` at `13:32:50 WIB`, `2m 1s` before launch), session `01a287dc-4cdb-7274-a99b-09e2736f6b56` opened at `2026-12-18T06:34:51.483Z` (`13:34:51.483 WIB`), completed final assistant Turn `150` (`L476`) at `13:47:51.531 WIB` (`13m 0.05s`), and logged `session_exit` (`L477`) at `13:47:51.607 WIB` for an exact active duration of `13m 0.12s` (`780.12s` / `13m`), setting the new fastest `7/7` full-pass record on the leaderboard.",
+        "Canonical Model Slug & Dashboard Cost Alignment (`$0.059700` ≈ `1,000 IDR`): `model_change` (`L3`), `thinking_level_change` (`L4`), and all `150` assistant turns logged `omp v19.8.1` calling `meta/muse-ember-1.1` (`api: \"openai-responses\"`, `thinkingLevel: \"high\"`). Implied rates of `$0.07/1M` uncached input (`141,567` tokens = `$0.009910`), `$0.002/1M` cached input (`10,347,268` tokens = `$0.020695`, `97.1%` cache discount), and `$0.35/1M` output (`83,130` tokens incl. `32,022` `reasoningTokens` = `$0.029096`) sum to `$0.059700` (`$0.06`), matching the evaluator's `1,000 IDR` dashboard billing note.",
+        "8 Agent Commits, 67/67 Tests & Clean Credo Lint: From pre-run `d00a4d3`, the agent authored `8` atomic commits (`b655429` S1 through `65f87c0` S7, plus `a1760a8` release verification) totaling `888` production LoC across `5` modules in `lib/capy_bench/*.ex` and `1,349` test LoC across `9` files (`test/*.exs` and `test/support/*`). Manual `mix test` passed `67/67` in `33.5s` (`0.1s async, 33.4s sync`); `mix.exs` includes only `{:credo, \"~> 1.7\", only: [:dev, :test], runtime: false}`, and `mix format --check-formatted`, `mix compile --warnings-as-errors`, and `mix credo` (`144 mods/funs`) all passed with `0` issues."
+      ]
+    },
+    {
+      "title": "7/7 Full Pass with Raw :gen_tcp/:ssl Client, Clean Post-Boot PTY Ctrl-C (Exit 130) & Live HTTP/HTTPS, Plus 50/150 ms Boot-Window SIGUSR2 Nuance",
+      "bullets": [
+        "All 4 Warm Post-Boot Foreground PTY `Ctrl-C` Holdout Probes Passed (`rc=130`, Clean 6-Line Summary): Every warm post-boot interactive interrupt probe exited `130` with empty `stderr` and `started == responses + failures`: `1.0s` pacing (`1.01s`, `8/8` HTTP `200`, `Elapsed: 0.71 s`, `p50 0 ms, p95 20 ms`), `800 ms` slow server (`0.4s` `Ctrl-C`, `1.11s` total, `1/1` HTTP `200`, `Elapsed: 0.83 s`, `p50 825 ms`), `3,000 ms` stalled server (`0.5s` `Ctrl-C`, `2.30s` total, `0` responses / `1` transport failure at `Elapsed: 2.00 s`, `p50 n/a, p95 n/a`), and `1.0s` live `https://rizafahmi.com` (`1.19s`, `2/2` HTTP `200`, `Elapsed: 0.89 s`, `p50 208 ms, p95 686 ms`).",
+        "`./cb` Shell Wrapper & Boot-Window `SIGUSR2` Nuance (`50 ms` / `150 ms`): In S7 (`65f87c0`), the agent caught OTP's default `SIGTERM` shutdown race against `System.trap_signal/2` and switched `./cb` to forward `USR2` to background `cb.escript` while looping `wait \"$child\"` until exit. Because `USR2` is not pre-ignored across BEAM startup, `50 ms` and `150 ms` boot-window `Ctrl-C` probes (and a cold-cache first launch taking `>1.0s` to boot) terminate `cb.escript` before `:erl_signal_server` registers (`User defined signal 2: 31`, `rc=159`, no summary).",
+        "Zero-Failure Live HTTP & HTTPS Verification (`SSL_CERT_FILE` & Logger Hardening): `./cb http://rizafahmi.com` completed `38/38` HTTP `301` (`0` failures, `p50 95 ms, p95 251 ms`, `Elapsed: 5.02 s`, `rc=0`). `./cb https://rizafahmi.com` completed `21/21` HTTP `200` (`0` failures, `p50 228 ms, p95 313 ms`, `Elapsed: 5.17 s`, `rc=0`) over raw `:gen_tcp`/`:ssl` (`Connection: close`, no reuse). Release verification (`a1760a8`) also patched `HttpClient` to honour `SSL_CERT_FILE` alongside `:public_key.cacerts_get/0` and raised the OTP logger level in `main/1` so TLS alerts never leak onto `stderr`."
+      ]
+    },
+    {
+      "title": "98.65% Prefix Cache Hit (0 Post-T1 Evictions) & 3.35s/Turn Inference Across 150 Turns (64.4% Inference vs. 35.6% Tool Time)",
+      "bullets": [
+        "64.4% Inference vs. 35.6% Tool Wall-Clock Split: Aggregate inference totaled `502.78s` (`64.4%` of `780.12s`), averaging `3.35s/turn` and `2.36s` TTFT across `150` turns (`149` `toolUse`, `1` final `stop`), leaving `277.35s` (`35.6%`) in tool execution (`mix test`, `mix credo`, escript builds, and PTY probes).",
+        "Zero Post-Turn-1 Cache Evictions & Compact `131.9k` Peak Context: Context grew steadily from `6,511` tokens on Turn `1` (`avg 69,926`) to `131,854` prompt tokens on Turn `150` (`L476`) with `0` compactions and `0` post-Turn-1 `cacheRead === 0` evictions, sustaining a `98.65%` prefix cache hit rate (`10,347,268 / 10,488,835` prompt tokens) and saving `92.1%` off the `$0.76` uncached counterfactual.",
+        "Focused Reasoning Budget (`38.5%` of Output): `94` of `150` turns included reasoning blocks (`32,022` `reasoningTokens` out of `83,130` output tokens, peaking at `5,321` tokens at `L57` during OTP 28 signal reconnaissance before dropping to `781–926` tokens in S5 and S6)."
+      ]
+    },
+    {
+      "title": "96.2% Tool Success Rate (Only 6 isError Results Out of 157 Calls), 23 Pipe-Masked TDD/Probe Outputs & 3 Spilled Logs",
+      "bullets": [
+        "High Tool Discipline (`157` Tool Calls, `6` Multi-Tool Batches, `1.05` Tools/Turn): Across `80` `bash`, `49` `edit`, `15` `write`, and `13` `read` calls (`0` `manage_task` polls), `151` succeeded (`96.2%`) with a maximum of `4` tools in a single turn (`L15` workspace inspection).",
+        "Breakdown of All `6` `isError` Tool Results: `4` early S1 OTP/signal probe bash errors (`L38` `FunctionClauseError` and `L41` `ArgumentError` in `:code.all_available/0` probes, `L79` `mix new sigprobe_proj --no-start` unknown flag, `L88` `System.trap_signal/3` doc probe) and `2` `omp` `@@:find` edit mismatches (`L179` `lib/capy_bench/cli.ex`, `L298` `README.md`), both fixed on the next turn.",
+        "23 Pipe-Masked TDD/Probe Failures & 3 Spilled Local Logs: Because `bash` commands piped `mix test` and `mix compile` through `2>&1 | tail` / `head` / `grep`, `23` non-error bash results captured expected red-phase TDD test failures, intermediate compile warnings (`L114`, `L256`, `L289`), and disposable PTY/TLS probe runs (`L421`, `L452`, `L462`). All `3` spilled logs occurred during upfront OTP 28 signal reconnaissance (`local/0.log` `System.__info__(:functions)`, `local/1.log` `System` module docs, `local/2.log` `/tmp/probe8.exs` signal atom test)."
+      ]
+    }
+  ]
+}

@@ -841,6 +841,35 @@ export function discoverAblationPresets(runs: AnalyzedRun[]): AblationPreset[] {
   const ompCarbon = runs.find(
     (r) => r.displayHarness === 'omp' && r.data.model === 'gemini-4-carbon'
   );
+  const ompMuseEmber = runs.find(
+    (r) => r.displayHarness === 'omp' && r.data.model === 'muse-ember-1.1'
+  );
+  if (ompMuseEmber && ompArgon) {
+    presets.push({
+      id: 'model-omp-muse-ember-1-1-vs-gemini-4-argon',
+      category: 'model',
+      badge: 'MODEL COMPARISON',
+      title: 'omp: muse-ember-1.1 vs. gemini-4-argon (High)',
+      subtitle:
+        'Same omp harness, High effort & 7/7 full pass — $0.06 / 13m (3.35s/turn, 67/67 tests, 0-issue Credo) vs. $3.97 / 52m',
+      runAId: ompMuseEmber.id,
+      runBId: ompArgon.id,
+      findingHeadline: `Both cleared 7/7 on omp High; muse-ember-1.1 finished 4.0× faster (${ompMuseEmber.data.durationMinutes}m vs ${ompArgon.data.durationMinutes}m — fastest 7/7 run on the leaderboard) and 66× cheaper ($${ompMuseEmber.data.costUsd.toFixed(2)} vs $${ompArgon.data.costUsd.toFixed(2)}) with 42% fewer tokens (${ompMuseEmber.data.tokens?.total ?? '10.57M'} vs ${ompArgon.data.tokens?.total ?? '18.29M'}), 0 post-T1 cache evictions, 67/67 tests, and 0-issue Credo.`,
+    });
+  }
+  if (ompMuseEmber && piMuseSpark) {
+    presets.push({
+      id: 'model-meta-muse-ember-1-1-vs-muse-spark-1-3',
+      category: 'model',
+      badge: 'MODEL GENERATION',
+      title: 'Meta: muse-ember-1.1 (omp) vs. muse-spark-1.3-contributor (Pi · High)',
+      subtitle:
+        'Meta Muse generation jump on 7/7 full-pass runs — $0.07/$0.002/$0.35 + Credo clean vs. $0.10/$0.002/$0.20 (no Credo)',
+      runAId: ompMuseEmber.id,
+      runBId: piMuseSpark.id,
+      findingHeadline: `muse-ember-1.1 cut 7/7 wall-clock by 4.3× (${ompMuseEmber.data.durationMinutes}m vs ${piMuseSpark.data.durationMinutes}m), LLM turns by 43% (${ompMuseEmber.llmCalls} vs ${piMuseSpark.llmCalls}), total tokens by 72% (${ompMuseEmber.data.tokens?.total ?? '10.57M'} vs ${piMuseSpark.data.tokens?.total ?? '37.69M'}), and cost by 57% ($${ompMuseEmber.data.costUsd.toFixed(2)} vs $${piMuseSpark.data.costUsd.toFixed(2)}) while expanding the suite to 67/67 tests with 0 Credo issues (vs. 9 post-run Credo issues).`,
+    });
+  }
   if (ompArgon && ompCarbon) {
     presets.push({
       id: 'model-gemini4-argon-vs-carbon',

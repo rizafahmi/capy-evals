@@ -1,0 +1,356 @@
+{
+  "published": true,
+  "order": 13,
+  "part": "Part 13",
+  "date": "2026-12-18",
+  "lang": "en",
+  "title": "13 minutes, $0.06 & the collapse of the paid frontier",
+  "subtitle": "How Meta muse-ember-1.1 on omp took Rank #1 on both speed and cost.",
+  "description": "A 7-slide visual breakdown of Meta muse-ember-1.1 on omp v19.8.1: 13m00s wall-clock (558 tok/s decode), $0.06 billed (~1,000 IDR), 7/7 full pass with 67/67 tests and 0-issue Credo, and how one run collapsed the paid Speed × Cost Pareto frontier.",
+  "seoTitle": "Muse Ember 1.1: 13m, $0.06 & Paid #1",
+  "seoDescription": "7-slide breakdown of Meta muse-ember-1.1 on omp: 13m00s, $0.06 (~1,000 IDR), 558 tok/s decode, 67/67 tests, 0-issue Credo, and sole paid 7/7 frontier leader.",
+  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "footerLeft": "@rizafahmi · Personal Eval",
+  "defaultRatio": "4:5",
+  "tags": [
+    "muse-ember-1.1",
+    "Meta",
+    "omp v19.8.1",
+    "Pareto Frontier"
+  ],
+  "relatedRunIds": [
+    "omp-muse-ember-1-1-high-20261218-1334",
+    "pi-muse-spark-1-3-contrib-high-20261026-0535",
+    "codex-cli-gpt-6-sol-high-20261025-1935",
+    "omp-gemini-4-argon-high-20261112-1212"
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover",
+      "label": "COVER",
+      "filename": "01-muse-ember-cover.png",
+      "badges": [
+        {
+          "text": "PERSONAL EVAL",
+          "tone": "acid"
+        },
+        {
+          "text": "META · OMP v19.8.1",
+          "tone": "sky"
+        }
+      ],
+      "headlinePrimary": "13 minutes, $0.06 & the collapse of the paid frontier.",
+      "headlineMuted": "How Meta muse-ember-1.1 took Rank #1 on speed and cost.",
+      "lead": "Running on **omp v19.8.1**, `meta/muse-ember-1.1` passed **7/7** with **67/67 tests** and **0-issue Credo** — strictly dominating every other paid run on the leaderboard.",
+      "stats": [
+        {
+          "label": "Verification",
+          "value": "7 / 7",
+          "sub": "Rank #1 overall · 67/67 tests",
+          "accent": true
+        },
+        {
+          "label": "Duration",
+          "value": "13m00s",
+          "sub": "558 tok/s decode · 3.35s/turn"
+        },
+        {
+          "label": "Billed Cost",
+          "value": "$0.06",
+          "sub": "~1,000 IDR · 98.65% cached"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "metrics",
+      "kind": "metrics",
+      "label": "TIME & CACHE",
+      "filename": "02-muse-ember-metrics.png",
+      "badges": [
+        {
+          "text": "SESSION NOTES",
+          "tone": "mint"
+        },
+        {
+          "text": "150 TURNS · 0 EVICTIONS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "3.35s/turn inference with zero cache evictions.",
+      "headlineMuted": "558 tok/s decode kept model time to 8m23s.",
+      "splitBar": {
+        "label": "Time Split (13m00s / 780.1s)",
+        "primaryLabel": "MODEL TIME: 8m23s (64.4%)",
+        "primaryPct": 64.4,
+        "secondaryLabel": "TOOLS & TESTS: 4m37s (35.6%)",
+        "secondaryPct": 35.6
+      },
+      "stats": [
+        {
+          "label": "Decode TPS",
+          "value": "558/s",
+          "sub": "761 p50 on ≥500 tok · 2.36s TTFT"
+        },
+        {
+          "label": "Total Tokens",
+          "value": "10.57M",
+          "sub": "98.65% cached · 131.9k peak"
+        },
+        {
+          "label": "Reasoning",
+          "value": "32.0k",
+          "sub": "38.5% of 83.1k output · 94 turns"
+        },
+        {
+          "label": "Tool Hygiene",
+          "value": "96.2%",
+          "sub": "151/157 done · only 2 edit misses"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "comparison",
+      "kind": "comparison",
+      "label": "MUSE GENERATION LEAP",
+      "filename": "03-muse-ember-vs-spark.png",
+      "badges": [
+        {
+          "text": "MODEL GENERATION",
+          "tone": "sky"
+        },
+        {
+          "text": "META MUSE · HIGH EFFORT",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "4.3× faster and 57% cheaper than Muse Spark 1.3.",
+      "headlineMuted": "Even with a 75% higher output token rate ($0.35 vs $0.20).",
+      "columns": [
+        "Metric",
+        "Ember 1.1",
+        "Spark 1.3",
+        "Delta"
+      ],
+      "rows": [
+        {
+          "metric": "Duration",
+          "primary": "13m00s",
+          "baseline": "56m22s",
+          "delta": "4.3× faster",
+          "deltaTone": "acid"
+        },
+        {
+          "metric": "Total Tokens",
+          "primary": "10.57M",
+          "baseline": "37.69M",
+          "delta": "-72.0%",
+          "deltaTone": "acid"
+        },
+        {
+          "metric": "Billed Cost",
+          "primary": "$0.06",
+          "baseline": "$0.14",
+          "delta": "-57.1%",
+          "deltaTone": "mint"
+        },
+        {
+          "metric": "Tests & Lint",
+          "primary": "67 · 0 Credo",
+          "baseline": "57 · 9 issues",
+          "delta": "Clean lint",
+          "deltaTone": "sky"
+        }
+      ],
+      "barCompare": {
+        "label": "Wall-Clock Duration Among Top 7/7 Paid Runs",
+        "items": [
+          {
+            "name": "omp · muse-ember-1.1 ($0.06)",
+            "value": "13m",
+            "widthPct": 23.2,
+            "accent": true
+          },
+          {
+            "name": "Codex CLI · gpt-6-sol ($3.14)",
+            "value": "25m",
+            "widthPct": 44.6
+          },
+          {
+            "name": "Pi · muse-spark-1.3 ($0.14)",
+            "value": "56m",
+            "widthPct": 100
+          }
+        ]
+      },
+      "footnote": "* Ember 1.1 ($0.07/$0.002/$0.35 per 1M) cut turns 43% (150 vs 262) and reasoning 71% (32.0k vs 110.0k) vs Spark 1.3 ($0.10/$0.002/$0.20).",
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "frontier-collapse",
+      "kind": "steps",
+      "label": "CASE STUDY #1 FRONTIER",
+      "filename": "04-muse-ember-frontier-collapse.png",
+      "badges": [
+        {
+          "text": "CASE STUDY #1",
+          "tone": "acid"
+        },
+        {
+          "text": "PARETO FRONTIER COLLAPSE",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "One run replaced both ends of the paid frontier.",
+      "headlineMuted": "Speed and budget are no longer separate tiers.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Before: a 22× speed-vs-cost split",
+          "desc": "Across 35 prior runs, paid 7/7 meant choosing between `gpt-6-sol` (**25m**, **$3.14**) for speed or `muse-spark-1.3` (**56m**, **$0.14**) for budget."
+        },
+        {
+          "num": "02",
+          "title": "Now: 1.9× faster & 52× cheaper than #1",
+          "desc": "`muse-ember-1.1` cleared 7/7 in **13m** for **$0.06** — beating `gpt-6-sol` by **12m** and **52×** on cost, and even edging out `subq-savant-1.4` (**14m**, 6/7)."
+        },
+        {
+          "num": "03",
+          "title": "Sole paid leader across all 3 lenses",
+          "desc": "Dominates every other paid 7/7 run on **Billed ($0.06)**, **Standard API ($0.06)**, and even **Uncached ($0.76 vs $3.16)** — breaking our own `>= 2` frontier test."
+        }
+      ],
+      "callout": {
+        "title": "97.1% Cache Discount Multiplier",
+        "body": "Without caching, `10.57M` tokens would cost **$0.76**. Zero evictions (`98.65%` cache hit at `$0.002/1M`) shaved **92.1%** off the bill to **$0.0597 (~1,000 IDR)**.",
+        "tone": "acid"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "s7-and-hygiene",
+      "kind": "steps",
+      "label": "CASE STUDY #2 EXECUTION",
+      "filename": "05-muse-ember-execution.png",
+      "badges": [
+        {
+          "text": "CASE STUDY #2",
+          "tone": "mint"
+        },
+        {
+          "text": "12-TURN S7 & 0-ISSUE CREDO",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "12 turns on S7, 67/67 tests, and 0 Credo issues.",
+      "headlineMuted": "Front-loaded reasoning avoided mid-run spirals.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Front-loaded OTP 28 recon paid off",
+          "desc": "Spent **8.4k** reasoning tokens in Prep (`L1–59`) and **5.5k** in S3 (`:gen_tcp/:ssl`), then sailed through S5 (`9` turns) and S6 (`8` turns) under `1k` reasoning each."
+        },
+        {
+          "num": "02",
+          "title": "S7 solved in 12 turns (vs 56 on Spark)",
+          "desc": "Spotted OTP's default `SIGTERM` shutdown race immediately, switched `./cb` to forward `SIGUSR2` with a `wait` loop, and passed all 4 warm PTY `Ctrl-C` probes (`rc=130`)."
+        },
+        {
+          "num": "03",
+          "title": "Real release-verification catches",
+          "desc": "Commit `a1760a8` patched `HttpClient` to honour `SSL_CERT_FILE` alongside `:public_key.cacerts_get/0` and silenced OTP TLS notices on `stderr`, passing `mix credo` (`144 mods/funs`)."
+        }
+      ],
+      "callout": {
+        "title": "Zero-Failure Live HTTP & HTTPS",
+        "body": "`./cb http://rizafahmi.com` hit **38/38** (`301`, `p50 95 ms`), and `./cb https://rizafahmi.com` hit **21/21** (`200`, `p50 228 ms`) over fresh `:ssl` connections.",
+        "tone": "sky"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "caveats",
+      "kind": "caveats",
+      "label": "FIELD NOTES",
+      "filename": "06-muse-ember-caveats.png",
+      "badges": [
+        {
+          "text": "FIELD NOTES",
+          "tone": "magenta"
+        },
+        {
+          "text": "4 CAVEATS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "4 caveats behind the Rank #1 sweep.",
+      "headlineMuted": "Boot-window SIGUSR2, pipe-masked logs, and promo $0.",
+      "items": [
+        {
+          "num": "01",
+          "head": "50–150 ms boot-window SIGUSR2 race",
+          "text": "Because `./cb` forwards `USR2` without pre-ignoring it across BEAM boot, `50/150 ms` cold-boot `Ctrl-C` kills `cb.escript` before `:erl_signal_server` registers (`rc=159`)."
+        },
+        {
+          "num": "02",
+          "head": "23 pipe-masked TDD & probe outputs",
+          "text": "Piping `mix test` through `2>&1 | tail` / `head` hid non-zero exits from `omp`'s `isError` flag (`6` flagged errors vs `23` masked red-phase / probe failures)."
+        },
+        {
+          "num": "03",
+          "head": "75% higher output token price",
+          "text": "At **$0.35/1M** output (vs `$0.20` on Spark 1.3), output drove **48.7%** of total spend (`$0.0291`). Efficiency — not cheaper output — made it `$0.06`."
+        },
+        {
+          "num": "04",
+          "head": "$0.00 stealth promo still cheaper",
+          "text": "When free promos are included on the Billed lens, `omp / tinsel-alpha` (**$0.00**, `41m`) remains the cost-extreme companion alongside `muse-ember-1.1` (**$0.06**, `13m`)."
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "label": "TAKEAWAYS & ARCHIVE",
+      "filename": "07-muse-ember-takeaways.png",
+      "badges": [
+        {
+          "text": "TAKEAWAYS",
+          "tone": "mint"
+        },
+        {
+          "text": "3 LESSONS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "3 lessons from the 13-minute, $0.06 benchmark.",
+      "headlineMuted": "When fast models stop wasting turns, everything shifts.",
+      "items": [
+        {
+          "num": "01",
+          "head": "Turn efficiency beats token-price cuts",
+          "text": "Output tokens cost **75% more** than Spark 1.3, yet cutting turns **43%** and tokens **72%** slashed the total bill by **57%** and wall-clock by **4.3×**."
+        },
+        {
+          "num": "02",
+          "head": "Sub-10-cent runs no longer skip hygiene",
+          "text": "You no longer trade lint or test depth for budget: `muse-ember-1.1` shipped **67/67 tests**, **0-issue Credo**, and `SSL_CERT_FILE` hardening for **~1,000 IDR**."
+        },
+        {
+          "num": "03",
+          "head": "Zero cache evictions is a silent superpower",
+          "text": "Sustaining **98.65%** prefix caching across all `150` turns turned a `$0.76` uncached workload into a **$0.06** run."
+        }
+      ],
+      "archive": {
+        "label": "FULL LOGS & COMPARE",
+        "body": "Inspect the full `muse-ember-1.1` forensic audit and head-to-head comparisons:",
+        "url": "eval.rizafahmi.com"
+      },
+      "footerRight": "END OF PART 13"
+    }
+  ]
+}

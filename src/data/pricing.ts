@@ -212,6 +212,33 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
       outputPerMillionUsd: 0.2,
     },
   },
+  'muse-ember-1.1': {
+    modelKey: 'muse-ember-1.1',
+    displayName: 'muse-ember-1.1',
+    provider: 'Meta',
+    billedTier: {
+      label: '2026 Meta Muse Ember 1.1 API (97.1% cache off)',
+      inputPerMillionUsd: 0.07,
+      cachedInputPerMillionUsd: 0.002,
+      outputPerMillionUsd: 0.35,
+      notes: 'Transcript-logged Meta API rates ($0.07/$0.002/$0.35 per 1M; ~1,000 IDR on dashboard)',
+    },
+    standardApiTier: {
+      label: '2026 Meta Muse Ember 1.1 API',
+      inputPerMillionUsd: 0.07,
+      cachedInputPerMillionUsd: 0.002,
+      outputPerMillionUsd: 0.35,
+    },
+    comparisonTier: {
+      label: '2026 Meta Muse Spark 1.3 API',
+      inputPerMillionUsd: 0.1,
+      cachedInputPerMillionUsd: 0.002,
+      outputPerMillionUsd: 0.2,
+    },
+    pricingBadge: '97.1% cache off ($0.002/1M)',
+    pricingStatusNote:
+      'Transcript-logged Meta API rates ($0.07/$0.002/$0.35 per 1M; $0.0597 total ≈ 1,000 IDR on dashboard)',
+  },
   'glm-5.3-flash': {
     modelKey: 'glm-5.3-flash',
     displayName: 'glm-5.3-flash',
