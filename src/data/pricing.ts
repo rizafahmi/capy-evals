@@ -582,6 +582,28 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
       outputPerMillionUsd: 0.5,
     },
   },
+  'qwen4-max': {
+    modelKey: 'qwen4-max',
+    displayName: 'qwen4-max',
+    provider: 'Qwen via custom proxy',
+    billedTier: {
+      label: '2026 Alibaba Cloud Model Studio API (95% cache off)',
+      inputPerMillionUsd: 1.5,
+      cachedInputPerMillionUsd: 0.075,
+      outputPerMillionUsd: 4.5,
+      notes:
+        'Alibaba Cloud Model Studio qwen4-max rates ($1.50/$0.075/$4.50 per 1M); matches JSONL recorded per-turn usage.cost total ($3.8124)',
+    },
+    standardApiTier: {
+      label: '2026 Alibaba Cloud Model Studio API',
+      inputPerMillionUsd: 1.5,
+      cachedInputPerMillionUsd: 0.075,
+      outputPerMillionUsd: 4.5,
+    },
+    pricingBadge: '95% cache off ($0.075/1M)',
+    pricingStatusNote:
+      'Alibaba Cloud Model Studio qwen4-max rates ($1.50/$0.075/$4.50 per 1M) over transcript usage ($3.8124 recorded in JSONL; custom proxy crux/qwen4-max)',
+  },
   'subq-savant-1.5': {
     modelKey: 'subq-savant-1.5',
     displayName: 'subq-savant-1.5',
