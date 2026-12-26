@@ -981,10 +981,26 @@ export function discoverAblationPresets(runs: AnalyzedRun[]): AblationPreset[] {
     });
   }
 
-  // 3b1c. Model Comparison: omp subq-savant-1.4 vs deepseek-v4-flash (High)
+  // 3b1c. Model Generation & Comparison: omp subq-savant-1.5 vs subq-savant-1.4 vs deepseek-v4-flash (High)
+  const ompSubqSavant15 = runs.find(
+    (r) => r.displayHarness === 'omp' && r.data.model === 'subq-savant-1.5'
+  );
   const ompSubqSavant = runs.find(
     (r) => r.displayHarness === 'omp' && r.data.model === 'subq-savant-1.4'
   );
+  if (ompSubqSavant15 && ompSubqSavant) {
+    presets.push({
+      id: 'model-omp-subq-savant-1-5-vs-1-4',
+      category: 'model',
+      badge: 'MODEL GENERATION',
+      title: 'omp: subq-savant-1.5 vs. subq-savant-1.4 (High)',
+      subtitle:
+        'Same omp v19 4-tool harness & High effort — 7/7 full pass (+Bi + stty -isig, 85/85 tests, 0-issue Credo, 50% lower rates) vs. 6/7 S7-surrender (14m, 40/40 tests)',
+      runAId: ompSubqSavant15.id,
+      runBId: ompSubqSavant.id,
+      findingHeadline: `subq-savant-1.5 closed S7 to achieve 7/7 full pass (${ompSubqSavant15.data.tests?.passed ?? 85}/${ompSubqSavant15.data.tests?.total ?? 85} tests + 0-issue Credo --strict across 22 files via +Bi escript & raw-mode stty -isig) where subq-savant-1.4 surrendered on S7 (6/7, 40/40 tests, no Credo), while SubQ halved per-token rates ($0.05/$0.005/$0.25 vs $0.10/$0.01/$0.50); however, 26.5× heavier reasoning (~767.5k vs 29.0k thinking tokens across 158 upfront OTP-recon turns) stretched execution from ${ompSubqSavant.data.durationMinutes}m ($${ompSubqSavant.data.costUsd.toFixed(2)}) to ${ompSubqSavant15.data.durationMinutes}m ($${ompSubqSavant15.data.costUsd.toFixed(2)} est.).`,
+    });
+  }
   if (ompSubqSavant && ompDeepseekV4Flash) {
     presets.push({
       id: 'model-omp-subq-savant-vs-deepseek-v4-flash',

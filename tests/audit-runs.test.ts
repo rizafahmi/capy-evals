@@ -685,3 +685,84 @@ test('Frontier dominance tie-breaking and group sample-size stats are determinis
   assert.equal(getRunLensCost(published.find((r) => r.id === 'opencode-hy4-flash-free-high-20261117-0755')!, 'uncached'), 0);
 });
 
+test('omp custom-proxy zero-SSE-usage transcripts reconstruct turn tokens and SubQ Savant 1.5 pricing cleanly', () => {
+  const ompZeroUsageJsonl = [
+    JSON.stringify({ type: 'session', version: 3, id: 's-test', timestamp: '2026-12-26T00:29:32.022Z' }),
+    JSON.stringify({ type: 'model_change', id: 'm1', model: 'crux/subq-savant-1.5' }),
+    JSON.stringify({
+      type: 'custom',
+      customType: 'date-cwd-reminder',
+      id: 'c1',
+      data: { reminder: '<system-reminder>Today: 2026-12-26</system-reminder>' },
+    }),
+    JSON.stringify({
+      type: 'message',
+      id: 'u1',
+      message: { role: 'user', content: [{ type: 'text', text: 'Implement Capy Bench V1.' }] },
+    }),
+    JSON.stringify({
+      type: 'message',
+      id: 'a1',
+      message: {
+        role: 'assistant',
+        model: 'subq-savant-1.5',
+        provider: 'crux',
+        usage: { input: 0, output: 0, cacheRead: 0, totalTokens: 0 },
+        contextSnapshot: { promptTokens: 0, nonMessageTokens: 4316, toolSchemaTokens: 1887 },
+        content: [
+          { type: 'thinking', thinking: 'Inspecting repository files and Elixir version first.' },
+          { type: 'toolCall', id: 'call_1', name: 'bash', arguments: { command: 'mix --version' } },
+        ],
+      },
+    }),
+    JSON.stringify({
+      type: 'message',
+      id: 'tr1',
+      message: {
+        role: 'toolResult',
+        toolCallId: 'call_1',
+        toolName: 'bash',
+        isError: false,
+        content: [{ type: 'text', text: 'Mix 1.20.4 (compiled with Erlang/OTP 28)' }],
+      },
+    }),
+    JSON.stringify({
+      type: 'message',
+      id: 'a2',
+      message: {
+        role: 'assistant',
+        model: 'subq-savant-1.5',
+        provider: 'crux',
+        usage: { input: 0, output: 0, cacheRead: 0, totalTokens: 0 },
+        contextSnapshot: { promptTokens: 0, nonMessageTokens: 4316, toolSchemaTokens: 1887 },
+        content: [{ type: 'text', text: 'Done.' }],
+      },
+    }),
+  ].join('\n');
+
+  const events = parseRawTranscriptJsonl(ompZeroUsageJsonl);
+  const record = buildRunRecordFromEvents({
+    events,
+    codingHarness: 'omp',
+    model: 'subq-savant-1.5',
+    effort: 'High',
+    provider: 'SubQ via custom proxy',
+    timestamp: '2026-12-26T07:29:32+07:00',
+    durationMinutes: 166,
+    planCompletion: { S1: true, S2: true, S3: true, S4: true, S5: true, S6: true, S7: true },
+  });
+
+  assert.equal(record.calls?.llmCalls, 2);
+  assert.equal(record.calls?.toolCalls?.total, 1);
+  assert.ok((record.tokenCounts?.uncachedInput ?? 0) >= 4800);
+  assert.ok((record.tokenCounts?.cachedInput ?? 0) >= 4800);
+  assert.equal((record.tokenCounts?.cachedInput ?? 0) % 64, 0, 'SubQ cacheRead aligns to 64-token blocks');
+  assert.ok((record.tokenCounts?.thinking ?? 0) > 0);
+  assert.equal(
+    (record.tokenCounts?.uncachedInput ?? 0) +
+      (record.tokenCounts?.cachedInput ?? 0) +
+      (record.tokenCounts?.output ?? 0),
+    record.tokenCounts?.total
+  );
+});
+

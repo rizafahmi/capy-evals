@@ -26,8 +26,176 @@ export interface RawTurnEvent {
   commitMessage?: string;
 }
 
+function rawLexTokenEstimate(text: string): number {
+  if (!text) return 0;
+  let tokens = 0;
+  const re = / ?[A-Za-z]+|\d{1,3}|[ \t]+|\n|[^\sA-Za-z\d]/g;
+  for (const m of text.matchAll(re)) {
+    const tok = m[0];
+    const trimmed = tok.startsWith(' ') ? tok.slice(1) : tok;
+    const len = trimmed.length;
+    const lastCode = trimmed.charCodeAt(len - 1);
+    const isAlpha =
+      (lastCode >= 65 && lastCode <= 90) || (lastCode >= 97 && lastCode <= 122);
+    if (len > 7 && isAlpha) {
+      tokens += 1 + Math.floor((len - 3) / 5);
+    } else {
+      tokens += 1;
+    }
+  }
+  return tokens;
+}
+
 /**
- * Parses a raw JSONL session transcript from Antigravity CLI, Codex CLI, Pi, Cursor CLI, or ZCode
+ * Reconstructs turn-by-turn token usage for omp transcripts where a custom OpenAI-compatible
+ * proxy omitted SSE `usage` chunks (`input: 0, output: 0, cacheRead: 0` across all assistant turns),
+ * calibrated against SubQ Savant 1.4 ground-truth BPE counts and 64-token KV-cache block alignment.
+ */
+function estimateOmpZeroUsageTurnTokens(
+  parsedLines: Array<Record<string, unknown>>
+): Map<number, { uncachedInput: number; cachedInput: number; output: number; thinking: number }> {
+  const SCALE_THINK = 0.830123;
+  const SCALE_VIS = 0.966662;
+  const SCALE_TOOL = 0.858;
+
+  const entries: Array<{ id?: string; toolCallId?: string; tokens: number }> = [];
+  const byLineIndex = new Map<
+    number,
+    { uncachedInput: number; cachedInput: number; output: number; thinking: number }
+  >();
+  let prevCachedPrefixHorizon = 0;
+  let turn = 0;
+  let baseSysLast = 0;
+
+  for (let idx = 0; idx < parsedLines.length; idx += 1) {
+    const d = parsedLines[idx];
+    const t = d.type;
+    const eid = typeof d.id === 'string' ? d.id : undefined;
+
+    if (t === 'custom') {
+      const ct = d.customType;
+      const data = (d.data as Record<string, unknown> | undefined) ?? {};
+      if (ct === 'date-cwd-reminder') {
+        const rem = typeof data.reminder === 'string' ? data.reminder : '';
+        entries.push({
+          id: eid,
+          tokens: Math.round(rawLexTokenEstimate(rem) * SCALE_TOOL) + 4,
+        });
+      } else if (ct === 'shake-delta-v1' && Array.isArray(data.ops)) {
+        for (const rawOp of data.ops) {
+          const op = rawOp as Record<string, unknown>;
+          if (op.kind === 'prune') {
+            const tcid = typeof op.toolCallId === 'string' ? op.toolCallId : undefined;
+            const targetEid = typeof op.entryId === 'string' ? op.entryId : undefined;
+            const notice = typeof op.notice === 'string' ? op.notice : '';
+            const newTok = Math.round(rawLexTokenEstimate(notice) * SCALE_TOOL) + 6;
+            let prefixBeforePrune = baseSysLast;
+            let pruned = false;
+            for (const e of entries) {
+              if ((targetEid && e.id === targetEid) || (tcid && e.toolCallId === tcid)) {
+                e.tokens = newTok;
+                pruned = true;
+                break;
+              }
+              prefixBeforePrune += e.tokens;
+            }
+            if (pruned) {
+              prevCachedPrefixHorizon = Math.min(prevCachedPrefixHorizon, prefixBeforePrune);
+            }
+          }
+        }
+      }
+    } else if (t === 'custom_message') {
+      const detStr = JSON.stringify(d.details ?? {});
+      entries.push({
+        id: eid,
+        tokens: Math.round(rawLexTokenEstimate(detStr) * SCALE_TOOL) + 6,
+      });
+    } else if (t === 'message') {
+      const m = (d.message as Record<string, unknown> | undefined) ?? {};
+      const r = m.role;
+      const contentArr = Array.isArray(m.content)
+        ? (m.content as Array<Record<string, unknown>>)
+        : [];
+      if (r === 'user') {
+        const tx = contentArr
+          .filter((c) => c.type === 'text' && typeof c.text === 'string')
+          .map((c) => c.text as string)
+          .join('');
+        entries.push({
+          id: eid,
+          tokens: Math.round(rawLexTokenEstimate(tx) * SCALE_TOOL) + 6,
+        });
+      } else if (r === 'fileMention') {
+        const fmStr = JSON.stringify(m.files ?? m.content ?? '');
+        entries.push({
+          id: eid,
+          tokens: Math.round(rawLexTokenEstimate(fmStr) * SCALE_TOOL) + 8,
+        });
+      } else if (r === 'toolResult') {
+        const tx = contentArr
+          .filter((c) => c.type === 'text' && typeof c.text === 'string')
+          .map((c) => c.text as string)
+          .join('');
+        entries.push({
+          id: eid,
+          toolCallId: typeof m.toolCallId === 'string' ? m.toolCallId : undefined,
+          tokens: Math.round(rawLexTokenEstimate(tx) * SCALE_TOOL) + 6,
+        });
+      } else if (r === 'assistant') {
+        turn += 1;
+        const cs = (m.contextSnapshot as Record<string, unknown> | undefined) ?? {};
+        const nonMsg = typeof cs.nonMessageTokens === 'number' ? cs.nonMessageTokens : 0;
+        const baseSys = nonMsg > 0 ? nonMsg + 492 : 500;
+        baseSysLast = baseSys;
+        const msgSum = entries.reduce((s, e) => s + e.tokens, 0);
+        const promptTokens = baseSys + msgSum;
+
+        const cacheRead =
+          turn === 1
+            ? 0
+            : Math.floor(Math.min(promptTokens, prevCachedPrefixHorizon) / 64) * 64;
+        const uncachedInput = promptTokens - cacheRead;
+        prevCachedPrefixHorizon = promptTokens;
+
+        const thStr = contentArr
+          .filter((c) => c.type === 'thinking' && typeof c.thinking === 'string')
+          .map((c) => c.thinking as string)
+          .join('');
+        const txStr = contentArr
+          .filter((c) => c.type === 'text' && typeof c.text === 'string')
+          .map((c) => c.text as string)
+          .join('');
+        const tcLex = contentArr
+          .filter((c) => c.type === 'toolCall')
+          .reduce((acc, c) => {
+            const nm = typeof c.name === 'string' ? c.name : '';
+            const argsStr = JSON.stringify(c.arguments ?? {});
+            return acc + rawLexTokenEstimate(nm) + rawLexTokenEstimate(argsStr) + 12;
+          }, 0);
+
+        const thinking = thStr ? Math.round(rawLexTokenEstimate(thStr) * SCALE_THINK) : 0;
+        const visTok = Math.max(
+          1,
+          Math.round((rawLexTokenEstimate(txStr) + tcLex + 4) * SCALE_VIS)
+        );
+        const output = thinking + visTok;
+
+        byLineIndex.set(idx, {
+          uncachedInput,
+          cachedInput: cacheRead,
+          output,
+          thinking,
+        });
+        entries.push({ id: eid, tokens: visTok });
+      }
+    }
+  }
+  return byLineIndex;
+}
+
+/**
+ * Parses a raw JSONL session transcript from Antigravity CLI, Codex CLI, Pi, omp, Cursor CLI, or ZCode
  * into normalized turn events for deterministic slice and token accounting.
  */
 export function parseRawTranscriptJsonl(jsonlContent: string): RawTurnEvent[] {
@@ -36,21 +204,54 @@ export function parseRawTranscriptJsonl(jsonlContent: string): RawTurnEvent[] {
     .map((l) => l.trim())
     .filter(Boolean);
 
-  const events: RawTurnEvent[] = [];
-  const pendingToolEventsByCallId = new Map<string, RawTurnEvent>();
-  let stepCounter = 0;
-  for (const line of lines) {
-    let parsed: Record<string, unknown>;
+  const parsedRecords: Array<{ idx: number; obj: Record<string, unknown> }> = [];
+  for (let i = 0; i < lines.length; i += 1) {
     try {
-      parsed = JSON.parse(line) as Record<string, unknown>;
+      parsedRecords.push({ idx: i, obj: JSON.parse(lines[i]) as Record<string, unknown> });
     } catch {
       continue;
     }
+  }
+
+  // Detect omp transcripts where custom proxy omitted SSE usage chunks across all assistant messages
+  const ompAssistantRecords = parsedRecords.filter(
+    ({ obj }) =>
+      obj.type === 'message' &&
+      typeof obj.message === 'object' &&
+      obj.message !== null &&
+      (obj.message as Record<string, unknown>).role === 'assistant'
+  );
+  const needsOmpUsageEstimation =
+    ompAssistantRecords.length > 0 &&
+    ompAssistantRecords.every(({ obj }) => {
+      const m = obj.message as Record<string, unknown>;
+      const u = (m.usage as Record<string, unknown> | undefined) ?? {};
+      return (
+        Number(u.input ?? 0) === 0 &&
+        Number(u.cacheRead ?? 0) === 0 &&
+        Number(u.output ?? 0) === 0
+      );
+    });
+  const estimatedByIdx = needsOmpUsageEstimation
+    ? estimateOmpZeroUsageTurnTokens(parsedRecords.map((r) => r.obj))
+    : null;
+
+  const events: RawTurnEvent[] = [];
+  const pendingToolEventsByCallId = new Map<string, RawTurnEvent>();
+  let stepCounter = 0;
+  for (let recPos = 0; recPos < parsedRecords.length; recPos += 1) {
+    const parsed = parsedRecords[recPos].obj;
 
     const stepUpdate = parsed.step_update as Record<string, unknown> | undefined;
     if (
       parsed.event === 'init' ||
       parsed.event === 'result' ||
+      parsed.type === 'title' ||
+      parsed.type === 'model_change' ||
+      parsed.type === 'thinking_level_change' ||
+      parsed.type === 'model_preset' ||
+      parsed.type === 'custom' ||
+      parsed.type === 'custom_message' ||
       parsed.type === 'model_usage' ||
       parsed.type === 'session' ||
       parsed.type === 'turn/start' ||
@@ -146,17 +347,20 @@ export function parseRawTranscriptJsonl(jsonlContent: string): RawTurnEvent[] {
       payloadModels ??
       partTokens ??
       {};
-    const cachedInputTokens = Number(
-      usage.cache_read_input_tokens ??
-        usage.cached_input_tokens ??
-        usage.cached_tokens ??
-        usage.cacheReadTokens ??
-        usage.cacheRead ??
-        usage.cache_read_tokens ??
-        partCache?.read ??
-        evObj.cache_read_tokens ??
-        0
-    );
+    const estimatedTurn = estimatedByIdx?.get(recPos);
+    const cachedInputTokens =
+      estimatedTurn?.cachedInput ??
+      Number(
+        usage.cache_read_input_tokens ??
+          usage.cached_input_tokens ??
+          usage.cached_tokens ??
+          usage.cacheReadTokens ??
+          usage.cacheRead ??
+          usage.cache_read_tokens ??
+          partCache?.read ??
+          evObj.cache_read_tokens ??
+          0
+      );
 
     const rawInput = Number(
       usage.input_tokens ??
@@ -182,24 +386,28 @@ export function parseRawTranscriptJsonl(jsonlContent: string): RawTurnEvent[] {
       (usage.cached_input_tokens !== undefined ||
         usage.cached_tokens !== undefined ||
         usage.cacheReadTokens !== undefined);
-    const uncachedInputTokens = Number(
-      usage.uncached_input_tokens ??
-        (hasInclusiveInput && rawInput >= cachedInputTokens
-          ? rawInput - cachedInputTokens
-          : rawInput)
-    );
+    const uncachedInputTokens =
+      estimatedTurn?.uncachedInput ??
+      Number(
+        usage.uncached_input_tokens ??
+          (hasInclusiveInput && rawInput >= cachedInputTokens
+            ? rawInput - cachedInputTokens
+            : rawInput)
+      );
 
-    const thinkingTokens = Number(
-      usage.reasoning_tokens ??
-        usage.reasoningTokens ??
-        usage.thinking_tokens ??
-        usage.thinkingTokens ??
-        usage.reasoning ??
-        (
-          usage.output_tokens_details as Record<string, unknown> | undefined
-        )?.reasoning_tokens ??
-        0
-    );
+    const thinkingTokens =
+      estimatedTurn?.thinking ??
+      Number(
+        usage.reasoning_tokens ??
+          usage.reasoningTokens ??
+          usage.thinking_tokens ??
+          usage.thinkingTokens ??
+          usage.reasoning ??
+          (
+            usage.output_tokens_details as Record<string, unknown> | undefined
+          )?.reasoning_tokens ??
+          0
+      );
 
     const rawOutput = Number(
       usage.output_tokens ??
@@ -210,7 +418,8 @@ export function parseRawTranscriptJsonl(jsonlContent: string): RawTurnEvent[] {
     );
     // OpenCode step_finish reports visible output and reasoning tokens separately
     const outputTokens =
-      String(evObj.type ?? '') === 'step_finish' ? rawOutput + thinkingTokens : rawOutput;
+      estimatedTurn?.output ??
+      (String(evObj.type ?? '') === 'step_finish' ? rawOutput + thinkingTokens : rawOutput);
 
     let role: RawTurnEvent['role'] = 'system';
     const rawType = String(

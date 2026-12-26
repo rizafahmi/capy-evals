@@ -582,6 +582,34 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
       outputPerMillionUsd: 0.5,
     },
   },
+  'subq-savant-1.5': {
+    modelKey: 'subq-savant-1.5',
+    displayName: 'subq-savant-1.5',
+    provider: 'SubQ via custom proxy',
+    billedTier: {
+      label: '2026 SubQ Savant 1.5 API — Estimated (90% cache off)',
+      inputPerMillionUsd: 0.05,
+      cachedInputPerMillionUsd: 0.005,
+      outputPerMillionUsd: 0.25,
+      notes:
+        'SubQ published rates ($0.05/$0.005/$0.25 per 1M, 90% cache discount); tokens reconstructed from JSONL transcript because custom proxy omitted SSE usage',
+    },
+    standardApiTier: {
+      label: '2026 SubQ Savant 1.5 API',
+      inputPerMillionUsd: 0.05,
+      cachedInputPerMillionUsd: 0.005,
+      outputPerMillionUsd: 0.25,
+    },
+    comparisonTier: {
+      label: '2026 SubQ Savant 1.4 API (90% cache off)',
+      inputPerMillionUsd: 0.1,
+      cachedInputPerMillionUsd: 0.01,
+      outputPerMillionUsd: 0.5,
+    },
+    pricingBadge: 'est. ($0.05/$0.005/$0.25)',
+    pricingStatusNote:
+      'Estimated from SubQ published rates ($0.05/$0.005/$0.25 per 1M, 90% cache discount) over SubQ-1.4-calibrated transcript token counts ($0.7477 est.; custom proxy crux/subq-savant-1.5 omitted streaming SSE usage)',
+  },
 };
 
 export interface NumericTokenBag {

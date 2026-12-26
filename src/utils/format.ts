@@ -122,6 +122,7 @@ export function formatHarnessName(name: string): string {
 }
 
 const PROVIDER_DISPLAY_MAP: Record<string, string> = {
+  crux: 'SubQ via custom proxy',
   cursor: 'Cursor',
   deepseek: 'DeepSeek',
   gemini: 'Gemini',
@@ -133,6 +134,7 @@ const PROVIDER_DISPLAY_MAP: Record<string, string> = {
   openrouter: 'OpenRouter',
   opencode: 'OpenCode',
   subq: 'SubQ',
+  'subq via custom proxy': 'SubQ via custom proxy',
   tencent: 'Tencent',
   terarouter: 'TeraRouter',
   'thinking machines': 'Thinking Machines',

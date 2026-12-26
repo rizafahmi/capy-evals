@@ -1,0 +1,356 @@
+{
+  "published": true,
+  "order": 14,
+  "part": "Part 14",
+  "date": "2026-12-26",
+  "lang": "en",
+  "title": "98M tokens, 158 OTP recon turns & still under $0.75",
+  "subtitle": "How SubQ Savant 1.5 flipped from a 14-minute sprinter into a 7/7 systems researcher.",
+  "description": "A 7-slide visual breakdown of SubQ Savant 1.5 on omp v19.8.14 (via custom proxy): 7/7 full pass, leaderboard-record 85/85 tests and 0-issue Credo, 158 upfront OTP 28 source-reading turns before mix.exs, wrapper-free +Bi + stty -isig Ctrl-C, and how $0.005/1M cached reads kept 98.17M tokens at $0.75 est.",
+  "seoTitle": "SubQ Savant 1.5: 98M Tokens, 7/7 & $0.75 Est.",
+  "seoDescription": "7-slide breakdown of SubQ Savant 1.5 on omp: 7/7 pass, 85/85 tests, 0-issue Credo, 158 OTP recon turns, +Bi/stty Ctrl-C, and 98.17M tokens for $0.75 est.",
+  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "footerLeft": "@rizafahmi · Personal Eval",
+  "defaultRatio": "4:5",
+  "tags": [
+    "subq-savant-1.5",
+    "SubQ",
+    "omp v19.8.14",
+    "Deep Reasoning"
+  ],
+  "relatedRunIds": [
+    "omp-subq-savant-1-5-high-20261226-0729",
+    "omp-subq-savant-1-4-high-20261120-1516",
+    "omp-muse-ember-1-1-high-20261218-1334",
+    "dsh-subq-savant-1-4-high-20261120-1954"
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover",
+      "label": "COVER",
+      "filename": "01-subq-savant-1-5-cover.png",
+      "badges": [
+        {
+          "text": "PERSONAL EVAL",
+          "tone": "acid"
+        },
+        {
+          "text": "SUBQ · OMP v19.8.14",
+          "tone": "sky"
+        }
+      ],
+      "headlinePrimary": "98M tokens, 158 recon turns & under $0.75.",
+      "headlineMuted": "From 14-minute sprinter to 7/7 systems researcher.",
+      "lead": "Where `subq-savant-1.4` sprinted to `6/7` and conceded `Ctrl-C`, **`subq-savant-1.5`** read OTP 28 source first, shipped **#1 test depth (`85/85`)**, and cleared **7/7**.",
+      "stats": [
+        {
+          "label": "Verification",
+          "value": "7 / 7",
+          "sub": "#1 suite (85/85) · 0 Credo issues",
+          "accent": true
+        },
+        {
+          "label": "Total Volume",
+          "value": "98.17M",
+          "sub": "#1 tokens · 424.9k peak · 99.54% hit"
+        },
+        {
+          "label": "Est. Cost",
+          "value": "$0.75",
+          "sub": "$0.05/$0.005/$0.25 · 2h45m30s"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "metrics",
+      "kind": "metrics",
+      "label": "REASONING & CACHE",
+      "filename": "02-subq-savant-1-5-metrics.png",
+      "badges": [
+        {
+          "text": "SESSION NOTES",
+          "tone": "mint"
+        },
+        {
+          "text": "436 TURNS · 0 EDIT ERRORS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "82.1% of 2h45m went to pure model thinking.",
+      "headlineMuted": "Zero edit errors even past 400k prompt tokens.",
+      "splitBar": {
+        "label": "Time Split (2h45m30s / 9,930.5s)",
+        "primaryLabel": "MODEL TIME: 2h15m57s (82.1%)",
+        "primaryPct": 82.1,
+        "secondaryLabel": "TOOLS & TESTS: 29m33s (17.9%)",
+        "secondaryPct": 17.9
+      },
+      "stats": [
+        {
+          "label": "Reasoning",
+          "value": "767.5k",
+          "sub": "#1 on board · 79.4% of 966k out"
+        },
+        {
+          "label": "Peak Context",
+          "value": "424.9k",
+          "sub": "#1 uncompacted · 99.54% cached"
+        },
+        {
+          "label": "Test Suite",
+          "value": "85 / 85",
+          "sub": "2,159 test LoC · 0-issue Credo"
+        },
+        {
+          "label": "Edit Accuracy",
+          "value": "100%",
+          "sub": "87/87 write+edit · 499/509 tools"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "comparison",
+      "kind": "comparison",
+      "label": "SUBQ GENERATION FLIP",
+      "filename": "03-subq-savant-1-5-vs-1-4.png",
+      "badges": [
+        {
+          "text": "MODEL GENERATION",
+          "tone": "sky"
+        },
+        {
+          "text": "OMP v19 · HIGH EFFORT",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "26.5× deeper reasoning closed the S7 gap.",
+      "headlineMuted": "50% lower token prices cushioned a 5.8× token jump.",
+      "columns": [
+        "Metric",
+        "Savant 1.5",
+        "Savant 1.4",
+        "Delta"
+      ],
+      "rows": [
+        {
+          "metric": "Holdout & Lint",
+          "primary": "7/7 · Credo",
+          "baseline": "6/7 · none",
+          "delta": "S7 closed",
+          "deltaTone": "acid"
+        },
+        {
+          "metric": "Test Suite",
+          "primary": "85 / 85",
+          "baseline": "40 / 40",
+          "delta": "+112.5%",
+          "deltaTone": "mint"
+        },
+        {
+          "metric": "Reasoning",
+          "primary": "767.5k",
+          "baseline": "29.0k",
+          "delta": "26.5×",
+          "deltaTone": "violet"
+        },
+        {
+          "metric": "Cost (Duration)",
+          "primary": "$0.75 (166m)",
+          "baseline": "$0.23 (14m)",
+          "delta": "+$0.52",
+          "deltaTone": "magenta"
+        }
+      ],
+      "barCompare": {
+        "label": "Reasoning Tokens Across Top Deep-Thinking Runs",
+        "items": [
+          {
+            "name": "omp · subq-savant-1.5 (7/7)",
+            "value": "767.5k",
+            "widthPct": 100,
+            "accent": true
+          },
+          {
+            "name": "omp · ernie-5.5-flash (7/7)",
+            "value": "287.3k",
+            "widthPct": 37.4
+          },
+          {
+            "name": "omp · subq-savant-1.4 (6/7)",
+            "value": "29.0k",
+            "widthPct": 6
+          }
+        ]
+      },
+      "footnote": "* Savant 1.5 halved rates ($0.05/$0.005/$0.25 vs $0.10/$0.01/$0.50); at 1.4 rates, 98.17M tokens would cost $1.50 ($5.10 uncached).",
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "upfront-recon",
+      "kind": "steps",
+      "label": "CASE STUDY #1 RECON",
+      "filename": "04-subq-savant-1-5-recon.png",
+      "badges": [
+        {
+          "text": "CASE STUDY #1",
+          "tone": "violet"
+        },
+        {
+          "text": "158 TURNS BEFORE MIX.EXS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "56 minutes of OTP source audit before line 1.",
+      "headlineMuted": "Falsifying bad designs in /tmp instead of prod.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Read ERTS 16.4 & OTP 28.5 sources first",
+          "desc": "Spent **158 turns** (`413k` thinking tokens, `$0.19`) auditing `/nix/store` kernel/ERTS sources to prove why `:os.set_signal(:sigint, ...)` fails."
+        },
+        {
+          "num": "02",
+          "title": "Proved :httpc breaks S3/S4 before coding",
+          "desc": "Built disposable `httpc_probe.exs` & `httpc_retry2.exs` scripts (`L690–820`), catching `:httpc` keep-alive retries and `200/206`-only streaming limits."
+        },
+        {
+          "num": "03",
+          "title": "Zero-error file mutations at 425k context",
+          "desc": "Once architecture was settled, **87 / 87** `write` + `edit` calls landed on the first try (`0` edit guardrail rejections) across `992` prod + `2,159` test LoC."
+        }
+      ],
+      "callout": {
+        "title": "All 10 Tool Errors Were /tmp Probes",
+        "body": "Every `isError` bash result (`10/509`) came from intentional `/tmp` signal, TLS, or `:httpc` experiments — **0** errors on project `mix` commands.",
+        "tone": "acid"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "ctrlc-and-commits",
+      "kind": "steps",
+      "label": "CASE STUDY #2 +BI & TTY",
+      "filename": "05-subq-savant-1-5-ctrlc.png",
+      "badges": [
+        {
+          "text": "CASE STUDY #2",
+          "tone": "mint"
+        },
+        {
+          "text": "WRAPPER-FREE +BI · 1 COMMIT",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "Solved S7 Ctrl-C without a shell wrapper.",
+      "headlineMuted": "Plus the only 7/7 run to obey PLAN.md's commit rule.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Direct +Bi escript + raw stty -isig reader",
+          "desc": "Built `./cb` with `emu_args: \"+Bi\"` and switched the TTY to `stty -isig -icanon -echo` via a `:nouse_stdio` port so `Ctrl-C` arrives as byte `0x03`."
+        },
+        {
+          "num": "02",
+          "title": "Eliminated the 50–150 ms SIGUSR2 boot crash",
+          "desc": "Unlike `/bin/sh` `SIGUSR2` wrappers (`rc=159` during VM boot), `+Bi` ignores kernel `SIGINT` from `0 ms` (`rc=0` at boot, `rc=130` across all 5 post-boot probes)."
+        },
+        {
+          "num": "03",
+          "title": "Literal compliance: 1 commit (ea0e345)",
+          "desc": "`PLAN.md` says *\"Completion does not authorize a commit.\"* Out of **32** published runs, only `subq-savant-1.5` waited until release verification to commit once."
+        }
+      ],
+      "callout": {
+        "title": "Strict Credo & RFC 6066 TLS Polish",
+        "body": "Refactored `8` `mix credo --strict` findings to **0 issues** (`69` checks, `22` files) and disabled SNI on IP literals per RFC 6066.",
+        "tone": "sky"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "caveats",
+      "kind": "caveats",
+      "label": "FIELD NOTES",
+      "filename": "06-subq-savant-1-5-caveats.png",
+      "badges": [
+        {
+          "text": "FIELD NOTES",
+          "tone": "magenta"
+        },
+        {
+          "text": "4 CAVEATS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "4 caveats behind the 98M-token deep dive.",
+      "headlineMuted": "Custom-proxy telemetry, TTFT, and sleep barriers.",
+      "items": [
+        {
+          "num": "01",
+          "head": "Custom proxy omitted SSE usage chunks",
+          "text": "Routed via `crux/subq-savant-1.5`, which logged `0` SSE tokens; `98.17M` tokens and **$0.75** (`$0.7477`) are reconstructed via Savant-1.4-calibrated BPE + `64`-tok cache blocks."
+        },
+        {
+          "num": "02",
+          "head": "18.71s/turn latency (17.10s avg TTFT)",
+          "text": "Up from `1.82s/turn` on `1.4` (peaking at `264.6s` on Turn `157`), reflecting both `26.5×` heavier thinking and custom-proxy routing."
+        },
+        {
+          "num": "03",
+          "head": "530s of manual sleep barriers for sync tests",
+          "text": "Because the `85`-test suite took `137s` and auto-backgrounded in `omp`, the agent ran `5` `sleep 60..150` commands to await `job_result` deliveries."
+        },
+        {
+          "num": "04",
+          "head": "Early 50–150 ms Ctrl-C is ignored, not queued",
+          "text": "Before `stty -isig` runs at `~250 ms`, `+Bi` swallows kernel `SIGINT` cleanly (`rc=0` instead of crashing), requiring a second post-boot `Ctrl-C` for `130`."
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "label": "TAKEAWAYS & ARCHIVE",
+      "filename": "07-subq-savant-1-5-takeaways.png",
+      "badges": [
+        {
+          "text": "TAKEAWAYS",
+          "tone": "mint"
+        },
+        {
+          "text": "3 LESSONS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "Two opposite paths now clear 7/7 under $1.",
+      "headlineMuted": "Fast-decode efficiency vs. $0.005/1M deep research.",
+      "items": [
+        {
+          "num": "01",
+          "head": "Two viable sub-dollar 7/7 regimes exist",
+          "text": "`muse-ember-1.1` wins interactive speed (**13m**, **$0.06**, `32k` thinking), while `subq-savant-1.5` proves brute-force systems research (**85 tests**, `767.5k` thinking) also fits under **$0.75**."
+        },
+        {
+          "num": "02",
+          "head": "$0.005/1M cache reads unlock 400k+ contexts",
+          "text": "Reading **96.76M** cached tokens for **$0.48** (`$4.35` saved) makes uncompacted `425k`-token sessions economical across `400+` turns."
+        },
+        {
+          "num": "03",
+          "head": "Long-context fidelity shows up in edit error rates",
+          "text": "Sustaining **0 / 87** `write`+`edit` failures past `400k` tokens matters more than raw context-window marketing numbers."
+        }
+      ],
+      "archive": {
+        "label": "FULL LOGS & GENERATION COMPARE",
+        "body": "Compare `subq-savant-1.5` vs `subq-savant-1.4` and `muse-ember-1.1` side by side:",
+        "url": "eval.rizafahmi.com"
+      },
+      "footerRight": "END OF PART 14"
+    }
+  ]
+}

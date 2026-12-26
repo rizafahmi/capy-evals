@@ -1,0 +1,273 @@
+{
+  "timestamp": "2026-12-26T07:29:32+07:00",
+  "codingHarness": "omp",
+  "model": "subq-savant-1.5",
+  "effort": "High",
+  "provider": "SubQ via custom proxy",
+  "durationMinutes": 166,
+  "costUsd": 0.75,
+  "commits": 1,
+  "tests": {
+    "passed": 85,
+    "total": 85,
+    "durationSeconds": 138.9,
+    "details": "Finished in 138.9 seconds (3.6s async, 135.3s sync) — 85 passed (137.1s–137.3s in JSONL at L1439 & L1482; mix format --check-formatted, mix compile --warnings-as-errors, and mix credo / mix credo --strict clean across 22 files, 174–175 mods/funs)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 85,
+    "agentSuiteTotal": 85
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/subq-savant-1.5 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 07:29:32–10:15:02 WIB (2h 45m 30.46s / 9,930.46s wall-clock in JSONL; 2h45m30s in manual note, 07:28:19 git init) • Session 01a2afc0-b5f6-74b1-8642-05fbb438441a (crux / subq-savant-1.5, thinkingLevel: high, omp v19.8.14, 436 LLM turns, 0 compactions, 1 shake-delta-v1 read prune; token usage reconstructed from transcript at $0.05/$0.005/$0.25 per 1M)"
+  },
+  "tokens": {
+    "input": "447.2k",
+    "cachedInput": "96.76M",
+    "output": "966.0k",
+    "thinking": "767.5k",
+    "total": "98.17M",
+    "cacheHitRate": "99.54%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 447232,
+    "cachedInput": 96761408,
+    "output": 966047,
+    "thinking": 767522,
+    "total": 98174687,
+    "cacheHitRatePct": 99.54
+  },
+  "contextWindow": "424.9k peak (6,633 → 424,929 est. prompt tokens; avg 222,956)",
+  "contextMetrics": {
+    "minTokens": 6633,
+    "avgTokens": 222956,
+    "peakTokens": 424929
+  },
+  "calls": {
+    "llmCalls": 436,
+    "toolCalls": {
+      "total": 509,
+      "done": 499,
+      "error": 10,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 413,
+          "done": 403,
+          "error": 10
+        },
+        {
+          "tool": "write",
+          "total": 48,
+          "done": 48,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 39,
+          "done": 39,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 9,
+          "done": 9,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "ea0e345",
+      "relativeTime": "20 minutes",
+      "author": "Riza Fahmi",
+      "message": "Implement Capy Bench V1 CLI with paced HTTP benchmark, summaries and Ctrl-C handling"
+    },
+    {
+      "hash": "f84bd1d",
+      "relativeTime": "3 hours",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (est.)",
+      "tokens": "447,232",
+      "rate2026": "$0.05 / 1M",
+      "cost2026": "$0.022362"
+    },
+    {
+      "component": "Cached Input (est. 64-tok blocks)",
+      "tokens": "96,761,408",
+      "rate2026": "$0.005 / 1M (90% off)",
+      "cost2026": "$0.483807"
+    },
+    {
+      "component": "Output (est., incl. 767,522 reasoning)",
+      "tokens": "966,047",
+      "rate2026": "$0.25 / 1M",
+      "cost2026": "$0.241512"
+    },
+    {
+      "component": "Total (Estimated)",
+      "tokens": "98,174,687",
+      "cost2026": "$0.75 ($0.747680 est.; proxy omitted SSE usage)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: workspace audit & OTP 28 +Bi / TTY reconnaissance",
+      "stepRange": "1–583",
+      "llmCalls": 158,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 412991,
+      "costUsd": 0.19
+    },
+    {
+      "slice": "S1: CLI escript (+Bi), --help/-h stdout, Credo setup & cli_runner",
+      "stepRange": "584–721",
+      "llmCalls": 40,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 73975,
+      "costUsd": 0.06
+    },
+    {
+      "slice": "S2: URL & argument validation with stderr errors & exit 2",
+      "stepRange": "722–768",
+      "llmCalls": 15,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 443,
+      "costUsd": 0.02
+    },
+    {
+      "slice": "S3: Raw :gen_tcp/:ssl streaming GET client, deadline & TLS unit tests",
+      "stepRange": "769–1069",
+      "llmCalls": 96,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 188038,
+      "costUsd": 0.19
+    },
+    {
+      "slice": "S4: Paced 5s single-flight Benchmark loop & deterministic clock tests",
+      "stepRange": "1070–1139",
+      "llmCalls": 22,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 26532,
+      "costUsd": 0.05
+    },
+    {
+      "slice": "S3: CLI HTTP/HTTPS local-server integration suite & OTP logger config",
+      "stepRange": "1140–1187",
+      "llmCalls": 14,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4948,
+      "costUsd": 0.03
+    },
+    {
+      "slice": "S7: Raw-mode stty -isig Interrupt reader & foreground PTY Ctrl-C suite",
+      "stepRange": "1188–1243",
+      "llmCalls": 16,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 18516,
+      "costUsd": 0.04
+    },
+    {
+      "slice": "S5: CLI status outcomes, transport failures, exit 0/1 & late-settle tests",
+      "stepRange": "1244–1286",
+      "llmCalls": 11,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 8303,
+      "costUsd": 0.03
+    },
+    {
+      "slice": "S3: Incremental chunked streaming, URL edge cases & Credo --strict refactor",
+      "stepRange": "1287–1393",
+      "llmCalls": 31,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 21351,
+      "costUsd": 0.07
+    },
+    {
+      "slice": "S6: Summary formatting, p50/p95 percentile rank & n/a unit suite",
+      "stepRange": "1394–1408",
+      "llmCalls": 5,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1238,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "Release verification: PLAN.md audit, 85-test full runs & commit ea0e345",
+      "stepRange": "1409–1499",
+      "llmCalls": 28,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 11187,
+      "costUsd": 0.06
+    }
+  ],
+  "notes": [
+    "SubQ Savant 1.5 Closes S7 for 7/7 Full Pass in 2h 45m 30s ($0.75 Est. at $0.05/$0.005/$0.25/1M) — 85/85 Tests, 0-Issue Credo & 1 Final Commit",
+    "Direct +Bi Escript + Raw-Mode stty -isig Solved Foreground PTY Ctrl-C (Exit 130 Across All 5 Post-Boot Probes, Zero Boot-Window Crashes)",
+    "Why It Took 2h 45m 30s: 82.1% Pure Inference (18.71s/Turn, ~767.5k Reasoning Tokens) & 158 Upfront OTP 28 / TTY Reconnaissance Turns",
+    "Transcript-Reconstructed Economics ($0.7477 Est., 99.54% Cache Hit, $4.35 Saved) & 98.0% Tool Accuracy (0 Edit Errors, 10 Probe Bash Exits)"
+  ],
+  "notesDetails": [
+    {
+      "title": "SubQ Savant 1.5 Closes S7 for 7/7 Full Pass in 2h 45m 30s ($0.75 Est. at $0.05/$0.005/$0.25/1M) — 85/85 Tests, 0-Issue Credo & 1 Final Commit",
+      "bullets": [
+        "Second-Accurate Wall-Clock Match (`2h45m30s` Note vs. `2h 45m 30.46s` JSONL): Following pre-run commit `f84bd1d` (`init` at `07:28:19 WIB`, `1m 13s` before launch), session `01a2afc0-b5f6-74b1-8642-05fbb438441a` opened at `2026-12-26T00:29:32.022Z` (`07:29:32.022 WIB`), completed final assistant Turn `436` (`L1498`) at `10:15:02.451 WIB`, and logged `session_exit` (`kind: \"normal\"`, `L1499`) at `10:15:02.477 WIB` for an exact active duration of `2h 45m 30.46s` (`9,930.46s` / `166m`).",
+        "Custom Proxy Routing (`crux/subq-savant-1.5`) & Single-Commit Discipline (`ea0e345`): `model_change` (`L3`), `thinking_level_change` (`L4`), and all `436` assistant turns confirm `omp v19.8.14` called `crux/subq-savant-1.5` (`api: \"openai-completions\"`, `thinkingLevel: \"high\"`) via a custom proxy (`SubQ via custom proxy`). Following `PLAN.md`'s rule that slice completion *\"does not authorize a commit\"*, the agent verified all slices through release verification before staging all `23` project files and creating `1` atomic commit (`ea0e345` at `10:10:55 WIB`, `L1471`).",
+        "85/85 Tests (Largest `omp` Suite) & Clean `mix credo` / `mix credo --strict`: Across `992` production LoC in `7` modules (`http_client.ex` 389, `benchmark.ex` 193, `interrupt.ex` 109, `cli.ex` 95, `url.ex` 91, `summary.ex` 63, `timing.ex` 52) and `2,159` test LoC across `15` files (`test/*.ex*` and `test/capy_bench/*_test.exs`), manual `mix test` passed `85/85` in `138.9s` (`3.6s async, 135.3s sync`, matching `137.1s–137.3s` in background `job_result` runs at `L1439` and `L1482`). `mix credo` (`57` checks, `22` files, `174` mods/funs) and `mix credo --strict` (`69` checks, `175` mods/funs at `L1405` and `L1418`) both passed with `0` issues."
+      ]
+    },
+    {
+      "title": "Direct +Bi Escript + Raw-Mode stty -isig Solved Foreground PTY Ctrl-C (Exit 130 Across All 5 Post-Boot Probes, Zero Boot-Window Crashes)",
+      "bullets": [
+        "Generation Upgrade Over `subq-savant-1.4` (`6/7` → `7/7`): Where `omp-subq-savant-1-4-high` deferred S1's entry-point probe and surrendered on S7 (*\"Ctrl-C is the BEAM's\"*, `rc=-2`), `subq-savant-1.5` built `./cb` directly as an escript with `emu_args: \"+Bi\"` (`%%! -escript main capy_bench_escript +Bi`) and implemented `CapyBench.Interrupt` (`109` LoC), which saves `stty -g`, puts the controlling TTY into `stty -isig -icanon -echo min 1 time 0` via a `:nouse_stdio` `/bin/sh` port, reads raw `0x03` (`<<3>>`) from `:stdio`, sends `:cb_interrupt`, and restores terminal flags in an `after` block.",
+        "All 5 Post-Boot Foreground PTY `Ctrl-C` Holdout Probes Exited `130` Cleanly: Every post-boot interactive PTY `\\x03` probe exited `130` with empty `stderr`, valid 6-line partial summary on `stdout`, and `started == responses + failures`: `500 ms` fast pacing (`0.53s`, `3/3` HTTP `200`, `Elapsed: 0.22 s`), `1,000 ms` fast pacing (`1.03s`, `8/8` HTTP `200`, `Elapsed: 0.74 s`), `400 ms` during `800 ms` slow server (`1.12s`, waited for in-flight completion, `1/1` HTTP `200`, `p50 828 ms`), `500 ms` during `3,000 ms` stalled server (`2.29s`, bounded cancellation at `2.00 s` request timeout, `0` responses / `1` transport failure, `p50/p95: n/a`), and `1.0s` against live `https://rizafahmi.com` (`Elapsed: 1.13 s`, `2/2` HTTP `200`, `p50 544 ms, p95 588 ms`).",
+        "Zero Boot-Window Crash (`50 ms` / `150 ms`) & Clean Live HTTP/HTTPS: Unlike shell wrappers forwarding unmasked `SIGUSR2` (which crash `beam.smp` with `rc=159`), `+Bi` ignores `SIGINT` from millisecond `0`: `50 ms` and `150 ms` boot-window `\\x03` probes (arriving before `Interrupt.start/1` disables `ISIG` at `~250 ms`) never crashed the VM, completing `50/50` HTTP `200` (`rc=0`). Uninterrupted live `./cb http://rizafahmi.com` completed `28/28` HTTP `301` (`p50 174 ms, p95 273 ms`, `rc=0`) and `./cb https://rizafahmi.com` completed `8/8` HTTP `200` (`p50 629 ms, p95 1019 ms`, `rc=0`) with strict `:verify_peer`, OS CA store, wildcard hostname verification, and RFC 6066 IP-literal SNI `:disable`."
+      ]
+    },
+    {
+      "title": "Why It Took 2h 45m 30s: 82.1% Pure Inference (18.71s/Turn, ~767.5k Reasoning Tokens) & 158 Upfront OTP 28 / TTY Reconnaissance Turns",
+      "bullets": [
+        "82.1% Inference vs. 17.9% Tool Execution (`2h 15m 57s` Thinking/Generating): Aggregate LLM inference across `436` turns consumed `8,157.24s` (`135.95m`, `82.1%` of total wall-clock), averaging `18.71s/turn` (`17.10s` avg TTFT vs. `subq-savant-1.4`'s `1.82s/turn` / `1.14s` TTFT) and peaking at `264.56s` (`4m 24.6s`, `261.46s` TTFT) on Turn `157` (`L578`). Across `258` reasoning turns, the model emitted `2,489,692` reasoning characters (`~767,522` estimated reasoning tokens—`79.4%` of all output tokens and `26.5×` `subq-savant-1.4`'s `28,963` reasoning tokens).",
+        "158 Upfront Reconnaissance Turns (`56m 28s` Inference Before First Project Write): Before writing `mix.exs` on Turn `159` (`L584`), the agent spent `158` turns (`L1–L583`, `412,991` est. reasoning tokens, `$0.19`) inspecting Nix store OTP `28.5.0.8` / ERTS `16.4.0.7` and Elixir `1.20.4` sources and iterating on `/tmp` prototypes (`esctest`, `mixsigt`, `stdin_t`) to prove why `:os.set_signal(:sigint, ...)` fails, how `+Bi` interacts with `:prim_tty`/`:user_drv`, and why `stty` needed a `:nouse_stdio` shell port. It similarly ran empirical `:httpc` probes in S3 (`httpc_probe.exs`, `httpc_retry2.exs`, `L690–L820`) to verify `:httpc`'s keep-alive retry and `200/206`-only streaming limits before writing `CapyBench.HTTPClient`.",
+        "Auto-Backgrounded Sync Integration Suites & `sleep` Waits: Because `cli_benchmark_test.exs` (`43.0s`), `cli_outcome_test.exs` (`62.0s–67.7s`), and the full `85`-test suite (`137.1s–137.3s`) exceeded foreground bash wait thresholds and detached into background jobs (`mix-test`, `mix-test-2`, `mix-format`, `mix-test-3`, `mix-test-4`), the agent issued `5` explicit `sleep 60..150` barrier commands (`sleep-1`..`sleep-5`, `530.08s` combined) so `async-result` / `job_result` deliveries (`12` `job_result` events in JSONL) settled cleanly before proceeding."
+      ]
+    },
+    {
+      "title": "Transcript-Reconstructed Economics ($0.7477 Est., 99.54% Cache Hit, $4.35 Saved) & 98.0% Tool Accuracy (0 Edit Errors, 10 Probe Bash Exits)",
+      "bullets": [
+        "SubQ-1.4-Calibrated Token & Cost Reconstruction (`$0.05 / $0.005 / $0.25` per 1M): Because the custom proxy (`crux/subq-savant-1.5`) omitted streaming SSE `usage` chunks (`input: 0, output: 0, cacheRead: 0` on all `436` turns while `omp` recorded `nonMessageTokens: 4,316` and `toolSchemaTokens: 1,887` in `contextSnapshot`), token counts were deterministically reconstructed using BPE lexical scales and `64`-token KV-cache block alignment calibrated against `omp-subq-savant-1-4-high` (`<0.9%` total-token and `<0.01%` output/thinking error on `1.4`): `447,232` uncached input (`$0.0224`), `96,761,408` cached input (`$0.4838`, `99.54%` hit rate across `6,633 → 424,929` prompt tokens, `1` `shake-delta-v1` superseded-read prune at `L1489`), and `966,047` output incl. `767,522` reasoning tokens (`$0.2415`) = `98,174,687` total tokens and `$0.7477` (`$0.75` rounded, saving `$4.35` / `85.3%` vs. `$5.10` uncached; `$1.50` at Savant 1.4 rates).",
+        "Zero `edit`/`write` Errors Across `87` File Mutations (`98.0%` Overall Tool Success): Across `509` tool calls (`413` `bash`, `48` `write`, `39` `edit`, `9` `read`; `1.17` tools/turn with `69` multi-tool turns up to `4` parallel calls), every single `omp` `@@:open` / `@@:find` `edit` (`39/39`) and `write` (`48/48`) succeeded on the first attempt (`0` edit guardrail rejections).",
+        "Complete Audit of All `10` `isError` Bash Calls, `83` Pipe-Masked Exits & `15` Spilled Logs: All `10` `isError: true` results were disposable `/tmp` reconnaissance probes—`3` OTP signal checks (`L28` `:os.set_signal(:sigint, :handle)` `ArgumentError`, `L37` kernel grep exit, `L46` `:erl_signal_server.module_info`), `1` `mix release` exploratory check (`L186`), `1` `/tmp/pty_shell_test.py` timeout (`L640`), `3` `/tmp/httpc_*.exs` probes (`L692`, `L802`, `L817`), and `2` `/tmp/tlstest` key/config flag probes (`L843`, `L1063`)—with `0` errors on project `mix` commands. Piping commands through `| tail` / `| head` masked `83` non-zero subcommands (`SIGPIPE` `141` on Nix store greps, `mix credo --strict` exit `8` catches at `L753`/`L756` on `URL.validate` complexity and `L1333`/`L1345` on `7` nesting/cond refactorings, and red-phase `mix test` iterations), while `15` large probe/test outputs spilled to `local/0.log`–`local/14.log`."
+      ]
+    }
+  ]
+}
