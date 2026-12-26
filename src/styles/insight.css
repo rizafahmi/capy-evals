@@ -257,9 +257,18 @@
 }
 
 /* Sheet View (Export All Slides grid) */
-.c-carousel-region[data-view="sheet"] .c-controls-row,
 .c-carousel-region[data-view="sheet"] .c-bottom-controls,
 .c-carousel-region[data-view="sheet"] .c-markers {
+  display: none;
+}
+
+/* In sheet view the controls row collapses to just the public view toggle
+   so readers can switch back to Carousel. */
+.c-carousel-region[data-view="sheet"] .c-controls-row {
+  justify-content: flex-end;
+}
+
+.c-carousel-region[data-view="sheet"] .c-controls-row > :not(.c-public-view-toggle) {
   display: none;
 }
 

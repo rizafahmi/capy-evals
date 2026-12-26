@@ -31,6 +31,8 @@ const shortPresetLabels: Record<string, string> = {
   'pareto-cost-vs-speed': 'Lowest Cost vs. Fastest',
 };
 
+const visiblePresets = ablationPresets.slice(0, 4);
+const extraPresets = ablationPresets.slice(4);
 const defaultPreset = ablationPresets[0];
 const defaultRunA =
   analyzedRuns.find((r) => r.id === defaultPreset?.runAId) ?? analyzedRuns[0];
@@ -41,7 +43,6 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
   id: r.id,
   rank: idx + 1,
   harness: r.displayHarness,
-  rawHarness: r.data.codingHarness,
   model: r.data.model,
   effort: r.data.effort ?? 'Standard',
   provider: r.displayProvider,
@@ -54,9 +55,13 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
   planCompleted: r.plan.completed,
   planTotal: r.plan.total,
   planRatio: r.plan.ratio,
-  isPareto: r.isParetoFrontier,
-  paretoOrder: r.paretoOrder,
-  tokens: r.tokens,
+  tokens: {
+    uncachedInput: r.tokens.uncachedInput,
+    output: r.tokens.output,
+    thinking: r.tokens.thinking,
+    total: r.tokens.total,
+    cacheHitRatePct: r.tokens.cacheHitRatePct,
+  },
   minContextTokens: r.context.minTokens,
   peakContextTokens: r.context.peakTokens,
   contextWindowStr: r.data.contextWindow ?? '—',
@@ -64,24 +69,21 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
   agentClaimedPassed: r.data.verification?.agentClaimedPassed ?? r.plan.completed,
   unverifiedSlices: r.data.verification?.unverifiedSlices ?? [],
   llmCalls: r.llmCalls,
-  toolTotalCalls: r.toolTotalCalls,
   toolErrorCalls: r.toolErrorCalls,
-  toolSuccessRatePct: r.toolSuccessRatePct,
   pollingCalls: r.pollingCalls,
-  pollingSharePct: r.pollingSharePct,
-  estimatedPollingWasteUsd: r.estimatedPollingWasteUsd,
   testsPassed: r.data.tests?.passed ?? null,
   testsTotal: r.data.tests?.total ?? null,
-  testsDurationSec: r.data.tests?.durationSeconds ?? null,
-  commits: r.data.commits ?? null,
-  stages: r.stages,
-  nonStageLlmCalls: r.nonStageLlmCalls,
-  nonStageCostUsd: r.nonStageCostUsd,
+  stages: Object.fromEntries(
+    BENCHMARK_STAGES.map((s) => {
+      const cell = r.stages[s.id];
+      return [s.id, { completed: cell.completed, llmCalls: cell.llmCalls, costUsd: cell.costUsd }];
+    })
+  ),
 }));
 ---
 
 <BaseLayout
-  title="Compare Personal Evaluation Runs"
+  title="Compare Coding Models & Harnesses Side by Side"
   description="Compare outcome, time, and cost in Riza Fahmi’s personal Elixir/OTP coding-agent evaluation. Explore stages and field notes; other stacks may differ."
   activeNav="compare"
 >
@@ -96,16 +98,17 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
         open the stages and field notes when you want the whole story.
       </p>
 
-      <details class="reading-disclosure preset-disclosure" id="guided-comparisons-details">
-        <summary class="preset-summary">
+      <section class="preset-disclosure" id="guided-comparisons" aria-label="Guided comparisons">
+        <h2 class="visually-hidden">Guided comparisons</h2>
+        <p class="preset-summary">
           Guided comparisons
-        </summary>
-        <div class="disclosure-body">
-          <p class="preset-summary-active" id="active-preset-summary">
+          <span class="preset-summary-active" id="active-preset-summary">
             {shortPresetLabels[defaultPreset?.id ?? ''] ?? defaultPreset?.title ?? 'Choose a pair'}
-          </p>
+          </span>
+        </p>
+        <div class="disclosure-body">
           <div class="v3-preset-bar preset-grid" role="group" aria-label="Controlled ablation presets">
-            {ablationPresets.map((preset, idx) => (
+            {visiblePresets.map((preset, idx) => (
               <button
                 type="button"
                 aria-pressed={idx === 0 ? 'true' : 'false'}
@@ -123,11 +126,38 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
               </button>
             ))}
           </div>
+          {extraPresets.length > 0 && (
+            <details class="reading-disclosure" id="more-presets-details">
+              <summary>More guided comparisons</summary>
+              <div class="disclosure-body">
+                <div class="v3-preset-bar preset-grid" role="group" aria-label="More controlled ablation presets">
+                  {extraPresets.map((preset) => (
+                    <button
+                      type="button"
+                      aria-pressed="false"
+                      class="preset-btn"
+                      data-preset-id={preset.id}
+                      data-run-a={preset.runAId}
+                      data-run-b={preset.runBId}
+                      data-finding={preset.findingHeadline}
+                      data-badge={preset.badge}
+                      data-title={preset.title}
+                      data-short-label={shortPresetLabels[preset.id] ?? preset.title}
+                    >
+                      <span class="preset-title">{shortPresetLabels[preset.id] ?? preset.title}</span>
+                      <span class="preset-subtitle">{preset.title}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </details>
+          )}
         </div>
-      </details>
+      </section>
     </header>
 
     <section class="compare-workbench" aria-label="Head-to-head run comparison">
+      <h2 class="visually-hidden">Head-to-head run comparison</h2>
       <div class="v3-contenders-grid">
         <div class="v3-contender-card v3-contender-a">
           <div class="contender-card-head">
@@ -139,7 +169,7 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
               <span id="contender-meta-a">
                 Rank #{analyzedRuns.findIndex((r) => r.id === defaultRunA.id) + 1} · {defaultRunA.displayProvider} · {defaultRunA.data.effort ?? 'Standard'}
               </span>
-              <a href={`/runs/${defaultRunA.id}`} class="contender-inspect-link" id="contender-link-a">
+              <a href={`/runs/${defaultRunA.id}/`} class="contender-inspect-link" id="contender-link-a">
                 Inspect run →
               </a>
             </div>
@@ -165,6 +195,10 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
             </svg>
             Swap A / B
           </button>
+          <button type="button" id="copy-compare-link-btn" class="btn btn-secondary swap-btn" aria-describedby="copy-compare-link-status">
+            Copy link
+          </button>
+          <span class="visually-hidden" id="copy-compare-link-status" aria-live="polite"></span>
         </div>
 
         <div class="v3-contender-card v3-contender-b">
@@ -177,7 +211,7 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
               <span id="contender-meta-b">
                 Rank #{analyzedRuns.findIndex((r) => r.id === defaultRunB.id) + 1} · {defaultRunB.displayProvider} · {defaultRunB.data.effort ?? 'Standard'}
               </span>
-              <a href={`/runs/${defaultRunB.id}`} class="contender-inspect-link" id="contender-link-b">
+              <a href={`/runs/${defaultRunB.id}/`} class="contender-inspect-link" id="contender-link-b">
                 Inspect run →
               </a>
             </div>
@@ -191,6 +225,24 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
           </select>
         </div>
       </div>
+
+      <p class="compare-verdict-line" id="compare-verdict-line" aria-live="polite">
+        {(() => {
+          const a = defaultRunA, b = defaultRunB;
+          const parts: string[] = [];
+          const dDur = a.data.durationMinutes - b.data.durationMinutes;
+          if (Math.abs(dDur) >= 0.5) parts.push(`${dDur > 0 ? 'B' : 'A'} is faster (-${formatDuration(Math.abs(dDur))})`);
+          if (a.plan.completed !== b.plan.completed) parts.push(`${a.plan.completed > b.plan.completed ? 'A' : 'B'} completes more stages (${Math.max(a.plan.completed, b.plan.completed)}/${a.plan.total})`);
+          const cDiff = a.data.costUsd - b.data.costUsd;
+          if (Math.abs(cDiff) >= 0.005 && Math.max(a.data.costUsd, b.data.costUsd) > 0) {
+            const pct = Math.round((Math.abs(cDiff) / Math.max(a.data.costUsd, b.data.costUsd)) * 100);
+            parts.push(`${cDiff > 0 ? 'B' : 'A'} is cheaper (-${pct}%)`);
+          }
+          const tA = a.tokens?.total ?? 0, tB = b.tokens?.total ?? 0;
+          if (tA && tB && tA !== tB) parts.push(`${tA < tB ? 'A' : 'B'} uses fewer tokens`);
+          return parts.length ? `${parts.join('; ')}.` : 'Evenly matched on speed, cost, and stages.';
+        })()}
+      </p>
 
       <div class="v3-verdict-banner" id="ablation-finding-banner" role="status" aria-live="polite">
         <span class="finding-badge" id="finding-badge">{defaultPreset?.badge ?? 'Head-to-head diff'}</span>
@@ -208,12 +260,12 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
             <tr>
               <th scope="col" class="col-metric">Metric</th>
               <th scope="col" class="col-run-a" id="th-run-a">
-                <a href={`/runs/${defaultRunA.id}`} class="compare-th-link js-th-link-a" id="th-link-a">
+                <a href={`/runs/${defaultRunA.id}/`} class="compare-th-link js-th-link-a" id="th-link-a">
                   A · {defaultRunA.displayHarness} / {defaultRunA.data.model}
                 </a>
               </th>
               <th scope="col" class="col-run-b" id="th-run-b">
-                <a href={`/runs/${defaultRunB.id}`} class="compare-th-link js-th-link-b" id="th-link-b">
+                <a href={`/runs/${defaultRunB.id}/`} class="compare-th-link js-th-link-b" id="th-link-b">
                   B · {defaultRunB.displayHarness} / {defaultRunB.data.model}
                 </a>
               </th>
@@ -228,6 +280,7 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
     </section>
 
     <section class="compare-disclosures" aria-label="Detailed telemetry disclosures">
+      <h2 class="visually-hidden">Detailed telemetry</h2>
       <details class="reading-disclosure" id="more-core-metrics-details">
         <summary>
           Tests, tokens &amp; context
@@ -242,12 +295,12 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
                 <tr>
                   <th scope="col" class="col-metric">Metric</th>
                   <th scope="col" class="col-run-a">
-                    <a href={`/runs/${defaultRunA.id}`} class="compare-th-link js-th-link-a">
+                    <a href={`/runs/${defaultRunA.id}/`} class="compare-th-link js-th-link-a">
                       A · {defaultRunA.displayHarness} / {defaultRunA.data.model}
                     </a>
                   </th>
                   <th scope="col" class="col-run-b">
-                    <a href={`/runs/${defaultRunB.id}`} class="compare-th-link js-th-link-b">
+                    <a href={`/runs/${defaultRunB.id}/`} class="compare-th-link js-th-link-b">
                       B · {defaultRunB.displayHarness} / {defaultRunB.data.model}
                     </a>
                   </th>
@@ -276,12 +329,12 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
                 <tr>
                   <th scope="col" class="col-metric">Stage slice</th>
                   <th scope="col" class="col-run-a">
-                    <a href={`/runs/${defaultRunA.id}`} class="compare-th-link js-th-link-a">
+                    <a href={`/runs/${defaultRunA.id}/`} class="compare-th-link js-th-link-a">
                       A · {defaultRunA.displayHarness} / {defaultRunA.data.model}
                     </a>
                   </th>
                   <th scope="col" class="col-run-b">
-                    <a href={`/runs/${defaultRunB.id}`} class="compare-th-link js-th-link-b">
+                    <a href={`/runs/${defaultRunB.id}/`} class="compare-th-link js-th-link-b">
                       B · {defaultRunB.displayHarness} / {defaultRunB.data.model}
                     </a>
                   </th>
@@ -313,12 +366,12 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
                 <tr>
                   <th scope="col" class="col-metric">Accounting metric</th>
                   <th scope="col" class="col-run-a">
-                    <a href={`/runs/${defaultRunA.id}`} class="compare-th-link js-th-link-a">
+                    <a href={`/runs/${defaultRunA.id}/`} class="compare-th-link js-th-link-a">
                       A · {defaultRunA.displayHarness} / {defaultRunA.data.model}
                     </a>
                   </th>
                   <th scope="col" class="col-run-b">
-                    <a href={`/runs/${defaultRunB.id}`} class="compare-th-link js-th-link-b">
+                    <a href={`/runs/${defaultRunB.id}/`} class="compare-th-link js-th-link-b">
                       B · {defaultRunB.displayHarness} / {defaultRunB.data.model}
                     </a>
                   </th>
@@ -342,7 +395,14 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
     set:html={JSON.stringify({
       runs: serializedRuns,
       stages: BENCHMARK_STAGES.map((s) => ({ id: s.id, title: s.title })),
-      presets: ablationPresets,
+      presets: ablationPresets.map((p) => ({
+        id: p.id,
+        badge: p.badge,
+        title: p.title,
+        runAId: p.runAId,
+        runBId: p.runBId,
+        findingHeadline: p.findingHeadline,
+      })),
     })}
   />
 </BaseLayout>
@@ -407,6 +467,12 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
 
   .disclosure-body {
     padding-block: 0.5rem 1.5rem;
+  }
+
+  /* Author display rules on descendants would otherwise override the UA
+     rule that hides closed <details> content. */
+  .compare-quiet details:not([open]) .disclosure-body {
+    display: none;
   }
 
   .preset-summary-active {
@@ -674,11 +740,26 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
     }
   }
 
+  .compare-verdict-line {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  /* A/B headers are links, but should not look underlined at rest. */
   .compare-th-link {
     color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .compare-th-link:hover,
+  .compare-th-link:focus-visible {
     text-decoration: underline;
     text-underline-offset: 3px;
-    font-weight: 700;
   }
 
   .compare-th-link:hover {
@@ -902,25 +983,18 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
 </style>
 
 <script>
+  import { copyWithFeedback } from '../utils/clipboard';
+
   interface SerializedStage {
-    stageId: string;
     completed: boolean;
-    wasAttempted: boolean;
     llmCalls: number;
     costUsd: number;
-    thinkingTokens: number;
-    stepCount: number;
-    pollingCalls: number;
-    callSharePct: number;
-    costSharePct: number;
-    isPeakCost: boolean;
   }
 
   interface SerializedRun {
     id: string;
     rank: number;
     harness: string;
-    rawHarness: string;
     model: string;
     effort: string;
     provider: string;
@@ -933,32 +1007,23 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
     planCompleted: number;
     planTotal: number;
     planRatio: number;
-    isPareto: boolean;
-    paretoOrder: number | null;
     tokens: {
       uncachedInput: number;
-      cachedInput: number;
       output: number;
       thinking: number;
       total: number;
       cacheHitRatePct: number;
     };
+    minContextTokens: number | null;
     peakContextTokens: number | null;
     contextWindowStr: string;
     llmCalls: number;
     toolTotalCalls: number;
     toolErrorCalls: number;
-    toolSuccessRatePct: number | null;
     pollingCalls: number;
-    pollingSharePct: number;
-    estimatedPollingWasteUsd: number;
     testsPassed: number | null;
     testsTotal: number | null;
-    testsDurationSec: number | null;
-    commits: number | null;
     stages: Record<string, SerializedStage>;
-    nonStageLlmCalls: number;
-    nonStageCostUsd: number;
   }
 
   const dataEl = document.getElementById('compare-runs-data');
@@ -1063,6 +1128,22 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
       el.textContent = activePresetLabel;
     }
 
+    for (const el of qAll('[id="compare-verdict-line"]')) {
+      const parts: string[] = [];
+      const dDur = a.durationMinutes - b.durationMinutes;
+      if (Math.abs(dDur) >= 0.5) parts.push(`${dDur > 0 ? 'B' : 'A'} is faster (-${fmtDur(Math.abs(dDur))})`);
+      if (a.planCompleted !== b.planCompleted) parts.push(`${a.planCompleted > b.planCompleted ? 'A' : 'B'} completes more stages (${Math.max(a.planCompleted, b.planCompleted)}/7)`);
+      const cD = a.costUsd - b.costUsd;
+      if (Math.abs(cD) >= 0.005 && Math.max(a.costUsd, b.costUsd) > 0) {
+        const pct = Math.round((Math.abs(cD) / Math.max(a.costUsd, b.costUsd)) * 100);
+        parts.push(`${cD > 0 ? 'B' : 'A'} is cheaper (-${pct}%)`);
+      }
+      if (a.tokens.total && b.tokens.total && a.tokens.total !== b.tokens.total) {
+        parts.push(`${a.tokens.total < b.tokens.total ? 'A' : 'B'} uses fewer tokens`);
+      }
+      el.textContent = parts.length ? `${parts.join('; ')}.` : 'Evenly matched on speed, cost, and stages.';
+    }
+
     const finding = computeAutoFinding(a, b);
     for (const el of qAll('[id="finding-badge"]')) el.textContent = finding.badge;
     for (const el of qAll('[id="finding-copy"]')) el.textContent = finding.text;
@@ -1071,18 +1152,18 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
     const labelB = `B · ${b.harness} / ${b.model}`;
 
     for (const linkA of qAll<HTMLAnchorElement>('[id="th-link-a"], .js-th-link-a')) {
-      linkA.href = `/runs/${a.id}`;
+      linkA.href = `/runs/${a.id}/`;
       linkA.textContent = labelA;
     }
     for (const linkB of qAll<HTMLAnchorElement>('[id="th-link-b"], .js-th-link-b')) {
-      linkB.href = `/runs/${b.id}`;
+      linkB.href = `/runs/${b.id}/`;
       linkB.textContent = labelB;
     }
     for (const linkA of qAll<HTMLAnchorElement>('[id="contender-link-a"]')) {
-      linkA.href = `/runs/${a.id}`;
+      linkA.href = `/runs/${a.id}/`;
     }
     for (const linkB of qAll<HTMLAnchorElement>('[id="contender-link-b"]')) {
-      linkB.href = `/runs/${b.id}`;
+      linkB.href = `/runs/${b.id}/`;
     }
     for (const metaA of qAll('[id="contender-meta-a"]')) {
       metaA.textContent = `Rank #${a.rank} · ${a.provider} · ${a.effort}`;
@@ -1547,9 +1628,20 @@ const serializedRuns = analyzedRuns.map((r, idx) => ({
     }
   });
 
-  document.addEventListener('click', (e) => {
+  document.addEventListener('click', async (e) => {
     const target = e.target as HTMLElement | null;
     if (!target) return;
+    const copyBtn = target.closest('#copy-compare-link-btn');
+    if (copyBtn) {
+      const status = document.getElementById('copy-compare-link-status');
+      await copyWithFeedback({
+        text: window.location.href,
+        status,
+        statusText: 'Copied',
+        failureStatusText: 'Copy failed - select the URL in the address bar',
+      });
+      return;
+    }
     const swap = target.closest('#swap-runs-btn');
     if (swap) {
       const tmp = activeRunAId;

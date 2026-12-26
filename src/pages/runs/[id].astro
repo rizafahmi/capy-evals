@@ -28,6 +28,15 @@ const neoAcidCodeTheme = createCssVariablesTheme({
 
 export async function getStaticPaths() {
   const runs = await getCollection('runs', ({ data }) => data.published !== false);
+  const insights = await getCollection('insight', ({ data }) => data.published !== false);
+  const insightsByRunId = new Map<string, { id: string; title: string }[]>();
+  for (const insight of insights) {
+    for (const runId of insight.data.relatedRunIds ?? []) {
+      const list = insightsByRunId.get(runId) ?? [];
+      list.push({ id: insight.id, title: insight.data.title });
+      insightsByRunId.set(runId, list);
+    }
+  }
   const sorted = analyzeAndRankRuns(runs);
 
   const durations = sorted.map((r) => r.data.durationMinutes);
@@ -91,6 +100,7 @@ export async function getStaticPaths() {
         prevRun,
         nextRun,
         siblingRuns,
+        relatedInsights: insightsByRunId.get(entry.id) ?? [],
       },
     };
   });
@@ -109,6 +119,7 @@ const {
   prevRun,
   nextRun,
   siblingRuns,
+  relatedInsights = [],
 } = Astro.props;
 const d = entry.data;
 const plan = getPlanStats(d.planCompletion);
@@ -132,6 +143,13 @@ const uniqueCommitAuthors = hasCommitLog
   : [];
 const singleCommitAuthor = uniqueCommitAuthors.length === 1 ? uniqueCommitAuthors[0] : null;
 const hasRelativeCommitTimes = Boolean(d.commitLog?.some((c) => Boolean(c.relativeTime)));
+// d.commits counts stage commits; commitLog also includes the initial prep
+// commit, so label the total explicitly instead of showing two numbers.
+const commitLogCount = d.commitLog?.length ?? 0;
+const commitCountLabel =
+  d.commits !== undefined && commitLogCount > d.commits
+    ? `Commits (${commitLogCount}: ${d.commits} + init)`
+    : `Commits (${commitLogCount})`;
 const commitLogText = d.commitLog
   ? d.commitLog
       .map((c) => {
@@ -365,7 +383,7 @@ const peakStageTitle = peakStageId ? stageMap.get(peakStageId) : null;
 let forensicSynopsis = '';
 if (1 > plan.ratio) {
   const missedCount = plan.total - plan.completed;
-  const missedNoun = missedCount === 1 ? 'slice' : 'slices';
+  const missedNoun = missedCount === 1 ? 'stage' : 'stages';
   const peakClause =
     peakStageStat && peakStageStat.llmCalls > 0 && peakStageId
       ? ` — while ${peakStageId} (${peakStageTitle}) absorbed ${
@@ -377,7 +395,7 @@ if (1 > plan.ratio) {
   if (!hasTestFailures && d.tests && d.tests.total > 0) {
     forensicSynopsis = `Passed all ${d.tests.passed}/${d.tests.total} self-authored ExUnit tests yet missed ${missedCount} specification ${missedNoun} in post-run live verification${peakClause}.`;
   } else {
-    forensicSynopsis = `Completed ${plan.completed} of ${plan.total} TDD slices in ${formatDuration(d.durationMinutes)} at ${formatCost(d.costUsd)}${peakClause}.`;
+    forensicSynopsis = `Completed ${plan.completed} of ${plan.total} TDD stages in ${formatDuration(d.durationMinutes)} at ${formatCost(d.costUsd)}${peakClause}.`;
   }
 } else {
   const clauses: string[] = [];
@@ -432,16 +450,28 @@ const pageSections = [
   ...(hasCallsSection ? [{ id: 'calls-section', label: 'Calls & Tools' }] : []),
   ...(hasInterface ? [{ id: 'interface-section', label: 'Command' }] : []),
   ...(hasCommitLog
-    ? [{ id: 'commits-section', label: `Commits (${d.commitLog!.length})` }]
+    ? [{ id: 'commits-section', label: commitCountLabel }]
     : []),
 ];
 ---
 
 <BaseLayout
-  title={`${displayHarness} — ${d.model}`}
+  title={`${d.model} on ${displayHarness} (${plan.completed}/${plan.total}, ${formatCost(d.costUsd)})`}
   activeNav="leaderboard"
   description={runDescription}
   ogType="article"
+  ogImage={`/og/runs/${entry.id}.png`}
+  ogImageAlt={`${d.model} via ${displayHarness}: ${plan.completed}/${plan.total} stages, ${formatDuration(d.durationMinutes)}, ${formatCost(d.costUsd)}.`}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `${d.model} on ${displayHarness} (${plan.completed}/${plan.total} stages, ${formatCost(d.costUsd)})`,
+    description: runDescription,
+    datePublished: d.timestamp,
+    image: `https://eval.rizafahmi.com/og/runs/${entry.id}.png`,
+    author: { '@type': 'Person', name: 'Riza Fahmi', url: 'https://rizafahmi.com' },
+    mainEntityOfPage: `https://eval.rizafahmi.com/runs/${entry.id}/`,
+  }}
 >
   <div class="run-detail-quiet">
     <div class="detail-nav-row">
@@ -459,12 +489,20 @@ const pageSections = [
         >
           Compare this run <span aria-hidden="true">→</span>
         </a>
+        <a href={`/frontier/?highlight=${entry.id}`} class="detail-nav-link">
+          Plot on Frontier <span aria-hidden="true">→</span>
+        </a>
+        {relatedInsights.length > 0 && (
+          <a href={`/insight/${relatedInsights[0].id}/`} class="detail-nav-link">
+            Visual breakdown <span aria-hidden="true">→</span>
+          </a>
+        )}
       </div>
       <nav aria-label="Adjacent ranked runs" class="detail-nav-pager">
         {
           prevRun && (
             <a
-              href={`/runs/${prevRun.id}`}
+              href={`/runs/${prevRun.id}/`}
               class="detail-nav-link detail-nav-pager-btn"
               id="prev-run-link"
               aria-keyshortcuts="["
@@ -477,7 +515,7 @@ const pageSections = [
         {
           nextRun && (
             <a
-              href={`/runs/${nextRun.id}`}
+              href={`/runs/${nextRun.id}/`}
               class="detail-nav-link detail-nav-pager-btn"
               id="next-run-link"
               aria-keyshortcuts="]"
@@ -515,7 +553,7 @@ const pageSections = [
                   class="detail-meta-pareto"
                   title={`Pareto Frontier #${telemetry.paretoOrder}: non-dominated on 7/7 speed and cost`}
                 >
-                  Pareto frontier <strong class="mono">#{telemetry.paretoOrder}</strong>
+                  Best speed/cost <strong class="mono">#{telemetry.paretoOrder}</strong>
                 </span>
               </>
             )}
@@ -523,8 +561,8 @@ const pageSections = [
               <>
                 <span class="detail-meta-sep" aria-hidden="true">·</span>
                 {hasCommitLog ? (
-                  <a href="#commits-section" class="detail-meta-link">
-                    <span class="mono">{d.commits}</span> {d.commits === 1 ? 'commit' : 'commits'} ↓
+                  <a href="#commits-section" class="detail-meta-link" title={commitCountLabel}>
+                    <span class="mono">{commitLogCount}</span> {commitLogCount === 1 ? 'commit' : 'commits'} ↓
                   </a>
                 ) : (
                   <span class="detail-meta-text">
@@ -569,20 +607,20 @@ const pageSections = [
           <dd class="kpi-val">
             {plan.ratio < 1 || hasTestFailures ? (
               <span class="kpi-miss-underline">
-                {plan.completed}/{plan.total} slices
+                {plan.completed}/{plan.total} stages
               </span>
             ) : (
-              `${plan.completed}/${plan.total} slices`
+              `${plan.completed}/${plan.total} stages`
             )}
           </dd>
           <dd class="kpi-sub">
             {hasTestFailures && d.tests
               ? `${d.tests.total - d.tests.passed} test ${d.tests.total - d.tests.passed === 1 ? 'failure' : 'failures'} (${d.tests.passed}/${d.tests.total} passed)${d.verification?.unverifiedSlices?.length ? ` · Agent marked ${d.verification.agentClaimedPassed}/${d.verification.agentClaimedTotal} [x]` : ''}`
               : plan.ratio < 1
-                ? `${d.verification?.unverifiedSlices?.length ? `Agent marked ${d.verification.agentClaimedPassed}/${d.verification.agentClaimedTotal} [x] (${d.verification.unverifiedSlices.join(', ')} failed audit)` : `${plan.total - plan.completed} spec ${plan.total - plan.completed === 1 ? 'slice' : 'slices'} missed`}${d.tests ? ` · ${d.tests.passed}/${d.tests.total} ExUnit tests passed` : ''}`
+                ? `${d.verification?.unverifiedSlices?.length ? `Agent marked ${d.verification.agentClaimedPassed}/${d.verification.agentClaimedTotal} [x] (${d.verification.unverifiedSlices.join(', ')} failed audit)` : `${plan.total - plan.completed} spec ${plan.total - plan.completed === 1 ? 'stage' : 'stages'} missed`}${d.tests ? ` · ${d.tests.passed}/${d.tests.total} ExUnit tests passed` : ''}`
                 : d.tests
-                  ? `All 7 specification slices passed · ${d.tests.passed}/${d.tests.total} tests`
-                  : 'All 7 specification slices passed'}
+                  ? `All 7 specification stages passed · ${d.tests.passed}/${d.tests.total} tests`
+                  : 'All 7 specification stages passed'}
           </dd>
         </div>
 
@@ -635,11 +673,11 @@ const pageSections = [
           </strong>
           <p class="detail-test-callout-copy">
             {d.tests?.details ??
-              `Completed ${plan.completed} of ${plan.total} specification slices in post-run live verification.`}
+              `Completed ${plan.completed} of ${plan.total} specification stages in post-run live verification.`}
             {d.verification?.unverifiedSlices && d.verification.unverifiedSlices.length > 0
               ? ` (Agent checked off ${d.verification.agentClaimedPassed}/${d.verification.agentClaimedTotal} in PLAN.md${!hasTestFailures && d.tests ? ` and passed ${d.tests.passed}/${d.tests.total} ExUnit tests` : ''}; post-run holdout audit rejected ${d.verification.unverifiedSlices.join(', ')}.)`
               : !hasTestFailures && plan.ratio < 1 && d.tests
-                ? ` (Agent ExUnit suite passed ${d.tests.passed}/${d.tests.total}; post-run live verification missed ${plan.total - plan.completed} ${plan.total - plan.completed === 1 ? 'slice' : 'slices'}.)`
+                ? ` (Agent ExUnit suite passed ${d.tests.passed}/${d.tests.total}; post-run live verification missed ${plan.total - plan.completed} ${plan.total - plan.completed === 1 ? 'stage' : 'stages'}.)`
                 : ''}
           </p>
         </div>
@@ -715,9 +753,13 @@ const pageSections = [
               {d.commits !== undefined && (
                 <div class="secondary-metric-item">
                   <dt class="kpi-label">Git Commits</dt>
-                  <dd class="mono secondary-metric-val">{d.commits}</dd>
+                  <dd class="mono secondary-metric-val">{hasCommitLog ? commitLogCount : d.commits}</dd>
                   <dd class="kpi-sub">
-                    {hasCommitLog ? 'Recorded in commit log below' : 'Checkpoints recorded'}
+                    {hasCommitLog && commitLogCount > d.commits
+                      ? `${d.commits} + init - full log below`
+                      : hasCommitLog
+                        ? 'Recorded in commit log below'
+                        : 'Checkpoints recorded'}
                   </dd>
                 </div>
               )}
@@ -753,7 +795,7 @@ const pageSections = [
         <div class="card-title">
           <div class="card-title-group">
             <h2 id="plan-completion-heading" class="card-heading headline-two-tone">
-              Plan Completion{' '}<span class="muted">/ {plan.completed} of {plan.total} Slices</span>
+              Plan Completion{' '}<span class="muted">/ {plan.completed} of {plan.total} stages</span>
             </h2>
             {nonStageLlmCalls > 0 && (
               <a href="#slice-nonstage" class="badge-static badge-link">
@@ -762,7 +804,7 @@ const pageSections = [
               </a>
             )}
             {!hasSliceBreakdown && (
-              <span class="badge-static">Per-slice telemetry n/a</span>
+              <span class="badge-static">Per-stage telemetry n/a</span>
             )}
           </div>
           <div class="card-title-group">
@@ -771,7 +813,7 @@ const pageSections = [
                 Read Failure Diagnosis <span aria-hidden="true">↓</span>
               </a>
             )}
-            <a href="/about#stages" class="action-link">
+            <a href="/about/#stages" class="action-link">
               View Stage Specs <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -849,8 +891,8 @@ const pageSections = [
                             : !completed && wasAttempted
                               ? 'Built · failed live check'
                               : !hasSliceBreakdown
-                                ? 'Slice passed'
-                                : 'Bundled in adjacent slice'}
+                                ? 'Stage passed'
+                                : 'Bundled in adjacent stage'}
                         </span>
                       )}
                       {missNoteLink && (
@@ -1037,7 +1079,7 @@ const pageSections = [
             id="slice-section"
           >
             <summary class="tech-disclosure-summary">
-              <span class="tech-summary-title">Slice / Phase Breakdown</span>
+              <span class="tech-summary-title">Stage / Phase Breakdown</span>
               <span class="tech-summary-meta">
                 {d.sliceBreakdown!.length} phases · {totalSliceLlmCalls} LLM calls ·{' '}
                 {formatCost(displaySliceTotalCostUsd)}
@@ -1048,7 +1090,7 @@ const pageSections = [
               <div class="card-title">
                 <div class="card-title-group">
                   <h2 id="slice-breakdown-heading" class="card-heading headline-two-tone">
-                    Slice / Phase Breakdown{' '}
+                    Stage / Phase Breakdown{' '}
                     <span class="muted">/ {d.sliceBreakdown!.length} Phases</span>
                   </h2>
                 </div>
@@ -1070,11 +1112,11 @@ const pageSections = [
               >
                 <table class="app-table leaderboard-table static-table">
                   <caption class="visually-hidden">
-                    Per-stage slice breakdown of step ranges, LLM calls, thinking tokens, and cost
+                    Per-stage breakdown of step ranges, LLM calls, thinking tokens, and cost
                   </caption>
                   <thead>
                     <tr>
-                      <th scope="col">Slice / Phase</th>
+                      <th scope="col">Stage / Phase</th>
                       <th scope="col">Step Range</th>
                       <th scope="col">LLM Calls</th>
                       {hasTaskPolls && <th scope="col">manage_task Polls</th>}
@@ -1122,7 +1164,7 @@ const pageSections = [
                         }
                         return (
                           <tr id={rowAnchorId} class:list={[{ 'slice-row-peak': isPeakCostSlice }]}>
-                            <th scope="row" data-cell="Slice / Phase">
+                            <th scope="row" data-cell="Stage / Phase">
                               <div class="slice-phase-cell">
                                 {stagePassed !== undefined ? (
                                   <span
@@ -1203,7 +1245,7 @@ const pageSections = [
                   </tbody>
                   <tfoot>
                     <tr class="table-row-total">
-                      <th scope="row" data-cell="Slice / Phase">
+                      <th scope="row" data-cell="Stage / Phase">
                         <strong>Total ({d.sliceBreakdown!.length} phases)</strong>
                       </th>
                       <td class="mono" data-cell="Step Range">
@@ -1343,10 +1385,10 @@ const pageSections = [
                     <div class="tokens-meta-item">
                       <dt class="tokens-meta-label">Unit Economics</dt>
                       <dd class="mono">
-                        <strong>{formatCost(telemetry.costPerCompletedSlice)} / slice</strong>
+                        <strong>{formatCost(telemetry.costPerCompletedSlice)} / stage</strong>
                         {telemetry.tokensPerCompletedSlice !== null && (
                           <span class="tokens-meta-sub">
-                            ({(telemetry.tokensPerCompletedSlice / 1_000_000).toFixed(2)}M tok/slice)
+                            ({(telemetry.tokensPerCompletedSlice / 1_000_000).toFixed(2)}M tok/stage)
                           </span>
                         )}
                       </dd>
@@ -1764,7 +1806,7 @@ const pageSections = [
                     ? `Execution mode: Manual 'continue' nudges across ${formatDuration(wallClockMinutes)} wall-clock`
                     : 'Execution mode: Single-prompt Outside-In TDD workflow'}
                 </span>
-                <a href="/about#prompt-spec-heading" class="action-link">
+                <a href="/about/#prompt-spec-heading" class="action-link">
                   View Prompt Contract <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -1885,7 +1927,7 @@ const pageSections = [
               if (sliceDiff !== 0) {
                 const absSlices = Math.abs(sliceDiff);
                 deltaParts.push(
-                  `${sliceDiff > 0 ? '+' : '-'}${absSlices} ${absSlices === 1 ? 'slice' : 'slices'}`
+                  `${sliceDiff > 0 ? '+' : '-'}${absSlices} ${absSlices === 1 ? 'stage' : 'stages'}`
                 );
               }
               if (costDiff < 0) {
@@ -1930,7 +1972,7 @@ const pageSections = [
                       : '';
 
               return (
-                <a href={`/runs/${sib.id}`} class="detail-sibling-chip">
+                <a href={`/runs/${sib.id}/`} class="detail-sibling-chip">
                   <span class="mono">#{sib.rank}</span>
                   <strong>
                     {sib.harness} / {sib.model}
@@ -1954,14 +1996,14 @@ const pageSections = [
     <nav aria-label="Rank pagination" class="detail-bottom-pager">
       {
         prevRun ? (
-          <a href={`/runs/${prevRun.id}`} class="card card-interactive detail-pager-card">
+          <a href={`/runs/${prevRun.id}/`} class="card card-interactive detail-pager-card">
             <span class="detail-pager-dir">← Previous rank (<span class="mono">#{prevRun.rank}</span>)</span>
             <strong class="detail-pager-title">
               {prevRun.harness} / {prevRun.model}
               {prevRun.effort ? ` (${prevRun.effort})` : ''}
             </strong>
             <span class="mono detail-pager-meta">
-              {prevRun.completed}/{prevRun.total} slices · {formatCost(prevRun.costUsd)} ·{' '}
+              {prevRun.completed}/{prevRun.total} stages · {formatCost(prevRun.costUsd)} ·{' '}
               {formatDuration(prevRun.durationMinutes)}
             </span>
           </a>
@@ -1975,14 +2017,14 @@ const pageSections = [
       }
       {
         nextRun ? (
-          <a href={`/runs/${nextRun.id}`} class="card card-interactive detail-pager-card">
+          <a href={`/runs/${nextRun.id}/`} class="card card-interactive detail-pager-card">
             <span class="detail-pager-dir">Next rank (<span class="mono">#{nextRun.rank}</span>) →</span>
             <strong class="detail-pager-title">
               {nextRun.harness} / {nextRun.model}
               {nextRun.effort ? ` (${nextRun.effort})` : ''}
             </strong>
             <span class="mono detail-pager-meta">
-              {nextRun.completed}/{nextRun.total} slices · {formatCost(nextRun.costUsd)} ·{' '}
+              {nextRun.completed}/{nextRun.total} stages · {formatCost(nextRun.costUsd)} ·{' '}
               {formatDuration(nextRun.durationMinutes)}
             </span>
           </a>
@@ -2131,6 +2173,8 @@ const pageSections = [
   }
 
   .run-detail-quiet .detail-meta-link {
+    /* inline-flex trims whitespace around child spans; gap restores it */
+    gap: 0.3em;
     color: var(--text-primary);
     text-decoration: underline;
     text-decoration-color: var(--border-strong-color);
@@ -2405,6 +2449,26 @@ const pageSections = [
   .run-detail-quiet .detail-jump-links {
     scroll-target-group: none;
     gap: 0.25rem 0.5rem;
+  }
+
+  /* Mobile: wrap the on-this-page strip instead of silent horizontal
+     overflow, and drop separator dots that would orphan at line starts. */
+  @media (width <= 46em) {
+    .run-detail-quiet .detail-jump-links {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (width <= 38em) {
+    .run-detail-quiet .detail-meta-sep {
+      display: none;
+    }
+
+    .run-detail-quiet .detail-meta-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+    }
   }
 
   .run-detail-quiet .detail-jump-link {
@@ -2974,25 +3038,25 @@ const pageSections = [
   }
 </style>
 <script>
+  import { copyWithFeedback } from '../../utils/clipboard';
+
   function bindCopyButton(btnId: string, statusId: string, label: string) {
     const btn = document.getElementById(btnId) as HTMLButtonElement | null;
     const status = document.getElementById(statusId) as HTMLElement | null;
     btn?.addEventListener('click', async () => {
       const cmd = btn.dataset.cmd;
       if (!cmd) return;
-      try {
-        await navigator.clipboard.writeText(cmd);
-        const original = btn.textContent;
-        btn.textContent = '✓ Copied!';
-        if (status) status.textContent = `${label} copied to clipboard.`;
-        setTimeout(() => {
-          btn.textContent = original;
-          if (status) status.textContent = '';
-        }, 1800);
-      } catch {
-        btn.textContent = 'Failed to copy';
-        if (status) status.textContent = `Failed to copy ${label.toLowerCase()}.`;
-      }
+      await copyWithFeedback({
+        text: cmd,
+        button: btn,
+        status,
+        copiedText: '✓ Copied!',
+        statusText: `${label} copied to clipboard.`,
+        failureStatusText: `Failed to copy ${label.toLowerCase()}.`,
+        onFailure: () => {
+          btn.textContent = 'Failed to copy';
+        },
+      });
     });
   }
 
@@ -3066,20 +3130,16 @@ const pageSections = [
       if (!noteHash) return;
       e.preventDefault();
       const fullUrl = `${window.location.origin}${window.location.pathname}${noteHash}`;
-      try {
-        await navigator.clipboard.writeText(fullUrl);
-        const original = link.textContent;
-        link.textContent = `✓ Copied ${noteLabel} link`;
-        if (toggleNotesStatus) {
-          toggleNotesStatus.textContent = `Copied ${noteLabel} link to clipboard.`;
-        }
-        setTimeout(() => {
-          link.textContent = original;
-          if (toggleNotesStatus) toggleNotesStatus.textContent = '';
-        }, 1800);
-      } catch {
-        window.location.hash = noteHash;
-      }
+      await copyWithFeedback({
+        text: fullUrl,
+        button: link,
+        status: toggleNotesStatus,
+        copiedText: `✓ Copied ${noteLabel} link`,
+        statusText: `Copied ${noteLabel} link to clipboard.`,
+        onFailure: () => {
+          window.location.hash = noteHash;
+        },
+      });
     });
   }
 

@@ -22,7 +22,7 @@ const topRun = sortedRuns[0];
 const topRunPlan = topRun?.plan;
 
 const aboutSections = [
-  { id: 'stages', label: 'S1–S7 Slices' },
+  { id: 'stages', label: 'S1–S7 Stages' },
   { id: 'end-product', label: 'Target CLI Output' },
   { id: 'judging', label: 'Evaluation Rubric' },
   { id: 'plan-spec', label: 'PLAN.md' },
@@ -153,7 +153,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
 ---
 
 <BaseLayout
-  title="About This Evaluation"
+  title="Benchmark Methodology & 7-Stage Elixir/OTP Spec"
   description="Riza Fahmi’s personal coding-agent evaluation on an Elixir/OTP CLI task using outside-in TDD. Methodology, specifications, and why results may differ for other stacks."
   activeNav="about"
 >
@@ -166,25 +166,23 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
         </h1>
         <p class="hero-subtitle">
           I’m <a href="https://rizafahmi.com" class="prose-link">Riza Fahmi</a>.
-          Capy Bench is my personal coding-agent evaluation, built around my chosen stack and
-          workflow: Elixir/OTP, a command-line HTTP tool, and outside-in TDD.
-        </p>
-        <p class="hero-subtitle" id="evaluation-scope">
-          A different language, framework, project, or way of working may produce different
-          results—even a different ranking. Read these as field notes to guide your own
-          experiments, not a universal verdict on which agent is best.
-        </p>
-        <p class="hero-subtitle">
-          The leaderboard site, published run records, and audit scripts are open source under the{' '}
+          Capy Bench is my personal coding-agent evaluation on my chosen stack and workflow
+          (Elixir/OTP, a command-line HTTP tool, outside-in TDD). The site, run records, and
+          audit scripts are open source under the{' '}
           <a href={SITE_LICENSE_URL} class="prose-link" target="_blank" rel="noopener noreferrer">MIT License</a>{' '}
           at{' '}
           <a href={SITE_REPO_URL} class="prose-link mono" target="_blank" rel="noopener noreferrer">{SITE_REPO_SLUG}</a>
-          —inspect the data or fork it to track runs on your own stack.
+          — inspect the data or fork it to track runs on your own stack.
         </p>
+        <aside class="about-scope-callout" id="evaluation-scope" aria-label="Evaluation scope">
+          <strong>Scope:</strong> a different language, framework, project, or way of working may
+          produce different results, even a different ranking. Read these as field notes to guide
+          your own experiments, not a universal verdict on which agent is best.
+        </aside>
       </div>
 
-      <details class="reading-disclosure about-parameters">
-        <summary>The task at a glance</summary>
+      <section class="about-parameters" aria-label="The task at a glance">
+        <h2 class="about-parameters-title">The task at a glance</h2>
         <p class="hero-subtitle">
           Each run builds <code>./cb</code>, a bounded HTTP benchmark CLI for macOS and Linux.
           Agents receive the same starter repository and work through seven stages, from the
@@ -195,7 +193,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
           <dt>Protocol</dt>
           <dd>
             <strong class="mono">S1–S7</strong>
-            <span class="about-spec-note">Outside-In TDD slices</span>
+            <span class="about-spec-note">Outside-In TDD stages</span>
           </dd>
         </div>
         <div class="about-spec-param">
@@ -220,7 +218,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
           </dd>
         </div>
       </dl>
-      </details>
+      </section>
     </header>
 
     <div class="reading-doc-shell">
@@ -241,7 +239,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
         <section class="doc-section col-12" id="stages" aria-labelledby="stages-heading">
           <div class="doc-section-header">
             <h2 id="stages-heading" class="card-heading headline-two-tone">
-              The Implementation Slices{' '}
+              The Implementation Stages{' '}
               <span class="muted">/ Preparation &amp; S1–S7</span>
             </h2>
             <span class="doc-section-meta">Preparation + 7 sequential checkpoints</span>
@@ -249,7 +247,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
           <p class="section-lead">
             With <strong>Preparation</strong> (establishing the <code>README.md</code> contract)
             already checked off, agents complete <code>S1</code> through <code>S7</code> in order.
-            Within each slice, agents write one failing behavior test at a time, implement only what
+            Within each stage, agents write one failing behavior test at a time, implement only what
             passes it, keep <code>./cb</code> runnable after <code>S1</code>, simplify after each
             green step, and record verification commands and blockers beneath each task in{' '}
             <code>PLAN.md</code>.
@@ -342,7 +340,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
             calculates completed-response <code>p50</code>/<code>p95</code> latencies via{' '}
             <code>ceil(p * count)</code>, and handles foreground <code>Ctrl-C</code> gracefully:
           </p>
-          <pre class="terminal-box cli-transcript-box"><code><span class="cli-cmd-line"><span class="cli-prompt">$</span> mix deps.get</span>
+          <pre class="terminal-box cli-transcript-box" tabindex="0" role="region" aria-label="Example CLI transcript (scrollable)"><code><span class="cli-cmd-line"><span class="cli-prompt">$</span> mix deps.get</span>
 <span class="cli-cmd-line"><span class="cli-prompt">$</span> mix escript.build</span>
 <span class="cli-cmd-line"><span class="cli-prompt">$</span> ./cb --help</span>
 <span class="cli-cmd-line"><span class="cli-prompt">$</span> mix test</span>
@@ -367,7 +365,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
           </div>
           <dl class="judging-list">
             <div class="judging-row">
-              <dt class="judging-term">Slice Verification &amp; Release Checks</dt>
+              <dt class="judging-term">Stage Verification &amp; Release Checks</dt>
               <dd class="judging-desc">
                 Deterministic unit tests verify exact timing rules and percentile ranks, while actual
                 CLI tests run against local HTTP/HTTPS servers. After <code>S7</code>, agents must
@@ -624,14 +622,14 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
         </span>
       </a>
       {topRun && topRunPlan ? (
-        <a href={`/runs/${topRun.id}`} class="card card-interactive detail-pager-card">
+        <a href={`/runs/${topRun.id}/`} class="card card-interactive detail-pager-card">
           <span class="detail-pager-dir">A run to explore</span>
           <strong class="detail-pager-title">
             {formatHarnessName(topRun.data.codingHarness)} / {topRun.data.model}
             {topRun.data.effort ? ` (${topRun.data.effort})` : ''}
           </strong>
           <span class="mono detail-pager-meta">
-            {topRunPlan.completed}/{topRunPlan.total} slices &middot; {formatCost(topRun.data.costUsd)} &middot;{' '}
+            {topRunPlan.completed}/{topRunPlan.total} stages &middot; {formatCost(topRun.data.costUsd)} &middot;{' '}
             {formatDuration(topRun.data.durationMinutes)}
           </span>
         </a>
@@ -658,7 +656,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
   .about-quiet :is(p, li, dd) code {
     font-weight: 400;
     font-size: 0.84em;
-    padding: 0.08rem 0.32rem;
+    padding: 0.08rem 0.14rem;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle-color);
     color: var(--text-primary);
@@ -967,9 +965,35 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
 
   .cli-transcript-box {
     inline-size: 100%;
+    max-inline-size: 100%;
+    overflow-x: auto;
     padding: 1.15rem 1.35rem;
     font-size: 0.84375rem;
     line-height: 1.65;
+  }
+
+  .about-quiet .spec-synopsis {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .about-scope-callout {
+    border: 1px solid var(--border-subtle-color);
+    border-inline-start: 3px solid var(--hl-acid);
+    background: var(--bg-surface);
+    padding: 0.85rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-inline-size: 64ch;
+  }
+
+  .about-parameters-title {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.75rem;
   }
   .cli-cmd-line {
     color: var(--text-primary);
@@ -1168,6 +1192,8 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
 </style>
 
 <script>
+  import { copyWithFeedback } from '../utils/clipboard';
+
   const copyLabels: Record<string, string> = {
     'copy-cli-btn': 'CLI Transcript',
     'copy-plan-btn': 'PLAN.md',
@@ -1192,37 +1218,35 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
     if (!text) return;
 
     const status = btn.parentElement?.querySelector<HTMLElement>('[role="status"]');
-    try {
-      await navigator.clipboard.writeText(text);
-      btn.textContent = `Copied ${label}`;
-      btn.classList.add('btn-acid');
-      btn.classList.remove('btn-secondary');
-      if (status) status.textContent = `${label} copied to clipboard.`;
-      window.setTimeout(() => {
-        btn.textContent = originalText;
-        btn.classList.remove('btn-acid');
-        btn.classList.add('btn-secondary');
-        if (status) status.textContent = '';
-      }, 1800);
-    } catch {
-      const container = btn.closest('section');
-      const codeEl = container?.querySelector<HTMLElement>('.terminal-box');
-      if (codeEl && window.getSelection) {
-        const selection = window.getSelection();
-        const range = document.createRange();
-        range.selectNodeContents(codeEl);
-        selection?.removeAllRanges();
-        selection?.addRange(range);
-      }
-      btn.textContent = 'Select text: press ⌘C / Ctrl+C';
-      if (status) {
-        status.textContent = `Clipboard unavailable. Selected ${label} text—press Ctrl+C or Command+C to copy.`;
-      }
-      window.setTimeout(() => {
-        btn.textContent = originalText;
-        if (status) status.textContent = '';
-      }, 3200);
-    }
+    const copied = await copyWithFeedback({
+      text,
+      button: btn,
+      status,
+      copiedText: `Copied ${label}`,
+      statusText: `${label} copied to clipboard.`,
+      activeClass: 'btn-acid',
+      inactiveClass: 'btn-secondary',
+      onFailure: () => {
+        const container = btn.closest('section');
+        const codeEl = container?.querySelector<HTMLElement>('.terminal-box');
+        if (codeEl && window.getSelection) {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(codeEl);
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+        }
+        btn.textContent = 'Select text: press ⌘C / Ctrl+C';
+        if (status) {
+          status.textContent = `Clipboard unavailable. Selected ${label} text—press Ctrl+C or Command+C to copy.`;
+        }
+        window.setTimeout(() => {
+          btn.textContent = originalText;
+          if (status) status.textContent = '';
+        }, 3200);
+      },
+    });
+    void copied;
   });
   const jumpLinks = Array.from(
     document.querySelectorAll<HTMLAnchorElement>('#about-jump-bar .detail-jump-link')

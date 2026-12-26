@@ -49,7 +49,7 @@ const fastestPt = initialPlotModel.points.find((p) => p.id === fastestId);
 const dominatedCount =
 	initialPlotModel.points.length - initialPlotModel.frontier.frontierIds.length;
 
-const pickSpecs = [
+const pickSpecDefs = [
 	{
 		key: "budget",
 		badge: "Cheapest 7/7",
@@ -68,7 +68,86 @@ const pickSpecs = [
 		headline: "Shortest wall-clock time",
 		runId: fastestId,
 	},
-]
+];
+
+// Collapse specs that resolve to the same run into one card carrying every
+// badge it won; when a single run sweeps all three categories, add distinct
+// next-cheapest / next-fastest runner-up cards instead of duplicate cards.
+const pickGroups = new Map<string, typeof pickSpecDefs>();
+for (const spec of pickSpecDefs) {
+	if (!spec.runId) continue;
+	const group = pickGroups.get(spec.runId) ?? [];
+	group.push(spec);
+	pickGroups.set(spec.runId, group);
+}
+
+const heroRunId = pickGroups.size === 1 ? [...pickGroups.keys()][0] : null;
+// Runner-ups come from all paid 7/7 points (not just frontier ids): when the
+// paid frontier itself has a single member, the next distinct full passes
+// are the dominated runs just behind the sweep winner on cost / time.
+const nextCheapestId = heroRunId
+	? [...initialPlotModel.points]
+			.sort((a, b) => a.lensCostUsd - b.lensCostUsd)
+			.find((p) => p.id !== heroRunId)?.id
+	: undefined;
+const nextFastestId = heroRunId
+	? [...initialPlotModel.points]
+			.sort((a, b) => a.durationMinutes - b.durationMinutes)
+			.find((p) => p.id !== heroRunId)?.id
+	: undefined;
+
+const pickCardDefs = [
+	...[...pickGroups.entries()].map(([runId, specs]) => ({
+		keys: specs.map((s) => s.key).join(","),
+		badges: specs
+			.map((s) =>
+				specs.length > 1
+					? s.key === "budget"
+						? "Cheapest"
+						: s.key === "balanced"
+							? "Balanced"
+							: s.badge
+					: s.badge
+			)
+			.join(" · "),
+		headline:
+			specs.length > 1
+				? "One run leads every category - cheapest, balanced, and fastest"
+				: specs[0].headline,
+		runId,
+	})),
+	...(heroRunId && nextCheapestId && nextCheapestId !== nextFastestId
+		? [
+				{
+					keys: "next-cheapest",
+					badges: "Next cheapest 7/7",
+					headline: "Runner-up on cost among full passes",
+					runId: nextCheapestId,
+				},
+			]
+		: []),
+	...(heroRunId && nextFastestId
+		? [
+				{
+					keys:
+						nextCheapestId && nextFastestId === nextCheapestId
+							? "next-cheapest,next-fastest"
+							: "next-fastest",
+					badges:
+						nextCheapestId && nextFastestId === nextCheapestId
+							? "Next cheapest 7/7 · Next fastest 7/7"
+							: "Next fastest 7/7",
+					headline:
+						nextCheapestId && nextFastestId === nextCheapestId
+							? "Runner-up on both cost and speed"
+							: "Runner-up on time among full passes",
+					runId: nextFastestId,
+				},
+			]
+		: []),
+];
+
+const pickSpecs = pickCardDefs
 	.map((spec) => {
 		const pt = initialPlotModel.points.find((p) => p.id === spec.runId);
 		if (!pt) return null;
@@ -82,6 +161,13 @@ const pickSpecs = [
 		};
 	})
 	.filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+// Count-aware grammar for the hero headline/lead (singular vs plural)
+const frontierCount = frontierIds.length;
+const frontierRunWord = frontierCount === 1 ? "run" : "runs";
+const frontierSetVerb = frontierCount === 1 ? "sets" : "set";
+const frontierDefineVerb = frontierCount === 1 ? "defines" : "define";
+const promoCount = initialPairedBars.promoRows.length;
 
 const firstPt =
 	initialPlotModel.points.find((p) => p.id === balancedId) ??
@@ -132,7 +218,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
 ---
 
 <BaseLayout
-  title="Which Model Fits Your Workflow?"
+  title="Coding Agent Speed vs. Cost Frontier"
   description="Decluttered, story-first view of Capy Bench speed, cost, and value tradeoffs across all published runs."
   activeNav="frontier"
 >
@@ -145,29 +231,29 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
         <span>{analyzedRuns.length} published runs</span>
       </p>
       <h1 class="headline-two-tone" id="swd-action-title">
-        Only {frontierIds.length} paid runs set the pace.<br />
+        Only {frontierCount} paid {frontierRunWord} {frontierSetVerb} the pace.<br />
         <span class="muted">
           Spending past {fastestPt ? formatCost(fastestPt.lensCostUsd) : '$3.14'} never bought more speed.
         </span>
       </h1>
       <p class="swd-lead" id="swd-lead">
-        Out of {initialPlotModel.points.length} paid runs that passed all 7 stages, {frontierIds.length} define the real speed-vs-cost choices. The other {dominatedCount} cost more, took longer, or both.
+        Out of {initialPlotModel.points.length} paid runs that passed all 7 stages, {frontierCount} {frontierDefineVerb} the real speed-vs-cost choices. The other {dominatedCount} cost more, took longer, or both.
       </p>
     </header>
 
     <!-- 3 SIMPLE PICKS (Answers "Which model is suitable for me?") -->
-    <section class="swd-picks" aria-label="Three frontier picks by priority">
+    <section class="swd-picks" aria-label={`${pickSpecs.length} frontier ${pickSpecs.length === 1 ? 'pick' : 'picks'} by priority`}>
       <div class="picks-grid" id="vf-picks-grid">
         {pickSpecs.map((pick) => (
           <button
             type="button"
             class="pick-card"
             data-vf-run={pick.pt.id}
-            data-pick-key={pick.key}
+            data-pick-key={pick.keys}
             aria-pressed="false"
           >
             <div class="pick-card-top">
-              <span class="hl hl-acid">{pick.badge}</span>
+              <span class="hl hl-acid pick-card-badge">{pick.badges}</span>
               <span class="mono pick-card-caveat">{pick.caveat}</span>
             </div>
             <strong class="pick-card-name">{pick.pt.model}</strong>
@@ -199,7 +285,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
       <div class="highlight-banner-actions">
         <button type="button" id="hb-scope-model" class="btn btn-sm btn-secondary" hidden></button>
         <button type="button" id="hb-scope-harness" class="btn btn-sm btn-secondary" hidden></button>
-        <a id="hb-dossier-link" href="/" class="btn btn-sm btn-secondary" hidden>Read dossier →</a>
+        <a id="hb-dossier-link" href="/" class="btn btn-sm btn-secondary" hidden>View full run →</a>
         <button type="button" id="hb-clear-btn" class="btn btn-sm btn-secondary">Clear (Esc)</button>
       </div>
     </div>
@@ -211,7 +297,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
           class="vf-toolbar"
           role="toolbar"
           focusgroup="toolbar wrap"
-          aria-label="Chart view and pricing lens"
+          aria-label="Chart view and pricing"
           aria-controls="vf-svg vf-paired-bars"
         >
           <div class="vf-toolbar-group" role="group" aria-label="Runs shown">
@@ -225,7 +311,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
 
           <span class="vf-toolbar-sep" role="separator" aria-orientation="vertical"></span>
 
-          <div class="vf-toolbar-group" role="group" aria-label="Pricing lens">
+          <div class="vf-toolbar-group" role="group" aria-label="Pricing">
             <button type="button" class="vf-ctrl-btn" data-vf-lens="billed" aria-pressed="true">
               Billed
             </button>
@@ -240,23 +326,34 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
 
         <label class="swd-check">
           <input type="checkbox" id="vf-toggle-promos" />
-          <span>Show 2 limited-time $0 promos</span>
+          <span>Show {promoCount} limited-time $0 {promoCount === 1 ? 'promo' : 'promos'}</span>
         </label>
       </div>
 
       <div id="frontier-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
-      <figure class="vf-figure">
+      <button
+        type="button"
+        class="btn btn-secondary vf-chart-toggle"
+        id="vf-chart-toggle"
+        aria-expanded="false"
+        aria-controls="vf-figure"
+      >
+        Show scatter chart
+      </button>
+
+      <figure class="vf-figure" id="vf-figure">
         <svg
           id="vf-svg"
           viewBox={`0 0 ${initialPlotModel.width} ${initialPlotModel.height}`}
           class="vf-svg"
           role="img"
+          aria-label={`Scatter plot of ${initialPlotModel.points.length} paid 7/7 runs: billed cost per run (USD, log scale, horizontal) against elapsed time (vertical, faster up). ${frontierCount} frontier ${frontierCount === 1 ? 'run is' : 'runs are'} highlighted in accent color; dots are focusable and arrow keys move between them.`}
           aria-labelledby="vf-svg-title vf-svg-desc"
         >
           <title id="vf-svg-title">Capy Bench Paid 7/7 Speed vs. Cost</title>
           <desc id="vf-svg-desc">
-            Decluttered scatter plot highlighting the 3 paid 7/7 frontier leaders in accent color while keeping the remaining slower and pricier runs in quiet gray.
+            Decluttered scatter plot highlighting the {frontierCount} paid 7/7 frontier {frontierCount === 1 ? 'leader' : 'leaders'} in accent color while keeping the remaining slower and pricier runs in quiet gray.
           </desc>
 
           <!-- Minimal axes only (zero gridline clutter) -->
@@ -335,9 +432,13 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
               </div>
             </div>
             <div class="vf-inspector-actions">
-              <a href={`/runs/${firstPt.id}`} class="btn btn-sm" id="vf-ins-link">
-                Read dossier →
+              <a href={`/runs/${firstPt.id}/`} class="btn btn-sm" id="vf-ins-link">
+                View full run →
               </a>
+              <button type="button" class="btn btn-sm btn-secondary" id="vf-copy-link-btn" aria-describedby="vf-copy-link-status">
+                Copy link
+              </button>
+              <span class="visually-hidden" id="vf-copy-link-status" aria-live="polite"></span>
             </div>
           </div>
         )}
@@ -351,11 +452,11 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
           <h2 id="vf-paired-heading" class="vf-paired-title">
             The ranking flips when you care about cost
           </h2>
-          <p class="vf-paired-sub">
-            Only the {paid7of7Exec.length} paid runs that passed all 7 stages. Highlighted bars are the 3 frontier picks; everything else sits in gray. Click any row to locate it on the chart.
+          <p class="vf-paired-sub" id="vf-paired-sub">
+            Only the {paid7of7Exec.length} paid runs that passed all 7 stages. Highlighted bars are the {pickSpecs.length} frontier {pickSpecs.length === 1 ? 'pick' : 'picks'}; everything else sits in gray. Click any row to locate it on the chart.
           </p>
         </div>
-        <span class="mono vf-paired-lens-pill" id="vf-paired-lens-pill">Lens: Billed</span>
+        <span class="mono vf-paired-lens-pill" id="vf-paired-lens-pill">Pricing: Billed</span>
       </div>
 
       <div class="vf-paired-grid">
@@ -581,6 +682,12 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     gap: 0.5rem;
     inline-size: 100%;
     margin-block-end: 0.25rem;
+  }
+
+  #frontier-workspace :global(.pick-card-badge) {
+    white-space: normal;
+    max-inline-size: 100%;
+    line-height: 1.3;
   }
 
   #frontier-workspace :global(.pick-card-caveat) {
@@ -1145,9 +1252,48 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
       block-size: 0;
     }
   }
+
+  .vf-chart-toggle {
+    display: none;
+  }
+
+  /* Mobile: ranking lists first, scatter chart collapsed behind a toggle.
+     The chart is hard to read at 375px, so it becomes secondary evidence
+     opened on demand (bar-row taps open it and scroll to the focus). */
+  @media (max-width: 768px) {
+    .swd-page .swd-header {
+      order: 1;
+    }
+
+    .swd-page .swd-picks {
+      order: 2;
+    }
+
+    .swd-page .vf-paired-section {
+      order: 3;
+    }
+
+    .swd-page .swd-chart-section {
+      order: 4;
+    }
+
+    .vf-chart-toggle {
+      display: inline-flex;
+      margin-block-end: 1rem;
+    }
+
+    #frontier-workspace .vf-figure {
+      display: none;
+    }
+
+    #frontier-workspace .vf-figure.is-open {
+      display: flex;
+    }
+  }
 </style>
 
 <script>
+  import { copyWithFeedback } from '../utils/clipboard';
   import {
     buildFrontierPlotModel,
     type FrontierPlotPoint,
@@ -1186,6 +1332,9 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   const leadCopy = document.getElementById('swd-lead');
   const vfPicksGrid = document.getElementById('vf-picks-grid');
   const vfSvg = document.getElementById('vf-svg') as SVGSVGElement | null;
+  const vfFigure = document.getElementById('vf-figure');
+  const vfChartToggle = document.getElementById('vf-chart-toggle') as HTMLButtonElement | null;
+  let currentPoints: FrontierPlotPoint[] = [];
   const vfPairedLensPill = document.getElementById('vf-paired-lens-pill');
   const vfExecBars = document.getElementById('vf-exec-bars');
   const vfValueBars = document.getElementById('vf-value-bars');
@@ -1379,7 +1528,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     if (hbDossierLink) {
       if (resolved.singleRun) {
         hbDossierLink.hidden = false;
-        hbDossierLink.href = `/runs/${resolved.singleRun.id}`;
+        hbDossierLink.href = `/runs/${resolved.singleRun.id}/`;
       } else {
         hbDossierLink.hidden = true;
       }
@@ -1480,7 +1629,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
       }
       vfInsNote.textContent = notes.join(' ');
     }
-    if (vfInsLink) vfInsLink.href = `/runs/${run.id}`;
+    if (vfInsLink) vfInsLink.href = `/runs/${run.id}/`;
   }
 
   function renderAll(announce?: string) {
@@ -1505,6 +1654,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
       includeZeroCostPromos: includePromos,
       highlightedIds: hlIds,
     });
+    currentPoints = model.points;
 
     const paidModel = buildFrontierPlotModel(runs, {
       lens: activeLens,
@@ -1518,15 +1668,20 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
       const fastPt = paidModel.points.find((p) => p.id === fIds[fIds.length - 1]);
       const domCount = paidModel.points.length - fIds.length;
       if (activeMode === 'speed-7-of-7') {
-        actionTitle.innerHTML = `Only ${fIds.length} paid runs set the pace.<br /><span class="muted">Spending past ${fastPt ? usdFmt.format(fastPt.lensCostUsd) : '$3.14'} (${formatLensLabel(activeLens)}) never bought more speed.</span>`;
-        leadCopy.textContent = `Out of ${paidModel.points.length} paid runs that passed all 7 stages, ${fIds.length} define the real speed-vs-cost choices. The other ${domCount} cost more, took longer, or both.`;
+        const runWord = fIds.length === 1 ? 'run' : 'runs';
+        const setVerb = fIds.length === 1 ? 'sets' : 'set';
+        const defineVerb = fIds.length === 1 ? 'defines' : 'define';
+        actionTitle.innerHTML = `Only ${fIds.length} paid ${runWord} ${setVerb} the pace.<br /><span class="muted">Spending past ${fastPt ? usdFmt.format(fastPt.lensCostUsd) : '$3.14'} (${formatLensLabel(activeLens)}) never bought more speed.</span>`;
+        leadCopy.textContent = `Out of ${paidModel.points.length} paid runs that passed all 7 stages, ${fIds.length} ${defineVerb} the real speed-vs-cost choices. The other ${domCount} cost more, took longer, or both.`;
       } else {
         actionTitle.innerHTML = `${model.frontier.thresholds.totalFullPassCount} of ${runs.length} runs cleared all 7 stages.<br /><span class="muted">${model.frontier.thresholds.partialCount} stopped short—mostly on the final Ctrl-C / shutdown stage.</span>`;
         leadCopy.textContent = `Top band shows 7/7 full passes (faster sits higher); everything below the dashed line missed one or more holdout stages.`;
       }
     }
 
-    // Update 3 pick cards for active pricing lens
+    // Update pick cards for the active pricing lens. Cards may carry several
+    // comma-separated category keys when one run won multiple categories;
+    // runner-up keys resolve to the next distinct run after the hero sweep.
     if (vfPicksGrid) {
       const fIds = paidModel.frontier.frontierIds;
       const pickMap: Record<string, string | undefined> = {
@@ -1534,16 +1689,60 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
         balanced: fIds.length >= 3 ? fIds[Math.floor(fIds.length / 2)] : fIds[1] ?? fIds[0],
         fastest: fIds[fIds.length - 1],
       };
+      const heroId = pickMap.budget;
+      const nextCheapest = [...paidModel.points]
+        .sort((a, b) => a.lensCostUsd - b.lensCostUsd)
+        .find((p) => p.id !== heroId)?.id;
+      const nextFastest = [...paidModel.points]
+        .sort((a, b) => a.durationMinutes - b.durationMinutes)
+        .find((p) => p.id !== heroId)?.id;
+      const badgeLabels: Record<string, string> = {
+        budget: 'Cheapest 7/7',
+        balanced: 'Balanced Pick',
+        fastest: 'Fastest 7/7',
+        'budget-short': 'Cheapest',
+        'balanced-short': 'Balanced',
+        'next-cheapest': 'Next cheapest 7/7',
+        'next-fastest': 'Next fastest 7/7',
+      };
+      const resolveKey = (key: string) =>
+        key === 'next-cheapest'
+          ? nextCheapest
+          : key === 'next-fastest'
+            ? nextFastest
+            : pickMap[key];
       vfPicksGrid.querySelectorAll<HTMLButtonElement>('.pick-card').forEach((card) => {
-        const key = card.dataset.pickKey ?? '';
-        const rid = pickMap[key];
+        const keys = (card.dataset.pickKey ?? '').split(',').map((k) => k.trim()).filter(Boolean);
+        const rid = resolveKey(keys[0] ?? '');
         const pt = paidModel.points.find((p) => p.id === rid);
         if (!pt) return;
         card.dataset.vfRun = pt.id;
         card.setAttribute('aria-pressed', String(hasHl && hlIds.has(pt.id)));
+        const badge = card.querySelector('.pick-card-badge');
+        if (badge)
+          badge.textContent = keys
+            .map((k) =>
+              keys.length > 1 && badgeLabels[`${k}-short`]
+                ? badgeLabels[`${k}-short`]
+                : (badgeLabels[k] ?? k)
+            )
+            .join(' \u00B7 ');
+        const name = card.querySelector('.pick-card-name');
+        if (name) name.textContent = pt.model;
+        const harness = card.querySelector('.pick-card-harness');
+        if (harness) harness.textContent = `via ${pt.harness}`;
         const big = card.querySelector('.pick-metric-big');
         if (big) big.textContent = usdFmt.format(pt.lensCostUsd);
       });
+      const svgDesc = vfSvg?.querySelector('#vf-svg-desc');
+      if (svgDesc) {
+        svgDesc.textContent = `Decluttered scatter plot highlighting the ${fIds.length} paid 7/7 frontier ${fIds.length === 1 ? 'leader' : 'leaders'} in accent color while keeping the remaining slower and pricier runs in quiet gray.`;
+      }
+      const pairedSub = document.getElementById('vf-paired-sub');
+      const pickCount = vfPicksGrid.querySelectorAll('.pick-card').length;
+      if (pairedSub) {
+        pairedSub.textContent = `Only the ${paidModel.points.length} paid runs that passed all 7 stages. Highlighted bars are the ${pickCount} frontier ${pickCount === 1 ? 'pick' : 'picks'}; everything else sits in gray. Click any row to locate it on the chart.`;
+      }
     }
 
     const gridLayer = vfSvg.querySelector('#vf-layer-grid');
@@ -1682,7 +1881,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
                 'text-anchor': 'end',
                 class: 'vf-gray-callout',
               },
-              `Gray dots (${grayCount} runs): slower & pricier than a highlighted pick — hover any dot`
+              `Gray dots (${grayCount} runs): slower & pricier than a highlighted pick — tap or focus any dot`
             )
           );
         }
@@ -1753,6 +1952,16 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     }
 
     if (pointsLayer) {
+      // Roving tabindex: only the active dot is a Tab stop; arrow keys move
+      // between dots (see the vfSvg keydown handler). Preserve focus across
+      // re-renders by remembering which run had focus before replacing nodes.
+      const focusedRunId =
+        (document.activeElement as Element | null)?.getAttribute?.('data-vf-run') ?? null;
+      const focusTargetId =
+        (focusedRunId && pointById.has(focusedRunId) ? focusedRunId : null) ??
+        (inspectedRunId && pointById.has(inspectedRunId) ? inspectedRunId : null) ??
+        model.frontier.frontierIds[Math.floor(model.frontier.frontierIds.length / 2)] ??
+        model.points[0]?.id;
       pointsLayer.replaceChildren();
       // Draw gray peers first, then highlighted / frontier winners on top
       const orderedPts = [...model.points].sort((a, b) => {
@@ -1777,7 +1986,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
         const g = svgEl('g', {
           class: cls,
           role: 'button',
-          tabindex: '0',
+          tabindex: pt.id === focusTargetId ? '0' : '-1',
           'data-vf-run': pt.id,
           'aria-pressed': String(isMatch),
           'aria-label': `${pt.harness} / ${pt.model}: ${pt.completed}/${pt.total} stages, ${pt.durationMinutes}m, ${usdFmt.format(pt.lensCostUsd)}`,
@@ -1822,6 +2031,11 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
 
         pointsLayer.append(g);
       }
+      if (focusedRunId && pointById.has(focusedRunId)) {
+        pointsLayer
+          .querySelector<SVGElement>(`.vf-point[data-vf-run="${focusedRunId}"]`)
+          ?.focus();
+      }
     }
 
     // Paired Paid 7/7 Bars
@@ -1830,7 +2044,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     const paid7Val = bars.paidValueRows.filter((r) => r.isFullPass);
     const partialList = bars.executionRows.filter((r) => !r.isFullPass);
 
-    if (vfPairedLensPill) vfPairedLensPill.textContent = `Lens: ${formatLensLabel(activeLens)}`;
+    if (vfPairedLensPill) vfPairedLensPill.textContent = `Pricing: ${formatLensLabel(activeLens)}`;
 
     if (vfExecBars) {
       vfExecBars.replaceChildren();
@@ -2034,18 +2248,80 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
       '[data-vf-run], [data-bar-run]'
     );
     const runId = target?.getAttribute('data-vf-run') ?? target?.getAttribute('data-bar-run');
-    if (runId) toggleHighlight(runId);
+    if (!runId) return;
+    toggleHighlight(runId);
+    // Mobile: opening the collapsed chart makes the inspector/focus visible
+    // instead of silently highlighting an off-screen, illegible scatter.
+    const isBarRow = Boolean(target?.getAttribute('data-bar-run'));
+    if (isBarRow && window.matchMedia('(max-width: 768px)').matches && vfFigure && vfChartToggle) {
+      vfFigure.classList.add('is-open');
+      vfChartToggle.setAttribute('aria-expanded', 'true');
+      vfChartToggle.textContent = 'Hide scatter chart';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      vfFigure.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+
+  document.getElementById('vf-copy-link-btn')?.addEventListener('click', async () => {
+    const status = document.getElementById('vf-copy-link-status');
+    await copyWithFeedback({
+      text: window.location.href,
+      status,
+      statusText: 'Copied',
+      failureStatusText: 'Copy failed - select the URL in the address bar',
+    });
+  });
+
+  vfChartToggle?.addEventListener('click', () => {
+    if (!vfFigure) return;
+    const open = vfFigure.classList.toggle('is-open');
+    vfChartToggle.setAttribute('aria-expanded', String(open));
+    vfChartToggle.textContent = open ? 'Hide scatter chart' : 'Show scatter chart';
   });
 
   vfSvg?.addEventListener('keydown', (e) => {
     const pt = (e.target as Element | null)?.closest<SVGElement>('.vf-point[data-vf-run]');
     const runId = pt?.getAttribute('data-vf-run');
-    if (!runId) return;
+    if (!pt || !runId) return;
     if (e.key === 'Enter') {
       e.preventDefault();
       toggleHighlight(runId);
+      return;
     } else if (e.key === ' ') {
       e.preventDefault();
+      return;
+    }
+    // Roving tabindex: arrows move focus to the nearest dot in that direction
+    const arrowKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+    if (!arrowKeys.includes(e.key)) return;
+    e.preventDefault();
+    const cur = currentPoints.find((p) => p.id === runId);
+    if (!cur) return;
+    let next: FrontierPlotPoint | undefined;
+    if (e.key === 'Home') next = currentPoints[0];
+    else if (e.key === 'End') next = currentPoints[currentPoints.length - 1];
+    else {
+      let bestScore = Infinity;
+      for (const cand of currentPoints) {
+        if (cand.id === runId) continue;
+        const dx = cand.cx - cur.cx;
+        const dy = cand.cy - cur.cy;
+        let score: number | null = null;
+        if (e.key === 'ArrowRight' && dx > 0) score = dx + Math.abs(dy) * 2;
+        else if (e.key === 'ArrowLeft' && dx < 0) score = -dx + Math.abs(dy) * 2;
+        else if (e.key === 'ArrowUp' && dy < 0) score = -dy + Math.abs(dx) * 2;
+        else if (e.key === 'ArrowDown' && dy > 0) score = dy + Math.abs(dx) * 2;
+        if (score !== null && score < bestScore) {
+          bestScore = score;
+          next = cand;
+        }
+      }
+    }
+    if (next) {
+      vfSvg.querySelectorAll<SVGElement>('.vf-point[data-vf-run]').forEach((el) => {
+        (el as SVGElement).setAttribute('tabindex', el.getAttribute('data-vf-run') === next!.id ? '0' : '-1');
+      });
+      vfSvg.querySelector<SVGElement>(`.vf-point[data-vf-run="${next.id}"]`)?.focus();
     }
   });
 

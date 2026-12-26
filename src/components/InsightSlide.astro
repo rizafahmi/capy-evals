@@ -42,6 +42,8 @@ function renderInline(text: string): string {
   class="c-slide-item"
   role="group"
   aria-roledescription="slide"
+  aria-hidden={index === 0 ? undefined : 'true'}
+  inert={index === 0 ? undefined : true}
   aria-label={ariaLabel}
   data-slide-index={index}
   data-filename={slide.filename}

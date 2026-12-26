@@ -1,0 +1,21 @@
+# Capy Bench (eval.rizafahmi.com)
+
+Riza Fahmi's personal coding-agent field notes. Coding agents (model + harness combinations) run the same 7-stage Elixir/OTP CLI task built outside-in with TDD, and are compared on stage completion (S1-S7 holdout), elapsed time, LLM turns, exact token usage, and real billed API cost. One stack, one workflow - a personal benchmark, not a universal ranking.
+
+## Main routes
+
+- [Leaderboard](https://eval.rizafahmi.com/): all published runs, filterable and sortable by completion, time, turns, tokens, cost (billed / standard API / uncached lenses), and agent-authored tests. Includes a top-picks strip (Cheapest / Balanced / Fastest 7/7).
+- [Frontier](https://eval.rizafahmi.com/frontier/): speed-vs-cost scatter plot of paid 7/7 runs with the Pareto frontier highlighted, plus By Speed and By Cost rankings and per-run inspector details.
+- [Compare](https://eval.rizafahmi.com/compare/): pick any two runs (or a cost-vs-speed preset) and compare outcomes, duration, cost, tokens, cache accounting, and stage-by-stage results side by side.
+- [Insight](https://eval.rizafahmi.com/insight/): visual slide decks distilled from individual runs and cross-run syntheses.
+- [About](https://eval.rizafahmi.com/about/): methodology, evaluation scope, stage definitions (S1-S7), scoring, pricing lenses, and how to reproduce a run.
+
+## Run dossiers
+
+Each published run has a dossier at `https://eval.rizafahmi.com/runs/<run-id>/` with the full telemetry: plan completion per stage, agent test results, commits, tool calls, token/cache accounting, cost breakdown, and field notes. Run ids look like `omp-muse-ember-1-1-high-20261218-1334` (harness-model-effort-date).
+
+## Notes
+
+- Costs default to the actually billed lens; standard API rates and an uncached counterfactual are available on every cost column.
+- Limited-time $0 promo runs are excluded from paid rankings by default and can be shown explicitly on the Frontier page.
+- Full route list: https://eval.rizafahmi.com/sitemap.xml

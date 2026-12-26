@@ -32,13 +32,23 @@ const relatedRuns = insight.relatedRunIds
   ogType="article"
   ogImage={`/og/insight/${entry.id}.png`}
   ogImageAlt={`${insight.part}: ${insight.title}. ${insight.subtitle} (${insight.slides.length} slides)`}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: insight.title,
+    description: insight.seoDescription ?? insight.description,
+    datePublished: insight.date,
+    image: `https://eval.rizafahmi.com/og/insight/${entry.id}.png`,
+    author: { '@type': 'Person', name: 'Riza Fahmi', url: 'https://rizafahmi.com' },
+    mainEntityOfPage: `https://eval.rizafahmi.com/insight/${entry.id}/`,
+  }}
 >
   <header class="c-page-header">
     <nav aria-label="Breadcrumb" style="margin-bottom: 0.75rem;">
       <ol class="app-breadcrumbs">
         <li><a href="/">Leaderboard</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/insight">Insight</a></li>
+        <li><a href="/insight/">Insight</a></li>
         <li aria-hidden="true">/</li>
         <li><span class="hl hl-acid">{insight.part}</span></li>
       </ol>
@@ -134,6 +144,15 @@ const relatedRuns = insight.relatedRunIds
         01 / {String(insight.slides.length).padStart(2, '0')}
       </span>
 
+      <div class="btn-group c-public-view-toggle" role="group" aria-label="Slide view">
+        <button type="button" class="btn btn-sm is-active" data-public-view-btn="viewer" aria-pressed="true">
+          Carousel
+        </button>
+        <button type="button" class="btn btn-sm" data-public-view-btn="sheet" aria-pressed="false">
+          All slides
+        </button>
+      </div>
+
       <div class="c-nav-actions">
         <button
           type="button"
@@ -212,7 +231,7 @@ const relatedRuns = insight.relatedRunIds
     <div class="c-related-links">
       <span class="subnav-meta">FULL DATA &amp; LOGS:</span>
       {relatedRuns.map((run) => (
-        <a href={`/runs/${run.id}`} class="action-link">
+        <a href={`/runs/${run.id}/`} class="action-link">
           {run.data.model} ({run.data.codingHarness}) →
         </a>
       ))}
@@ -222,13 +241,15 @@ const relatedRuns = insight.relatedRunIds
       <button type="button" class="btn btn-sm btn-secondary" id="c-btn-public-print">
         Print / Save PDF
       </button>
-      <a href="/insight" class="btn btn-sm btn-secondary">
+      <a href="/insight/" class="btn btn-sm btn-secondary">
         ← Back to Insight
       </a>
     </div>
   </aside>
 
-  <style id="c-dynamic-page-style" is:inline>
+  <!-- Print-only by media: the @page size is rewritten on ratio change, and
+       must never affect on-screen layout (no initial CLS). -->
+  <style id="c-dynamic-page-style" media="print" is:inline>
     @page {
       size: 1080px 1350px;
       margin: 0;
@@ -319,7 +340,22 @@ const relatedRuns = insight.relatedRunIds
       return bestIdx;
     }
 
+    function syncSlideAccessibility(index: number) {
+      // In All-slides view every slide stays readable/searchable.
+      if (region?.getAttribute('data-view') === 'sheet') return;
+      slides.forEach((slideEl, idx) => {
+        if (idx === index) {
+          slideEl.removeAttribute('aria-hidden');
+          slideEl.removeAttribute('inert');
+        } else {
+          slideEl.setAttribute('aria-hidden', 'true');
+          slideEl.setAttribute('inert', '');
+        }
+      });
+    }
+
     function paintMarkersAndCounter(index: number) {
+      syncSlideAccessibility(index);
       if (index === activeMarkerIndex && progressPill) {
         progressPill.textContent = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
         return;
@@ -479,7 +515,7 @@ const relatedRuns = insight.relatedRunIds
       if (!region) return;
       region.setAttribute('data-ratio', ratio);
       const isSquare = ratio === '1:1';
-      if (pageStyle) {
+      if (pageStyle && exportEnabled) {
         pageStyle.textContent = `@page { size: 1080px ${isSquare ? '1080px' : '1350px'}; margin: 0; }`;
       }
       document.querySelectorAll<HTMLButtonElement>('[data-ratio-btn]').forEach((btn) => {
@@ -497,6 +533,19 @@ const relatedRuns = insight.relatedRunIds
       document.querySelectorAll<HTMLButtonElement>('[data-view-btn]').forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.viewBtn === mode);
       });
+      document.querySelectorAll<HTMLButtonElement>('[data-public-view-btn]').forEach((btn) => {
+        const active = btn.dataset.publicViewBtn === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (mode === 'sheet') {
+        for (const slideEl of slides) {
+          slideEl.removeAttribute('aria-hidden');
+          slideEl.removeAttribute('inert');
+        }
+      } else {
+        syncSlideAccessibility(activeMarkerIndex);
+      }
       requestAnimationFrame(syncSlideScale);
     }
 
@@ -509,6 +558,13 @@ const relatedRuns = insight.relatedRunIds
     document.querySelectorAll<HTMLButtonElement>('[data-view-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.viewBtn === 'sheet' ? 'sheet' : 'viewer';
+        setViewMode(mode);
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-public-view-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.publicViewBtn === 'sheet' ? 'sheet' : 'viewer';
         setViewMode(mode);
       });
     });

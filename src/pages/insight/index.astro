@@ -6,30 +6,61 @@ import '../../styles/insight.css';
 const insights = (await getCollection('insight'))
   .filter((entry) => entry.data.published !== false)
   .sort((a, b) => a.data.order - b.data.order);
+
+const runs = await getCollection('runs', ({ data }) => data.published !== false);
+const modelByRunId = new Map(runs.map((r) => [r.id, r.data.model]));
+const allTags = Array.from(new Set(insights.flatMap((e) => e.data.tags))).sort();
+const allModels = Array.from(
+  new Set(
+    insights.flatMap((e) =>
+      (e.data.relatedRunIds ?? []).map((id) => modelByRunId.get(id)).filter(Boolean)
+    )
+  )
+).sort();
+const modelsFor = (entry: (typeof insights)[number]) =>
+  Array.from(new Set((entry.data.relatedRunIds ?? []).map((id) => modelByRunId.get(id)).filter(Boolean))).join(' ');
 ---
 
 <BaseLayout
-  title="Personal Eval Insights — Visual Slide Decks"
+  title="Coding Agent Eval Insights & Breakdowns"
   description="Swipeable 7-slide breakdowns of real coding-agent runs on Capy Bench: compare models, harnesses, reasoning effort, and Ctrl-C edge cases in minutes."
   activeNav="insight"
   lang="en"
 >
   <section class="c-index-header">
     <span class="section-kicker">PERSONAL EVAL · VISUAL DECKS</span>
-    <h1 class="headline-two-tone">
-      Insight.
-      <span class="muted">Visual field notes from each run.</span>
-    </h1>
+    <h1 class="headline-two-tone">Insight. <span class="muted">Visual field notes from each run.</span></h1>
     <p>
       Quick slide breakdowns you can swipe right in the browser before diving into the full logs on each run page.
     </p>
   </section>
 
+  <div class="c-index-filters">
+    <div class="c-index-filter-group" role="group" aria-label="Filter by tag">
+      <span class="c-index-filter-label">Tag</span>
+      <button type="button" class="c-filter-pill is-active" data-filter-group="tag" data-filter-value="" aria-pressed="true">All</button>
+      {allTags.map((tag) => (
+        <button type="button" class="c-filter-pill" data-filter-group="tag" data-filter-value={tag} aria-pressed="false">{tag}</button>
+      ))}
+    </div>
+    {allModels.length > 0 && (
+      <div class="c-index-filter-group" role="group" aria-label="Filter by model">
+        <span class="c-index-filter-label">Model</span>
+        <button type="button" class="c-filter-pill is-active" data-filter-group="model" data-filter-value="" aria-pressed="true">All</button>
+        {allModels.map((model) => (
+          <button type="button" class="c-filter-pill" data-filter-group="model" data-filter-value={model} aria-pressed="false">{model}</button>
+        ))}
+      </div>
+    )}
+    <p class="c-index-filter-status visually-hidden" id="insight-filter-status" aria-live="polite"></p>
+    <p class="c-index-filter-empty" id="insight-filter-empty" hidden>No decks match that filter. <button type="button" class="c-filter-reset" id="insight-filter-reset">Show all decks</button></p>
+  </div>
+
   <section class="c-index-grid" aria-label="Insight decks">
     {insights.map((entry) => {
       const { part, date, title, subtitle, slides, tags } = entry.data;
       return (
-        <a href={`/insight/${entry.id}`} class="c-deck-card">
+        <a href={`/insight/${entry.id}/`} class="c-deck-card" data-tags={tags.join(' ')} data-models={modelsFor(entry)}>
           <div>
             <div class="c-deck-meta">
               <span class="hl hl-acid">{part}</span>
@@ -59,3 +90,107 @@ const insights = (await getCollection('insight'))
     })}
   </section>
 </BaseLayout>
+
+<style>
+  .c-index-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-block: 1rem 1.5rem;
+  }
+
+  .c-index-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .c-index-filter-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-inline-end: 0.35rem;
+  }
+
+  .c-filter-pill {
+    min-block-size: 2.75rem;
+    padding: 0.35rem 0.8rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle-color);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .c-filter-pill.is-active {
+    background: var(--hl-acid);
+    color: var(--hl-ink);
+    border-color: var(--raw-ebony);
+  }
+
+  .c-index-filter-empty {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .c-filter-reset {
+    font: inherit;
+    font-weight: 700;
+    color: var(--link-color);
+    background: none;
+    border: none;
+    padding: 0;
+    min-block-size: 2.75rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>
+
+<script>
+  const filterState: Record<string, string> = { tag: '', model: '' };
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.c-deck-card'));
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.c-filter-pill'));
+  const emptyEl = document.getElementById('insight-filter-empty');
+  const statusEl = document.getElementById('insight-filter-status');
+
+  function applyInsightFilters() {
+    let visible = 0;
+    for (const card of cards) {
+      const tags = (card.dataset.tags ?? '').toLowerCase();
+      const models = (card.dataset.models ?? '').toLowerCase();
+      const matchTag = !filterState.tag || tags.split(/\s+/).includes(filterState.tag.toLowerCase()) || tags.includes(filterState.tag.toLowerCase());
+      const matchModel = !filterState.model || models.includes(filterState.model.toLowerCase());
+      const show = matchTag && matchModel;
+      card.hidden = !show;
+      if (show) visible++;
+    }
+    if (emptyEl) emptyEl.hidden = visible !== 0;
+    if (statusEl) statusEl.textContent = `${visible} of ${cards.length} decks shown`;
+    for (const pill of pills) {
+      const active = (filterState[pill.dataset.filterGroup ?? ''] ?? '') === (pill.dataset.filterValue ?? '');
+      pill.classList.toggle('is-active', active);
+      pill.setAttribute('aria-pressed', String(active));
+    }
+  }
+
+  for (const pill of pills) {
+    pill.addEventListener('click', () => {
+      const group = pill.dataset.filterGroup ?? 'tag';
+      filterState[group] = pill.dataset.filterValue ?? '';
+      applyInsightFilters();
+    });
+  }
+  document.getElementById('insight-filter-reset')?.addEventListener('click', () => {
+    filterState.tag = '';
+    filterState.model = '';
+    applyInsightFilters();
+  });
+</script>

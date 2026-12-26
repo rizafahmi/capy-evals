@@ -313,11 +313,44 @@ progress::-moz-progress-bar {
   }
 
   .app-navbar .app-nav-links {
-    gap: 0.5rem;
+    flex-wrap: nowrap;
+    gap: 0.2rem;
   }
 
   .app-navbar .app-nav-item {
-    padding-inline: 0.5rem;
+    padding-inline: 0.35rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .app-navbar {
+    padding-block: 0.6rem;
+  }
+
+  /* Brand text must never paint past its column into the action buttons */
+  .app-brand {
+    min-inline-size: 0;
+    gap: 0.5rem;
+  }
+
+  .app-brand > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-navbar-actions {
+    flex-shrink: 0;
+  }
+
+  /* Icon-only GitHub button on small screens (aria-label carries the name);
+     the theme toggle keeps its text label */
+  .header-utility-btn .header-utility-label {
+    display: none;
+  }
+
+  .header-utility-btn {
+    padding-inline: 0.6rem;
   }
 }
 
@@ -2259,7 +2292,7 @@ a.commit-stage-badge:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.84em;
   font-weight: 400;
-  padding: 0.08rem 0.32rem;
+  padding: 0.08rem 0.14rem;
   background-color: var(--bg-surface);
   border: none;
   color: var(--text-primary);

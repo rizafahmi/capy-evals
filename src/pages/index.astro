@@ -16,6 +16,7 @@ import {
 	discoverAblationPresets,
 } from "../utils/telemetry";
 import { BENCHMARK_STAGES } from "../data/benchmark";
+import { SITE_REPO_URL } from "../data/site";
 
 const stageTitleMap = new Map(BENCHMARK_STAGES.map((s) => [s.id, s.title]));
 const allRuns = await getCollection(
@@ -101,28 +102,118 @@ const paidFrontier = computeLensFrontier(analyzedRuns, {
 const paidFrontierRuns = paidFrontier.frontierIds
 	.map((id) => enrichedRuns.find((r) => r.id === id))
 	.filter((r): r is (typeof enrichedRuns)[number] => Boolean(r));
+
+// Compact top-picks strip: collapse to one chip when a single run wins
+// Cheapest / Balanced / Fastest, with distinct runner-ups instead of dupes.
+const homePickSpecs: { key: string; badge: string; runId: string | undefined }[] = [
+	{ key: "budget", badge: "Cheapest 7/7", runId: paidFrontier.frontierIds[0] },
+	{
+		key: "balanced",
+		badge: "Balanced",
+		runId:
+			paidFrontier.frontierIds.length >= 3
+				? paidFrontier.frontierIds[Math.floor(paidFrontier.frontierIds.length / 2)]
+				: (paidFrontier.frontierIds[1] ?? paidFrontier.frontierIds[0]),
+	},
+	{
+		key: "fastest",
+		badge: "Fastest 7/7",
+		runId: paidFrontier.frontierIds[paidFrontier.frontierIds.length - 1],
+	},
+];
+const homePickGroups = new Map<string, typeof homePickSpecs>();
+for (const spec of homePickSpecs) {
+	if (!spec.runId) continue;
+	const group = homePickGroups.get(spec.runId) ?? [];
+	group.push(spec);
+	homePickGroups.set(spec.runId, group);
+}
+const homeHeroRunId = homePickGroups.size === 1 ? [...homePickGroups.keys()][0] : null;
+const paidFullPassRuns = fullPassRuns.filter((r) => r.data.costUsd > 0);
+const homeNextCheapestId = homeHeroRunId
+	? [...paidFullPassRuns]
+			.sort((a, b) => a.data.costUsd - b.data.costUsd)
+			.find((r) => r.id !== homeHeroRunId)?.id
+	: undefined;
+const homeNextFastestId = homeHeroRunId
+	? [...paidFullPassRuns]
+			.sort((a, b) => a.data.durationMinutes - b.data.durationMinutes)
+			.find((r) => r.id !== homeHeroRunId)?.id
+	: undefined;
+const homePickCards = [
+	...[...homePickGroups.entries()].map(([runId, specs]) => ({
+		badges: specs
+			.map((s) =>
+				specs.length > 1 && s.key === "budget" ? "Cheapest" : s.badge
+			)
+			.join(" · "),
+		runId,
+	})),
+	...(homeHeroRunId && homeNextCheapestId && homeNextCheapestId !== homeNextFastestId
+		? [{ badges: "Next cheapest 7/7", runId: homeNextCheapestId }]
+		: []),
+	...(homeHeroRunId && homeNextFastestId
+		? [
+				{
+					badges:
+						homeNextCheapestId && homeNextFastestId === homeNextCheapestId
+							? "Next cheapest 7/7 · Next fastest 7/7"
+							: "Next fastest 7/7",
+					runId: homeNextFastestId,
+				},
+			]
+		: []),
+]
+	.map((card) => {
+		const run = enrichedRuns.find((r) => r.id === card.runId);
+		return run ? { ...card, run } : null;
+	})
+	.filter((c): c is NonNullable<typeof c> => Boolean(c));
 ---
 
-<BaseLayout title="Personal Coding-Agent Field Notes" activeNav="leaderboard">
+<BaseLayout
+  title="Coding Agent Benchmark: Pass Rate, Speed & Cost"
+  description="Compare coding-agent runs across models and harnesses on a 7-stage Elixir/OTP TDD task: pass rate, elapsed time, and real billed cost."
+  activeNav="leaderboard"
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Capy Bench coding-agent benchmark runs",
+    description:
+      "Compare coding-agent runs across models and harnesses on a 7-stage Elixir/OTP TDD task: pass rate, elapsed time, and real billed cost.",
+    url: "https://eval.rizafahmi.com/",
+    creator: {
+      "@type": "Person",
+      name: "Riza Fahmi",
+      url: "https://rizafahmi.com",
+    },
+    isBasedOn: SITE_REPO_URL,
+    variableMeasured: [
+      { "@type": "PropertyValue", name: "pass rate (holdout stages completed out of 7)" },
+      { "@type": "PropertyValue", name: "elapsed time (minutes)" },
+      { "@type": "PropertyValue", name: "billed cost (USD)" },
+      { "@type": "PropertyValue", name: "tokens (input, output, thinking, cache)" },
+    ],
+  }}
+>
   <div class="leaderboard-quiet">
     <header class="reading-intro">
       <div class="reading-intro-copy">
         <h1 id="hero-heading" class="headline-two-tone">
-          Same task.<br />
-          <span class="muted">Different journeys.</span>
+          Coding agents, <span class="muted">tested end to end.</span>
         </h1>
         <p class="reading-intro-description">
-          My personal evaluation of how coding agents build an Elixir/OTP CLI.
-          Start with the results. Follow the details that interest you.
+          Same 7-stage Elixir/OTP CLI task across {enrichedRuns.length} model and harness runs:
+          compare completion, speed, and real billed cost.
         </p>
         <p class="reading-intro-context">
           {enrichedRuns.length} published runs <span aria-hidden="true">·</span> Seven stages
-          <a href="/about#evaluation-scope">Why the stack matters</a>
+          <a href="/about/#evaluation-scope">Why the stack matters</a>
         </p>
       </div>
       {fullPassCount > 1 && (
         <aside class="reading-invitation" aria-label="A question to explore">
-          <a href="/compare?preset=pareto-cost-vs-speed">
+          <a href="/compare/?preset=pareto-cost-vs-speed">
             Does faster always cost more?
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M4 10h12m-5-5 5 5-5 5" />
@@ -132,6 +223,23 @@ const paidFrontierRuns = paidFrontier.frontierIds
         </aside>
       )}
     </header>
+
+    {homePickCards.length > 0 && (
+      <nav class="pick-strip" aria-label="Top picks by category">
+        {homePickCards.map((card) => (
+          <a class="pick-strip-chip" href={`/runs/${card.run.id}/`}>
+            <span class="hl hl-acid pick-strip-badge">{card.badges}</span>
+            <span class="pick-strip-run">
+              {card.run.data.model} via {card.run.telemetry.displayHarness}
+            </span>
+            <span class="mono pick-strip-metrics">
+              {card.run.plan.completed}/{card.run.plan.total} · {formatDuration(card.run.data.durationMinutes)} · {formatCost(card.run.data.costUsd)}
+            </span>
+          </a>
+        ))}
+        <a class="pick-strip-all action-link" href="/frontier/">See all frontier picks</a>
+      </nav>
+    )}
 
     <section class="run-ledger" aria-labelledby="runs-heading">
       <div class="ledger-heading-row">
@@ -147,7 +255,21 @@ const paidFrontierRuns = paidFrontier.frontierIds
             <button type="button" class="scenario-pill" data-scenario="full-pass" aria-pressed="false">
               Completed all stages
             </button>
+            <button type="button" class="scenario-pill" data-scenario="pareto" aria-pressed="false">
+              Top value picks
+            </button>
+            <button type="button" class="scenario-pill" data-scenario="under-1" aria-pressed="false">
+              Under $1
+            </button>
           </div>
+          <label class="toolbar-pricing">
+            <span class="visually-hidden">Pricing</span>
+            <select id="pricing-lens-quick" class="select toolbar-pricing-select" aria-label="Pricing lens">
+              <option value="billed" selected>Billed</option>
+              <option value="standard">Standard API</option>
+              <option value="uncached">Uncached</option>
+            </select>
+          </label>
           <div class="toolbar-search">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <circle cx="8.5" cy="8.5" r="5.5" />
@@ -194,7 +316,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
                 <option value="plan" selected>Completion, then time</option>
                 <option value="duration">Time elapsed</option>
                 <option value="turns">Turns (LLM calls)</option>
-                <option value="cost">Cost in selected lens</option>
+                <option value="cost">Cost under selected pricing</option>
                 <option value="tokens">Total tokens</option>
                 <option value="tests">Agent tests passed</option>
                 <option value="timestamp">Run date</option>
@@ -207,7 +329,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
               </button>
             </div>
             <label class="option-field">
-              Cost lens
+              Pricing
               <select id="pricing-lens-select" name="lens" class="select">
                 <option value="billed" selected>Actually billed</option>
                 <option value="standard">Standard API rate</option>
@@ -220,8 +342,6 @@ const paidFrontierRuns = paidFrontier.frontierIds
             </label>
             <div class="option-scenarios" role="group" aria-label="Explore a subset of runs">
               <span>Look for</span>
-              <button type="button" class="scenario-pill" data-scenario="pareto" aria-pressed="false">Speed &amp; cost tradeoffs</button>
-              <button type="button" class="scenario-pill" data-scenario="under-1" aria-pressed="false">Runs under $1</button>
               <button type="button" class="scenario-pill" data-scenario="spec-miss" aria-pressed="false">Incomplete runs</button>
             </div>
           </div>
@@ -299,7 +419,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
                 <button
                   type="button"
                   class="sort-header-btn"
-                  title="Sort by cost in USD under the active pricing lens"
+                  title="Sort by cost in USD under the active pricing"
                 >
                   <span id="cost-col-header-label">Cost</span>
                   <span class="sort-indicator" aria-hidden="true"></span>
@@ -331,6 +451,15 @@ const paidFrontierRuns = paidFrontier.frontierIds
                     (st) => telemetry.stages[st.id as keyof typeof telemetry.stages]?.costUsd ?? 0
                   )
                 );
+                const searchText = Array.from(new Set([
+                  displayHarness,
+                  data.codingHarness.toLowerCase() !== displayHarness.toLowerCase() ? data.codingHarness : '',
+                  data.model,
+                  displayProvider,
+                  data.provider.toLowerCase() !== displayProvider.toLowerCase() ? data.provider : '',
+                  data.effort ?? '',
+                  telemetry.isParetoFrontier ? 'pareto frontier' : '',
+                ].filter(Boolean))).join(' ').toLowerCase();
                 const hasPerSlice = BENCHMARK_STAGES.some(
                   (st) => (telemetry.stages[st.id as keyof typeof telemetry.stages]?.llmCalls ?? 0) > 0
                 );
@@ -341,12 +470,10 @@ const paidFrontierRuns = paidFrontier.frontierIds
                       class="run-row"
                       data-run-id={run.id}
                       data-run-label={`${displayHarness} / ${data.model}`}
-                      data-href={`/runs/${run.id}`}
+                      data-href={`/runs/${run.id}/`}
                       data-harness={data.codingHarness}
-                      data-harness-label={displayHarness}
-                      data-model={data.model}
                       data-provider={data.provider}
-                      data-search={`${data.codingHarness} ${displayHarness} ${data.model} ${data.provider} ${displayProvider} ${data.effort ?? ''} ${telemetry.isParetoFrontier ? 'pareto frontier' : ''}`.toLowerCase()}
+                      data-search={searchText}
                       data-plan={plan.ratio}
                       data-plan-str={`${plan.completed}/${plan.total}`}
                       data-pareto={telemetry.isParetoFrontier ? '1' : '0'}
@@ -361,11 +488,8 @@ const paidFrontierRuns = paidFrontier.frontierIds
                       data-pricing-badge={telemetry.costMetrics.profile?.pricingBadge ?? 'free tier'}
                       data-turns={telemetry.llmCalls}
                       data-turns-str={telemetry.llmCalls > 0 ? String(telemetry.llmCalls) : '—'}
-                      data-tokens={run.totalTokens}
-                      data-tokens-str={data.tokens?.total ?? '—'}
                       data-tests={run.testsRatio}
                       data-tests-passed={run.testsPassed}
-                      data-timestamp={run.timeMs}
                     >
                       <td data-cell="Rank">
                         <span
@@ -381,7 +505,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
                       <th scope="row" data-cell="Model & harness">
                         <div class="cell-stack">
                           <div class="entry-title-row">
-                            <a href={`/runs/${run.id}`} class="entry-title-link">
+                            <a href={`/runs/${run.id}/`} class="entry-title-link">
                               <span class="entry-model">{data.model}</span>
                             </a>
                             {plan.ratio === 1 && (
@@ -394,7 +518,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
                                     : ''
                                 }
                               >
-                                Speed &amp; cost frontier
+                                Best speed/cost
                               </span>
                             )}
                           </div>
@@ -625,18 +749,18 @@ const paidFrontierRuns = paidFrontier.frontierIds
                                   Add to comparison
                                 </button>
                                 <a
-                                  href={`/frontier?highlight=${run.id}`}
+                                  href={`/frontier/?highlight=${run.id}`}
                                   class="forensic-action-link"
                                 >
                                   Plot on frontier →
                                 </a>
                                 <a
-                                  href={`/compare?a=${run.id}&b=${rank === 1 && enrichedRuns[1] ? enrichedRuns[1].id : enrichedRuns[0].id}`}
+                                  href={`/compare/?a=${run.id}&b=${rank === 1 && enrichedRuns[1] ? enrichedRuns[1].id : enrichedRuns[0].id}`}
                                   class="forensic-action-link"
                                 >
                                   Compare →
                                 </a>
-                                <a href={`/runs/${run.id}`} class="forensic-action-link is-primary">
+                                <a href={`/runs/${run.id}/`} class="forensic-action-link is-primary">
                                   Read the run →
                                 </a>
                               </div>
@@ -695,7 +819,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
         </div>
         <div class="mono qc-deltas" id="qc-deltas"></div>
         <div class="qc-actions">
-          <a href="/compare" id="qc-open-link" class="btn btn-sm">
+          <a href="/compare/" id="qc-open-link" class="btn btn-sm">
             Compare runs →
           </a>
           <button type="button" id="qc-clear-btn" class="btn btn-sm btn-secondary">
@@ -716,7 +840,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
               The interactive log-cost frontier, threshold quadrants, $0 promo lane, and paired
               execution-vs-value bars live on a dedicated workspace so this ledger stays quiet.
             </p>
-            <a href="/frontier" class="action-link">
+            <a href="/frontier/" class="action-link">
               Open Value &amp; Execution Frontier <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -726,7 +850,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
               <li class="command-row frontier-teaser-row">
                 <div class="frontier-teaser-left">
                   <span class="mono frontier-order-pill">F{idx + 1}</span>
-                  <a href={`/frontier?highlight=${r.id}`} class="frontier-teaser-link">
+                  <a href={`/frontier/?highlight=${r.id}`} class="frontier-teaser-link">
                     <strong>{r.telemetry.displayHarness} / {r.data.model}</strong>
                   </a>
                 </div>
@@ -740,7 +864,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
           </ol>
 
           <p class="mono frontier-teaser-footnote">
-            Paid 7/7 billed frontier shown ({paidFrontierRuns.length} runs; {paidFrontier.promoFullPassIds.length} limited-time $0 promos tracked in a separate lane on <a href="/frontier?promos=1">/frontier</a>).
+            Paid 7/7 billed frontier shown ({paidFrontierRuns.length} runs; {paidFrontier.promoFullPassIds.length} limited-time $0 promos tracked in a separate lane on <a href="/frontier/?promos=1">/frontier</a>).
           </p>
         </div>
       </details>
@@ -753,7 +877,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
             Compare completion, call share, cost share, and thinking tokens for each stage
             across all {enrichedRuns.length} published runs.
           </p>
-          <a href="/about#stages" class="action-link">
+          <a href="/about/#stages" class="action-link">
             Read the stage specifications <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -836,7 +960,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
             Paired runs let you look at one difference at a time: harness, reasoning effort,
             or model generation.
           </p>
-          <a href="/compare" class="action-link">
+          <a href="/compare/" class="action-link">
             Choose a comparison <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -844,7 +968,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
         <div class="ablation-cards-grid">
           {ablationPresets.map((preset) => (
             <a
-              href={`/compare?a=${preset.runAId}&b=${preset.runBId}&preset=${preset.id}`}
+              href={`/compare/?a=${preset.runAId}&b=${preset.runBId}&preset=${preset.id}`}
               class="ablation-teaser-card"
             >
               <div class="ablation-teaser-top">
@@ -967,6 +1091,62 @@ const paidFrontierRuns = paidFrontier.frontierIds
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+  }
+
+  .toolbar-pricing {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .toolbar-pricing-select {
+    min-block-size: 2.75rem;
+    inline-size: auto;
+  }
+
+  /* Top-picks strip above the table (deduplicated; one run may win several) */
+  .pick-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    padding: 0.85rem 1rem;
+    margin-block-end: 1.5rem;
+    border: var(--border-frame);
+    background: var(--bg-surface);
+  }
+
+  .pick-strip-chip {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    min-block-size: 2.75rem;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .pick-strip-badge {
+    white-space: normal;
+    max-inline-size: 100%;
+    line-height: 1.3;
+  }
+
+  .pick-strip-chip:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .pick-strip-run {
+    font-weight: 700;
+  }
+
+  .pick-strip-metrics {
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+  }
+
+  .pick-strip-all {
+    margin-inline-start: auto;
   }
 
   .scenario-pills-group {
@@ -1676,6 +1856,80 @@ const paidFrontierRuns = paidFrontier.frontierIds
     }
 
   }
+
+  /* Sticky filter bar on small screens: display:contents lets the toolbar
+     stick across the full ledger height instead of only within <search>. */
+  @media (max-width: 860px) {
+    .reading-controls {
+      display: contents;
+    }
+
+    .reading-toolbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: var(--bg-canvas);
+      padding-block: 0.5rem;
+    }
+
+    .reading-toolbar .btn {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  /* Compact 2-line run blocks on narrow screens: model line, then one
+     mono outcome/time/cost line. Secondary cells (tests/turns/tokens)
+     stay available on wider viewports and in the expanded drawer. */
+  @container (width < 32rem) {
+    .readable-run-table tr.run-row:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 0.9rem;
+      row-gap: 0.35rem;
+      padding: 0.55rem 0.8rem;
+    }
+
+    .readable-run-table .run-row > th {
+      flex-basis: 100%;
+      margin-block-end: 0;
+    }
+
+    /* Keep harness name on the model line; drop provider/effort/date tail */
+    .readable-run-table .run-row .entry-meta > span:not(.entry-meta-harness) {
+      display: none;
+    }
+
+    .readable-run-table .run-row > td[data-cell='Agent tests'],
+    .readable-run-table .run-row > td[data-cell='Turns'],
+    .readable-run-table .run-row > td[data-cell='Tokens'] {
+      display: none;
+    }
+
+    .readable-run-table .run-row > td[data-cell='Outcome'],
+    .readable-run-table .run-row > td[data-cell='Time'],
+    .readable-run-table .run-row > td[data-cell='Cost'] {
+      display: inline-flex;
+      border: none;
+      padding: 0;
+    }
+
+    .readable-run-table .run-row > td[data-cell='Outcome']::before,
+    .readable-run-table .run-row > td[data-cell='Time']::before,
+    .readable-run-table .run-row > td[data-cell='Cost']::before {
+      content: none;
+    }
+
+    .readable-run-table .run-row td[data-cell='Time'] .metric-sub,
+    .readable-run-table .run-row td[data-cell='Cost'] .metric-sub {
+      display: none;
+    }
+
+    .entry-title-link {
+      min-block-size: 2.75rem;
+      align-items: center;
+    }
+  }
 </style>
 
 <script>
@@ -1688,6 +1942,7 @@ const paidFrontierRuns = paidFrontier.frontierIds
   const harnessFilter = document.getElementById('harness-filter') as HTMLSelectElement | null;
   const providerFilter = document.getElementById('provider-filter') as HTMLSelectElement | null;
   const pricingLensSelect = document.getElementById('pricing-lens-select') as HTMLSelectElement | null;
+  const pricingLensQuick = document.getElementById('pricing-lens-quick') as HTMLSelectElement | null;
   const costColHeaderLabel = document.getElementById('cost-col-header-label') as HTMLElement | null;
   const showTelemetry = document.getElementById('show-telemetry') as HTMLInputElement | null;
   const sortSelect = document.getElementById('sort-select') as HTMLSelectElement | null;
@@ -1958,6 +2213,9 @@ const paidFrontierRuns = paidFrontier.frontierIds
     const harness = harnessFilter?.value ?? 'all';
     const provider = providerFilter?.value ?? 'all';
     const lens = pricingLensSelect?.value ?? 'billed';
+    if (pricingLensQuick && pricingLensQuick.value !== lens) {
+      pricingLensQuick.value = lens;
+    }
     const fullPassOnly = activeQuickScenario === 'full-pass';
     const paretoOnly = activeQuickScenario === 'pareto';
     const sortBy = sortSelect.value;
@@ -2290,6 +2548,12 @@ const paidFrontierRuns = paidFrontier.frontierIds
   harnessFilter?.addEventListener('change', updateLeaderboard);
   providerFilter?.addEventListener('change', updateLeaderboard);
   pricingLensSelect?.addEventListener('change', updateLeaderboard);
+  pricingLensQuick?.addEventListener('change', () => {
+    if (pricingLensSelect && pricingLensQuick) {
+      pricingLensSelect.value = pricingLensQuick.value;
+      pricingLensSelect.dispatchEvent(new Event('change'));
+    }
+  });
   sortSelect?.addEventListener('change', () => {
     setSortDirButtonState(defaultSortDirs[sortSelect.value] ?? 'desc');
     updateLeaderboard();
