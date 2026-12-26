@@ -191,12 +191,10 @@ test('Pareto frontier, stage bottleneck matrix, and ablation presets compute det
     assert.ok(byId.has(preset.runBId), `Preset ${preset.id} references missing/unpublished runBId ${preset.runBId}`);
   }
 
+  // Both muse-spark-1.3-contributor runs are unpublished, so the harness
+  // ablation preset derived from them must not appear among published presets.
   const musePreset = ablations.find((p) => p.id === 'harness-muse-spark-1-3-contrib');
-  assert.ok(musePreset, 'Missing harness-muse-spark-1-3-contrib preset');
-  assert.ok(
-    musePreset.findingHeadline.includes('57/57 tests') && musePreset.findingHeadline.includes('37.69M tokens'),
-    `Muse Spark preset headline must reflect actual Pi telemetry (57/57 tests, 37.69M tokens): ${musePreset.findingHeadline}`
-  );
+  assert.equal(musePreset, undefined, 'harness-muse-spark-1-3-contrib preset must be absent while its runs are unpublished');
 
   const paretoPreset = ablations.find((p) => p.id === 'pareto-cost-vs-speed');
   assert.ok(paretoPreset, 'Missing pareto-cost-vs-speed preset');
