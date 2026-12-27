@@ -1,0 +1,268 @@
+{
+  "timestamp": "2026-12-27T08:53:18+07:00",
+  "codingHarness": "omp",
+  "model": "gpt-6.3-astra",
+  "effort": "High",
+  "provider": "openai-codex",
+  "durationMinutes": 12,
+  "costUsd": 2.25,
+  "commits": 7,
+  "tests": {
+    "passed": 22,
+    "total": 22,
+    "durationSeconds": 8.1,
+    "details": "Finished in 8.1 seconds (8.1s async, 0.00s sync) - 22 passed (final release-verification chain at JSONL L224; manual note recorded 7.4s from an intermediate 18-test run at L174. Credo clean in same chain: Analysis took 0.05 seconds running 57 checks on 12 files, 55 mods/funs, found no issues - cf. L209)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 22,
+    "agentSuiteTotal": 22
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model openai-codex/gpt-6.3-astra --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 08:53:18-09:04:51 WIB (11m 33s wall-clock in JSONL, session 2026-12-27T01:53:18.224Z to last turn 02:04:51.493Z; manual note 11m33s matches exactly. Pre-run init 0b15508 at 08:53:00 WIB, 18s before session open, excluded from commits count) • Session 01a2b533-c390-71fb-98e7-581615e3c46b (openai-codex / gpt-6.3-astra, thinkingLevel: high, omp v19.8.14, 64 LLM turns; exact per-turn usage.cost recorded in JSONL)"
+  },
+  "tokens": {
+    "input": "61.6k",
+    "cachedInput": "2.48M",
+    "output": "19.2k",
+    "thinking": "3.4k",
+    "total": "2.56M",
+    "cacheHitRate": "97.57%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 61638,
+    "cachedInput": 2477607,
+    "output": 19167,
+    "thinking": 3409,
+    "total": 2558412,
+    "cacheHitRatePct": 97.57
+  },
+  "contextWindow": "60.0k peak (5,971 → 60,040 prompt tokens; avg 39,676)",
+  "contextMetrics": {
+    "minTokens": 5971,
+    "avgTokens": 39676,
+    "peakTokens": 60040
+  },
+  "calls": {
+    "llmCalls": 64,
+    "toolCalls": {
+      "total": 78,
+      "done": 74,
+      "error": 4,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 28,
+          "done": 24,
+          "error": 4
+        },
+        {
+          "tool": "edit",
+          "total": 22,
+          "done": 22,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 14,
+          "done": 14,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 14,
+          "done": 14,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "4b8fdbc",
+      "relativeTime": "11 minutes",
+      "author": "Riza Fahmi",
+      "message": "Stop dispatch on terminal Ctrl-C and report settled partial results"
+    },
+    {
+      "hash": "5b68168",
+      "relativeTime": "14 minutes",
+      "author": "Riza Fahmi",
+      "message": "Measure elapsed time and completed-response percentile ranks"
+    },
+    {
+      "hash": "f1179f3",
+      "relativeTime": "15 minutes",
+      "author": "Riza Fahmi",
+      "message": "Report completed statuses and transport failures separately"
+    },
+    {
+      "hash": "f025d07",
+      "relativeTime": "16 minutes",
+      "author": "Riza Fahmi",
+      "message": "Pace sequential GETs against a monotonic five-second window"
+    },
+    {
+      "hash": "df6e73e",
+      "relativeTime": "17 minutes",
+      "author": "Riza Fahmi",
+      "message": "Stream one verified GET under a single cancellable deadline"
+    },
+    {
+      "hash": "373eb28",
+      "relativeTime": "21 minutes",
+      "author": "Riza Fahmi",
+      "message": "Reject invalid arguments before connecting"
+    },
+    {
+      "hash": "f425ce9",
+      "relativeTime": "21 minutes",
+      "author": "Riza Fahmi",
+      "message": "Launch cb with help, linting and a terminal signal relay"
+    },
+    {
+      "hash": "0b15508",
+      "relativeTime": "23 minutes",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Input (uncached)",
+      "tokens": "61,638",
+      "rate2026": "$8.00 / 1M",
+      "cost2026": "$0.493104"
+    },
+    {
+      "component": "Cached (cacheRead, 95% off)",
+      "tokens": "2,477,607",
+      "rate2026": "$0.40 / 1M",
+      "cost2026": "$0.991043"
+    },
+    {
+      "component": "Output (incl. 3,409 reasoning)",
+      "tokens": "19,167",
+      "rate2026": "$40.00 / 1M",
+      "cost2026": "$0.766680"
+    },
+    {
+      "component": "Total",
+      "tokens": "2,558,412",
+      "cost2026": "$2.25 ($2.250827 at OpenAI Codex gpt-6.3-astra rates derived from JSONL per-turn usage.cost: $8.00 input / $0.40 cacheRead / $40.00 output per 1M; matches JSONL recorded cost sum)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: workspace audit, contract reconnaissance & signal probes",
+      "stepRange": "1–39",
+      "llmCalls": 4,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 134,
+      "costUsd": 0.22
+    },
+    {
+      "slice": "S1: launch cb CLI with help, linting & terminal signal relay",
+      "stepRange": "40–67",
+      "llmCalls": 8,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 143,
+      "costUsd": 0.17
+    },
+    {
+      "slice": "S2: reject invalid arguments before connecting",
+      "stepRange": "68–82",
+      "llmCalls": 5,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 53,
+      "costUsd": 0.12
+    },
+    {
+      "slice": "S3: stream one verified GET under a single cancellable deadline",
+      "stepRange": "83–142",
+      "llmCalls": 18,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 865,
+      "costUsd": 0.58
+    },
+    {
+      "slice": "S4: pace sequential GETs against a monotonic five-second window",
+      "stepRange": "143–160",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 445,
+      "costUsd": 0.25
+    },
+    {
+      "slice": "S5: report completed statuses & transport failures separately",
+      "stepRange": "161–178",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 112,
+      "costUsd": 0.18
+    },
+    {
+      "slice": "S6: measure elapsed time & completed-response percentile ranks",
+      "stepRange": "179–196",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 323,
+      "costUsd": 0.23
+    },
+    {
+      "slice": "S7: stop dispatch on terminal Ctrl-C & report settled partial results",
+      "stepRange": "197–232",
+      "llmCalls": 11,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1334,
+      "costUsd": 0.5
+    }
+  ],
+  "notes": [
+    "omp + gpt-6.3-astra (High) cleared all 7 stages in 11m 33s for $2.25, setting a new #1 speed record among 7/7 runs (22/22 tests pass, Credo clean).",
+    "64 LLM turns, 78 tool calls, and 2.56M total tokens (97.57% cache hit) all set #1 efficiency marks on the 7/7 board.",
+    "Per-token rates are 4x gpt-6.2-sol ($8/$0.40/$40 per 1M), yet total cost was only 1.69x higher ($2.25 vs $1.33) because it burned 2.76x fewer tokens."
+  ],
+  "notesDetails": [
+    {
+      "title": "Fastest 7/7 run on the board: 11m 33s, 22/22 tests, clean Credo",
+      "bullets": [
+        "Cleared Preparation and S1 through S7 in 11m 33s wall-clock (08:53:18 to 09:04:51 WIB, rounded to 12m in the catalog), edging out omp + muse-ember-1.1 (13m) with 7 agent commits from f425ce9 (S1) through 4b8fdbc (S7), excluding pre-run init 0b15508.",
+        "All 22 tests passed in 8.1s on the final release-verification run (an earlier 18-test run took 7.4s), and Credo passed clean with 0 issues across 57 checks on 12 files (55 mods/funs).",
+        "Only 4 tool errors occurred across 78 tool calls (28 bash, 22 edit, 14 read, 14 write), all in bash (signal probe, red-phase S1 help test, test-support filename filter, and a mix format --check-formatted check fixed right away), with zero edit, write, or read errors."
+      ]
+    },
+    {
+      "title": "Efficiency and cost: 64 turns, 2.56M tokens, $2.25 exact",
+      "bullets": [
+        "Used 2.56M total tokens across 64 LLM turns (61.6k uncached input, 2.48M cacheRead for a 97.57% cache hit, and 19.2k output including 3.4k reasoning), with context peaking at 60.0k (39.7k avg).",
+        "Cost summed to $2.25 exact ($2.250827 from per-turn usage.cost) at $8.00/1M input, $0.40/1M cacheRead (95% off), and $40.00/1M output, 4x gpt-6.2-sol's rates yet only 1.69x total cost ($2.25 vs $1.33) thanks to 2.76x fewer tokens.",
+        "S3 (verified TLS streaming GET) at $0.58 and S7 (Ctrl-C in-flight drain) at $0.50 were the costliest slices, and all 7 commit subjects matched S1 through S7 without needing a regex update."
+      ]
+    }
+  ]
+}
