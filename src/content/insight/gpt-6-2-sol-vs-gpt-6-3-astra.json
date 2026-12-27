@@ -1,0 +1,361 @@
+{
+  "published": true,
+  "order": 15,
+  "part": "Part 15",
+  "date": "2026-12-27",
+  "lang": "en",
+  "title": "11m 33s and 64 Turns: gpt-6.3-astra & gpt-6.2-sol on omp",
+  "subtitle": "New #1 speed and efficiency records, plus a clear cliff below Sol.",
+  "description": "A 7-slide breakdown of OpenAI's gpt-6.3-astra and gpt-6.2-sol on omp: how Astra claimed #1 fastest 7/7 (11m 33s, $2.25) with 2.56M tokens, how 6.2-sol beat gpt-6-sol on speed and cost (21m 19s, $1.33), and where Luna and Terra stalled.",
+  "seoTitle": "gpt-6.3-astra vs 6.2-sol: Speed & Token Economy",
+  "seoDescription": "7-slide Capy Bench breakdown of gpt-6.3-astra (11m 33s, 64 turns, $2.25) and gpt-6.2-sol (21m 19s, $1.33) on omp across 24 published 7/7 runs.",
+  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "footerLeft": "@rizafahmi · Personal Eval",
+  "defaultRatio": "4:5",
+  "tags": [
+    "gpt-6.3-astra",
+    "gpt-6.2-sol",
+    "omp",
+    "Speed Frontier"
+  ],
+  "relatedRunIds": [
+    "omp-gpt-6.3-astra-high-20261227-0853",
+    "omp-gpt-6.2-sol-high-20261227-0825",
+    "codex-cli-gpt-6-sol-high-20261025-1935",
+    "pi-gpt-6-1-sol-high-20261025-1820"
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover",
+      "label": "COVER",
+      "filename": "01-gpt63-astra-cover.png",
+      "badges": [
+        {
+          "text": "NEW #1 SPEED & EFFICIENCY",
+          "tone": "acid"
+        },
+        {
+          "text": "OMP · GPT-6.2 & 6.3",
+          "tone": "sky"
+        }
+      ],
+      "headlinePrimary": "11m 33s. 64 turns. 2.56M tokens.",
+      "headlineMuted": "gpt-6.3-astra and gpt-6.2-sol push the 7/7 ceiling on omp.",
+      "lead": "**gpt-6.3-astra** claimed #1 fastest 7/7 at **11m 33s** ($2.25) while **gpt-6.2-sol** cleared in **21m 19s** for **$1.33**.",
+      "stats": [
+        {
+          "label": "#1 Fastest 7/7",
+          "value": "11m 33s",
+          "sub": "gpt-6.3-astra (omp) · $2.25",
+          "accent": true
+        },
+        {
+          "label": "#1 Leanest 7/7",
+          "value": "2.56M",
+          "sub": "64 turns · 78 tool calls"
+        },
+        {
+          "label": "gpt-6.2-sol",
+          "value": "21m 19s",
+          "sub": "$1.33 · 102 turns · 7/7"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "astra-efficiency",
+      "kind": "metrics",
+      "label": "EFFICIENCY RECORDS",
+      "filename": "02-gpt63-astra-efficiency.png",
+      "badges": [
+        {
+          "text": "GPT-6.3-ASTRA",
+          "tone": "mint"
+        },
+        {
+          "text": "#1 ON ALL 7/7 RUNS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "4x higher token rates. Only 1.69x total cost.",
+      "headlineMuted": "Extreme token thrift offset Astra's $8/$0.40/$40 pricing.",
+      "splitBar": {
+        "label": "Total Tokens: gpt-6.3-astra (2.56M) vs gpt-6.2-sol (7.07M)",
+        "primaryLabel": "GPT-6.3-ASTRA: 2.56M (36.2%)",
+        "primaryPct": 36.2,
+        "secondaryLabel": "SAVED VS 6.2-SOL: 4.51M (63.8%)",
+        "secondaryPct": 63.8
+      },
+      "stats": [
+        {
+          "label": "LLM Turns",
+          "value": "64",
+          "sub": "#1 lowest of all 24 7/7 runs"
+        },
+        {
+          "label": "Tool Calls",
+          "value": "78",
+          "sub": "28 bash, 22 edit, 14 read, 14 write"
+        },
+        {
+          "label": "Peak Context",
+          "value": "60.0k",
+          "sub": "39.7k avg · 97.57% cache hit"
+        },
+        {
+          "label": "Tool Errors",
+          "value": "4 (5.1%)",
+          "sub": "All bash · 0 edit/write/read errors"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "astra-vs-sol",
+      "kind": "comparison",
+      "label": "ASTRA VS SOL ON OMP",
+      "filename": "03-astra-vs-sol.png",
+      "badges": [
+        {
+          "text": "COMPARISON",
+          "tone": "sky"
+        },
+        {
+          "text": "OMP HARNESS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "gpt-6.3-astra vs. gpt-6.2-sol head-to-head.",
+      "headlineMuted": "Same harness, same thinking: High, clear tradeoff.",
+      "columns": [
+        "Metric",
+        "gpt-6.3-astra",
+        "gpt-6.2-sol",
+        "Delta"
+      ],
+      "rows": [
+        {
+          "metric": "Duration",
+          "primary": "11m 33s",
+          "baseline": "21m 19s",
+          "delta": "-46%",
+          "deltaTone": "acid"
+        },
+        {
+          "metric": "Cost",
+          "primary": "$2.25",
+          "baseline": "$1.33",
+          "delta": "+69%",
+          "deltaTone": "magenta"
+        },
+        {
+          "metric": "Total Tokens",
+          "primary": "2.56M",
+          "baseline": "7.07M",
+          "delta": "-64%",
+          "deltaTone": "mint"
+        },
+        {
+          "metric": "Tool Errors",
+          "primary": "4",
+          "baseline": "17",
+          "delta": "-76%",
+          "deltaTone": "sky"
+        }
+      ],
+      "barCompare": {
+        "label": "Fastest 7/7 Runs on the Leaderboard (Duration)",
+        "items": [
+          {
+            "name": "gpt-6.3-astra (omp)",
+            "value": "12m",
+            "widthPct": 30,
+            "accent": true
+          },
+          {
+            "name": "muse-ember-1.1 (omp)",
+            "value": "13m",
+            "widthPct": 32.5
+          },
+          {
+            "name": "gpt-6.2-sol (omp)",
+            "value": "21m",
+            "widthPct": 52.5
+          },
+          {
+            "name": "gpt-6.1-sol (Pi)",
+            "value": "40m",
+            "widthPct": 100
+          }
+        ]
+      },
+      "footnote": "* gpt-6.3-astra exact duration is 11m 33s (12m rounded); gpt-6.2-sol is 21m 19s (21m rounded).",
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "astra-breakdown",
+      "kind": "steps",
+      "label": "HOW ASTRA HIT 11M 33S",
+      "filename": "04-astra-execution.png",
+      "badges": [
+        {
+          "text": "GPT-6.3-ASTRA",
+          "tone": "violet"
+        },
+        {
+          "text": "64 TURNS · 7 COMMITS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "How gpt-6.3-astra cleared 7/7 in 64 turns.",
+      "headlineMuted": "Low output, minimal errors, clean verification.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Kept reasoning and output compact",
+          "desc": "Generated just 19.2k output tokens (including 3.4k reasoning) and 61.6k uncached input, holding peak context at 60.0k (39.7k avg)."
+        },
+        {
+          "num": "02",
+          "title": "Zero edit, write, or read errors",
+          "desc": "All 4 errors in 78 tool calls were bash runs (signal probe, red-phase S1 help test, test-support filter, mix format check)."
+        },
+        {
+          "num": "03",
+          "title": "Passed 22 tests and Credo clean",
+          "desc": "Finished in 8.1s on the final verification run with 0 Credo issues across 57 checks on 12 files (55 mods/funs) and 7 commits (f425ce9 to 4b8fdbc)."
+        }
+      ],
+      "callout": {
+        "title": "Price vs. Token Efficiency",
+        "body": "At **$8/$0.40/$40 per 1M**, Astra's rates are 4x gpt-6.2-sol, yet **$0.58** (S3) and **$0.50** (S7) kept total cost to **$2.25**.",
+        "tone": "violet"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "gpt6-progression",
+      "kind": "steps",
+      "label": "GPT-6 FAMILY PROGRESSION",
+      "filename": "05-gpt6-progression.png",
+      "badges": [
+        {
+          "text": "GPT-6 PROGRESSION",
+          "tone": "violet"
+        },
+        {
+          "text": "SOL TO ASTRA",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "From gpt-6-sol to gpt-6.3-astra.",
+      "headlineMuted": "Every step got faster or cheaper.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "gpt-6-sol & 6.1-sol set the baseline",
+          "desc": "Codex CLI (gpt-6-sol) finished in 25m for $3.14 (149 turns, 11.23M tokens, 27 errors); Pi (gpt-6.1-sol) hit 40m for $1.37 (178 turns, 6.50M tokens, 28 errors)."
+        },
+        {
+          "num": "02",
+          "title": "gpt-6.2-sol beat 6-sol on speed and cost",
+          "desc": "Cleared 7/7 on omp in 21m 19s for $1.33 (102 turns, 7.07M tokens, 98.40% cache hit), matching gpt-6.1-sol's $2/$0.10/$10 tier with 25/25 tests."
+        },
+        {
+          "num": "03",
+          "title": "gpt-6.3-astra cut time and tokens in half",
+          "desc": "Dropped duration from 21m 19s to 11m 33s, turns from 102 to 64, and tokens from 7.07M to 2.56M, taking #1 overall speed ahead of muse-ember-1.1 (13m)."
+        }
+      ],
+      "callout": {
+        "title": "Still Cheaper Than Codex CLI",
+        "body": "Both new omp runs (**$1.33** on 6.2-sol and **$2.25** on 6.3-astra) cost less than **gpt-6-sol** on Codex CLI (**$3.14**).",
+        "tone": "acid"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "caveats",
+      "kind": "caveats",
+      "label": "FIELD NOTES",
+      "filename": "06-gpt63-caveats.png",
+      "badges": [
+        {
+          "text": "FIELD NOTES",
+          "tone": "magenta"
+        },
+        {
+          "text": "4 CAVEATS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "Fast runs, clear tradeoffs.",
+      "headlineMuted": "4 field notes from the GPT-6.2 and 6.3 tests.",
+      "items": [
+        {
+          "num": "01",
+          "head": "Luna and Terra stalled before Slice 2",
+          "text": "Smaller GPT siblings Luna and Terra did not finish Slice 2, showing a steep capability cliff below Sol and Astra on multi-stage systems work."
+        },
+        {
+          "num": "02",
+          "head": "muse-ember-1.1 is still 37x cheaper than Astra",
+          "text": "omp + muse-ember-1.1 cleared 7/7 in 13m for **$0.06** (150 turns, 10.57M tokens, 67 tests), only 1m 27s behind Astra's **$2.25** run."
+        },
+        {
+          "num": "03",
+          "head": "gpt-6.2-sol skipped Credo and hit 17 tool errors",
+          "text": "25/25 tests passed in 8.0s, but mix.exs had no Credo setup. Its 17 errors included 11 red-phase TDD failures, 2 probes, and 4 omp hashline guardrail catches."
+        },
+        {
+          "num": "04",
+          "head": "S1 commit phrasing tripped stage matching on 6.2-sol",
+          "text": "Commit f785193 ('Launch cb from a signal-aware escript launcher') needed an S1 regex update in matchCommitStageId before the catalog credited Stage 1."
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "takeaways",
+      "kind": "takeaways",
+      "label": "TAKEAWAYS & ARCHIVE",
+      "filename": "07-gpt63-takeaways.png",
+      "badges": [
+        {
+          "text": "TAKEAWAYS",
+          "tone": "mint"
+        },
+        {
+          "text": "3 LESSONS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "3 takeaways from the new GPT-6 runs.",
+      "headlineMuted": "Speed, token economy, and where the cliff sits.",
+      "items": [
+        {
+          "num": "01",
+          "head": "Token efficiency beats cheap per-token rates",
+          "text": "gpt-6.3-astra costs 4x more per token than 6.2-sol ($8/$0.40/$40 vs $2/$0.10/$10), yet burned 2.76x fewer tokens for a 1.69x total bill."
+        },
+        {
+          "num": "02",
+          "head": "gpt-6.2-sol is the quiet value upgrade in the Sol line",
+          "text": "At **$1.33** and **21m 19s**, it beat both gpt-6-sol (25m, $3.14) and gpt-6.1-sol (40m, $1.37) on omp."
+        },
+        {
+          "num": "03",
+          "head": "Do not downsize below Sol for multi-stage work",
+          "text": "Luna and Terra failing before Slice 2 confirms that smaller siblings hit a hard wall on stateful, multi-stage CLI builds."
+        }
+      ],
+      "archive": {
+        "label": "FULL LOGS & LEADERBOARD",
+        "body": "Compare all 24 published 7/7 runs, token logs, and commit trails:",
+        "url": "eval.rizafahmi.com"
+      },
+      "footerRight": "EXPLORE THE LEADERBOARD →"
+    }
+  ]
+}
