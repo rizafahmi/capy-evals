@@ -678,7 +678,7 @@ test('Frontier dominance tie-breaking and group sample-size stats are determinis
   const totalHarnessN = Object.values(pubStats.byHarness).reduce((s, e) => s + e.n, 0);
   assert.equal(totalModelN, published.length);
   assert.equal(totalHarnessN, published.length);
-  assert.equal(pubStats.byHarness['codex-cli']?.singlePeerCaveat ?? pubStats.byHarness['Codex CLI']?.singlePeerCaveat, true);
+  assert.equal(pubStats.byHarness['Pi']?.singlePeerCaveat, true);
   assert.equal(isZeroCostPromoRun(published.find((r) => r.id === 'opencode-hy4-flash-free-high-20261117-0755')!, 'billed'), true);
   assert.equal(getRunLensCost(published.find((r) => r.id === 'opencode-hy4-flash-free-high-20261117-0755')!, 'uncached'), 0);
 });
