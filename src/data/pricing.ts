@@ -88,6 +88,29 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
       outputPerMillionUsd: 10.0,
     },
   },
+  'gpt-6.2-sol': {
+    modelKey: 'gpt-6.2-sol',
+    displayName: 'gpt-6.2-sol',
+    provider: 'OpenAI Codex',
+    billedTier: {
+      label: 'gpt-6.2-sol API (95% cache off)',
+      inputPerMillionUsd: 2.0,
+      cachedInputPerMillionUsd: 0.1,
+      outputPerMillionUsd: 10.0,
+    },
+    standardApiTier: {
+      label: 'gpt-6.2-sol API',
+      inputPerMillionUsd: 2.0,
+      cachedInputPerMillionUsd: 0.1,
+      outputPerMillionUsd: 10.0,
+    },
+    comparisonTier: {
+      label: 'gpt-6.1-sol API (95% cache off)',
+      inputPerMillionUsd: 2.0,
+      cachedInputPerMillionUsd: 0.1,
+      outputPerMillionUsd: 10.0,
+    },
+  },
   'gpt-6.1-terra': {
     modelKey: 'gpt-6.1-terra',
     displayName: 'gpt-6.1-terra',

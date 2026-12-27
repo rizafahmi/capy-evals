@@ -1,0 +1,268 @@
+{
+  "timestamp": "2026-12-27T08:25:13+07:00",
+  "codingHarness": "omp",
+  "model": "gpt-6.2-sol",
+  "effort": "High",
+  "provider": "openai-codex",
+  "durationMinutes": 21,
+  "costUsd": 1.33,
+  "commits": 7,
+  "tests": {
+    "passed": 25,
+    "total": 25,
+    "durationSeconds": 8,
+    "details": "Finished in 8.0 seconds (8.0s async, 0.00s sync) - 25 passed (final release-verification run at JSONL L344; manual note recorded 7.0s from an intermediate run - L230/L257 show 7.x-second partial runs. No credo: mix.exs has no credo dependency and no credo run appears in the transcript beyond early environment probes at L23-L35)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 25,
+    "agentSuiteTotal": 25
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model openai-codex/gpt-6.2-sol --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 08:25:13-08:46:32 WIB (21m 19s wall-clock in JSONL, session 2026-12-27T01:25:13.105Z to last turn 01:46:32.311Z; manual note 21m19s matches exactly. Pre-run init 231c241 at 08:25:03 WIB, 10s before session open, excluded from commits count) • Session 01a2b51a-0d11-758b-ba4b-bcb9bf9483e7 (openai-codex / gpt-6.2-sol, thinkingLevel: high, omp v19.8.14, 102 LLM turns; exact per-turn usage.cost recorded in JSONL)"
+  },
+  "tokens": {
+    "input": "112.5k",
+    "cachedInput": "6.91M",
+    "output": "41.0k",
+    "thinking": "15.1k",
+    "total": "7.07M",
+    "cacheHitRate": "98.40%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 112505,
+    "cachedInput": 6914105,
+    "output": 41017,
+    "thinking": 15128,
+    "total": 7067627,
+    "cacheHitRatePct": 98.4
+  },
+  "contextWindow": "110.8k peak (6,007 → 110,793 prompt tokens; avg 68,888)",
+  "contextMetrics": {
+    "minTokens": 6007,
+    "avgTokens": 68888,
+    "peakTokens": 110793
+  },
+  "calls": {
+    "llmCalls": 102,
+    "toolCalls": {
+      "total": 119,
+      "done": 102,
+      "error": 17,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 39,
+          "done": 26,
+          "error": 13
+        },
+        {
+          "tool": "edit",
+          "total": 33,
+          "done": 29,
+          "error": 4
+        },
+        {
+          "tool": "write",
+          "total": 24,
+          "done": 24,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 23,
+          "done": 23,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "ac3df2e",
+      "relativeTime": "18 minutes",
+      "author": "Riza Fahmi",
+      "message": "Finish in-flight requests and report partial results on Ctrl-C"
+    },
+    {
+      "hash": "a8a97f8",
+      "relativeTime": "24 minutes",
+      "author": "Riza Fahmi",
+      "message": "Measure elapsed time and completed-response percentiles"
+    },
+    {
+      "hash": "d13099a",
+      "relativeTime": "27 minutes",
+      "author": "Riza Fahmi",
+      "message": "Report response status counts and transport failures"
+    },
+    {
+      "hash": "6759113",
+      "relativeTime": "28 minutes",
+      "author": "Riza Fahmi",
+      "message": "Pace sequential GETs across a five-second start window"
+    },
+    {
+      "hash": "f4ba926",
+      "relativeTime": "32 minutes",
+      "author": "Riza Fahmi",
+      "message": "Stream a bounded GET with verified TLS and no retries"
+    },
+    {
+      "hash": "8a64d9d",
+      "relativeTime": "37 minutes",
+      "author": "Riza Fahmi",
+      "message": "Validate CLI arguments before opening connections"
+    },
+    {
+      "hash": "f785193",
+      "relativeTime": "38 minutes",
+      "author": "Riza Fahmi",
+      "message": "Launch cb from a signal-aware escript launcher"
+    },
+    {
+      "hash": "231c241",
+      "relativeTime": "40 minutes",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Input (uncached)",
+      "tokens": "112,505",
+      "rate2026": "$2.00 / 1M",
+      "cost2026": "$0.225010"
+    },
+    {
+      "component": "Cached (cacheRead, 95% off)",
+      "tokens": "6,914,105",
+      "rate2026": "$0.10 / 1M",
+      "cost2026": "$0.691411"
+    },
+    {
+      "component": "Output (incl. 15,128 reasoning)",
+      "tokens": "41,017",
+      "rate2026": "$10.00 / 1M",
+      "cost2026": "$0.410170"
+    },
+    {
+      "component": "Total",
+      "tokens": "7,067,627",
+      "cost2026": "$1.33 ($1.326591 at OpenAI Codex gpt-6.2-sol rates derived from JSONL per-turn usage.cost: $2.00 input / $0.10 cacheRead / $10.00 output per 1M; matches JSONL recorded cost sum)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: workspace audit, contract reconnaissance & signal probes",
+      "stepRange": "1–48",
+      "llmCalls": 5,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 169,
+      "costUsd": 0.06
+    },
+    {
+      "slice": "S1: launch cb CLI with help & signal-aware escript launcher",
+      "stepRange": "49–70",
+      "llmCalls": 8,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 967,
+      "costUsd": 0.06
+    },
+    {
+      "slice": "S2: validate CLI arguments before opening connections",
+      "stepRange": "71–88",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 775,
+      "costUsd": 0.04
+    },
+    {
+      "slice": "S3: bounded streaming GET with verified TLS & no retries",
+      "stepRange": "89–192",
+      "llmCalls": 30,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2823,
+      "costUsd": 0.35
+    },
+    {
+      "slice": "S4: pace sequential GETs across a five-second start window",
+      "stepRange": "193–240",
+      "llmCalls": 16,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2227,
+      "costUsd": 0.21
+    },
+    {
+      "slice": "S5: response status counts & transport failures",
+      "stepRange": "241–261",
+      "llmCalls": 7,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 663,
+      "costUsd": 0.1
+    },
+    {
+      "slice": "S6: elapsed time & completed-response percentiles",
+      "stepRange": "262–291",
+      "llmCalls": 10,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1588,
+      "costUsd": 0.16
+    },
+    {
+      "slice": "S7: finish in-flight requests & report partial results on Ctrl-C",
+      "stepRange": "292–352",
+      "llmCalls": 20,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 5916,
+      "costUsd": 0.35
+    }
+  ],
+  "notes": [
+    "omp + gpt-6.2-sol (High) cleared all 7 stages in 21m 19s for $1.33 (25/25 tests pass, no Credo configured).",
+    "Beat gpt-6-sol on Codex CLI (25m, $3.14) on both speed and cost, running 102 turns with a 98.40% cache hit rate.",
+    "S1 commit ('Launch cb from a signal-aware escript launcher') needed a regex update in matchCommitStageId to credit the stage."
+  ],
+  "notesDetails": [
+    {
+      "title": "Full 7/7 pass in 21m 19s with 25/25 tests passing",
+      "bullets": [
+        "Cleared Preparation and S1 through S7 in 21m 19s wall-clock (08:25:13 to 08:46:32 WIB), producing 7 agent-authored commits from f785193 (S1) through ac3df2e (S7), excluding pre-run init 231c241.",
+        "All 25 tests passed in 8.0s on the final release-verification run (an earlier partial run took 7.0s). No Credo setup exists in mix.exs.",
+        "119 total tool calls (39 bash, 33 edit, 24 write, 23 read) produced 17 errors: 11 deliberate red-phase TDD test failures, 2 early env/signal probes, and 4 omp hashline edit-guardrail catches."
+      ]
+    },
+    {
+      "title": "Telemetry and cost: 102 turns, 7.07M tokens, $1.33 exact",
+      "bullets": [
+        "Used 7.07M total tokens across 102 LLM turns (112.5k uncached input, 6.91M cacheRead for a 98.40% cache hit, and 41.0k output including 15.1k reasoning), with context growing from 6.0k to 110.8k peak (68.9k avg).",
+        "Cost summed to $1.33 exact ($1.326591 from per-turn usage.cost), matching gpt-6.1-sol's $2.00/1M input, $0.10/1M cacheRead (95% off), and $10.00/1M output tier.",
+        "S3 (bounded TLS streaming GET) and S7 (Ctrl-C in-flight drain) were the costliest slices at $0.35 each; S1's commit phrasing needed an S1 regex update in matchCommitStageId."
+      ]
+    }
+  ]
+}

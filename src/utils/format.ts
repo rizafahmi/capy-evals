@@ -179,7 +179,7 @@ export function matchCommitStageId(message: string): string | null {
   ) {
     return null;
   }
-  if (/launch.*(?:cli|capy bench)|add cb executable with help/.test(text)) return 'S1';
+  if (/launch.*(?:cli|cb\b|capy bench)|add cb executable with help/.test(text)) return 'S1';
   if (/ctrl-c|sigint|interrupted runs|partial summar/.test(text)) return 'S7';
   if (/percentile|latenc|elapsed time/.test(text)) return 'S6';
   if (/outcome|status accounting|status counts|transport failure|exit codes/.test(text)) {
