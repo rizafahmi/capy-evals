@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { ACTIVE_BENCHMARK_CATEGORIES } from '../data/benchmark';
 
 const SITE = 'https://eval.rizafahmi.com';
 
@@ -17,11 +18,18 @@ export const GET: APIRoute = async () => {
 
   const staticRoutes: { path: string; priority: string }[] = [
     { path: '/', priority: '1.0' },
-    { path: '/frontier/', priority: '0.9' },
-    { path: '/compare/', priority: '0.8' },
     { path: '/insight/', priority: '0.8' },
-    { path: '/about/', priority: '0.6' },
+    { path: '/about/', priority: '0.7' },
   ];
+
+  for (const cat of ACTIVE_BENCHMARK_CATEGORIES) {
+    staticRoutes.push(
+      { path: `/${cat.id}/`, priority: '0.95' },
+      { path: `/${cat.id}/frontier/`, priority: '0.9' },
+      { path: `/${cat.id}/compare/`, priority: '0.85' },
+      { path: `/${cat.id}/spec/`, priority: '0.8' },
+    );
+  }
 
   const urls: string[] = staticRoutes.map(
     ({ path, priority }) =>

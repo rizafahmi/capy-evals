@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://eval.rizafahmi.com',
+  site: process.env.SITE_URL || 'https://capy.ai.id',
   output: 'static',
   trailingSlash: 'always',
   vite: {

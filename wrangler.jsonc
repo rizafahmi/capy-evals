@@ -3,5 +3,13 @@
   "compatibility_date": "2026-12-27",
   "assets": {
     "directory": "./dist"
+  },
+  "env": {
+    "preview": {
+      "name": "capy-evals-preview",
+      "routes": [
+        { "pattern": "preview.capy.ai.id", "custom_domain": true }
+      ]
+    }
   }
 }

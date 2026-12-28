@@ -1,0 +1,59 @@
+---
+import type { BenchmarkCategoryDefinition, BenchmarkTaskDefinition } from '../data/benchmark';
+
+interface Props {
+  category: BenchmarkCategoryDefinition;
+  task: BenchmarkTaskDefinition;
+  activeTab: 'leaderboard' | 'frontier' | 'compare' | 'spec';
+  runCount: number;
+  fullPassCount: number;
+}
+
+const { category, task, activeTab, runCount, fullPassCount } = Astro.props;
+const stageCount = task.stages.length;
+const tabs: Array<{ id: Props['activeTab']; label: string; href: string }> = [
+  { id: 'leaderboard', label: 'Leaderboard', href: `/${category.id}/` },
+  { id: 'frontier', label: 'Frontier', href: `/${category.id}/frontier/` },
+  { id: 'compare', label: 'Compare', href: `/${category.id}/compare/` },
+  { id: 'spec', label: 'Spec', href: `/${category.id}/spec/` },
+];
+---
+
+<header class={`track-masthead track-accent-${category.accent}`}>
+  <div class="track-masthead-top">
+    <div class="track-breadcrumb">
+      <a href="/">← All tracks</a>
+      <span aria-hidden="true">/</span>
+      <span class={`hl hl-${category.accent} track-milestone-badge`}>
+        {category.milestone} {category.label}
+      </span>
+      <span class="mono track-task-id">{task.id}</span>
+    </div>
+    <p class="mono track-masthead-stats">
+      <span>{runCount} {runCount === 1 ? 'run' : 'runs'}</span>
+      <span aria-hidden="true">·</span>
+      <span>{fullPassCount} full {fullPassCount === 1 ? 'pass' : 'passes'} ({stageCount}/{stageCount})</span>
+      <span aria-hidden="true">·</span>
+      <span>{task.runtimeLabel}</span>
+    </p>
+  </div>
+
+  <div class="track-masthead-body">
+    <h1 class="headline-two-tone track-masthead-title">
+      {category.milestone} {category.label}: <span class="muted">{task.shortTitle}</span>
+    </h1>
+    <p class="track-masthead-summary">{category.blurb}</p>
+  </div>
+
+  <nav class="track-subnav" aria-label={`${category.label} track sections`}>
+    {tabs.map((tab) => (
+      <a
+        href={tab.href}
+        class:list={['track-subnav-link', { 'is-active': activeTab === tab.id }]}
+        aria-current={activeTab === tab.id ? 'page' : undefined}
+      >
+        {tab.label}
+      </a>
+    ))}
+  </nav>
+</header>

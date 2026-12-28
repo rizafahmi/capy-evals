@@ -28,6 +28,14 @@
   --hl-magenta: #ff6ed4;  /* 7.8:1  — You / Alert / Personal */
   --accent-cobalt: #1a3bf5; /* 8.6:1 with #fff — Structural interactive accent */
 
+  /* 1-to-1 Milestone Wayfinding Accents */
+  --milestone-m1: var(--hl-acid);
+  --milestone-m2: var(--hl-sky);
+  --milestone-m3: var(--hl-violet);
+  --milestone-m4: var(--hl-mint);
+  --milestone-m5: var(--hl-magenta);
+  --track-accent: var(--milestone-m1);
+
   /* ------------------------------------------------------------------------
      2. SEMANTIC TOKENS (Dark Mode Default — Obsidian Clay)
      ------------------------------------------------------------------------ */
@@ -149,8 +157,9 @@ body {
   outline-offset: 2px;
 }
 
-/* Display Headings (Always Unbounded 800) */
-h1, h2, h3, .h1, .h2, .h3 {
+/* Display Headings: Unbounded 800 strictly for page/track mastheads;
+   Schibsted Grotesk 700 for card, section, and forensic headings. */
+h1, .h1, .masthead-display {
   font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.15;
@@ -158,6 +167,21 @@ h1, h2, h3, .h1, .h2, .h3 {
   color: var(--text-primary);
   margin: 0 0 0.75rem;
 }
+
+h2, h3, .h2, .h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+[data-track="systems"]  { --track-accent: var(--milestone-m1); }
+[data-track="scaling"]  { --track-accent: var(--milestone-m2); }
+[data-track="backend"]  { --track-accent: var(--milestone-m3); }
+[data-track="frontend"] { --track-accent: var(--milestone-m4); }
+[data-track="design"]   { --track-accent: var(--milestone-m5); }
 
 .headline-two-tone {
   font-family: var(--font-display);

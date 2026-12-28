@@ -19,11 +19,13 @@ import {
   tokenizeNoteText,
 } from '../../utils/format';
 import {
+  BENCHMARK_CATEGORIES,
   BENCHMARK_STAGES,
   getBenchmarkCategory,
   getBenchmarkTask,
 } from '../../data/benchmark';
 import { analyzeAndRankRuns, filterRunsByTask } from '../../utils/telemetry';
+import { findCrossTrackRuns } from '../../utils/atlas';
 
 const neoAcidCodeTheme = createCssVariablesTheme({
   name: 'neo-acid',
@@ -93,6 +95,20 @@ export async function getStaticPaths() {
       )
       .map(({ r, i }) => ({ ...toNavSummary(r, i), relation: 'same-harness' as const }));
     const siblingRuns = [...sameModel, ...sameHarness].slice(0, 4);
+    const crossTrackRuns = findCrossTrackRuns(sorted, entry).map((r) => {
+      const cat = BENCHMARK_CATEGORIES[r.category];
+      return {
+        id: r.id,
+        categoryId: cat.id,
+        milestone: cat.milestone,
+        label: cat.label,
+        accent: cat.accent,
+        completed: r.plan.completed,
+        total: r.plan.total,
+        durationMinutes: r.data.durationMinutes,
+        costUsd: r.data.costUsd,
+      };
+    });
 
     return {
       params: { id: entry.id },
@@ -109,6 +125,7 @@ export async function getStaticPaths() {
         prevRun,
         nextRun,
         siblingRuns,
+        crossTrackRuns,
         relatedInsights: insightsByRunId.get(entry.id) ?? [],
       },
     };
@@ -128,6 +145,7 @@ const {
   prevRun,
   nextRun,
   siblingRuns,
+  crossTrackRuns = [],
   relatedInsights = [],
 } = Astro.props;
 const d = entry.data;
@@ -470,7 +488,8 @@ const pageSections = [
 
 <BaseLayout
   title={`${d.model} on ${displayHarness} (${plan.completed}/${plan.total}, ${formatCost(d.costUsd)})`}
-  activeNav="leaderboard"
+  activeNav="tracks"
+  track={categoryDef.id}
   description={runDescription}
   ogType="article"
   ogImage={`/og/runs/${entry.id}.png`}
@@ -489,22 +508,27 @@ const pageSections = [
   <div class="run-detail-quiet">
     <div class="detail-nav-row">
       <div class="detail-nav-left">
-        <a href="/" class="detail-nav-link" id="back-to-leaderboard-link">
-          <span aria-hidden="true">←</span> All runs
+        <a href={`/${categoryDef.id}/`} class="detail-nav-link" id="back-to-leaderboard-link">
+          <span aria-hidden="true">←</span> {categoryDef.milestone} {categoryDef.label}
         </a>
         <a
           href={
             siblingRuns.length > 0
-              ? `/compare?a=${entry.id}&b=${siblingRuns[0].id}`
-              : `/compare?a=${entry.id}`
+              ? `/${categoryDef.id}/compare/?a=${entry.id}&b=${siblingRuns[0].id}`
+              : `/${categoryDef.id}/compare/?a=${entry.id}`
           }
           class="detail-nav-link"
         >
           Compare this run <span aria-hidden="true">→</span>
         </a>
-        <a href={`/frontier/?highlight=${entry.id}`} class="detail-nav-link">
+        <a href={`/${categoryDef.id}/frontier/?highlight=${entry.id}`} class="detail-nav-link">
           Plot on Frontier <span aria-hidden="true">→</span>
         </a>
+        {hasNotes && (
+          <a href="#forensics" class="detail-nav-link">
+            Forensics <span aria-hidden="true">↓</span>
+          </a>
+        )}
         {relatedInsights.length > 0 && (
           <a href={`/insight/${relatedInsights[0].id}/`} class="detail-nav-link">
             Visual breakdown <span aria-hidden="true">→</span>
@@ -550,7 +574,9 @@ const pageSections = [
             <span class="muted">/ {d.model}</span>
           </h1>
           <div class="entry-meta detail-entry-meta">
-            <span class="hl hl-acid detail-category-badge">{categoryDef.label}</span>
+            <span class={`hl hl-${categoryDef.accent} detail-category-badge`}>
+              {categoryDef.milestone} {categoryDef.label}
+            </span>
             <span class="detail-meta-task" title={`Task ID: ${telemetry.taskId}`}>
               {taskDef?.title ?? telemetry.taskId}
             </span>
@@ -678,6 +704,115 @@ const pageSections = [
           </dd>
         </div>
       </dl>
+
+      <div class="dual-verification-stamp" aria-label="Dual verification stamp">
+        <span class="stamp-pill">
+          Self-Suite:{' '}
+          {d.tests ? `${d.tests.passed}/${d.tests.total} tests` : 'not recorded'}
+          {d.verification?.agentClaimedPassed !== undefined && d.verification?.agentClaimedTotal !== undefined
+            ? ` · ${d.verification.agentClaimedPassed}/${d.verification.agentClaimedTotal} claimed`
+            : ''}
+        </span>
+        <span
+          class:list={[
+            'stamp-pill',
+            (d.verification?.unverifiedSlices?.length ?? 0) > 0 || plan.ratio < 1
+              ? 'is-divergent'
+              : 'is-match',
+          ]}
+        >
+          Holdout: {plan.completed}/{plan.total} ({d.verification?.holdoutVerdict ?? (plan.ratio === 1 ? 'full-pass' : 'partial-pass')})
+          {(d.verification?.unverifiedSlices?.length ?? 0) > 0
+            ? ` · Diverged: ${d.verification!.unverifiedSlices!.join(', ')}`
+            : ''}
+        </span>
+      </div>
+
+      {crossTrackRuns.length > 0 && (
+        <div class="cross-track-jump-row" aria-label="Same model and harness on other milestones">
+          {crossTrackRuns.map((cr) => (
+            <a href={`/runs/${cr.id}/`} class="cross-track-jump-pill">
+              <span class={`hl hl-${cr.accent}`} style="font-size: 0.68rem; padding: 0.08rem 0.35rem;">
+                {cr.milestone} {cr.label}
+              </span>
+              <span>
+                Also ran on {cr.milestone} {cr.label}: {cr.completed}/{cr.total} · {formatDuration(cr.durationMinutes)} · {formatCost(cr.costUsd)} -&gt;
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <div class="telemetry-ribbon" aria-label="Above-the-fold telemetry ribbon">
+        <div class="ribbon-panel">
+          <div class="ribbon-panel-head">
+            <span class="ribbon-panel-title">Slice effort strip (S1-S{taskStageIds.length})</span>
+            <span class="mono" style="font-size: 0.68rem; color: var(--text-muted);">
+              {telemetry.peakStageId ? `Peak: ${telemetry.peakStageId}` : 'Pass/Miss'}
+            </span>
+          </div>
+          <div class="slice-effort-strip">
+            {(() => {
+              const maxCalls = Math.max(
+                1,
+                ...taskStageIds.map((sid) => telemetry.stages[sid]?.llmCalls ?? 0)
+              );
+              return taskStageIds.map((sid) => {
+                const st = telemetry.stages[sid];
+                const completed = Boolean(d.planCompletion[sid]);
+                const calls = st?.llmCalls ?? 0;
+                const isPeak = sid === telemetry.peakStageId && calls > 0;
+                const pct = calls > 0 ? Math.max(18, Math.round((calls / maxCalls) * 100)) : completed ? 28 : 12;
+                return (
+                  <a
+                    href={`#plan-${sid.toLowerCase()}`}
+                    class:list={['slice-effort-col', { 'is-miss': !completed, 'is-peak': isPeak }]}
+                    title={`${sid}: ${completed ? 'Passed' : 'Missed'}${calls > 0 ? `, ${calls} LLM calls, ${formatCost(st?.costUsd ?? 0)}` : ''}`}
+                  >
+                    <div class="slice-effort-bar-track" aria-hidden="true">
+                      <div class="slice-effort-bar-fill" style={`block-size: ${pct}%`}></div>
+                    </div>
+                    <span class="slice-effort-label">{sid}</span>
+                  </a>
+                );
+              });
+            })()}
+          </div>
+        </div>
+
+        <div class="ribbon-panel">
+          <div class="ribbon-panel-head">
+            <span class="ribbon-panel-title">Cache &amp; context health</span>
+            <span class="mono" style="font-size: 0.68rem; color: var(--text-muted);">
+              {telemetry.llmCalls > 0 ? `${telemetry.llmCalls} turns` : 'Exact ledger'}
+            </span>
+          </div>
+          <div class="ribbon-health-metrics">
+            <div class="ribbon-stat">
+              <span class="ribbon-stat-label">Cache hit</span>
+              <span class="ribbon-stat-val">
+                {telemetry.tokens.cacheHitRatePct > 0
+                  ? `${telemetry.tokens.cacheHitRatePct.toFixed(1)}%`
+                  : '-'}
+              </span>
+            </div>
+            <div class="ribbon-stat">
+              <span class="ribbon-stat-label">Peak ctx</span>
+              <span class="ribbon-stat-val">
+                {telemetry.context.peakTokens
+                  ? `${Math.round(telemetry.context.peakTokens / 1000)}k`
+                  : '-'}
+              </span>
+            </div>
+            <div class="ribbon-stat">
+              <span class="ribbon-stat-label">Uncached est.</span>
+              <span class="ribbon-stat-val">
+                {formatCost(telemetry.costMetrics.uncachedCounterfactualCostUsd)}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {(hasTestFailures || plan.ratio < 1) && (
         <div
@@ -937,58 +1072,38 @@ const pageSections = [
             id="notes-section"
             aria-labelledby="notes-findings-heading"
           >
+            <span id="forensics" style="position: relative; top: -1rem;"></span>
             <div class="card-title">
               <div class="card-title-group">
                 <h2 id="notes-findings-heading" class="card-heading headline-two-tone">
-                  Field Notes{' '}
+                  Forensic Field Notes{' '}
                   <span class="muted">
-                    / {hasNotesDetails ? d.notesDetails!.length : d.notes!.length} Observations
+                    / {hasNotesDetails ? d.notesDetails!.length : d.notes!.length} Open Cards
                   </span>
                 </h2>
               </div>
-              {hasNotesDetails && (
-                <div>
-                  {d.notesDetails!.length > 1 && (
-                    <button
-                      type="button"
-                      class="btn btn-sm btn-secondary"
-                      id="toggle-notes-btn"
-                      aria-expanded="false"
-                      aria-keyshortcuts="e"
-                    >
-                      <span id="toggle-notes-label">Expand All Notes</span>
-                      <kbd class="menu-kbd" aria-hidden="true">e</kbd>
-                    </button>
-                  )}
-                  <span
-                    id="toggle-notes-status"
-                    class="visually-hidden"
-                    role="status"
-                    aria-live="polite"
-                  />
-                </div>
-              )}
+              <span
+                id="toggle-notes-status"
+                class="visually-hidden"
+                role="status"
+                aria-live="polite"
+              />
             </div>
 
             {hasNotesDetails ? (
-              <ol class="notes-list" role="list">
+              <ol class="notes-list" role="list" style="display: flex; flex-direction: column; gap: 0.9rem;">
                 {d.notesDetails!.map((note, idx) => {
-                  const noteLeads = note.bullets
-                    .map((b) => {
-                      const p = parseNoteBullet(b);
-                      return p.lead ? p.lead.map((s) => s.value).join('').replace(/:$/, '') : '';
-                    })
-                    .filter(Boolean);
+                  const firstBulletPlain = (note.bullets[0] ?? '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+                  const shortSummary =
+                    firstBulletPlain.length > 160
+                      ? `${firstBulletPlain.slice(0, 157)}...`
+                      : firstBulletPlain;
                   return (
-                    <li class="note-card">
-                      <details
-                        class="note-disclosure reading-disclosure"
-                        id={`note-${idx + 1}`}
-                        open={idx === (firstFailureNoteIdx ?? 0)}
-                      >
-                        <summary class="note-summary">
-                          <span class="mono note-num" aria-hidden="true">
-                            {String(idx + 1).padStart(2, '0')}
+                    <li class="forensic-card-open" id={`note-${idx + 1}`}>
+                      <div class="forensic-card-head">
+                        <div class="forensic-card-title-wrap">
+                          <span class={`hl hl-${categoryDef.accent} mono`} style="font-size: 0.72rem; padding: 0.1rem 0.4rem;">
+                            #{String(idx + 1).padStart(2, '0')}
                           </span>
                           <strong class="note-title">
                             {tokenizeNoteText(note.title).map((seg) =>
@@ -999,70 +1114,60 @@ const pageSections = [
                               )
                             )}
                           </strong>
-                          <span class="note-count-badge">
-                            ({note.bullets.length} {note.bullets.length === 1 ? 'point' : 'points'})
-                          </span>
-                          {noteLeads.length > 0 && (
-                            <span class="note-summary-teaser">
-                              {noteLeads.join(' · ')}
-                            </span>
-                          )}
-                        </summary>
-                        <div class="note-body disclosure-body">
-                          <ul class="note-bullets" role="list">
-                            {note.bullets.map((b) => {
-                              const parsed = parseNoteBullet(b);
-                              return (
-                                <li
-                                  class:list={[
-                                    'note-bullet-item',
-                                    {
-                                      'is-intro': parsed.isIntro,
-                                      'has-block-lead': parsed.isBlockLead,
-                                    },
-                                  ]}
-                                >
-                                  {parsed.lead && (
-                                    <strong
-                                      class:list={[
-                                        'note-bullet-lead',
-                                        { 'note-bullet-lead-block': parsed.isBlockLead },
-                                      ]}
-                                    >
-                                      {parsed.lead.map((seg) =>
-                                        seg.type === 'code' ? (
-                                          <code class="note-inline-code">{seg.value}</code>
-                                        ) : (
-                                          seg.value
-                                        )
-                                      )}
-                                    </strong>
-                                  )}{' '}
-                                  <span class="note-bullet-copy">
-                                    {parsed.body.map((seg) =>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-secondary forensic-copy-link-btn"
+                          data-note-hash={`#note-${idx + 1}`}
+                          data-note-summary={`${note.title} - ${shortSummary}`}
+                        >
+                          Copy finding link
+                        </button>
+                      </div>
+                      <div class="forensic-card-body">
+                        <ul class="note-bullets" role="list">
+                          {note.bullets.map((b) => {
+                            const parsed = parseNoteBullet(b);
+                            return (
+                              <li
+                                class:list={[
+                                  'note-bullet-item',
+                                  {
+                                    'is-intro': parsed.isIntro,
+                                    'has-block-lead': parsed.isBlockLead,
+                                  },
+                                ]}
+                              >
+                                {parsed.lead && (
+                                  <strong
+                                    class:list={[
+                                      'note-bullet-lead',
+                                      { 'note-bullet-lead-block': parsed.isBlockLead },
+                                    ]}
+                                  >
+                                    {parsed.lead.map((seg) =>
                                       seg.type === 'code' ? (
                                         <code class="note-inline-code">{seg.value}</code>
                                       ) : (
                                         seg.value
                                       )
                                     )}
-                                  </span>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                          <div class="note-body-footer">
-                            <a
-                              href={`#note-${idx + 1}`}
-                              class="action-link note-permalink-btn"
-                              data-note-hash={`#note-${idx + 1}`}
-                              data-note-label={`#note-${String(idx + 1).padStart(2, '0')}`}
-                            >
-                              Copy #note-{String(idx + 1).padStart(2, '0')} link
-                            </a>
-                          </div>
-                        </div>
-                      </details>
+                                  </strong>
+                                )}{' '}
+                                <span class="note-bullet-copy">
+                                  {parsed.body.map((seg) =>
+                                    seg.type === 'code' ? (
+                                      <code class="note-inline-code">{seg.value}</code>
+                                    ) : (
+                                      seg.value
+                                    )
+                                  )}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
                     </li>
                   );
                 })}
@@ -3148,6 +3253,29 @@ const pageSections = [
 
   for (const d of noteDisclosures) {
     d.addEventListener('toggle', syncToggleNotesBtn);
+  }
+
+  const forensicCopyBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('.forensic-copy-link-btn')
+  );
+  for (const btn of forensicCopyBtns) {
+    btn.addEventListener('click', async () => {
+      const noteHash = btn.dataset.noteHash;
+      const noteSummary = btn.dataset.noteSummary || '';
+      if (!noteHash) return;
+      const fullUrl = `${window.location.origin}${window.location.pathname}${noteHash}`;
+      const payloadText = noteSummary ? `${fullUrl}\n${noteSummary}` : fullUrl;
+      await copyWithFeedback({
+        text: payloadText,
+        button: btn,
+        status: toggleNotesStatus,
+        copiedText: 'Copied link',
+        statusText: `Copied finding link and summary for ${noteHash}.`,
+        onFailure: () => {
+          btn.textContent = 'Copy failed';
+        },
+      });
+    });
   }
 
   const notePermalinks = Array.from(

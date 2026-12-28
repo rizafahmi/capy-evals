@@ -9,11 +9,16 @@ import martian700Url from '@fontsource/martian-mono/files/martian-mono-latin-700
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { SITE_LICENSE_URL, SITE_REPO_SLUG, SITE_REPO_URL } from '../data/site';
+import {
+  BENCHMARK_CATEGORY_LIST,
+  type BenchmarkCategoryId,
+} from '../data/benchmark';
 
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'leaderboard' | 'frontier' | 'compare' | 'insight' | 'about';
+  activeNav?: 'tracks' | 'leaderboard' | 'frontier' | 'compare' | 'insight' | 'about';
+  track?: BenchmarkCategoryId;
   lang?: 'en' | 'id';
   ogType?: 'website' | 'article';
   ogImage?: string;
@@ -23,27 +28,30 @@ interface Props {
 }
 
 const DEFAULT_DESCRIPTION =
-  'Riza Fahmi’s personal coding-agent field notes: Elixir/OTP, outside-in TDD, completion, time, and cost. Other stacks may produce different results.';
+  'Riza Fahmi’s personal coding-agent field notes across five progressive engineering tracks - Elixir/OTP, outside-in TDD, verified timing, tokens, and real billed cost.';
 
 const {
   title,
   description = DEFAULT_DESCRIPTION,
   activeNav,
+  track,
   lang = 'en',
   ogType = 'website',
   ogImage = '/og-image.png?v=personal-field-notes',
-  ogImageAlt = 'Capy Bench: My stack. My field notes. A personal coding-agent evaluation by Riza Fahmi. Elixir/OTP, outside-in TDD, seven stages. One workflow, not a universal ranking.',
+  ogImageAlt = 'Capy Bench: One codebase. Five engineering layers. A personal coding-agent evaluation by Riza Fahmi across Elixir/OTP and Phoenix.',
   jsonLd: jsonLdOverride,
 } = Astro.props;
 
-const siteOrigin = (Astro.site ?? new URL('https://eval.rizafahmi.com')).origin;
+const siteUrl = Astro.site ?? new URL('https://capy.ai.id');
+const siteOrigin = siteUrl.origin;
+const isPreview = siteUrl.hostname !== 'capy.ai.id';
 const pathname = Astro.url.pathname.replace(/\/+$/, '');
 const canonicalUrl = pathname ? `${siteOrigin}${pathname}/` : `${siteOrigin}/`;
 const fullTitle = `${title} | Capy Bench`;
 const ogImageUrl = new URL(ogImage, siteOrigin).toString();
 const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
 const inLanguage = lang === 'id' ? 'id-ID' : 'en-US';
-const cfBeaconToken = import.meta.env.PROD
+const cfBeaconToken = import.meta.env.PROD && !isPreview
   ? import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim() || undefined
   : undefined;
 
@@ -101,6 +109,7 @@ const jsonLd = jsonLdOverride ?? {
     <meta name="description" content={description} />
     <meta name="author" content="Riza Fahmi" />
     <link rel="canonical" href={canonicalUrl} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Favicons & Web App Manifest -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -139,13 +148,15 @@ const jsonLd = jsonLdOverride ?? {
       {
         "prefetch": [
           { "where": { "href_matches": "/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/frontier/" }, "eagerness": "moderate" },
+          { "where": { "href_matches": "/systems/" }, "eagerness": "moderate" },
+          { "where": { "href_matches": "/scaling/" }, "eagerness": "moderate" },
           { "where": { "href_matches": "/insight/" }, "eagerness": "moderate" },
           { "where": { "href_matches": "/about/" }, "eagerness": "moderate" }
         ],
         "prerender": [
           { "where": { "href_matches": "/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/frontier/" }, "eagerness": "moderate" },
+          { "where": { "href_matches": "/systems/" }, "eagerness": "moderate" },
+          { "where": { "href_matches": "/scaling/" }, "eagerness": "moderate" },
           { "where": { "href_matches": "/insight/" }, "eagerness": "moderate" },
           { "where": { "href_matches": "/about/" }, "eagerness": "moderate" }
         ]
@@ -179,49 +190,64 @@ const jsonLd = jsonLdOverride ?? {
   <body>
     <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-    <div class="app-shell">
+    <div class="app-shell" data-track={track}>
       <header class="app-navbar">
         <a href="/" class="app-brand">
           <span class="app-brand-mark" aria-hidden="true">
             <span class="mark-cell mark-acid"></span>
-            <span class="mark-cell mark-ebony"></span>
-            <span class="mark-cell mark-mint"></span>
+            <span class="mark-cell mark-sky"></span>
             <span class="mark-cell mark-violet"></span>
+            <span class="mark-cell mark-mint"></span>
           </span>
           <span>CAPY.BENCH</span>
         </a>
 
         <nav aria-label="Main">
           <ul class="app-nav-links">
-            <li>
-              <a
-                href="/"
-                class:list={[
-                  'app-nav-item',
-                  { 'is-active': activeNav === 'leaderboard' },
-                ]}
-                aria-current={activeNav === 'leaderboard' ? (pathname ? 'true' : 'page') : undefined}
-              >
-                Leaderboard
-              </a>
-            </li>
-            <li>
-              <a
-                href="/frontier/"
-                class:list={['app-nav-item', { 'is-active': activeNav === 'frontier' }]}
-                aria-current={activeNav === 'frontier' ? 'page' : undefined}
-              >
-                Frontier
-              </a>
-            </li>
-            <li>
-              <a
-                href="/compare/"
-                class:list={['app-nav-item', { 'is-active': activeNav === 'compare' }]}
-                aria-current={activeNav === 'compare' ? 'page' : undefined}
-              >
-                Compare
-              </a>
+            <li class="nav-tracks-item">
+              <details class="nav-tracks-disclosure" id="nav-tracks-menu">
+                <summary
+                  class:list={[
+                    'app-nav-item',
+                    'nav-tracks-trigger',
+                    {
+                      'is-active':
+                        activeNav === 'tracks' ||
+                        activeNav === 'leaderboard' ||
+                        activeNav === 'frontier' ||
+                        activeNav === 'compare',
+                    },
+                  ]}
+                >
+                  <span>Tracks</span>
+                  <svg class="nav-tracks-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </summary>
+                <div class="nav-tracks-panel" role="menu" aria-label="Benchmark tracks">
+                  <div class="nav-tracks-group-label">Live tracks</div>
+                  {BENCHMARK_CATEGORY_LIST.filter((c) => c.status === 'active').map((cat) => (
+                    <a
+                      href={`/${cat.id}/`}
+                      class:list={['nav-tracks-link', { 'is-current': track === cat.id }]}
+                      role="menuitem"
+                    >
+                      <span class={`hl hl-${cat.accent} nav-tracks-badge`}>{cat.milestone}</span>
+                      <span class="nav-tracks-link-name">{cat.label}</span>
+                      <span class="nav-tracks-link-meta">Live -&gt;</span>
+                    </a>
+                  ))}
+                  <div class="nav-tracks-divider" aria-hidden="true"></div>
+                  <div class="nav-tracks-group-label">In spec roadmap</div>
+                  {BENCHMARK_CATEGORY_LIST.filter((c) => c.status === 'spec').map((cat) => (
+                    <a href={`/#milestone-${cat.id}`} class="nav-tracks-link is-upcoming" role="menuitem">
+                      <span class={`hl hl-${cat.accent} nav-tracks-badge`}>{cat.milestone}</span>
+                      <span class="nav-tracks-link-name">{cat.label}</span>
+                      <span class="nav-tracks-link-meta">In spec</span>
+                    </a>
+                  ))}
+                </div>
+              </details>
             </li>
             <li>
               <a
@@ -229,7 +255,7 @@ const jsonLd = jsonLdOverride ?? {
                 class:list={['app-nav-item', { 'is-active': activeNav === 'insight' }]}
                 aria-current={activeNav === 'insight' ? 'page' : undefined}
               >
-                Insight
+                Insights
               </a>
             </li>
             <li>
@@ -238,7 +264,7 @@ const jsonLd = jsonLdOverride ?? {
                 class:list={['app-nav-item', { 'is-active': activeNav === 'about' }]}
                 aria-current={activeNav === 'about' ? 'page' : undefined}
               >
-                About
+                Methodology
               </a>
             </li>
           </ul>
@@ -286,8 +312,10 @@ const jsonLd = jsonLdOverride ?? {
             <a href={SITE_LICENSE_URL} target="_blank" rel="noopener noreferrer">MIT License</a>
           </p>
           <nav aria-label="Footer">
-            <a href="/insight/">Insight</a>
-            <a href="/about/">Methodology &amp; specifications</a>
+            <a href="/systems/">M1 Systems</a>
+            <a href="/scaling/">M2 Scaling</a>
+            <a href="/insight/">Insights</a>
+            <a href="/about/">Methodology</a>
             <a href={SITE_REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository (opens in a new tab)">GitHub</a>
             <a href="#main-content">Back to top ↑</a>
           </nav>
@@ -352,6 +380,26 @@ const jsonLd = jsonLdOverride ?? {
       document.addEventListener('click', (event) => {
         const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
         if (link?.hash && link.hash === window.location.hash) revealHashTarget();
+
+        const tracksMenu = document.getElementById('nav-tracks-menu') as HTMLDetailsElement | null;
+        if (tracksMenu?.open) {
+          const target = event.target as Node | null;
+          if (target && !tracksMenu.contains(target)) {
+            tracksMenu.open = false;
+          } else if ((event.target as Element | null)?.closest('.nav-tracks-link')) {
+            tracksMenu.open = false;
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          const tracksMenu = document.getElementById('nav-tracks-menu') as HTMLDetailsElement | null;
+          if (tracksMenu?.open) {
+            tracksMenu.open = false;
+            tracksMenu.querySelector('summary')?.focus();
+          }
+        }
       });
     </script>
   </body>

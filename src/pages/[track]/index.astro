@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TrackSubnav from '../../components/TrackSubnav.astro';
+import TrackLeaderboard from '../../components/TrackLeaderboard.astro';
+import { getCollection } from 'astro:content';
+import {
+  ACTIVE_BENCHMARK_CATEGORIES,
+  BENCHMARKS,
+} from '../../data/benchmark';
+import { analyzeAndRankRuns, filterRunsByTask } from '../../utils/telemetry';
+
+export async function getStaticPaths() {
+  const allRuns = await getCollection('runs', ({ data }) => data.published !== false);
+  const allAnalyzedRuns = analyzeAndRankRuns(
+    allRuns.map((entry) => ({ id: entry.id, data: entry.data }))
+  );
+
+  return ACTIVE_BENCHMARK_CATEGORIES.map((category) => {
+    const task = BENCHMARKS[category.defaultTaskId!];
+    const analyzedRuns = filterRunsByTask(allAnalyzedRuns, task.id);
+    return {
+      params: { track: category.id },
+      props: { category, task, analyzedRuns },
+    };
+  });
+}
+
+const { category, task, analyzedRuns } = Astro.props;
+const fullPassCount = analyzedRuns.filter((r) => r.plan.ratio === 1).length;
+---
+
+<BaseLayout
+  title={`${category.milestone} ${category.label} Leaderboard`}
+  description={`${task.title}: ${analyzedRuns.length} published runs across ${task.stages.length} stages. ${category.blurb}`}
+  activeNav="tracks"
+  track={category.id}
+>
+  <TrackSubnav
+    category={category}
+    task={task}
+    activeTab="leaderboard"
+    runCount={analyzedRuns.length}
+    fullPassCount={fullPassCount}
+  />
+  <TrackLeaderboard
+    category={category}
+    task={task}
+    analyzedRuns={analyzedRuns}
+  />
+</BaseLayout>

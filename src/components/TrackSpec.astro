@@ -1,0 +1,169 @@
+---
+import type { BenchmarkCategoryDefinition, BenchmarkTaskDefinition } from '../data/benchmark';
+import { SITE_REPO_URL } from '../data/site';
+
+interface Props {
+  category: BenchmarkCategoryDefinition;
+  task: BenchmarkTaskDefinition;
+}
+
+const { category, task } = Astro.props;
+const stageCount = task.stages.length;
+
+const copyableDocs = [
+  { id: 'plan-spec', label: 'PLAN.md', filename: 'PLAN.md', content: task.plan },
+  { id: 'contract-spec', label: 'README Contract', filename: 'README.md', content: task.readmeContract },
+  { id: 'agents-spec', label: 'AGENTS.md', filename: 'AGENTS.md', content: task.agentsMd },
+  { id: 'prompt-spec', label: 'PROMPT.md', filename: 'PROMPT.md', content: task.prompt },
+];
+
+const isScaling = category.id === 'scaling';
+const sampleOutput = isScaling
+  ? `$ ./cb http://127.0.0.1:4000/ --duration 10s --rate 50 --concurrency 8 --format json
+{"schema_version":1,"target":"http://127.0.0.1:4000/","completion":"completed",
+ "config":{"duration_ms":10000,"timeout_ms":2000,"rate_per_second":50,"concurrency":8},
+ "timing":{"start_window_ms":10000.0,"elapsed_ms":10012.4,"drain_ms":12.4},
+ "counts":{"scheduled_opportunities":500,"started":500,"http_responses":500,"transport_failures":0,"concurrency_skips":0,"scheduler_misses":0},
+ "latency":{"sample_count":500,"resolution_ms":1,"p50_ms":8,"p95_ms":15}}`
+  : `$ mix deps.get
+$ mix escript.build
+$ ./cb --help
+$ mix test
+
+$ ./cb https://example.com/
+Target: https://example.com/
+Elapsed: 5.02 s
+Started: 50
+HTTP responses: 49 (200: 48, 503: 1)
+Transport failures: 1
+Latency (HTTP responses): p50 38 ms, p95 91 ms`;
+---
+
+<div class="track-spec-page">
+  <nav class="spec-jump-nav" aria-label="Specification sections">
+    <a href="#stages">Stages (S1-S{stageCount})</a>
+    <a href="#rubric">Judging rubric</a>
+    <a href="#contract-artifacts">Contract artifacts</a>
+    <a href="#challenge">Challenge your harness</a>
+  </nav>
+
+  <section class="spec-section" id="stages" aria-labelledby="spec-stages-heading">
+    <div class="spec-section-head">
+      <span class={`hl hl-${category.accent}`}>{category.milestone} Stages</span>
+      <h2 id="spec-stages-heading">{task.title} - {stageCount} sequential slices</h2>
+      <p class="spec-section-lead">
+        {task.summary}
+      </p>
+    </div>
+
+    <ol class="spec-stage-list">
+      {task.stages.map((stage) => (
+        <li class="spec-stage-card">
+          <div class="spec-stage-head">
+            <span class={`mono spec-stage-id hl-${category.accent}`}>{stage.id}</span>
+            <h3>{stage.title}</h3>
+          </div>
+          <p class="spec-stage-desc">{stage.description}</p>
+          <ul class="spec-stage-deliverables">
+            {stage.deliverables.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="spec-section" id="rubric" aria-labelledby="spec-rubric-heading">
+    <div class="spec-section-head">
+      <span class="section-kicker">Holdout evaluation</span>
+      <h2 id="spec-rubric-heading">How every {category.label} run is graded</h2>
+    </div>
+    <div class="spec-rubric-grid">
+      <article class="spec-rubric-card">
+        <h3>1. Fresh checkout &amp; build</h3>
+        <p>Each agent starts from the same clean starter repository with only the contract documents and coding instructions.</p>
+      </article>
+      <article class="spec-rubric-card">
+        <h3>2. Self-suite vs. holdout</h3>
+        <p>Agent-authored tests are recorded for context, but pass/fail rank comes solely from running the built <code>./cb</code> binary through the external {category.milestone} holdout suite.</p>
+      </article>
+      <article class="spec-rubric-card">
+        <h3>3. Conservation audit</h3>
+        <p>Raw session JSONL transcripts are verified for exact token sums, cache hit rate math, turn counts, and billed pricing before publication.</p>
+      </article>
+    </div>
+
+    <figure class="spec-sample-frame">
+      <figcaption class="spec-sample-caption">
+        Illustrative target CLI output ({category.milestone} contract shape, example values only)
+      </figcaption>
+      <pre class="spec-code-block"><code>{sampleOutput}</code></pre>
+    </figure>
+  </section>
+
+  <section class="spec-section" id="contract-artifacts" aria-labelledby="spec-artifacts-heading">
+    <div class="spec-section-head">
+      <span class="section-kicker">Exact prompt kit</span>
+      <h2 id="spec-artifacts-heading">Copyable contract artifacts</h2>
+      <p class="spec-section-lead">
+        Inspect or copy the exact starter files given to every agent on {task.title}.
+      </p>
+    </div>
+
+    <div class="spec-artifacts-stack">
+      {copyableDocs.map((doc, idx) => (
+        <details class="spec-artifact-card" id={doc.id} open={idx === 0}>
+          <summary class="spec-artifact-summary">
+            <span class="mono spec-artifact-name">{doc.label}</span>
+            <span class="mono spec-artifact-meta">{doc.filename}</span>
+          </summary>
+          <div class="spec-artifact-toolbar">
+            <span class="mono spec-artifact-hint">Exact starter text for {task.id}</span>
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary spec-copy-btn"
+              data-copy-target={`copy-src-${doc.id}`}
+            >
+              Copy {doc.label}
+            </button>
+          </div>
+          <pre class="spec-code-block spec-artifact-pre"><code id={`copy-src-${doc.id}`}>{doc.content}</code></pre>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="spec-section spec-challenge-box" id="challenge" aria-labelledby="spec-challenge-heading">
+    <div>
+      <span class={`hl hl-${category.accent}`}>Challenge your harness</span>
+      <h2 id="spec-challenge-heading">Run {task.title} against your own setup</h2>
+      <p>
+        Copy the four contract files above into a clean Elixir 1.20 repo, run your agent from <code>@PROMPT.md</code>, and compare your transcript logs with the published field reports.
+      </p>
+    </div>
+    <div class="spec-challenge-actions">
+      <a href={`/${category.id}/`} class="btn">View {category.label} runs -&gt;</a>
+      <a href="/about/" class="btn btn-secondary">Read methodology</a>
+      <a href={SITE_REPO_URL} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { copyToClipboard } from '../utils/clipboard';
+
+  document.querySelectorAll<HTMLButtonElement>('.spec-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.dataset.copyTarget;
+      const el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      const orig = btn.textContent;
+      const ok = await copyToClipboard(el.textContent ?? '');
+      btn.textContent = ok ? 'Copied' : 'Copy failed';
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 1800);
+    });
+  });
+</script>

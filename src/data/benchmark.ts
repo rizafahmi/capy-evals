@@ -11,12 +11,19 @@ export type BenchmarkCategoryId = (typeof BENCHMARK_CATEGORY_IDS)[number];
 export const DEFAULT_BENCHMARK_CATEGORY: BenchmarkCategoryId = 'systems';
 export const DEFAULT_BENCHMARK_TASK_ID = 'capy-bench-cli-v1';
 
+export type MilestoneAccent = 'acid' | 'sky' | 'violet' | 'mint' | 'magenta';
+
 export interface BenchmarkCategoryDefinition {
   id: BenchmarkCategoryId;
   label: string;
   shortLabel: string;
   milestone: string;
+  accent: MilestoneAccent;
+  accentVar: `--hl-${MilestoneAccent}`;
+  blurb: string;
   description: string;
+  status: 'active' | 'spec';
+  specNote?: string;
   defaultTaskId: string | null;
 }
 
@@ -53,8 +60,12 @@ export const BENCHMARK_CATEGORIES: Record<BenchmarkCategoryId, BenchmarkCategory
     label: 'Systems',
     shortLabel: 'Systems',
     milestone: 'M1',
+    accent: 'acid',
+    accentVar: '--hl-acid',
+    blurb: 'Single-request HTTP CLI, TLS trust, 2s total timeouts, and foreground Ctrl-C.',
     description:
       'Bounded sequential HTTP CLI, TLS trust, 2s cancellation, monotonic pacing, foreground SIGINT.',
+    status: 'active',
     defaultTaskId: DEFAULT_BENCHMARK_TASK_ID,
   },
   scaling: {
@@ -62,8 +73,12 @@ export const BENCHMARK_CATEGORIES: Record<BenchmarkCategoryId, BenchmarkCategory
     label: 'Scaling',
     shortLabel: 'Scaling',
     milestone: 'M2',
+    accent: 'sky',
+    accentVar: '--hl-sky',
+    blurb: 'Constant-rate load, bounded concurrency, 1 ms histograms, and skip/miss math.',
     description:
       'Constant-rate load, bounded concurrency, 1 ms latency histograms, connection reuse, skip/miss accounting.',
+    status: 'active',
     defaultTaskId: 'capy-bench-scaling-v1',
   },
   backend: {
@@ -71,8 +86,14 @@ export const BENCHMARK_CATEGORIES: Record<BenchmarkCategoryId, BenchmarkCategory
     label: 'Backend',
     shortLabel: 'Backend',
     milestone: 'M3',
+    accent: 'violet',
+    accentVar: '--hl-violet',
+    blurb: 'Supervised OTP engine, CapyBench.Session API, live snapshots, and fault isolation.',
     description:
       'Supervised OTP engine, CapyBench.Session API, live snapshots, fault isolation, bounded history.',
+    status: 'spec',
+    specNote:
+      'M3 holdout is in the workbench - locking down the CapyBench.Session fault-injection suite before running any agents.',
     defaultTaskId: null,
   },
   frontend: {
@@ -80,8 +101,14 @@ export const BENCHMARK_CATEGORIES: Record<BenchmarkCategoryId, BenchmarkCategory
     label: 'Frontend',
     shortLabel: 'Frontend',
     milestone: 'M4',
+    accent: 'mint',
+    accentVar: '--hl-mint',
+    blurb: 'Phoenix LiveView UI, loopback/CSRF/origin guards, live telemetry, and exports.',
     description:
       'Local Phoenix LiveView UI, loopback/CSRF/origin security, live telemetry, canonical exports.',
+    status: 'spec',
+    specNote:
+      'Waiting on M3 before M4 runs - builds directly on the M3 session engine to test LiveView telemetry plus loopback, Host, and CSRF guards.',
     defaultTaskId: null,
   },
   design: {
@@ -89,14 +116,23 @@ export const BENCHMARK_CATEGORIES: Record<BenchmarkCategoryId, BenchmarkCategory
     label: 'Design',
     shortLabel: 'Design',
     milestone: 'M5',
+    accent: 'magenta',
+    accentVar: '--hl-magenta',
+    blurb: 'Bundler-free CSS cascade layers, telemetry console layout, and operator UX.',
     description:
       'Bundler-free CSS cascade layers, telemetry console layout, stepped-rate controls, operator UX.',
+    status: 'spec',
+    specNote:
+      'M5 rubric still being calibrated - pairing bundler-free cascade-layer CSS checks with an operator UX rubric.',
     defaultTaskId: null,
   },
 };
 
 export const BENCHMARK_CATEGORY_LIST: readonly BenchmarkCategoryDefinition[] =
   BENCHMARK_CATEGORY_IDS.map((id) => BENCHMARK_CATEGORIES[id]);
+
+export const ACTIVE_BENCHMARK_CATEGORIES: readonly BenchmarkCategoryDefinition[] =
+  BENCHMARK_CATEGORY_LIST.filter((cat) => cat.status === 'active' && cat.defaultTaskId !== null);
 
 const CAPY_BENCH_CLI_V1_STAGES: StageDefinition[] = [
   {
