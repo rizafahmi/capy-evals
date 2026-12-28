@@ -5,12 +5,21 @@ import { execFileSync } from 'node:child_process';
 import {
   extractContextTelemetry,
   extractExactTokens,
+  resolveRunCategory,
+  resolveRunTaskId,
   type RunRecordData,
 } from '../src/utils/telemetry.ts';
 import {
   computeCostEconometrics,
   getModelPricingProfile,
 } from '../src/data/pricing.ts';
+import {
+  BENCHMARK_CATEGORY_IDS,
+  DEFAULT_BENCHMARK_TASK_ID,
+  getStageIdsForTask,
+  isBenchmarkCategoryId,
+  type BenchmarkCategoryId,
+} from '../src/data/benchmark.ts';
 import { getPlanStats, matchCommitStageId } from '../src/utils/format.ts';
 
 export interface RawTurnEvent {
@@ -512,20 +521,18 @@ export function countNonInitCommits(
 }
 
 export function derivePlanCompletionFromCommits(
-  commits?: Array<{ hash: string; relativeTime?: string; author?: string; message: string }>
+  commits?: Array<{ hash: string; relativeTime?: string; author?: string; message: string }>,
+  taskId: string = DEFAULT_BENCHMARK_TASK_ID
 ): Record<string, boolean> {
-  const planCompletion: Record<string, boolean> = {
-    S1: false,
-    S2: false,
-    S3: false,
-    S4: false,
-    S5: false,
-    S6: false,
-    S7: false,
-  };
+  const stageIds = getStageIdsForTask(taskId);
+  const resolvedStageIds =
+    stageIds.length > 0 ? stageIds : ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'];
+  const planCompletion: Record<string, boolean> = Object.fromEntries(
+    resolvedStageIds.map((id) => [id, false])
+  );
   if (commits) {
     for (const c of commits) {
-      const st = matchCommitStageId(c.message);
+      const st = matchCommitStageId(c.message, resolvedStageIds);
       if (st && st in planCompletion) {
         planCompletion[st] = true;
       }
@@ -536,6 +543,8 @@ export function derivePlanCompletionFromCommits(
 
 export function buildRunRecordFromEvents(opts: {
   events: RawTurnEvent[];
+  category?: BenchmarkCategoryId | string;
+  taskId?: string;
   codingHarness: string;
   model: string;
   effort?: string;
@@ -548,7 +557,18 @@ export function buildRunRecordFromEvents(opts: {
   commits?: Array<{ hash: string; relativeTime?: string; author?: string; message: string }>;
 }): RunRecordData {
   const { events, codingHarness, model, effort, provider, timestamp, durationMinutes } = opts;
-  const planCompletion = opts.planCompletion ?? derivePlanCompletionFromCommits(opts.commits);
+  if (opts.category !== undefined && !isBenchmarkCategoryId(opts.category)) {
+    throw new Error(
+      `Invalid category "${opts.category}": expected one of ${BENCHMARK_CATEGORY_IDS.join(', ')}.`
+    );
+  }
+  const taskId = resolveRunTaskId({ taskId: opts.taskId });
+  const category = resolveRunCategory(
+    { category: opts.category as BenchmarkCategoryId | undefined, taskId },
+    taskId
+  );
+  const planCompletion =
+    opts.planCompletion ?? derivePlanCompletionFromCommits(opts.commits, taskId);
 
   let uncachedInput = 0;
   let cachedInput = 0;
@@ -624,6 +644,8 @@ export function buildRunRecordFromEvents(opts: {
     : [];
 
   return {
+    category,
+    taskId,
     timestamp,
     codingHarness,
     model,
@@ -734,9 +756,11 @@ export function enrichRunRecord(d: RunRecordData): RunRecordData {
       : {}),
   };
 
-  // Preserve logical key order for readable git diffs
+  // Preserve logical key order for readable git diffs (only emit category/taskId if already present on disk)
   const result: RunRecordData = {
     ...(d.published !== undefined ? { published: d.published } : {}),
+    ...(d.category !== undefined ? { category: d.category } : {}),
+    ...(d.taskId !== undefined ? { taskId: d.taskId } : {}),
     timestamp: d.timestamp,
     codingHarness: d.codingHarness,
     model: d.model,
@@ -813,20 +837,45 @@ export function readGitCommitsFromRepo(repoDir: string) {
   }
 }
 
-export function readPlanCheckboxesFromRepo(repoDir: string): Record<string, boolean> | undefined {
+export function readPlanCheckboxesFromRepo(
+  repoDir: string,
+  taskId: string = DEFAULT_BENCHMARK_TASK_ID
+): Record<string, boolean> | undefined {
   try {
     const planPath = path.join(repoDir, 'PLAN.md');
     if (!fs.existsSync(planPath)) return undefined;
     const raw = fs.readFileSync(planPath, 'utf8');
+    const stageIds = getStageIdsForTask(taskId);
+    const resolvedStageIds =
+      stageIds.length > 0 ? stageIds : ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'];
     const result: Record<string, boolean> = {};
-    for (let i = 1; i <= 7; i += 1) {
-      const key = `S${i}`;
-      result[key] = new RegExp(`- \\[[xX]\\] \\*\\*${key}\\.`).test(raw);
+    for (const key of resolvedStageIds) {
+      const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      result[key] = new RegExp(`- \\[[xX]\\] \\*\\*${escapedKey}\\.`).test(raw);
     }
     return result;
   } catch {
     return undefined;
   }
+}
+
+export function resolveIngestTargetFromArgs(args: readonly string[]): {
+  category: BenchmarkCategoryId;
+  taskId: string;
+} {
+  const getArg = (flag: string): string | undefined => {
+    const idx = args.indexOf(flag);
+    return idx !== -1 && idx + 1 < args.length ? args[idx + 1] : undefined;
+  };
+  const rawCategory = getArg('--category');
+  if (rawCategory !== undefined && !isBenchmarkCategoryId(rawCategory)) {
+    throw new Error(
+      `Invalid --category "${rawCategory}": expected one of ${BENCHMARK_CATEGORY_IDS.join(', ')}.`
+    );
+  }
+  const taskId = resolveRunTaskId({ taskId: getArg('--task') });
+  const category = resolveRunCategory({ category: rawCategory, taskId }, taskId);
+  return { category, taskId };
 }
 
 // CLI entry point
@@ -850,24 +899,27 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const transcriptPath = getArg('--transcript');
   if (!transcriptPath) {
     console.error(
-      'Usage: node --experimental-strip-types scripts/ingest-run.ts [--sync] | [--transcript <events.jsonl> --harness <name> --model <name> --provider <name> --duration <min> [--cost <usd>] [--repo <dir>] [--out <file.json>]]'
+      'Usage: node --experimental-strip-types scripts/ingest-run.ts [--sync] | [--transcript <events.jsonl> --harness <name> --model <name> --provider <name> --duration <min> [--category <systems|scaling|backend|frontend|design>] [--task <taskId>] [--cost <usd>] [--repo <dir>] [--out <file.json>]]'
     );
     process.exit(2);
   }
 
+  const { category, taskId } = resolveIngestTargetFromArgs(args);
   const content = fs.readFileSync(path.resolve(transcriptPath), 'utf8');
   const events = parseRawTranscriptJsonl(content);
   const repoDir = getArg('--repo');
   const commits = repoDir ? readGitCommitsFromRepo(path.resolve(repoDir)) : undefined;
   const agentPlanCompletion = repoDir
-    ? readPlanCheckboxesFromRepo(path.resolve(repoDir))
+    ? readPlanCheckboxesFromRepo(path.resolve(repoDir), taskId)
     : undefined;
-  const planCompletion = derivePlanCompletionFromCommits(commits);
+  const planCompletion = derivePlanCompletionFromCommits(commits, taskId);
   const costArg = getArg('--cost');
   const costUsd = costArg !== undefined ? Number(costArg) : undefined;
 
   const record = buildRunRecordFromEvents({
     events,
+    category,
+    taskId,
     codingHarness: getArg('--harness') ?? 'Unknown Harness',
     model: getArg('--model') ?? 'unknown-model',
     effort: getArg('--effort'),

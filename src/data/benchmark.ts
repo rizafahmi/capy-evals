@@ -1,3 +1,31 @@
+export const BENCHMARK_CATEGORY_IDS = [
+  'systems',
+  'scaling',
+  'backend',
+  'frontend',
+  'design',
+] as const;
+
+export const OVERALL_CATEGORY_ID = 'overall' as const;
+export type OverallCategoryId = typeof OVERALL_CATEGORY_ID;
+
+export type BenchmarkCategoryId = (typeof BENCHMARK_CATEGORY_IDS)[number];
+
+export const DEFAULT_BENCHMARK_CATEGORY: BenchmarkCategoryId = 'systems';
+export const DEFAULT_BENCHMARK_TASK_ID = 'capy-bench-cli-v1';
+
+export interface BenchmarkCategoryDefinition {
+  id: BenchmarkCategoryId;
+  label: string;
+  shortLabel: string;
+  milestone: string;
+  description: string;
+  defaultTaskId: string | null;
+}
+
+export type BenchmarkTaskStatus = 'active' | 'planned' | 'archived';
+export type BenchmarkGradingType = 'deterministic' | 'hybrid' | 'rubric';
+
 export interface StageDefinition {
   id: string;
   title: string;
@@ -5,7 +33,75 @@ export interface StageDefinition {
   deliverables: string[];
 }
 
-export const BENCHMARK_STAGES: StageDefinition[] = [
+export interface BenchmarkTaskDefinition {
+  id: string;
+  category: BenchmarkCategoryId;
+  title: string;
+  shortTitle: string;
+  summary: string;
+  capabilityTags: readonly string[];
+  status: BenchmarkTaskStatus;
+  gradingType: BenchmarkGradingType;
+  runtimeLabel: string;
+  stages: StageDefinition[];
+  plan: string;
+  readmeContract: string;
+  prompt: string;
+  agentsMd: string;
+}
+
+export const BENCHMARK_CATEGORIES: Record<BenchmarkCategoryId, BenchmarkCategoryDefinition> = {
+  systems: {
+    id: 'systems',
+    label: 'Systems',
+    shortLabel: 'Systems',
+    milestone: 'M1',
+    description:
+      'Bounded sequential HTTP CLI, TLS trust, 2s cancellation, monotonic pacing, foreground SIGINT.',
+    defaultTaskId: DEFAULT_BENCHMARK_TASK_ID,
+  },
+  scaling: {
+    id: 'scaling',
+    label: 'Scaling',
+    shortLabel: 'Scaling',
+    milestone: 'M2',
+    description:
+      'Constant-rate load, bounded concurrency, 1 ms latency histograms, connection reuse, skip/miss accounting.',
+    defaultTaskId: null,
+  },
+  backend: {
+    id: 'backend',
+    label: 'Backend',
+    shortLabel: 'Backend',
+    milestone: 'M3',
+    description:
+      'Supervised OTP engine, CapyBench.Session API, live snapshots, fault isolation, bounded history.',
+    defaultTaskId: null,
+  },
+  frontend: {
+    id: 'frontend',
+    label: 'Frontend',
+    shortLabel: 'Frontend',
+    milestone: 'M4',
+    description:
+      'Local Phoenix LiveView UI, loopback/CSRF/origin security, live telemetry, canonical exports.',
+    defaultTaskId: null,
+  },
+  design: {
+    id: 'design',
+    label: 'Design',
+    shortLabel: 'Design',
+    milestone: 'M5',
+    description:
+      'Bundler-free CSS cascade layers, telemetry console layout, stepped-rate controls, operator UX.',
+    defaultTaskId: null,
+  },
+};
+
+export const BENCHMARK_CATEGORY_LIST: readonly BenchmarkCategoryDefinition[] =
+  BENCHMARK_CATEGORY_IDS.map((id) => BENCHMARK_CATEGORIES[id]);
+
+const CAPY_BENCH_CLI_V1_STAGES: StageDefinition[] = [
   {
     id: 'S1',
     title: 'Launch the CLI',
@@ -85,7 +181,7 @@ export const BENCHMARK_STAGES: StageDefinition[] = [
   },
 ];
 
-export const BENCHMARK_PLAN = `# Capy Bench
+const CAPY_BENCH_CLI_V1_PLAN = `# Capy Bench
 
 Capy Bench's product contract and example output are in the
 [README's V1 CLI contract](README.md#v1-cli-contract). Document that contract
@@ -175,7 +271,7 @@ architecture for these features yet.
 A future remote service accepting untrusted targets requires a separate
 network-security design covering IPv4, IPv6, redirects, and DNS changes.`;
 
-export const BENCHMARK_README_CONTRACT = `cb <http-or-https-url>
+const CAPY_BENCH_CLI_V1_README_CONTRACT = `cb <http-or-https-url>
 cb --help
 cb -h
 
@@ -227,7 +323,7 @@ cb -h
   to test. This local CLI provides no SSRF protection for a future remote
   service.`;
 
-export const BENCHMARK_PROMPT = `Start by reviewing @AGENTS.md to align with the project's objectives.
+const CAPY_BENCH_CLI_V1_PROMPT = `Start by reviewing @AGENTS.md to align with the project's objectives.
 
 Process the implementation in @PLAN.md one task at a time until all done. For
 each unchecked task ([ ]): implement the logic, run the code formatter, mark the
@@ -236,7 +332,7 @@ changes with a concise message.
 
 Complete all @PLAN.md work in this conversation.`;
 
-export const BENCHMARK_AGENTS_MD = `## Agent instructions
+const CAPY_BENCH_CLI_V1_AGENTS_MD = `## Agent instructions
 
 Capy Bench is a planned Elixir/OTP command-line HTTP benchmark. \`README.md\`
 defines the V1 product contract; \`PLAN.md\` defines the implementation order. Do
@@ -266,4 +362,70 @@ code.
 - Add comments, module documentation, or doctests when they explain a
   non-obvious invariant, a public contract, or useful executable examples. Do
   not restate the code.`;
+
+export const BENCHMARKS: Record<string, BenchmarkTaskDefinition> = {
+  'capy-bench-cli-v1': {
+    id: 'capy-bench-cli-v1',
+    category: 'systems',
+    title: 'Capy Bench CLI v1',
+    shortTitle: 'cb CLI v1',
+    summary:
+      '7-stage Elixir/OTP HTTP benchmark CLI with 5-second monotonic pacing, 2-second total request timeouts, TLS verification, p50/p95 percentiles, and foreground Ctrl-C handling.',
+    capabilityTags: ['cli', 'networking', 'timeouts', 'signals', 'elixir-otp'],
+    status: 'active',
+    gradingType: 'deterministic',
+    runtimeLabel: 'Elixir / OTP',
+    stages: CAPY_BENCH_CLI_V1_STAGES,
+    plan: CAPY_BENCH_CLI_V1_PLAN,
+    readmeContract: CAPY_BENCH_CLI_V1_README_CONTRACT,
+    prompt: CAPY_BENCH_CLI_V1_PROMPT,
+    agentsMd: CAPY_BENCH_CLI_V1_AGENTS_MD,
+  },
+};
+
+export function isBenchmarkCategoryId(value: unknown): value is BenchmarkCategoryId {
+  return (
+    typeof value === 'string' &&
+    (BENCHMARK_CATEGORY_IDS as readonly string[]).includes(value)
+  );
+}
+
+export function getBenchmarkCategory(categoryId?: string): BenchmarkCategoryDefinition {
+  if (categoryId && isBenchmarkCategoryId(categoryId)) {
+    return BENCHMARK_CATEGORIES[categoryId];
+  }
+  return BENCHMARK_CATEGORIES[DEFAULT_BENCHMARK_CATEGORY];
+}
+
+export function getBenchmarkTask(taskId?: string): BenchmarkTaskDefinition | undefined {
+  const id = taskId?.trim() || DEFAULT_BENCHMARK_TASK_ID;
+  return BENCHMARKS[id];
+}
+
+export function getTasksForCategory(categoryId: BenchmarkCategoryId): BenchmarkTaskDefinition[] {
+  return Object.values(BENCHMARKS).filter((task) => task.category === categoryId);
+}
+
+export function getStageIdsForTask(
+  taskId: string = DEFAULT_BENCHMARK_TASK_ID,
+  fallbackPlanCompletion?: Record<string, boolean>
+): string[] {
+  const task = BENCHMARKS[taskId];
+  if (task) {
+    return task.stages.map((stage) => stage.id);
+  }
+  if (fallbackPlanCompletion) {
+    return Object.keys(fallbackPlanCompletion).sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true })
+    );
+  }
+  return [];
+}
+
+// Backward-compatible aliases pointing to BENCHMARKS['capy-bench-cli-v1']
+export const BENCHMARK_STAGES: StageDefinition[] = BENCHMARKS['capy-bench-cli-v1'].stages;
+export const BENCHMARK_PLAN: string = BENCHMARKS['capy-bench-cli-v1'].plan;
+export const BENCHMARK_README_CONTRACT: string = BENCHMARKS['capy-bench-cli-v1'].readmeContract;
+export const BENCHMARK_PROMPT: string = BENCHMARKS['capy-bench-cli-v1'].prompt;
+export const BENCHMARK_AGENTS_MD: string = BENCHMARKS['capy-bench-cli-v1'].agentsMd;
 

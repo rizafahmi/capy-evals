@@ -10,12 +10,21 @@ import {
 	formatProviderName,
 } from "../utils/format";
 import {
+	aggregateOverallRuns,
 	analyzeAndRankRuns,
 	computeLensFrontier,
 	computeStageBottleneckMatrix,
 	discoverAblationPresets,
+	filterRunsByCategory,
+	filterRunsByTask,
 } from "../utils/telemetry";
-import { BENCHMARK_STAGES } from "../data/benchmark";
+import {
+	BENCHMARKS,
+	BENCHMARK_CATEGORY_LIST,
+	BENCHMARK_STAGES,
+	DEFAULT_BENCHMARK_CATEGORY,
+	DEFAULT_BENCHMARK_TASK_ID,
+} from "../data/benchmark";
 import { SITE_REPO_URL } from "../data/site";
 
 const stageTitleMap = new Map(BENCHMARK_STAGES.map((s) => [s.id, s.title]));
@@ -24,13 +33,22 @@ const allRuns = await getCollection(
 	({ data }) => data.published !== false,
 );
 
-const analyzedRuns = analyzeAndRankRuns(
+const allAnalyzedRuns = analyzeAndRankRuns(
 	allRuns.map((entry) => ({ id: entry.id, data: entry.data })),
 );
-const stageMatrix = computeStageBottleneckMatrix(analyzedRuns);
-const ablationPresets = discoverAblationPresets(analyzedRuns).slice(0, 3);
+const systemsTask = BENCHMARKS[DEFAULT_BENCHMARK_TASK_ID];
+const categoryTabs = BENCHMARK_CATEGORY_LIST.map((cat) => ({
+	...cat,
+	count: filterRunsByCategory(allAnalyzedRuns, cat.id).length,
+}));
+const analyzedRuns = filterRunsByTask(allAnalyzedRuns, DEFAULT_BENCHMARK_TASK_ID);
+const overallAggregates = aggregateOverallRuns(allAnalyzedRuns);
+const overallByRunId = new Map<string, (typeof overallAggregates)[number]>();
+for (const agg of overallAggregates) for (const id of agg.runIds) overallByRunId.set(id, agg);
+const stageMatrix = computeStageBottleneckMatrix(analyzedRuns, DEFAULT_BENCHMARK_TASK_ID);
+const ablationPresets = discoverAblationPresets(analyzedRuns, DEFAULT_BENCHMARK_TASK_ID).slice(0, 3);
 
-const enrichedRuns = analyzedRuns.map((run) => {
+const enrichedRuns = allAnalyzedRuns.map((run) => {
 	const d = run.data;
 	const compactContext = formatCompactContextWindow(d.contextWindow);
 	const toolsPerTurn =
@@ -224,6 +242,61 @@ const homePickCards = [
       )}
     </header>
 
+    <div class="category-tabs-bar">
+      <div
+        class="category-tablist"
+        role="tablist"
+        aria-label="Benchmark categories"
+        {...({ focusgroup: "tablist nomemory" } as any)}
+      >
+        <button
+          type="button"
+          role="tab"
+          class="category-tab"
+          id="cat-tab-overall"
+          data-category-tab="overall"
+          data-category-label="Overall"
+          data-category-task="All categories"
+          aria-selected="true"
+          tabindex={0}
+          {...({ focusgroupstart: "" } as any)}
+        >
+          <span>Overall</span>
+          <span class="mono category-tab-count">{overallAggregates.length}</span>
+        </button>
+        {categoryTabs.map((cat) => {
+          const isDefault = false;
+          return (
+            <button
+              type="button"
+              role="tab"
+              class="category-tab"
+              id={`cat-tab-${cat.id}`}
+              data-category-tab={cat.id}
+              data-category-label={cat.label}
+              data-category-task={cat.id === DEFAULT_BENCHMARK_CATEGORY ? systemsTask.title : ""}
+              aria-selected={isDefault ? "true" : "false"}
+              tabindex={isDefault ? 0 : -1}
+              {...(isDefault ? ({ focusgroupstart: "" } as any) : {})}
+            >
+              <span>{cat.label}</span>
+              <span class="mono category-tab-count">{cat.count}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div class="category-task-meta" id="leaderboard-task-meta">
+        <span id="leaderboard-task-prefix">Coverage:</span>
+        <span class="category-task-code" id="leaderboard-task-label">All categories · 1/5</span>
+      </div>
+    </div>
+
+    <div
+      role="tabpanel"
+      id="cat-panel-overall"
+      aria-labelledby="cat-tab-overall"
+      data-category-panel="overall"
+    >
     {homePickCards.length > 0 && (
       <nav class="pick-strip" aria-label="Top picks by category">
         {homePickCards.map((card) => (
@@ -375,6 +448,7 @@ const homePickCards = [
                   <span class="sort-indicator" aria-hidden="true">↓</span>
                 </button>
               </th>
+              <th scope="col">Coverage</th>
               <th scope="col" class="sortable" data-sort-col="tests">
                 <button
                   type="button"
@@ -441,6 +515,7 @@ const homePickCards = [
                 const displayHarness = telemetry.displayHarness;
                 const displayProvider = telemetry.displayProvider;
                 const billedCost = data.costUsd;
+                const overallAgg = overallByRunId.get(run.id);
                 const standardCost = telemetry.costMetrics.standardApiCostUsd;
                 const uncachedCost = telemetry.costMetrics.uncachedCounterfactualCostUsd;
                 const cacheSavings = telemetry.costMetrics.cacheSavingsUsd;
@@ -469,6 +544,8 @@ const homePickCards = [
                     <tr
                       class="run-row"
                       data-run-id={run.id}
+                      data-category={telemetry.category}
+                      data-task-id={telemetry.taskId}
                       data-run-label={`${displayHarness} / ${data.model}`}
                       data-href={`/runs/${run.id}/`}
                       data-harness={data.codingHarness}
@@ -490,6 +567,11 @@ const homePickCards = [
                       data-turns-str={telemetry.llmCalls > 0 ? String(telemetry.llmCalls) : '—'}
                       data-tests={run.testsRatio}
                       data-tests-passed={run.testsPassed}
+                      data-overall-coverage={overallAgg?.categoryCount ?? 1}
+                      data-overall-ratio={overallAgg?.completionRatio ?? plan.ratio}
+                      data-overall-duration={overallAgg?.totalDurationMinutes ?? data.durationMinutes}
+                      data-overall-cost={overallAgg?.totalCostUsd ?? billedCost}
+                      data-coverage-label={overallAgg?.coverageLabel ?? '1/5'}
                     >
                       <td data-cell="Rank">
                         <span
@@ -559,6 +641,15 @@ const homePickCards = [
                             <path d="m5 6 3 3 3-3" />
                           </svg>
                         </button>
+                      </td>
+
+                      <td data-cell="Coverage">
+                        <div class="cell-stack">
+                          <div class="metric-primary">{overallAgg?.coverageLabel ?? '1/5'}</div>
+                          <div class="metric-sub extra-detail">
+                            {overallAgg ? `${overallAgg.completedStages}/${overallAgg.totalStages} stages · ${overallAgg.categories.length} categor${overallAgg.categories.length === 1 ? 'y' : 'ies'}` : ''}
+                          </div>
+                        </div>
                       </td>
 
                       <td data-cell="Agent tests">
@@ -682,7 +773,7 @@ const homePickCards = [
                       data-drawer-for={run.id}
                       hidden
                     >
-                      <td colspan="8" class="forensic-drawer-cell">
+                      <td colspan="9" class="forensic-drawer-cell">
                         <div class="forensic-drawer-inner">
                           <div class="forensic-stages-col">
                             <div class="forensic-col-head">
@@ -785,7 +876,7 @@ const homePickCards = [
               })
             }
             <tr id="empty-state-row" hidden>
-              <td colspan="8" class="empty-state-cell">
+              <td colspan="9" class="empty-state-cell">
                 <div class="empty-state-wrap">
                   <p id="empty-state-msg" class="empty-state-copy">
                     No benchmark runs match the current filters.
@@ -983,6 +1074,34 @@ const homePickCards = [
         </div>
       </details>
     </section>
+    </div>
+
+    {categoryTabs
+      .filter((cat) => cat.id !== DEFAULT_BENCHMARK_CATEGORY)
+      .map((cat) => (
+        <div
+          role="tabpanel"
+          id={`cat-panel-${cat.id}`}
+          aria-labelledby={`cat-tab-${cat.id}`}
+          data-category-panel={cat.id}
+          hidden
+        >
+          <div class="category-empty-state">
+            <span class="section-kicker">{cat.label} category</span>
+            <h2 class="category-empty-heading">No runs published yet</h2>
+            <p class="category-empty-copy">
+              {cat.description} Benchmark specifications and holdout verifiers for {cat.label} are in preparation. All {enrichedRuns.length} published runs currently live under Systems ({systemsTask.title}).
+            </p>
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              data-switch-category="systems"
+            >
+              View Systems runs
+            </button>
+          </div>
+        </div>
+      ))}
   </div>
 </BaseLayout>
 
@@ -1954,6 +2073,17 @@ const homePickCards = [
   const scenarioPills = document.querySelectorAll<HTMLButtonElement>('.scenario-pill');
 
   const runOptionsDetails = document.getElementById('run-options') as HTMLDetailsElement | null;
+  const categoryTablist = document.querySelector<HTMLElement>('.category-tablist');
+  const categoryTabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-category-tab]')
+  );
+  const categoryPanels = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-category-panel]')
+  );
+  const taskLabelEl = document.getElementById('leaderboard-task-label');
+  const taskPrefixEl = document.getElementById('leaderboard-task-prefix');
+  const validCategories = new Set(categoryTabs.map((t) => t.dataset.categoryTab ?? ''));
+  let activeCategory = 'overall';
   let activeQuickScenario = 'all';
   const expandedRunIds = new Set<string>();
   const pinnedRunIds: string[] = [];
@@ -2096,6 +2226,9 @@ const homePickCards = [
   ) {
     try {
       const params = new URLSearchParams(window.location.search);
+      if (activeCategory !== 'overall') params.set('category', activeCategory);
+      else params.delete('category');
+
       if (query) params.set('q', query);
       else params.delete('q');
 
@@ -2138,6 +2271,7 @@ const homePickCards = [
   function hydrateFromUrlState() {
     try {
       const params = new URLSearchParams(window.location.search);
+      const category = params.get('category');
       const q = params.get('q');
       const harness = params.get('harness');
       const provider = params.get('provider');
@@ -2148,6 +2282,10 @@ const homePickCards = [
       const telemetry = params.get('telemetry');
       const sort = params.get('sort');
       const dir = params.get('dir');
+
+      if (category && validCategories.has(category)) {
+        activeCategory = category;
+      }
 
       if (q && searchInput) searchInput.value = q;
       if (
@@ -2239,6 +2377,8 @@ const homePickCards = [
       const matchesProvider = provider === 'all' || rowProvider === provider;
       const matchesFullPass = !fullPassOnly || rowPlan === 1;
       const matchesPareto = !paretoOnly || rowPareto;
+      const matchesCategory =
+        activeCategory === 'overall' || (row.dataset.category ?? '') === activeCategory;
       const matchesScenario =
         activeQuickScenario === 'under-1'
           ? rowCost < 1.0
@@ -2247,6 +2387,7 @@ const homePickCards = [
             : true;
 
       row.hidden = !(
+        matchesCategory &&
         matchesSearch &&
         matchesHarness &&
         matchesProvider &&
@@ -2257,6 +2398,17 @@ const homePickCards = [
     });
 
     rows.sort((a, b) => {
+      if (activeCategory === 'overall' && sortBy === 'plan' && sortDir === 'desc') {
+        const covDiff = parseFloat(b.dataset.overallCoverage ?? '1') - parseFloat(a.dataset.overallCoverage ?? '1');
+        if (covDiff !== 0) return covDiff;
+        const ratioDiff = parseFloat(b.dataset.overallRatio ?? '0') - parseFloat(a.dataset.overallRatio ?? '0');
+        if (ratioDiff !== 0) return ratioDiff;
+        const durDiff = parseFloat(a.dataset.overallDuration ?? '0') - parseFloat(b.dataset.overallDuration ?? '0');
+        if (durDiff !== 0) return durDiff;
+        const testsDiff2 = parseFloat(b.dataset.testsPassed ?? '0') - parseFloat(a.dataset.testsPassed ?? '0');
+        if (testsDiff2 !== 0) return testsDiff2;
+        return parseFloat(a.dataset.overallCost ?? '0') - parseFloat(b.dataset.overallCost ?? '0');
+      }
       const valA = parseFloat(a.dataset[sortBy] ?? '0');
       const valB = parseFloat(b.dataset[sortBy] ?? '0');
 
@@ -2525,7 +2677,88 @@ const homePickCards = [
     table?.classList.toggle('show-telemetry', expanded);
   }
 
+  function syncCategoryTabsUI(opts?: { focusTab?: boolean; announce?: boolean }) {
+    let selectedTab: HTMLButtonElement | null = null;
+    for (const tab of categoryTabs) {
+      const isSelected = tab.dataset.categoryTab === activeCategory;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      tab.toggleAttribute('focusgroupstart', isSelected);
+      if (isSelected) selectedTab = tab;
+    }
+    for (const panel of categoryPanels) {
+      const panelCat = panel.dataset.categoryPanel;
+      panel.hidden = !(panelCat === activeCategory || (panelCat === 'overall' && activeCategory === 'systems'));
+    }
+    if (selectedTab) {
+      selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (opts?.focusTab) selectedTab.focus();
+      if (taskLabelEl) {
+        const taskTitle = selectedTab.dataset.categoryTask;
+        if (activeCategory === 'overall') {
+          if (taskPrefixEl) taskPrefixEl.textContent = 'Coverage:';
+          taskLabelEl.textContent = 'All categories · 1/5';
+        } else {
+          if (taskPrefixEl) taskPrefixEl.textContent = 'Active task:';
+          taskLabelEl.textContent = taskTitle || 'In preparation';
+        }
+      }
+      if (opts?.announce && statusRegion) {
+        const catLabel = selectedTab.dataset.categoryLabel ?? activeCategory;
+        statusRegion.textContent =
+          activeCategory === 'overall' || activeCategory === 'systems'
+            ? `Switched to ${catLabel}.`
+            : `${catLabel} category: No runs published yet.`;
+      }
+    }
+  }
+
+  function setActiveCategory(nextCat: string, opts?: { focusTab?: boolean; announce?: boolean }) {
+    if (!validCategories.has(nextCat)) return;
+    activeCategory = nextCat;
+    syncCategoryTabsUI(opts);
+    applyLeaderboardUpdate();
+  }
+
+  categoryTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const nextCat = tab.dataset.categoryTab;
+      if (nextCat && nextCat !== activeCategory) {
+        setActiveCategory(nextCat, { announce: true });
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-switch-category]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextCat = btn.dataset.switchCategory;
+      if (nextCat) {
+        setActiveCategory(nextCat, { focusTab: true, announce: true });
+      }
+    });
+  });
+
+  categoryTablist?.addEventListener('keydown', (e) => {
+    const current = document.activeElement as HTMLButtonElement | null;
+    const idx = current ? categoryTabs.indexOf(current) : -1;
+    if (idx === -1) return;
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % categoryTabs.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + categoryTabs.length) % categoryTabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = categoryTabs.length - 1;
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const targetTab = categoryTabs[nextIdx];
+      const nextCat = targetTab?.dataset.categoryTab;
+      if (nextCat) {
+        setActiveCategory(nextCat, { focusTab: true, announce: true });
+      }
+    }
+  });
+
   hydrateFromUrlState();
+  syncCategoryTabsUI();
   updateDetailVisibility();
   applyLeaderboardUpdate();
 

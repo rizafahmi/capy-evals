@@ -2,26 +2,48 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import {
+  BENCHMARKS,
+  BENCHMARK_CATEGORY_LIST,
+  DEFAULT_BENCHMARK_TASK_ID,
   BENCHMARK_STAGES,
   BENCHMARK_PLAN,
   BENCHMARK_README_CONTRACT,
   BENCHMARK_PROMPT,
   BENCHMARK_AGENTS_MD,
+  getTasksForCategory,
 } from '../data/benchmark';
 import {
   formatCost,
   formatDuration,
   formatHarnessName,
 } from '../utils/format';
-import { analyzeAndRankRuns } from '../utils/telemetry';
+import {
+  analyzeAndRankRuns,
+  filterRunsByCategory,
+  filterRunsByTask,
+} from '../utils/telemetry';
 import { SITE_LICENSE_URL, SITE_REPO_SLUG, SITE_REPO_URL } from '../data/site';
 
 const runs = await getCollection('runs', ({ data }) => data.published !== false);
 const sortedRuns = analyzeAndRankRuns(runs);
-const topRun = sortedRuns[0];
+const systemsTask = BENCHMARKS[DEFAULT_BENCHMARK_TASK_ID];
+const systemsRuns = filterRunsByTask(sortedRuns, DEFAULT_BENCHMARK_TASK_ID);
+const topRun = systemsRuns[0] ?? sortedRuns[0];
 const topRunPlan = topRun?.plan;
 
+const categorySummaries = BENCHMARK_CATEGORY_LIST.map((cat) => {
+  const catTasks = getTasksForCategory(cat.id);
+  const catRuns = filterRunsByCategory(sortedRuns, cat.id);
+  return {
+    ...cat,
+    tasks: catTasks,
+    runCount: catRuns.length,
+    isActive: catTasks.some((t) => t.status === 'active'),
+  };
+});
+
 const aboutSections = [
+  { id: 'categories', label: 'Categories' },
   { id: 'stages', label: 'S1–S7 Stages' },
   { id: 'end-product', label: 'Target CLI Output' },
   { id: 'judging', label: 'Evaluation Rubric' },
@@ -181,13 +203,28 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
         </aside>
       </div>
 
-      <section class="about-parameters" aria-label="The task at a glance">
-        <h2 class="about-parameters-title">The task at a glance</h2>
+      <section class="about-parameters" aria-label="Systems task at a glance">
+        <div class="about-task-kicker-row">
+          <span class="hl hl-acid">Systems</span>
+          <span class="mono about-task-id">{systemsTask.id}</span>
+          <span class="about-task-meta">
+            Deterministic holdout · {systemsRuns.length} published runs
+          </span>
+        </div>
+        <h2 class="about-parameters-title">Systems specification: {systemsTask.title} (<code>./cb</code>)</h2>
         <p class="hero-subtitle">
-          Each run builds <code>./cb</code>, a bounded HTTP benchmark CLI for macOS and Linux.
-          Agents receive the same starter repository and work through seven stages, from the
-          first executable to a verified foreground <code>Ctrl-C</code> exit.
+          Capy Bench organizes evaluations across four engineering categories (<strong>Systems</strong>,{' '}
+          <strong>Concurrency</strong>, <strong>Backend</strong>, and <strong>Frontend</strong>) so
+          Pareto frontiers, stage bottlenecks, and head-to-head comparisons stay scoped to a single
+          task contract. Under <strong>Systems</strong>, each run builds <code>./cb</code>, a bounded
+          HTTP benchmark CLI for macOS and Linux, progressing through seven outside-in TDD stages
+          from the first executable to a verified foreground <code>Ctrl-C</code> exit.
         </p>
+        <ul class="about-capability-tags" role="list" aria-label="Task capability tags">
+          {systemsTask.capabilityTags.map((tag) => (
+            <li class="mono about-capability-tag">{tag}</li>
+          ))}
+        </ul>
       <dl class="about-spec-strip" aria-label="Benchmark specification parameters">
         <div class="about-spec-param">
           <dt>Protocol</dt>
@@ -236,6 +273,49 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
       </aside>
 
       <div class="reading-doc-spine section-grid">
+        <section class="doc-section col-12" id="categories" aria-labelledby="categories-heading">
+          <div class="doc-section-header">
+            <h2 id="categories-heading" class="card-heading headline-two-tone">
+              Benchmark Categories{' '}
+              <span class="muted">/ Task-Scoped Suites</span>
+            </h2>
+            <span class="doc-section-meta">5 milestone tracks · isolated frontiers &amp; comparisons</span>
+          </div>
+          <p class="section-lead">
+            Every run belongs to a category and a specific task ID so speed-vs-cost frontiers,
+            stage bottleneck matrices, and guided ablations never mix incompatible workloads.
+            The leaderboard's Overall tab aggregates the same model and harness across categories
+            with a coverage indicator, ranked by coverage first.
+          </p>
+          <div class="about-category-ledger">
+            {categorySummaries.map((cat) => (
+              <div class="about-category-row">
+                <div class="about-category-head">
+                  <div class="about-category-title-group">
+                    {cat.isActive ? (
+                      <span class="hl hl-acid">{cat.label}</span>
+                    ) : (
+                      <strong class="about-category-name">{cat.label}</strong>
+                    )}
+                    <span class="mono about-category-status">{cat.milestone}</span>
+                    {cat.tasks.length > 0 ? (
+                      <span class="mono about-task-id">{cat.tasks.map((t) => t.id).join(', ')}</span>
+                    ) : (
+                      <span class="mono about-category-status">Planned</span>
+                    )}
+                  </div>
+                  <span class="mono about-category-count">
+                    {cat.runCount > 0
+                      ? `${cat.runCount} published ${cat.runCount === 1 ? 'run' : 'runs'}`
+                      : 'No runs published yet'}
+                  </span>
+                </div>
+                <p class="about-category-desc">{cat.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section class="doc-section col-12" id="stages" aria-labelledby="stages-heading">
           <div class="doc-section-header">
             <h2 id="stages-heading" class="card-heading headline-two-tone">
@@ -994,6 +1074,89 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
     font-weight: 700;
     color: var(--text-primary);
     margin: 0 0 0.75rem;
+  }
+
+  .about-task-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-block-end: 0.65rem;
+  }
+
+  .about-task-id {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+
+  .about-task-meta {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .about-capability-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0.85rem 0 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .about-capability-tag {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--border-subtle-color);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+  }
+
+  .about-category-ledger {
+    display: flex;
+    flex-direction: column;
+    border-block-start: var(--border-row);
+  }
+
+  .about-category-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-block: 1rem;
+    border-block-end: var(--border-row);
+  }
+
+  .about-category-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .about-category-title-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .about-category-name {
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+
+  .about-category-status,
+  .about-category-count {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .about-category-desc {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-inline-size: 65ch;
   }
   .cli-cmd-line {
     color: var(--text-primary);

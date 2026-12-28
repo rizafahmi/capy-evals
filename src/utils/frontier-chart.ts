@@ -1,6 +1,7 @@
 import {
   computeLensFrontier,
   computeOutcomePlotY,
+  filterRunsByTask,
   getRunLensCost,
   isOffPeakDiscountRun,
   isZeroCostPromoRun,
@@ -12,6 +13,10 @@ import {
   type PricingLens,
   type ScatterLabelInput,
 } from './telemetry.ts';
+import {
+  DEFAULT_BENCHMARK_TASK_ID,
+  getStageIdsForTask,
+} from '../data/benchmark.ts';
 
 export interface FrontierPlotPoint {
   id: string;
@@ -116,10 +121,11 @@ export function formatShortModelLabel(harness: string, model: string): string {
 }
 
 export function buildFrontierPlotModel(
-  runs: AnalyzedRun[],
+  allRuns: AnalyzedRun[],
   options: {
     lens: PricingLens;
     mode: FrontierViewMode;
+    taskId?: string;
     includeZeroCostPromos?: boolean;
     highlightedIds?: ReadonlySet<string>;
     labelAllPoints?: boolean;
@@ -128,12 +134,15 @@ export function buildFrontierPlotModel(
   const {
     lens,
     mode,
+    taskId = DEFAULT_BENCHMARK_TASK_ID,
     includeZeroCostPromos = false,
     highlightedIds = new Set<string>(),
     labelAllPoints = false,
   } = options;
 
-  const frontier = computeLensFrontier(runs, { lens, includeZeroCostPromos });
+  const runs = filterRunsByTask(allRuns, taskId);
+  const stageCount = getStageIdsForTask(taskId, runs[0]?.data.planCompletion).length || 7;
+  const frontier = computeLensFrontier(runs, { lens, includeZeroCostPromos, taskId });
   const frontierSet = new Set(frontier.frontierIds);
 
   const visibleRuns =
@@ -174,8 +183,8 @@ export function buildFrontierPlotModel(
     return Number((PAD_T + Math.max(0, Math.min(1, t)) * plotH).toFixed(1));
   };
 
-  const outcomeMin = 3.5;
-  const outcomeMax = 7.5;
+  const outcomeMin = Math.max(0.5, stageCount - 3.5);
+  const outcomeMax = stageCount + 0.5;
   const toOutcomeY = (val: number): number => {
     const t = (outcomeMax - val) / (outcomeMax - outcomeMin);
     return Number((PAD_T + Math.max(0, Math.min(1, t)) * plotH).toFixed(1));
@@ -312,12 +321,16 @@ export function buildFrontierPlotModel(
     }
     yTicks = ticks;
   } else {
-    yTicks = [7, 6, 5, 4].map((st) => ({
+    const tickStages: number[] = [];
+    for (let st = stageCount; st >= Math.max(1, stageCount - 3); st -= 1) {
+      tickStages.push(st);
+    }
+    yTicks = tickStages.map((st) => ({
       value: st,
       pos: toOutcomeY(st),
-      label: `${st}/7`,
+      label: `${st}/${stageCount}`,
     }));
-    passGateY = toOutcomeY(6.5);
+    passGateY = toOutcomeY(stageCount - 0.5);
   }
 
   // Honest threshold-anchored quadrant overlay

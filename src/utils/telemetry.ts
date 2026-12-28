@@ -11,12 +11,25 @@ import {
   computeCostEconometrics,
   type ComputedCostMetrics,
 } from '../data/pricing.ts';
+import {
+  BENCHMARKS,
+  BENCHMARK_CATEGORY_IDS,
+  DEFAULT_BENCHMARK_CATEGORY,
+  DEFAULT_BENCHMARK_TASK_ID,
+  getStageIdsForTask,
+  isBenchmarkCategoryId,
+  type BenchmarkCategoryId,
+} from '../data/benchmark.ts';
 
-export const STAGE_IDS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] as const;
-export type StageId = (typeof STAGE_IDS)[number];
+export const STAGE_IDS = BENCHMARKS[DEFAULT_BENCHMARK_TASK_ID].stages.map(
+  (stage) => stage.id
+) as unknown as readonly ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'];
+export type StageId = (typeof STAGE_IDS)[number] | (string & {});
 
 export interface RunRecordData {
   published?: boolean;
+  category?: BenchmarkCategoryId;
+  taskId?: string;
   timestamp: string;
   codingHarness: string;
   model: string;
@@ -148,6 +161,9 @@ export interface StageCellTelemetry {
 
 export interface AnalyzedRun {
   id: string;
+  category: BenchmarkCategoryId;
+  taskId: string;
+  stageIds: string[];
   data: RunRecordData;
   displayHarness: string;
   displayProvider: string;
@@ -174,6 +190,123 @@ export interface AnalyzedRun {
   isParetoFrontier: boolean;
   paretoOrder: number | null;
   dominatedBy: string[];
+}
+
+export function resolveRunTaskId(d: Pick<RunRecordData, 'taskId'>): string {
+  const raw = d.taskId?.trim();
+  return raw && raw.length > 0 ? raw : DEFAULT_BENCHMARK_TASK_ID;
+}
+
+export function resolveRunCategory(
+  d: Pick<RunRecordData, 'category' | 'taskId'>,
+  resolvedTaskId?: string
+): BenchmarkCategoryId {
+  if (d.category && isBenchmarkCategoryId(d.category)) {
+    return d.category;
+  }
+  const taskId = resolvedTaskId ?? resolveRunTaskId(d);
+  return BENCHMARKS[taskId]?.category ?? DEFAULT_BENCHMARK_CATEGORY;
+}
+
+export function getAnalyzedRunTaskId(
+  run: Pick<AnalyzedRun, 'data'> & Partial<Pick<AnalyzedRun, 'taskId'>>
+): string {
+  return run.taskId ?? resolveRunTaskId(run.data);
+}
+
+export function getAnalyzedRunCategory(
+  run: Pick<AnalyzedRun, 'data'> & Partial<Pick<AnalyzedRun, 'category' | 'taskId'>>
+): BenchmarkCategoryId {
+  return run.category ?? resolveRunCategory(run.data, getAnalyzedRunTaskId(run));
+}
+
+export function filterRunsByTask<
+  T extends Pick<AnalyzedRun, 'data'> & Partial<Pick<AnalyzedRun, 'taskId'>>
+>(runs: readonly T[], taskId: string = DEFAULT_BENCHMARK_TASK_ID): T[] {
+  return runs.filter((r) => getAnalyzedRunTaskId(r) === taskId);
+}
+
+export function filterRunsByCategory<
+  T extends Pick<AnalyzedRun, 'data'> & Partial<Pick<AnalyzedRun, 'category' | 'taskId'>>
+>(runs: readonly T[], category: BenchmarkCategoryId): T[] {
+  return runs.filter((r) => getAnalyzedRunCategory(r) === category);
+}
+
+export interface OverallRunAggregate {
+  key: string;
+  model: string;
+  codingHarness: string;
+  effort: string;
+  provider: string;
+  runs: AnalyzedRun[];
+  runIds: string[];
+  categories: BenchmarkCategoryId[];
+  categoryCount: number;
+  coverageTotal: number;
+  coverageLabel: string;
+  completedStages: number;
+  totalStages: number;
+  completionRatio: number;
+  totalDurationMinutes: number;
+  totalCostUsd: number;
+  testsPassed: number;
+  testsTotal: number;
+  representativeRunId: string;
+}
+
+// Overall groups by (model, harness, effort): distinct efforts stay distinct
+// rows, so today's single-category board keeps all 29 published rows.
+export function aggregateOverallRuns(runs: readonly AnalyzedRun[]): OverallRunAggregate[] {
+  const groups = new Map<string, AnalyzedRun[]>();
+  for (const run of runs) {
+    const key = `${run.data.model}|${run.data.codingHarness}|${run.data.effort ?? ''}`;
+    const list = groups.get(key) ?? [];
+    list.push(run);
+    groups.set(key, list);
+  }
+  const aggregates: OverallRunAggregate[] = [...groups.entries()].map(([key, group]) => {
+    const categories = BENCHMARK_CATEGORY_IDS.filter((id) =>
+      group.some((r) => getAnalyzedRunCategory(r) === id)
+    );
+    const completedStages = group.reduce((s, r) => s + r.plan.completed, 0);
+    const totalStages = group.reduce((s, r) => s + r.plan.total, 0);
+    const first = group[0];
+    return {
+      key,
+      model: first.data.model,
+      codingHarness: first.data.codingHarness,
+      effort: first.data.effort ?? '',
+      provider: first.data.provider,
+      runs: group,
+      runIds: group.map((r) => r.id),
+      categories,
+      categoryCount: categories.length,
+      coverageTotal: BENCHMARK_CATEGORY_IDS.length,
+      coverageLabel: `${categories.length}/${BENCHMARK_CATEGORY_IDS.length}`,
+      completedStages,
+      totalStages,
+      completionRatio: totalStages > 0 ? completedStages / totalStages : 0,
+      totalDurationMinutes: group.reduce((s, r) => s + r.data.durationMinutes, 0),
+      totalCostUsd: group.reduce((s, r) => s + r.data.costUsd, 0),
+      testsPassed: group.reduce((s, r) => s + (r.data.tests?.passed ?? 0), 0),
+      testsTotal: group.reduce((s, r) => s + (r.data.tests?.total ?? 0), 0),
+      representativeRunId: group[0].id,
+    };
+  });
+  return aggregates.sort(compareOverallAggregates);
+}
+
+// Coverage first: a multi-category run never loses to a faster 1-category run.
+export function compareOverallAggregates(
+  a: Pick<OverallRunAggregate, 'categoryCount' | 'completionRatio' | 'totalDurationMinutes' | 'testsPassed' | 'totalCostUsd'>,
+  b: Pick<OverallRunAggregate, 'categoryCount' | 'completionRatio' | 'totalDurationMinutes' | 'testsPassed' | 'totalCostUsd'>
+): number {
+  if (a.categoryCount !== b.categoryCount) return b.categoryCount - a.categoryCount;
+  if (a.completionRatio !== b.completionRatio) return b.completionRatio - a.completionRatio;
+  if (a.totalDurationMinutes !== b.totalDurationMinutes)
+    return a.totalDurationMinutes - b.totalDurationMinutes;
+  if (a.testsPassed !== b.testsPassed) return b.testsPassed - a.testsPassed;
+  return a.totalCostUsd - b.totalCostUsd;
 }
 
 function parseExactIntString(raw?: string): number | null {
@@ -329,6 +462,14 @@ export function extractContextTelemetry(d: RunRecordData): ContextTelemetry {
 }
 
 export function analyzeSingleRun(id: string, d: RunRecordData): AnalyzedRun {
+  const taskId = resolveRunTaskId(d);
+  const category = resolveRunCategory(d, taskId);
+  const normalizedData: RunRecordData = {
+    ...d,
+    category,
+    taskId,
+  };
+  const stageIds = getStageIdsForTask(taskId, d.planCompletion);
   const plan = getPlanStats(d.planCompletion);
   const tokens = extractExactTokens(d);
   const context = extractContextTelemetry(d);
@@ -368,13 +509,13 @@ export function analyzeSingleRun(id: string, d: RunRecordData): AnalyzedRun {
   const committedStageIds = new Set<string>();
   if (d.commitLog) {
     for (const c of d.commitLog) {
-      const st = matchCommitStageId(c.message);
+      const st = matchCommitStageId(c.message, stageIds);
       if (st) committedStageIds.add(st);
     }
   }
 
   const stages = {} as Record<StageId, StageCellTelemetry>;
-  for (const stageId of STAGE_IDS) {
+  for (const stageId of stageIds) {
     const completed = Boolean(d.planCompletion[stageId]);
     stages[stageId] = {
       stageId,
@@ -396,7 +537,7 @@ export function analyzeSingleRun(id: string, d: RunRecordData): AnalyzedRun {
 
   if (d.sliceBreakdown && d.sliceBreakdown.length > 0) {
     for (const row of d.sliceBreakdown) {
-      const st = matchSliceStageId(row.slice) as StageId | null;
+      const st = matchSliceStageId(row.slice, stageIds) as StageId | null;
       const steps = getStepRangeCount(row.stepRange) ?? 0;
       if (st && stages[st]) {
         stages[st].llmCalls += row.llmCalls;
@@ -422,7 +563,7 @@ export function analyzeSingleRun(id: string, d: RunRecordData): AnalyzedRun {
   let maxStageCost = 0;
   let peakStageId: StageId | null = null;
 
-  for (const stageId of STAGE_IDS) {
+  for (const stageId of stageIds) {
     const cell = stages[stageId];
     cell.callSharePct =
       totalSliceCalls > 0 ? Number(((cell.llmCalls / totalSliceCalls) * 100).toFixed(1)) : 0;
@@ -435,7 +576,7 @@ export function analyzeSingleRun(id: string, d: RunRecordData): AnalyzedRun {
   }
 
   if (peakStageId && maxStageCost > 0) {
-    for (const stageId of STAGE_IDS) {
+    for (const stageId of stageIds) {
       if (stages[stageId].costUsd === maxStageCost) {
         stages[stageId].isPeakCost = true;
       }
@@ -451,7 +592,10 @@ export function analyzeSingleRun(id: string, d: RunRecordData): AnalyzedRun {
 
   return {
     id,
-    data: d,
+    category,
+    taskId,
+    stageIds,
+    data: normalizedData,
     displayHarness: formatHarnessName(d.codingHarness),
     displayProvider: formatProviderName(d.provider),
     plan,
@@ -480,35 +624,56 @@ export function analyzeSingleRun(id: string, d: RunRecordData): AnalyzedRun {
   };
 }
 
-export function analyzeAndRankRuns(
-  entries: Array<{ id: string; data: RunRecordData }>
-): AnalyzedRun[] {
-  const analyzed = entries.map((e) => analyzeSingleRun(e.id, e.data));
+export interface AnalyzeRunsOptions {
+  category?: BenchmarkCategoryId;
+  taskId?: string;
+}
 
-  // Compute Pareto frontier among 7/7 full-pass runs on (durationMinutes, costUsd)
-  const fullPass = analyzed.filter((r) => r.plan.ratio === 1);
-  for (const candidate of fullPass) {
-    const dominators = fullPass.filter(
-      (other) =>
-        other.id !== candidate.id &&
-        other.data.durationMinutes <= candidate.data.durationMinutes &&
-        other.data.costUsd <= candidate.data.costUsd &&
-        (other.data.durationMinutes < candidate.data.durationMinutes ||
-          other.data.costUsd < candidate.data.costUsd)
-    );
-    candidate.dominatedBy = dominators.map((d) => d.id);
-    candidate.isParetoFrontier = dominators.length === 0;
+export function analyzeAndRankRuns(
+  entries: Array<{ id: string; data: RunRecordData }>,
+  options?: AnalyzeRunsOptions
+): AnalyzedRun[] {
+  let analyzed = entries.map((e) => analyzeSingleRun(e.id, e.data));
+  if (options?.category) {
+    analyzed = analyzed.filter((r) => r.category === options.category);
+  }
+  if (options?.taskId) {
+    analyzed = analyzed.filter((r) => r.taskId === options.taskId);
   }
 
-  const frontierRuns = fullPass
-    .filter((r) => r.isParetoFrontier)
-    .sort(
-      (a, b) =>
-        a.data.durationMinutes - b.data.durationMinutes || a.data.costUsd - b.data.costUsd
-    );
-  frontierRuns.forEach((r, idx) => {
-    r.paretoOrder = idx + 1;
-  });
+  // Compute Pareto frontier per taskId among full-pass runs on (durationMinutes, costUsd)
+  const fullPassByTask = new Map<string, AnalyzedRun[]>();
+  for (const run of analyzed) {
+    if (run.plan.ratio !== 1) continue;
+    const list = fullPassByTask.get(run.taskId) ?? [];
+    list.push(run);
+    fullPassByTask.set(run.taskId, list);
+  }
+
+  for (const fullPass of fullPassByTask.values()) {
+    for (const candidate of fullPass) {
+      const dominators = fullPass.filter(
+        (other) =>
+          other.id !== candidate.id &&
+          other.data.durationMinutes <= candidate.data.durationMinutes &&
+          other.data.costUsd <= candidate.data.costUsd &&
+          (other.data.durationMinutes < candidate.data.durationMinutes ||
+            other.data.costUsd < candidate.data.costUsd)
+      );
+      candidate.dominatedBy = dominators.map((d) => d.id);
+      candidate.isParetoFrontier = dominators.length === 0;
+    }
+
+    const frontierRuns = fullPass
+      .filter((r) => r.isParetoFrontier)
+      .sort(
+        (a, b) =>
+          a.data.durationMinutes - b.data.durationMinutes || a.data.costUsd - b.data.costUsd
+      );
+    frontierRuns.forEach((r, idx) => {
+      r.paretoOrder = idx + 1;
+    });
+  }
 
   // Rank by holdout completion first, then elapsed time; tests and cost break remaining ties.
   return analyzed.sort((a, b) => {
@@ -537,24 +702,29 @@ export interface StageBottleneckSummary {
   peakCostCount: number;
 }
 
-export function computeStageBottleneckMatrix(runs: AnalyzedRun[]): StageBottleneckSummary[] {
+export function computeStageBottleneckMatrix(
+  allRuns: AnalyzedRun[],
+  taskId: string = DEFAULT_BENCHMARK_TASK_ID
+): StageBottleneckSummary[] {
+  const runs = filterRunsByTask(allRuns, taskId);
+  const stageIds = getStageIdsForTask(taskId, runs[0]?.data.planCompletion);
   const runsWithSlices = runs.filter(
     (r) => r.data.sliceBreakdown && r.data.sliceBreakdown.length > 0
   );
 
-  return STAGE_IDS.map((stageId) => {
-    const passCount = runs.filter((r) => r.stages[stageId].completed).length;
+  return stageIds.map((stageId) => {
+    const passCount = runs.filter((r) => Boolean(r.stages[stageId]?.completed)).length;
     const totalRuns = runs.length;
     const passRatePct = totalRuns > 0 ? Math.round((passCount / totalRuns) * 100) : 0;
 
-    const sliceSample = runsWithSlices.filter((r) => r.stages[stageId].llmCalls > 0);
+    const sliceSample = runsWithSlices.filter((r) => (r.stages[stageId]?.llmCalls ?? 0) > 0);
     const denom = sliceSample.length || 1;
 
     const avgCallSharePct =
       sliceSample.length > 0
         ? Number(
             (
-              sliceSample.reduce((s, r) => s + r.stages[stageId].callSharePct, 0) / denom
+              sliceSample.reduce((s, r) => s + (r.stages[stageId]?.callSharePct ?? 0), 0) / denom
             ).toFixed(1)
           )
         : 0;
@@ -562,21 +732,23 @@ export function computeStageBottleneckMatrix(runs: AnalyzedRun[]): StageBottlene
       sliceSample.length > 0
         ? Number(
             (
-              sliceSample.reduce((s, r) => s + r.stages[stageId].costSharePct, 0) / denom
+              sliceSample.reduce((s, r) => s + (r.stages[stageId]?.costSharePct ?? 0), 0) / denom
             ).toFixed(1)
           )
         : 0;
     const avgLlmCalls =
       sliceSample.length > 0
-        ? Math.round(sliceSample.reduce((s, r) => s + r.stages[stageId].llmCalls, 0) / denom)
+        ? Math.round(
+            sliceSample.reduce((s, r) => s + (r.stages[stageId]?.llmCalls ?? 0), 0) / denom
+          )
         : 0;
     const avgThinkingTokens =
       sliceSample.length > 0
         ? Math.round(
-            sliceSample.reduce((s, r) => s + r.stages[stageId].thinkingTokens, 0) / denom
+            sliceSample.reduce((s, r) => s + (r.stages[stageId]?.thinkingTokens ?? 0), 0) / denom
           )
         : 0;
-    const peakCostCount = runsWithSlices.filter((r) => r.stages[stageId].isPeakCost).length;
+    const peakCostCount = runsWithSlices.filter((r) => Boolean(r.stages[stageId]?.isPeakCost)).length;
 
     return {
       stageId,
@@ -594,6 +766,7 @@ export function computeStageBottleneckMatrix(runs: AnalyzedRun[]): StageBottlene
 
 export interface AblationPreset {
   id: string;
+  taskId?: string;
   category: 'harness' | 'effort' | 'model';
   badge: string;
   title: string;
@@ -603,9 +776,37 @@ export interface AblationPreset {
   findingHeadline: string;
 }
 
-export function discoverAblationPresets(runs: AnalyzedRun[]): AblationPreset[] {
+export function discoverAblationPresets(
+  allRuns: AnalyzedRun[],
+  taskId: string = DEFAULT_BENCHMARK_TASK_ID
+): AblationPreset[] {
+  const runs = filterRunsByTask(allRuns, taskId);
   const byId = new Map(runs.map((r) => [r.id, r]));
   const presets: AblationPreset[] = [];
+
+  if (taskId !== DEFAULT_BENCHMARK_TASK_ID) {
+    const fullPassFrontier = runs.filter((r) => r.isParetoFrontier && r.plan.ratio === 1);
+    const costExtreme = [...fullPassFrontier].sort(
+      (a, b) => a.data.costUsd - b.data.costUsd || a.data.durationMinutes - b.data.durationMinutes
+    )[0];
+    const speedExtreme = [...fullPassFrontier].sort(
+      (a, b) => a.data.durationMinutes - b.data.durationMinutes || a.data.costUsd - b.data.costUsd
+    )[0];
+    if (costExtreme && speedExtreme && costExtreme.id !== speedExtreme.id) {
+      presets.push({
+        id: `pareto-cost-vs-speed-${taskId}`,
+        taskId,
+        category: 'model',
+        badge: 'PARETO EXTREMES',
+        title: `Lowest Cost Leader ($${costExtreme.data.costUsd.toFixed(2)}) vs. Fastest Full-Pass Leader (${speedExtreme.data.durationMinutes}m)`,
+        subtitle: `${costExtreme.displayHarness} / ${costExtreme.data.model} vs. ${speedExtreme.displayHarness} / ${speedExtreme.data.model}`,
+        runAId: costExtreme.id,
+        runBId: speedExtreme.id,
+        findingHeadline: `${costExtreme.displayHarness} / ${costExtreme.data.model} cleared ${costExtreme.plan.completed}/${costExtreme.plan.total} for $${costExtreme.data.costUsd.toFixed(2)} (${costExtreme.data.durationMinutes}m), while ${speedExtreme.displayHarness} / ${speedExtreme.data.model} finished fastest (${speedExtreme.data.durationMinutes}m) at $${speedExtreme.data.costUsd.toFixed(2)}.`,
+      });
+    }
+    return presets;
+  }
 
   // 1. Harness Ablation: Pi vs Codex CLI on gpt-6-sol / gpt-6.1-sol (High)
   const piGpt6 = runs.find(
@@ -1193,6 +1394,7 @@ export type FrontierViewMode = 'speed-7-of-7' | 'all-outcomes';
 export interface LensFrontierOptions {
   lens: PricingLens;
   includeZeroCostPromos?: boolean;
+  taskId?: string;
 }
 
 export interface GroupSampleEntry {
@@ -1319,7 +1521,11 @@ export function computeMedian(values: number[]): number | null {
   return Number(((finite[mid - 1] + finite[mid]) / 2).toFixed(4));
 }
 
-export function computeGroupSampleStats(runs: AnalyzedRun[]): GroupSampleStats {
+export function computeGroupSampleStats(
+  allRuns: AnalyzedRun[],
+  taskId?: string
+): GroupSampleStats {
+  const runs = taskId ? filterRunsByTask(allRuns, taskId) : allRuns;
   const modelMap = new Map<string, { n: number; fullPass: number; harnesses: Set<string> }>();
   const harnessMap = new Map<string, { n: number; fullPass: number; models: Set<string> }>();
 
@@ -1367,10 +1573,11 @@ export function computeGroupSampleStats(runs: AnalyzedRun[]): GroupSampleStats {
 }
 
 export function computeLensFrontier(
-  runs: AnalyzedRun[],
+  allRuns: AnalyzedRun[],
   options: LensFrontierOptions
 ): LensFrontierResult {
-  const { lens, includeZeroCostPromos = false } = options;
+  const { lens, includeZeroCostPromos = false, taskId = DEFAULT_BENCHMARK_TASK_ID } = options;
+  const runs = filterRunsByTask(allRuns, taskId);
 
   const fullPassRuns = runs.filter((r) => r.plan.ratio === 1);
   const paidFullPass = fullPassRuns.filter((r) => getRunLensCost(r, lens) > 0);
@@ -1466,7 +1673,8 @@ export function computeLensFrontier(
  */
 export function computeOutcomePlotY(run: AnalyzedRun, allRuns: AnalyzedRun[]): number {
   const stage = run.plan.completed;
-  const peers = allRuns
+  const runTaskId = getAnalyzedRunTaskId(run);
+  const peers = filterRunsByTask(allRuns, runTaskId)
     .filter((r) => r.plan.completed === stage)
     .sort((a, b) => {
       if (a.data.durationMinutes !== b.data.durationMinutes) {
@@ -1488,10 +1696,16 @@ export function computeOutcomePlotY(run: AnalyzedRun, allRuns: AnalyzedRun[]): n
 }
 
 export function computePairedValueBars(
-  runs: AnalyzedRun[],
-  lens: PricingLens
+  allRuns: AnalyzedRun[],
+  lens: PricingLens,
+  taskId: string = DEFAULT_BENCHMARK_TASK_ID
 ): PairedValueBarsResult {
-  const paidFrontier = computeLensFrontier(runs, { lens, includeZeroCostPromos: false });
+  const runs = filterRunsByTask(allRuns, taskId);
+  const paidFrontier = computeLensFrontier(runs, {
+    lens,
+    includeZeroCostPromos: false,
+    taskId,
+  });
   const frontierSet = new Set(paidFrontier.frontierIds);
 
   // 1. Execution order: completion desc -> duration asc -> tests desc -> lensCost asc -> id asc
@@ -1508,7 +1722,8 @@ export function computePairedValueBars(
   });
 
   const execRankMap = new Map(execSorted.map((r, idx) => [r.id, idx + 1]));
-  const fastestDur = Math.max(1, Math.min(...runs.map((r) => r.data.durationMinutes)));
+  const fastestDur =
+    runs.length > 0 ? Math.max(1, Math.min(...runs.map((r) => r.data.durationMinutes))) : 1;
 
   // 2. Paid value order: 7/7 paid runs first (cheapest cost/stage asc -> duration asc),
   //    then partial paid runs (cost/stage asc -> completed desc -> duration asc).

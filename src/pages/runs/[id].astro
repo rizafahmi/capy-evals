@@ -18,8 +18,12 @@ import {
   parseNoteBullet,
   tokenizeNoteText,
 } from '../../utils/format';
-import { BENCHMARK_STAGES } from '../../data/benchmark';
-import { analyzeAndRankRuns } from '../../utils/telemetry';
+import {
+  BENCHMARK_STAGES,
+  getBenchmarkCategory,
+  getBenchmarkTask,
+} from '../../data/benchmark';
+import { analyzeAndRankRuns, filterRunsByTask } from '../../utils/telemetry';
 
 const neoAcidCodeTheme = createCssVariablesTheme({
   name: 'neo-acid',
@@ -39,42 +43,47 @@ export async function getStaticPaths() {
   }
   const sorted = analyzeAndRankRuns(runs);
 
-  const durations = sorted.map((r) => r.data.durationMinutes);
-  const costs = sorted.map((r) => r.data.costUsd);
-  const paidFullPassCosts = sorted
-    .filter((r) => r.plan.ratio === 1 && r.data.costUsd > 0)
-    .map((r) => r.data.costUsd);
-  const fastestMin = durations.length > 0 ? Math.min(...durations) : 0;
-  const slowestMin = durations.length > 0 ? Math.max(...durations) : 0;
-  const lowestCost = costs.length > 0 ? Math.min(...costs) : 0;
-  const lowestPaidCost = paidFullPassCosts.length > 0 ? Math.min(...paidFullPassCosts) : 0;
-  const highestCost = costs.length > 0 ? Math.max(...costs) : 0;
-  const totalRuns = sorted.length;
+  return sorted.map((entry) => {
+    const taskSorted = filterRunsByTask(sorted, entry.taskId);
+    const idx = taskSorted.findIndex((r) => r.id === entry.id);
+    const durations = taskSorted.map((r) => r.data.durationMinutes);
+    const costs = taskSorted.map((r) => r.data.costUsd);
+    const paidFullPassCosts = taskSorted
+      .filter((r) => r.plan.ratio === 1 && r.data.costUsd > 0)
+      .map((r) => r.data.costUsd);
+    const fastestMin = durations.length > 0 ? Math.min(...durations) : 0;
+    const slowestMin = durations.length > 0 ? Math.max(...durations) : 0;
+    const lowestCost = costs.length > 0 ? Math.min(...costs) : 0;
+    const lowestPaidCost = paidFullPassCosts.length > 0 ? Math.min(...paidFullPassCosts) : 0;
+    const highestCost = costs.length > 0 ? Math.max(...costs) : 0;
+    const totalRuns = taskSorted.length;
 
-  const toNavSummary = (r: (typeof sorted)[number], rIdx: number) => {
-    const rPlan = getPlanStats(r.data.planCompletion);
-    return {
-      id: r.id,
-      rank: rIdx + 1,
-      harness: formatHarnessName(r.data.codingHarness),
-      model: r.data.model,
-      effort: r.data.effort,
-      costUsd: r.data.costUsd,
-      durationMinutes: r.data.durationMinutes,
-      completed: rPlan.completed,
-      total: rPlan.total,
-      ratio: rPlan.ratio,
+    const toNavSummary = (r: (typeof taskSorted)[number], rIdx: number) => {
+      const rPlan = getPlanStats(r.data.planCompletion);
+      return {
+        id: r.id,
+        rank: rIdx + 1,
+        harness: formatHarnessName(r.data.codingHarness),
+        model: r.data.model,
+        effort: r.data.effort,
+        costUsd: r.data.costUsd,
+        durationMinutes: r.data.durationMinutes,
+        completed: rPlan.completed,
+        total: rPlan.total,
+        ratio: rPlan.ratio,
+      };
     };
-  };
 
-  return sorted.map((entry, idx) => {
-    const prevRun = idx > 0 ? toNavSummary(sorted[idx - 1], idx - 1) : null;
-    const nextRun = idx < sorted.length - 1 ? toNavSummary(sorted[idx + 1], idx + 1) : null;
-    const sameModel = sorted
+    const prevRun = idx > 0 ? toNavSummary(taskSorted[idx - 1], idx - 1) : null;
+    const nextRun =
+      idx >= 0 && idx < taskSorted.length - 1
+        ? toNavSummary(taskSorted[idx + 1], idx + 1)
+        : null;
+    const sameModel = taskSorted
       .map((r, i) => ({ r, i }))
       .filter(({ r, i }) => i !== idx && r.data.model.toLowerCase() === entry.data.model.toLowerCase())
       .map(({ r, i }) => ({ ...toNavSummary(r, i), relation: 'same-model' as const }));
-    const sameHarness = sorted
+    const sameHarness = taskSorted
       .map((r, i) => ({ r, i }))
       .filter(
         ({ r, i }) =>
@@ -123,8 +132,12 @@ const {
 } = Astro.props;
 const d = entry.data;
 const plan = getPlanStats(d.planCompletion);
+const categoryDef = getBenchmarkCategory(telemetry.category);
+const taskDef = getBenchmarkTask(telemetry.taskId);
+const taskStages = taskDef?.stages ?? BENCHMARK_STAGES;
+const taskStageIds = taskStages.map((s) => s.id);
 
-const stageMap = new Map(BENCHMARK_STAGES.map((s) => [s.id, s.title]));
+const stageMap = new Map(taskStages.map((s) => [s.id, s.title]));
 const sliceByStage = new Map<
   string,
   { llmCalls: number; costUsd: number; isPeak: boolean }
@@ -267,7 +280,7 @@ let nonStageCostUsd = 0;
 
 if (hasSliceBreakdown) {
   for (const row of d.sliceBreakdown!) {
-    const stageId = matchSliceStageId(row.slice);
+    const stageId = matchSliceStageId(row.slice, taskStageIds);
     if (stageId) {
       const prev = sliceByStage.get(stageId);
       const combinedCost = (prev?.costUsd ?? 0) + row.costUsd;
@@ -291,7 +304,7 @@ if (hasSliceBreakdown) {
 const committedStageIds = new Set<string>();
 if (hasCommitLog) {
   for (const c of d.commitLog!) {
-    const stageId = matchCommitStageId(c.message);
+    const stageId = matchCommitStageId(c.message, taskStageIds);
     if (stageId) {
       committedStageIds.add(stageId);
     }
@@ -537,6 +550,11 @@ const pageSections = [
             <span class="muted">/ {d.model}</span>
           </h1>
           <div class="entry-meta detail-entry-meta">
+            <span class="hl hl-acid detail-category-badge">{categoryDef.label}</span>
+            <span class="detail-meta-task" title={`Task ID: ${telemetry.taskId}`}>
+              {taskDef?.title ?? telemetry.taskId}
+            </span>
+            <span class="detail-meta-sep" aria-hidden="true">·</span>
             <span class="detail-meta-rank">
               Rank <strong class="mono">#{rank}</strong> of <span class="mono">{totalRuns}</span>
             </span>
@@ -2157,6 +2175,16 @@ const pageSections = [
   }
 
   .detail-meta-rank {
+    color: var(--text-primary);
+  }
+
+  .detail-category-badge {
+    font-size: 0.75rem;
+    padding: 0.12rem 0.42rem;
+  }
+
+  .detail-meta-task {
+    font-weight: 700;
     color: var(--text-primary);
   }
 

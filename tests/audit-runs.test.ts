@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  aggregateOverallRuns,
   analyzeAndRankRuns,
+  compareOverallAggregates,
   computeGroupSampleStats,
   computeLensFrontier,
   computePairedValueBars,
@@ -21,14 +23,20 @@ import os from 'node:os';
 import {
   MAX_COMMIT_LOG_ENTRIES,
   buildRunRecordFromEvents,
+  enrichRunRecord,
   parseRawTranscriptJsonl,
   readGitCommitsFromRepo,
+  resolveIngestTargetFromArgs,
 } from '../scripts/ingest-run.ts';
 import {
+  BENCHMARKS,
   BENCHMARK_AGENTS_MD,
+  BENCHMARK_CATEGORIES,
+  BENCHMARK_CATEGORY_IDS,
   BENCHMARK_PLAN,
   BENCHMARK_PROMPT,
   BENCHMARK_README_CONTRACT,
+  BENCHMARK_STAGES,
 } from '../src/data/benchmark.ts';
 
 const RUNS_DIR = path.resolve(process.cwd(), 'src/content/runs');
@@ -764,3 +772,350 @@ test('omp custom-proxy zero-SSE-usage transcripts reconstruct turn tokens and Su
   );
 });
 
+test('Existing flat runs default to category=systems and taskId=capy-bench-cli-v1 without modifying JSON files', () => {
+  // Verify category and task registry metadata and backward-compatible aliases
+  assert.deepEqual(Object.keys(BENCHMARK_CATEGORIES), [...BENCHMARK_CATEGORY_IDS]);
+  assert.deepEqual([...BENCHMARK_CATEGORY_IDS], ['systems', 'scaling', 'backend', 'frontend', 'design']);
+  assert.equal(BENCHMARK_CATEGORIES.scaling.label, 'Scaling');
+  assert.equal(BENCHMARK_CATEGORIES.design.label, 'Design');
+  assert.equal(BENCHMARK_CATEGORIES.systems.milestone, 'M1');
+  assert.equal(BENCHMARK_CATEGORIES.scaling.milestone, 'M2');
+  assert.equal(BENCHMARK_CATEGORIES.backend.milestone, 'M3');
+  assert.equal(BENCHMARK_CATEGORIES.frontend.milestone, 'M4');
+  assert.equal(BENCHMARK_CATEGORIES.design.milestone, 'M5');
+  const systemsCli = BENCHMARKS['capy-bench-cli-v1'];
+  assert.ok(systemsCli, 'capy-bench-cli-v1 must be registered in BENCHMARKS');
+  assert.equal(systemsCli.category, 'systems');
+  assert.equal(systemsCli.status, 'active');
+  assert.equal(systemsCli.gradingType, 'deterministic');
+  assert.deepEqual(systemsCli.capabilityTags, [
+    'cli',
+    'networking',
+    'timeouts',
+    'signals',
+    'elixir-otp',
+  ]);
+  assert.equal(BENCHMARK_STAGES, systemsCli.stages);
+  assert.equal(BENCHMARK_PLAN, systemsCli.plan);
+  assert.equal(BENCHMARK_README_CONTRACT, systemsCli.readmeContract);
+  assert.equal(BENCHMARK_PROMPT, systemsCli.prompt);
+  assert.equal(BENCHMARK_AGENTS_MD, systemsCli.agentsMd);
+
+  const rawRecords = loadAllRunRecords();
+  assert.ok(rawRecords.length >= 29);
+
+  for (const rec of rawRecords) {
+    // Existing on-disk JSONs omit category/taskId and enrichRunRecord leaves them clean
+    assert.equal(rec.data.category, undefined, `${rec.id}: on-disk JSON should stay untouched`);
+    assert.equal(rec.data.taskId, undefined, `${rec.id}: on-disk JSON should stay untouched`);
+    const reEnriched = enrichRunRecord(rec.data);
+    assert.equal(reEnriched.category, undefined);
+    assert.equal(reEnriched.taskId, undefined);
+  }
+
+  const analyzed = analyzeAndRankRuns(rawRecords);
+  for (const run of analyzed) {
+    assert.equal(run.category, 'systems', `${run.id}: expected default category 'systems'`);
+    assert.equal(
+      run.taskId,
+      'capy-bench-cli-v1',
+      `${run.id}: expected default taskId 'capy-bench-cli-v1'`
+    );
+    assert.equal(run.data.category, 'systems');
+    assert.equal(run.data.taskId, 'capy-bench-cli-v1');
+  }
+});
+
+test('Synthetic runs in other categories/tasks do not contaminate systems Pareto frontier, S1..S7 bottleneck matrix, or ablation presets', () => {
+  const systemsRaw = loadAllRunRecords().filter((r) => r.data.published !== false);
+  const systemsOnly = analyzeAndRankRuns(systemsRaw);
+
+  // Synthetic ultra-fast, ultra-cheap full-pass runs in scaling and frontend
+  // deliberately reusing model/harness names to verify strict taskId isolation.
+  const syntheticOtherTasks: Array<{ id: string; data: RunRecordData }> = [
+    {
+      id: 'synth-scaling-astra-1m',
+      data: {
+        published: true,
+        category: 'scaling',
+        taskId: 'capy-bench-scaling-v1',
+        timestamp: '2026-12-28T00:00:00Z',
+        codingHarness: 'omp',
+        model: 'gpt-6.3-astra',
+        effort: 'High',
+        provider: 'OpenAI Codex',
+        durationMinutes: 1,
+        costUsd: 0.01,
+        tests: { passed: 40, total: 40 },
+        planCompletion: { C1: true, C2: true, C3: true, C4: true },
+        sliceBreakdown: [
+          { slice: 'C1: Supervisor boot', stepRange: '1-4', llmCalls: 3, thinkingTokens: 400, costUsd: 0.002 },
+          { slice: 'C2: Backpressure queue', stepRange: '5-10', llmCalls: 5, thinkingTokens: 900, costUsd: 0.005 },
+          { slice: 'C3: Crash recovery', stepRange: '11-14', llmCalls: 3, thinkingTokens: 300, costUsd: 0.002 },
+          { slice: 'C4: Graceful drain', stepRange: '15-17', llmCalls: 2, thinkingTokens: 200, costUsd: 0.001 },
+        ],
+      },
+    },
+    {
+      id: 'synth-scaling-sol-partial',
+      data: {
+        published: true,
+        category: 'scaling',
+        taskId: 'capy-bench-scaling-v1',
+        timestamp: '2026-12-28T01:00:00Z',
+        codingHarness: 'Pi',
+        model: 'gpt-6.1-sol',
+        effort: 'High',
+        provider: 'OpenAI Codex',
+        durationMinutes: 4,
+        costUsd: 0.05,
+        tests: { passed: 28, total: 32 },
+        planCompletion: { C1: true, C2: true, C3: true, C4: false },
+      },
+    },
+    {
+      id: 'synth-frontend-free-promo',
+      data: {
+        published: true,
+        category: 'frontend',
+        taskId: 'kanban-a11y-v1',
+        timestamp: '2026-12-28T02:00:00Z',
+        codingHarness: 'Codex CLI',
+        model: 'gpt-6-sol',
+        effort: 'High',
+        provider: 'OpenAI Codex',
+        durationMinutes: 2,
+        costUsd: 0.0,
+        tests: { passed: 30, total: 30 },
+        planCompletion: { F1: true, F2: true, F3: true, F4: true, F5: true },
+      },
+    },
+  ];
+
+  const mixed = analyzeAndRankRuns([...systemsRaw, ...syntheticOtherTasks]);
+
+  // 1. Systems runs in mixed analysis keep identical Pareto status, order, and dominators
+  const mixedSystems = mixed.filter((r) => r.taskId === 'capy-bench-cli-v1');
+  assert.equal(mixedSystems.length, systemsOnly.length);
+  assert.deepEqual(
+    mixedSystems.map((r) => ({
+      id: r.id,
+      isParetoFrontier: r.isParetoFrontier,
+      paretoOrder: r.paretoOrder,
+      dominatedBy: r.dominatedBy,
+    })),
+    systemsOnly.map((r) => ({
+      id: r.id,
+      isParetoFrontier: r.isParetoFrontier,
+      paretoOrder: r.paretoOrder,
+      dominatedBy: r.dominatedBy,
+    }))
+  );
+
+  // 2. Lens frontier, paired value bars, and frontier plot model stay uncontaminated
+  for (const lens of ['billed', 'standard', 'uncached'] as const) {
+    assert.deepEqual(
+      computeLensFrontier(mixed, { lens, includeZeroCostPromos: false }),
+      computeLensFrontier(systemsOnly, { lens, includeZeroCostPromos: false })
+    );
+    assert.deepEqual(
+      computeLensFrontier(mixed, { lens, includeZeroCostPromos: true }),
+      computeLensFrontier(systemsOnly, { lens, includeZeroCostPromos: true })
+    );
+    assert.deepEqual(
+      computePairedValueBars(mixed, lens),
+      computePairedValueBars(systemsOnly, lens)
+    );
+    const mixedPlot = buildFrontierPlotModel(mixed, { lens, mode: 'speed-7-of-7' });
+    const sysPlot = buildFrontierPlotModel(systemsOnly, { lens, mode: 'speed-7-of-7' });
+    assert.deepEqual(
+      mixedPlot.points.map((p) => p.id),
+      sysPlot.points.map((p) => p.id)
+    );
+  }
+
+  // 3. S1..S7 stage bottleneck matrix is untouched, while task-scoped matrix resolves C1..C4
+  assert.deepEqual(
+    computeStageBottleneckMatrix(mixed),
+    computeStageBottleneckMatrix(systemsOnly)
+  );
+  const scalingMatrix = computeStageBottleneckMatrix(mixed, 'capy-bench-scaling-v1');
+  assert.deepEqual(
+    scalingMatrix.map((m) => m.stageId),
+    ['C1', 'C2', 'C3', 'C4']
+  );
+  assert.equal(scalingMatrix[0].passCount, 2);
+  assert.equal(scalingMatrix[3].passCount, 1);
+  assert.equal(scalingMatrix[1].peakCostCount, 1);
+
+  // 4. Ablation presets for systems are uncontaminated even when synthetic runs reuse Codex CLI / gpt-6-sol
+  assert.deepEqual(
+    discoverAblationPresets(mixed),
+    discoverAblationPresets(systemsOnly)
+  );
+});
+
+test('ingest-run.ts CLI and programmatic API respect --category and --task flags with backward-compatible defaults', () => {
+  assert.deepEqual(resolveIngestTargetFromArgs([]), {
+    category: 'systems',
+    taskId: 'capy-bench-cli-v1',
+  });
+  assert.deepEqual(
+    resolveIngestTargetFromArgs(['--category', 'scaling', '--task', 'capy-bench-scaling-v1']),
+    {
+      category: 'scaling',
+      taskId: 'capy-bench-scaling-v1',
+    }
+  );
+  assert.deepEqual(
+    resolveIngestTargetFromArgs(['--category', 'scaling', '--task', 'capy-bench-scaling-v1']),
+    { category: 'scaling', taskId: 'capy-bench-scaling-v1' }
+  );
+  assert.deepEqual(
+    resolveIngestTargetFromArgs(['--category', 'design', '--task', 'capy-bench-design-v1']),
+    { category: 'design', taskId: 'capy-bench-design-v1' }
+  );
+  assert.throws(
+    () => resolveIngestTargetFromArgs(['--category', 'concurrency']),
+    /Invalid --category "concurrency"/
+  );
+  assert.throws(
+    () => resolveIngestTargetFromArgs(['--category', 'quantum']),
+    /Invalid --category "quantum"/
+  );
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'capybench-ingest-cli-'));
+  try {
+    const transcriptFile = path.join(tmpDir, 'events.jsonl');
+    const outCustom = path.join(tmpDir, 'custom-run.json');
+    const outDefault = path.join(tmpDir, 'default-run.json');
+    fs.writeFileSync(
+      transcriptFile,
+      [
+        JSON.stringify({
+          step_index: 1,
+          type: 'PLANNER_RESPONSE',
+          usage: {
+            uncached_input_tokens: 4000,
+            cache_read_input_tokens: 0,
+            output_tokens: 200,
+            thinking_tokens: 50,
+          },
+        }),
+      ].join('\n'),
+      'utf8'
+    );
+
+    const scriptPath = path.resolve(process.cwd(), 'scripts/ingest-run.ts');
+
+    execFileSync(
+      process.execPath,
+      [
+        '--experimental-strip-types',
+        scriptPath,
+        '--transcript',
+        transcriptFile,
+        '--harness',
+        'omp',
+        '--model',
+        'gpt-6.2-sol',
+        '--provider',
+        'OpenAI Codex',
+        '--duration',
+        '9',
+        '--category',
+        'frontend',
+        '--task',
+        'kanban-a11y-v1',
+        '--out',
+        outCustom,
+      ],
+      { encoding: 'utf8' }
+    );
+
+    const parsedCustom = JSON.parse(fs.readFileSync(outCustom, 'utf8')) as RunRecordData;
+    assert.equal(parsedCustom.category, 'frontend');
+    assert.equal(parsedCustom.taskId, 'kanban-a11y-v1');
+
+    execFileSync(
+      process.execPath,
+      [
+        '--experimental-strip-types',
+        scriptPath,
+        '--transcript',
+        transcriptFile,
+        '--harness',
+        'omp',
+        '--model',
+        'gpt-6.2-sol',
+        '--provider',
+        'OpenAI Codex',
+        '--duration',
+        '15',
+        '--out',
+        outDefault,
+      ],
+      { encoding: 'utf8' }
+    );
+
+    const parsedDefault = JSON.parse(fs.readFileSync(outDefault, 'utf8')) as RunRecordData;
+    assert.equal(parsedDefault.category, 'systems');
+    assert.equal(parsedDefault.taskId, 'capy-bench-cli-v1');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+
+test('Overall aggregation sums stages/duration/cost per model+harness+effort and ranks coverage first', () => {
+  const mk = (id: string, category: RunRecordData['category'], taskId: string, durationMinutes: number, costUsd: number, plan: Record<string, boolean>): { id: string; data: RunRecordData } => ({
+    id,
+    data: {
+      published: true, category, taskId, timestamp: '2026-12-28T00:00:00Z',
+      codingHarness: 'omp', model: 'gpt-x', effort: 'High', provider: 'OpenAI Codex',
+      durationMinutes, costUsd, tests: { passed: 10, total: 10 }, planCompletion: plan,
+    },
+  });
+  const fastOneCategory = mk('overall-fast-sys', 'systems', 'capy-bench-cli-v1', 1, 0.01,
+    { S1: true, S2: true, S3: true, S4: true, S5: true, S6: true, S7: true });
+  // Same model/harness/effort in a second category, slower and pricier overall.
+  const slowSystems = mk('overall-slow-sys', 'systems', 'capy-bench-cli-v1', 50, 5,
+    { S1: true, S2: true, S3: true, S4: true, S5: true, S6: true, S7: false });
+  const slowScaling = mk('overall-slow-scaling', 'scaling', 'capy-bench-scaling-v1', 60, 6,
+    { L1: true, L2: true, L3: true, L4: false });
+  const designOnly = mk('overall-design-only', 'design', 'capy-bench-design-v1', 2, 0.02,
+    { D1: true, D2: true, D3: true });
+  // gpt-x/omp/High: slowSystems+slowScaling aggregate (2 categories); fastOneCategory shares the
+  // same group key, so give it a distinct model to isolate coverage-first intent.
+  const fastSolo = { ...fastOneCategory, id: 'overall-fast-solo', data: { ...fastOneCategory.data, model: 'gpt-fast' } };
+  const designSolo = { ...designOnly, id: 'overall-design-solo', data: { ...designOnly.data, model: 'gpt-design' } };
+
+  const analyzed = analyzeAndRankRuns([fastSolo, slowSystems, slowScaling, designSolo]);
+  const overall = aggregateOverallRuns(analyzed);
+
+  const multi = overall.find((o) => o.model === 'gpt-x');
+  assert.ok(multi);
+  assert.equal(multi.categoryCount, 2);
+  assert.equal(multi.coverageLabel, '2/5');
+  assert.deepEqual(multi.categories, ['systems', 'scaling']);
+  assert.equal(multi.completedStages, 9); // 6 systems + 3 scaling
+  assert.equal(multi.totalStages, 11); // 7 + 4
+  assert.equal(multi.totalDurationMinutes, 110);
+  assert.equal(multi.totalCostUsd, 11);
+  assert.equal(multi.runIds.length, 2);
+
+  // Coverage-first: the 2-category aggregate outranks fast/cheap 1-category runs.
+  assert.equal(overall[0].model, 'gpt-x');
+  assert.ok(compareOverallAggregates(multi, overall.find((o) => o.model === 'gpt-fast')!) < 0);
+
+  // Effort distinguishes groups: same model/harness at a different effort is its own row.
+  const lowEffort = { ...slowSystems, id: 'overall-slow-low', data: { ...slowSystems.data, effort: 'Low' } };
+  const withEffort = aggregateOverallRuns(analyzeAndRankRuns([slowSystems, lowEffort]));
+  assert.equal(withEffort.length, 2);
+
+  // Real published board: every run is 1/5 coverage today and aggregates preserve 29 rows.
+  const published = analyzeAndRankRuns(loadAllRunRecords().filter((r) => r.data.published !== false));
+  const publishedOverall = aggregateOverallRuns(published);
+  assert.equal(publishedOverall.length, published.length);
+  assert.ok(publishedOverall.every((o) => o.categoryCount === 1 && o.coverageLabel === '1/5'));
+});

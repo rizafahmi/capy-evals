@@ -5,6 +5,8 @@ const runs = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/runs' }),
   schema: z.object({
     published: z.boolean().optional(),
+    category: z.enum(['systems', 'scaling', 'backend', 'frontend', 'design']).default('systems'),
+    taskId: z.string().default('capy-bench-cli-v1'),
     timestamp: z.string(),
     codingHarness: z.string(),
     model: z.string(),

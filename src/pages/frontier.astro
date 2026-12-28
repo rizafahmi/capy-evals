@@ -6,8 +6,16 @@ import {
 	analyzeAndRankRuns,
 	computeGroupSampleStats,
 	computePairedValueBars,
+	filterRunsByCategory,
+	filterRunsByTask,
 	type AnalyzedRun,
 } from "../utils/telemetry";
+import {
+	BENCHMARKS,
+	BENCHMARK_CATEGORY_LIST,
+	DEFAULT_BENCHMARK_CATEGORY,
+	DEFAULT_BENCHMARK_TASK_ID,
+} from "../data/benchmark";
 import {
 	buildFrontierPlotModel,
 	formatShortCostTick,
@@ -17,17 +25,31 @@ const allRuns = await getCollection(
 	"runs",
 	({ data }) => data.published !== false,
 );
-const analyzedRuns = analyzeAndRankRuns(
+const allAnalyzedRuns = analyzeAndRankRuns(
 	allRuns.map((entry) => ({ id: entry.id, data: entry.data })),
 );
+const systemsTask = BENCHMARKS[DEFAULT_BENCHMARK_TASK_ID];
+const categoryTabs = BENCHMARK_CATEGORY_LIST.map((cat) => ({
+	...cat,
+	count: filterRunsByCategory(allAnalyzedRuns, cat.id).length,
+}));
+const analyzedRuns = filterRunsByTask(allAnalyzedRuns, DEFAULT_BENCHMARK_TASK_ID);
 
 const initialPlotModel = buildFrontierPlotModel(analyzedRuns, {
 	lens: "billed",
 	mode: "speed-7-of-7",
+	taskId: DEFAULT_BENCHMARK_TASK_ID,
 	includeZeroCostPromos: false,
 });
-const initialPairedBars = computePairedValueBars(analyzedRuns, "billed");
-const groupSampleStats = computeGroupSampleStats(analyzedRuns);
+const initialPairedBars = computePairedValueBars(
+	analyzedRuns,
+	"billed",
+	DEFAULT_BENCHMARK_TASK_ID,
+);
+const groupSampleStats = computeGroupSampleStats(
+	analyzedRuns,
+	DEFAULT_BENCHMARK_TASK_ID,
+);
 
 const paid7of7Exec = initialPairedBars.executionRows.filter(
 	(r) => r.isFullPass && !r.isZeroCostPromo,
@@ -177,9 +199,13 @@ const firstHarnessStat = firstPt
 	? groupSampleStats.byHarness[firstPt.harnessSlug]
 	: null;
 
-const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
+const clientAnalyzedRunsPayload = allAnalyzedRuns.map((r: AnalyzedRun) => ({
 	id: r.id,
+	category: r.category,
+	taskId: r.taskId,
 	data: {
+		category: r.category,
+		taskId: r.taskId,
 		timestamp: r.data.timestamp,
 		codingHarness: r.data.codingHarness,
 		model: r.data.model,
@@ -241,6 +267,47 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
       </p>
     </header>
 
+    <div class="category-tabs-bar frontier-category-tabs">
+      <div
+        class="category-tablist"
+        role="tablist"
+        aria-label="Benchmark categories"
+        {...({ focusgroup: "tablist nomemory" } as any)}
+      >
+        {categoryTabs.map((cat) => {
+          const isDefault = cat.id === DEFAULT_BENCHMARK_CATEGORY;
+          return (
+            <button
+              type="button"
+              role="tab"
+              class="category-tab"
+              id={`frontier-cat-tab-${cat.id}`}
+              data-category-tab={cat.id}
+              data-category-label={cat.label}
+              data-category-desc={cat.description}
+              data-category-task={cat.defaultTaskId ?? ""}
+              aria-selected={isDefault ? "true" : "false"}
+              tabindex={isDefault ? 0 : -1}
+              {...(isDefault ? ({ focusgroupstart: "" } as any) : {})}
+            >
+              <span>{cat.label}</span>
+              <span class="mono category-tab-count">{cat.count}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div class="category-task-meta">
+        <span>Active task:</span>
+        <span class="category-task-code" id="frontier-task-label">{systemsTask.title}</span>
+      </div>
+    </div>
+
+    <div
+      role="tabpanel"
+      id="frontier-active-panel"
+      class="frontier-active-panel"
+      aria-labelledby="frontier-cat-tab-systems"
+    >
     <!-- 3 SIMPLE PICKS (Answers "Which model is suitable for me?") -->
     <section class="swd-picks" aria-label={`${pickSpecs.length} frontier ${pickSpecs.length === 1 ? 'pick' : 'picks'} by priority`}>
       <div class="picks-grid" id="vf-picks-grid">
@@ -581,7 +648,43 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
         </div>
       </details>
     </section>
+    </div>
 
+    <div
+      role="tabpanel"
+      id="frontier-empty-panel"
+      aria-labelledby="frontier-cat-tab-scaling"
+      hidden
+    >
+      <div class="category-empty-state">
+        <span class="section-kicker" id="frontier-empty-kicker">Scaling category</span>
+        <h2 class="category-empty-heading">No runs published yet</h2>
+        <p class="category-empty-copy" id="frontier-empty-copy">
+          Task specifications and holdout verifiers for this category are in preparation. All {analyzedRuns.length} published runs currently live under Systems ({systemsTask.title}).
+        </p>
+        <button
+          type="button"
+          class="btn btn-sm btn-secondary"
+          data-switch-category="systems"
+        >
+          View Systems frontier
+        </button>
+      </div>
+    </div>
+
+    <script
+      id="frontier-categories-data"
+      type="application/json"
+      set:html={JSON.stringify({
+        categories: categoryTabs,
+        tasks: Object.fromEntries(
+          Object.values(BENCHMARKS).map((t) => [
+            t.id,
+            { id: t.id, title: t.title, category: t.category, stageCount: t.stages.length },
+          ])
+        ),
+      })}
+    />
     <script
       id="frontier-runs-data"
       type="application/json"
@@ -594,6 +697,16 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   .swd-page {
     padding-block-start: 2.75rem;
     font-variant-numeric: tabular-nums;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .frontier-category-tabs {
+    margin-block-end: 0;
+  }
+
+  .frontier-active-panel:not([hidden]) {
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
@@ -1265,16 +1378,24 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
       order: 1;
     }
 
-    .swd-page .swd-picks {
+    .swd-page .frontier-category-tabs {
       order: 2;
     }
 
-    .swd-page .vf-paired-section {
+    .swd-page .frontier-active-panel {
       order: 3;
     }
 
-    .swd-page .swd-chart-section {
-      order: 4;
+    .frontier-active-panel .swd-picks {
+      order: 1;
+    }
+
+    .frontier-active-panel .vf-paired-section {
+      order: 2;
+    }
+
+    .frontier-active-panel .swd-chart-section {
+      order: 3;
     }
 
     .vf-chart-toggle {
@@ -1301,10 +1422,17 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   import {
     computeGroupSampleStats,
     computePairedValueBars,
+    filterRunsByTask,
     type AnalyzedRun,
     type FrontierViewMode,
     type PricingLens,
   } from '../utils/telemetry';
+  import {
+    DEFAULT_BENCHMARK_CATEGORY,
+    DEFAULT_BENCHMARK_TASK_ID,
+    isBenchmarkCategoryId,
+    type BenchmarkCategoryId,
+  } from '../data/benchmark';
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const usdFmt = new Intl.NumberFormat('en-US', {
@@ -1315,11 +1443,34 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   });
 
   const dataEl = document.getElementById('frontier-runs-data');
-  const runs: AnalyzedRun[] = dataEl?.textContent
+  const allRuns: AnalyzedRun[] = dataEl?.textContent
     ? (JSON.parse(dataEl.textContent) as AnalyzedRun[])
     : [];
-  const runById = new Map(runs.map((r) => [r.id, r]));
-  const groupStats = computeGroupSampleStats(runs);
+  const metaEl = document.getElementById('frontier-categories-data');
+  const frontierMeta: {
+    categories: Array<{
+      id: BenchmarkCategoryId;
+      label: string;
+      description: string;
+      defaultTaskId: string | null;
+      count: number;
+    }>;
+    tasks: Record<string, { id: string; title: string; category: BenchmarkCategoryId; stageCount: number }>;
+  } = metaEl?.textContent
+    ? JSON.parse(metaEl.textContent)
+    : { categories: [], tasks: {} };
+
+  let activeCategory: BenchmarkCategoryId = DEFAULT_BENCHMARK_CATEGORY;
+  let activeTaskId: string = DEFAULT_BENCHMARK_TASK_ID;
+  let runs: AnalyzedRun[] = filterRunsByTask(allRuns, activeTaskId);
+  let runById = new Map(runs.map((r) => [r.id, r]));
+  let groupStats = computeGroupSampleStats(runs, activeTaskId);
+
+  function syncScopedTaskRuns() {
+    runs = activeTaskId ? filterRunsByTask(allRuns, activeTaskId) : [];
+    runById = new Map(runs.map((r) => [r.id, r]));
+    groupStats = computeGroupSampleStats(runs, activeTaskId || undefined);
+  }
 
   let activeLens: PricingLens = 'billed';
   let activeMode: FrontierViewMode = 'speed-7-of-7';
@@ -1357,6 +1508,16 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   const hbScopeHarness = document.getElementById('hb-scope-harness') as HTMLButtonElement | null;
   const hbDossierLink = document.getElementById('hb-dossier-link') as HTMLAnchorElement | null;
   const hbClearBtn = document.getElementById('hb-clear-btn') as HTMLButtonElement | null;
+  const categoryTablist = document.querySelector<HTMLElement>('.frontier-category-tabs .category-tablist');
+  const categoryTabBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('.frontier-category-tabs [data-category-tab]')
+  );
+  const frontierActivePanel = document.getElementById('frontier-active-panel');
+  const frontierEmptyPanel = document.getElementById('frontier-empty-panel');
+  const frontierEmptyKicker = document.getElementById('frontier-empty-kicker');
+  const frontierEmptyCopy = document.getElementById('frontier-empty-copy');
+  const frontierTaskLabel = document.getElementById('frontier-task-label');
+  const swdKickerCount = document.querySelector<HTMLElement>('.swd-kicker > span:last-child');
 
   function formatDurShort(mins: number): string {
     if (mins < 60) return `${mins}m`;
@@ -1463,6 +1624,17 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   function syncUrlState() {
     try {
       const params = new URLSearchParams(window.location.search);
+      if (activeCategory !== DEFAULT_BENCHMARK_CATEGORY) params.set('category', activeCategory);
+      else params.delete('category');
+
+      const defaultCatTask =
+        frontierMeta.categories.find((c) => c.id === activeCategory)?.defaultTaskId ?? '';
+      if (activeTaskId && activeTaskId !== DEFAULT_BENCHMARK_TASK_ID && activeTaskId !== defaultCatTask) {
+        params.set('task', activeTaskId);
+      } else {
+        params.delete('task');
+      }
+
       if (activeLens !== 'billed') params.set('lens', activeLens);
       else params.delete('lens');
 
@@ -1486,10 +1658,30 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   function hydrateFromUrlState() {
     try {
       const params = new URLSearchParams(window.location.search);
+      const category = params.get('category');
+      const task = params.get('task');
       const lens = params.get('lens');
       const mode = params.get('mode');
       const promos = params.get('promos');
       const highlight = params.get('highlight');
+
+      if (category && isBenchmarkCategoryId(category)) {
+        activeCategory = category;
+        const catMeta = frontierMeta.categories.find((c) => c.id === category);
+        activeTaskId = catMeta?.defaultTaskId ?? '';
+      }
+      if (task && frontierMeta.tasks[task]) {
+        activeTaskId = task;
+        activeCategory = frontierMeta.tasks[task].category;
+      }
+      if (highlight && highlight.trim()) {
+        const directRun = allRuns.find((r) => r.id === highlight.trim());
+        if (directRun) {
+          activeCategory = directRun.category ?? DEFAULT_BENCHMARK_CATEGORY;
+          activeTaskId = directRun.taskId ?? DEFAULT_BENCHMARK_TASK_ID;
+        }
+      }
+      syncScopedTaskRuns();
 
       if (lens === 'billed' || lens === 'standard' || lens === 'uncached') activeLens = lens;
       if (mode === 'speed-7-of-7' || mode === 'all-outcomes') activeMode = mode;
@@ -1565,6 +1757,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     const plotModel = buildFrontierPlotModel(runs, {
       lens: activeLens,
       mode: activeMode,
+      taskId: activeTaskId,
       includeZeroCostPromos: includePromos,
       highlightedIds: resolveHighlightedRunIds(activeHighlight).ids,
     });
@@ -1632,8 +1825,60 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     if (vfInsLink) vfInsLink.href = `/runs/${run.id}/`;
   }
 
+  function syncCategoryTabsUI(focusTab = false) {
+    let selectedTab: HTMLButtonElement | null = null;
+    for (const tab of categoryTabBtns) {
+      const isSelected = tab.dataset.categoryTab === activeCategory;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      tab.toggleAttribute('focusgroupstart', isSelected);
+      if (isSelected) selectedTab = tab;
+    }
+    if (selectedTab) {
+      selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (focusTab) selectedTab.focus();
+    }
+    const taskMeta = activeTaskId ? frontierMeta.tasks[activeTaskId] : undefined;
+    if (frontierTaskLabel) {
+      frontierTaskLabel.textContent = taskMeta ? taskMeta.title : 'In preparation';
+    }
+    if (swdKickerCount) {
+      swdKickerCount.textContent = `${runs.length} published ${runs.length === 1 ? 'run' : 'runs'}`;
+    }
+  }
+
   function renderAll(announce?: string) {
-    if (!vfSvg || runs.length === 0) return;
+    syncCategoryTabsUI();
+    const catMeta = frontierMeta.categories.find((c) => c.id === activeCategory);
+
+    if (!vfSvg || runs.length === 0) {
+      if (frontierActivePanel) frontierActivePanel.hidden = true;
+      if (frontierEmptyPanel) {
+        frontierEmptyPanel.hidden = false;
+        frontierEmptyPanel.setAttribute('aria-labelledby', `frontier-cat-tab-${activeCategory}`);
+      }
+      if (frontierEmptyKicker && catMeta) {
+        frontierEmptyKicker.textContent = `${catMeta.label} category`;
+      }
+      if (frontierEmptyCopy && catMeta) {
+        const sysCount = filterRunsByTask(allRuns, DEFAULT_BENCHMARK_TASK_ID).length;
+        const sysTitle = frontierMeta.tasks[DEFAULT_BENCHMARK_TASK_ID]?.title ?? DEFAULT_BENCHMARK_TASK_ID;
+        frontierEmptyCopy.textContent = `${catMeta.description} Benchmark specifications and holdout verifiers for ${catMeta.label} are in preparation. All ${sysCount} published runs currently live under Systems (${sysTitle}).`;
+      }
+      if (actionTitle && leadCopy && catMeta) {
+        actionTitle.innerHTML = `${catMeta.label} speed vs. cost frontier.<br /><span class="muted">No runs published yet.</span>`;
+        leadCopy.textContent = catMeta.description;
+      }
+      syncUrlState();
+      if (announce && statusRegion) statusRegion.textContent = announce;
+      return;
+    }
+
+    if (frontierActivePanel) frontierActivePanel.hidden = false;
+    if (frontierEmptyPanel) frontierEmptyPanel.hidden = true;
+    if (frontierActivePanel) {
+      frontierActivePanel.setAttribute('aria-labelledby', `frontier-cat-tab-${activeCategory}`);
+    }
 
     const resolved = resolveHighlightedRunIds(activeHighlight);
     const hlIds = resolved.ids;
@@ -1651,6 +1896,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     const model = buildFrontierPlotModel(runs, {
       lens: activeLens,
       mode: activeMode,
+      taskId: activeTaskId,
       includeZeroCostPromos: includePromos,
       highlightedIds: hlIds,
     });
@@ -1659,6 +1905,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     const paidModel = buildFrontierPlotModel(runs, {
       lens: activeLens,
       mode: 'speed-7-of-7',
+      taskId: activeTaskId,
       includeZeroCostPromos: false,
     });
 
@@ -2039,7 +2286,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     }
 
     // Paired Paid 7/7 Bars
-    const bars = computePairedValueBars(runs, activeLens);
+    const bars = computePairedValueBars(runs, activeLens, activeTaskId);
     const paid7Exec = bars.executionRows.filter((r) => r.isFullPass && !r.isZeroCostPromo);
     const paid7Val = bars.paidValueRows.filter((r) => r.isFullPass);
     const partialList = bars.executionRows.filter((r) => !r.isFullPass);
@@ -2171,6 +2418,57 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     }
     renderAll(activeHighlight ? `Focused ${resolved.label}` : 'Cleared highlight');
   }
+
+  function setActiveFrontierCategory(nextCat: BenchmarkCategoryId, focusTab = false) {
+    activeCategory = nextCat;
+    const catMeta = frontierMeta.categories.find((c) => c.id === nextCat);
+    activeTaskId = catMeta?.defaultTaskId ?? '';
+    activeHighlight = '';
+    inspectedRunId = null;
+    syncScopedTaskRuns();
+    syncCategoryTabsUI(focusTab);
+    renderAll(
+      runs.length > 0
+        ? `Switched to ${catMeta?.label ?? nextCat} frontier`
+        : `${catMeta?.label ?? nextCat} category: No runs published yet`
+    );
+  }
+
+  categoryTabBtns.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const rawCat = tab.dataset.categoryTab;
+      if (rawCat && isBenchmarkCategoryId(rawCat) && rawCat !== activeCategory) {
+        setActiveFrontierCategory(rawCat);
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('#frontier-workspace [data-switch-category]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const rawCat = btn.dataset.switchCategory;
+      if (rawCat && isBenchmarkCategoryId(rawCat)) {
+        setActiveFrontierCategory(rawCat, true);
+      }
+    });
+  });
+
+  categoryTablist?.addEventListener('keydown', (e) => {
+    const current = document.activeElement as HTMLButtonElement | null;
+    const idx = current ? categoryTabBtns.indexOf(current) : -1;
+    if (idx === -1) return;
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % categoryTabBtns.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + categoryTabBtns.length) % categoryTabBtns.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = categoryTabBtns.length - 1;
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const rawCat = categoryTabBtns[nextIdx]?.dataset.categoryTab;
+      if (rawCat && isBenchmarkCategoryId(rawCat)) {
+        setActiveFrontierCategory(rawCat, true);
+      }
+    }
+  });
 
   vfModeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {

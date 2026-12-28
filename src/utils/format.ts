@@ -159,17 +159,60 @@ export function getPlanStats(planCompletion: Record<string, boolean>) {
   return { entries, completed, total, ratio };
 }
 
-export function matchSliceStageId(sliceLabel: string): string | null {
-  const match = sliceLabel
-    .trim()
-    .match(/^(?:(?:Preparation|Prep|Setup)\s*\+\s*|Phase\s+\d+:\s*)?(S[1-7])(?::|\s|\/|-)/i);
+function escapeRegExp(raw: string): string {
+  return raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function matchSliceStageId(
+  sliceLabel: string,
+  stageIds?: readonly string[]
+): string | null {
+  const trimmed = sliceLabel.trim();
+  if (stageIds && stageIds.length > 0) {
+    const byUpper = new Map(stageIds.map((id) => [id.toUpperCase(), id]));
+    const pattern = [...byUpper.keys()]
+      .sort((a, b) => b.length - a.length)
+      .map(escapeRegExp)
+      .join('|');
+    const customMatch = trimmed.match(
+      new RegExp(
+        `^(?:(?:Preparation|Prep|Setup)\\s*\\+\\s*|Phase\\s+\\d+:\\s*)?(${pattern})(?::|\\s|\\/|-)`,
+        'i'
+      )
+    );
+    return customMatch ? (byUpper.get(customMatch[1].toUpperCase()) ?? null) : null;
+  }
+  const match = trimmed.match(
+    /^(?:(?:Preparation|Prep|Setup)\s*\+\s*|Phase\s+\d+:\s*)?(S[1-7])(?::|\s|\/|-)/i
+  );
   return match ? match[1].toUpperCase() : null;
 }
 
-export function matchCommitStageId(message: string): string | null {
-  const explicit = message.match(/\b(S[1-7])\b/i);
-  if (explicit) {
-    return explicit[1].toUpperCase();
+export function matchCommitStageId(
+  message: string,
+  stageIds?: readonly string[]
+): string | null {
+  if (stageIds && stageIds.length > 0) {
+    const byUpper = new Map(stageIds.map((id) => [id.toUpperCase(), id]));
+    const pattern = [...byUpper.keys()]
+      .sort((a, b) => b.length - a.length)
+      .map(escapeRegExp)
+      .join('|');
+    const explicitCustom = message.match(new RegExp(`\\b(${pattern})\\b`, 'i'));
+    if (explicitCustom) {
+      return byUpper.get(explicitCustom[1].toUpperCase()) ?? null;
+    }
+    const isCapyCliStages =
+      stageIds.length === 7 &&
+      stageIds.every((id, idx) => id.toUpperCase() === `S${idx + 1}`);
+    if (!isCapyCliStages) {
+      return null;
+    }
+  } else {
+    const explicit = message.match(/\b(S[1-7])\b/i);
+    if (explicit) {
+      return explicit[1].toUpperCase();
+    }
   }
   const text = message.toLowerCase();
   if (
