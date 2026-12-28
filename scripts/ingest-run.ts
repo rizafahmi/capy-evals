@@ -842,8 +842,14 @@ export function readPlanCheckboxesFromRepo(
   taskId: string = DEFAULT_BENCHMARK_TASK_ID
 ): Record<string, boolean> | undefined {
   try {
-    const planPath = path.join(repoDir, 'PLAN.md');
-    if (!fs.existsSync(planPath)) return undefined;
+    const candidateRelPaths =
+      taskId === 'capy-bench-scaling-v1'
+        ? ['docs/milestones/milestone-2/PLAN.md', 'PLAN.md']
+        : ['PLAN.md', 'docs/milestones/milestone-1/PLAN.md'];
+    const planPath = candidateRelPaths
+      .map((rel) => path.join(repoDir, rel))
+      .find((full) => fs.existsSync(full));
+    if (!planPath) return undefined;
     const raw = fs.readFileSync(planPath, 'utf8');
     const stageIds = getStageIdsForTask(taskId);
     const resolvedStageIds =

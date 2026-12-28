@@ -370,6 +370,34 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'Legacy alias for deepseek-flash (DeepSeek-V4.1-Flash-1017), billed at Off-Peak rates (50% off Peak; ¥0.84 on CNY dashboard)',
   },
+  'deepseek-v4.1-flash-free': {
+    modelKey: 'deepseek-v4.1-flash-free',
+    displayName: 'deepseek-v4.1-flash-free',
+    provider: 'DeepSeek',
+    billedTier: {
+      label: 'OpenCode Limited-Time Free Tier',
+      inputPerMillionUsd: 0,
+      cachedInputPerMillionUsd: 0,
+      outputPerMillionUsd: 0,
+      notes:
+        'Billed $0.00 on OpenCode free tier (opencode/deepseek-v4.1-flash-free, Dec 2026; 200k context / 32k output cap)',
+    },
+    standardApiTier: {
+      label: '2026 DeepSeek V4.1 Flash API — Peak (98% cache off)',
+      inputPerMillionUsd: 0.3,
+      cachedInputPerMillionUsd: 0.006,
+      outputPerMillionUsd: 1.2,
+    },
+    comparisonTier: {
+      label: '2026 DeepSeek V4.1 Flash API — Off-Peak (50% off)',
+      inputPerMillionUsd: 0.15,
+      cachedInputPerMillionUsd: 0.003,
+      outputPerMillionUsd: 0.6,
+    },
+    pricingBadge: 'free (limited time)',
+    pricingStatusNote:
+      'Billed $0.00 via OpenCode limited-time free access (Dec 2026); canonical deepseek/deepseek-v4.1-flash API equivalent is $0.30/$0.006/$1.20 Peak ($0.15/$0.003/$0.60 Off-Peak)',
+  },
   'deepseek-v4.1-flash': {
     modelKey: 'deepseek-v4.1-flash',
     displayName: 'deepseek-v4.1-flash',
@@ -757,6 +785,31 @@ export function getModelPricingProfile(
           pricingBadge: 'off-peak (50% off)',
           pricingStatusNote:
             'Executed in DeepSeek Off-Peak UTC window (50% off Peak: $0.15/$0.003/$0.60 USD = ¥1.00/¥0.02/¥4.00 CNY per 1M)',
+        };
+      }
+      if (
+        profile.modelKey === 'deepseek-v4-flash' &&
+        profile.comparisonTier &&
+        !isDeepSeekOffPeakUtc(timestamp)
+      ) {
+        return {
+          ...profile,
+          billedTier: {
+            ...profile.comparisonTier,
+            label: '2026 DeepSeek Flash API - Peak (98% cache off)',
+            notes: 'Peak window (Mon-Fri 01:00-04:00 & 06:00-10:00 UTC)',
+          },
+          standardApiTier: {
+            ...profile.comparisonTier,
+            label: '2026 DeepSeek Flash API - Peak',
+          },
+          comparisonTier: {
+            ...profile.standardApiTier,
+            label: '2026 DeepSeek Flash API - Off-Peak (50% off)',
+          },
+          pricingBadge: 'peak',
+          pricingStatusNote:
+            'Executed in DeepSeek Peak UTC window (Mon-Fri 01:00-04:00 & 06:00-10:00 UTC: $0.30/$0.006/$1.20 USD per 1M)',
         };
       }
       return profile;

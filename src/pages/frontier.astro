@@ -1785,13 +1785,13 @@ const clientAnalyzedRunsPayload = allAnalyzedRuns.map((r: AnalyzedRun) => ({
         vfInsBadge.classList.add('hl-acid');
         vfInsBadge.textContent =
           pt.frontierOrder === 1
-            ? 'Cheapest 7/7'
+            ? `Cheapest ${run.plan.total}/${run.plan.total}`
             : pt.frontierOrder === plotModel.frontier.frontierIds.length
-              ? 'Fastest 7/7'
+              ? `Fastest ${run.plan.total}/${run.plan.total}`
               : 'Balanced Pick';
       } else if (run.plan.ratio === 1) {
         vfInsBadge.classList.add('hl-sky');
-        vfInsBadge.textContent = '7/7 Full Pass';
+        vfInsBadge.textContent = `${run.plan.completed}/${run.plan.total} Full Pass`;
       } else {
         vfInsBadge.classList.add('hl-magenta');
         vfInsBadge.textContent = `${run.plan.completed}/${run.plan.total} Partial`;
@@ -1891,38 +1891,44 @@ const clientAnalyzedRunsPayload = allAnalyzedRuns.map((r: AnalyzedRun) => ({
     vfLensBtns.forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.vfLens === activeLens));
     });
-    if (vfTogglePromos) vfTogglePromos.checked = includePromos;
-
-    const model = buildFrontierPlotModel(runs, {
-      lens: activeLens,
-      mode: activeMode,
-      taskId: activeTaskId,
-      includeZeroCostPromos: includePromos,
-      highlightedIds: hlIds,
-    });
-    currentPoints = model.points;
-
+    const stageTotal = runs[0]?.plan.total ?? 7;
     const paidModel = buildFrontierPlotModel(runs, {
       lens: activeLens,
       mode: 'speed-7-of-7',
       taskId: activeTaskId,
       includeZeroCostPromos: false,
     });
+    const effectiveIncludePromos = includePromos || paidModel.points.length === 0;
+    if (vfTogglePromos) vfTogglePromos.checked = effectiveIncludePromos;
+
+    const model = buildFrontierPlotModel(runs, {
+      lens: activeLens,
+      mode: activeMode,
+      taskId: activeTaskId,
+      includeZeroCostPromos: effectiveIncludePromos,
+      highlightedIds: hlIds,
+    });
+    currentPoints = model.points;
 
     // Dynamic SWD action title
     if (actionTitle && leadCopy) {
       const fIds = paidModel.frontier.frontierIds;
       const fastPt = paidModel.points.find((p) => p.id === fIds[fIds.length - 1]);
       const domCount = paidModel.points.length - fIds.length;
-      if (activeMode === 'speed-7-of-7') {
+      if (activeMode === 'speed-7-of-7' && paidModel.points.length === 0) {
+        const promoPassCount = model.points.filter((p) => p.isFullPass).length;
+        const promoWord = promoPassCount === 1 ? 'run' : 'runs';
+        actionTitle.innerHTML = `${promoPassCount} free-tier ${promoWord} cleared all ${stageTotal} stages.<br /><span class="muted">Switch pricing lens to Standard API to compare non-promotional token cost.</span>`;
+        leadCopy.textContent = `All ${runs.length} published ${runs.length === 1 ? 'run' : 'runs'} in this task billed $0.00 under promotional access; the $0 promo lane is shown automatically.`;
+      } else if (activeMode === 'speed-7-of-7') {
         const runWord = fIds.length === 1 ? 'run' : 'runs';
         const setVerb = fIds.length === 1 ? 'sets' : 'set';
         const defineVerb = fIds.length === 1 ? 'defines' : 'define';
         actionTitle.innerHTML = `Only ${fIds.length} paid ${runWord} ${setVerb} the pace.<br /><span class="muted">Spending past ${fastPt ? usdFmt.format(fastPt.lensCostUsd) : '$3.14'} (${formatLensLabel(activeLens)}) never bought more speed.</span>`;
-        leadCopy.textContent = `Out of ${paidModel.points.length} paid runs that passed all 7 stages, ${fIds.length} ${defineVerb} the real speed-vs-cost choices. The other ${domCount} cost more, took longer, or both.`;
+        leadCopy.textContent = `Out of ${paidModel.points.length} paid runs that passed all ${stageTotal} stages, ${fIds.length} ${defineVerb} the real speed-vs-cost choices. The other ${domCount} cost more, took longer, or both.`;
       } else {
-        actionTitle.innerHTML = `${model.frontier.thresholds.totalFullPassCount} of ${runs.length} runs cleared all 7 stages.<br /><span class="muted">${model.frontier.thresholds.partialCount} stopped short—mostly on the final Ctrl-C / shutdown stage.</span>`;
-        leadCopy.textContent = `Top band shows 7/7 full passes (faster sits higher); everything below the dashed line missed one or more holdout stages.`;
+        actionTitle.innerHTML = `${model.frontier.thresholds.totalFullPassCount} of ${runs.length} ${runs.length === 1 ? 'run' : 'runs'} cleared all ${stageTotal} stages.<br /><span class="muted">${model.frontier.thresholds.partialCount} stopped short of full holdout verification.</span>`;
+        leadCopy.textContent = `Top band shows ${stageTotal}/${stageTotal} full passes (faster sits higher); everything below the dashed line missed one or more holdout stages.`;
       }
     }
 
@@ -1930,6 +1936,7 @@ const clientAnalyzedRunsPayload = allAnalyzedRuns.map((r: AnalyzedRun) => ({
     // comma-separated category keys when one run won multiple categories;
     // runner-up keys resolve to the next distinct run after the hero sweep.
     if (vfPicksGrid) {
+      vfPicksGrid.hidden = paidModel.points.length === 0;
       const fIds = paidModel.frontier.frontierIds;
       const pickMap: Record<string, string | undefined> = {
         budget: fIds[0],
@@ -1944,13 +1951,13 @@ const clientAnalyzedRunsPayload = allAnalyzedRuns.map((r: AnalyzedRun) => ({
         .sort((a, b) => a.durationMinutes - b.durationMinutes)
         .find((p) => p.id !== heroId)?.id;
       const badgeLabels: Record<string, string> = {
-        budget: 'Cheapest 7/7',
+        budget: `Cheapest ${stageTotal}/${stageTotal}`,
         balanced: 'Balanced Pick',
-        fastest: 'Fastest 7/7',
+        fastest: `Fastest ${stageTotal}/${stageTotal}`,
         'budget-short': 'Cheapest',
         'balanced-short': 'Balanced',
-        'next-cheapest': 'Next cheapest 7/7',
-        'next-fastest': 'Next fastest 7/7',
+        'next-cheapest': `Next cheapest ${stageTotal}/${stageTotal}`,
+        'next-fastest': `Next fastest ${stageTotal}/${stageTotal}`,
       };
       const resolveKey = (key: string) =>
         key === 'next-cheapest'
@@ -1988,7 +1995,10 @@ const clientAnalyzedRunsPayload = allAnalyzedRuns.map((r: AnalyzedRun) => ({
       const pairedSub = document.getElementById('vf-paired-sub');
       const pickCount = vfPicksGrid.querySelectorAll('.pick-card').length;
       if (pairedSub) {
-        pairedSub.textContent = `Only the ${paidModel.points.length} paid runs that passed all 7 stages. Highlighted bars are the ${pickCount} frontier ${pickCount === 1 ? 'pick' : 'picks'}; everything else sits in gray. Click any row to locate it on the chart.`;
+        pairedSub.textContent =
+          paidModel.points.length > 0
+            ? `Only the ${paidModel.points.length} paid ${paidModel.points.length === 1 ? 'run' : 'runs'} that passed all ${stageTotal} stages. Highlighted bars are the ${pickCount} frontier ${pickCount === 1 ? 'pick' : 'picks'}; everything else sits in gray. Click any row to locate it on the chart.`
+            : `No paid runs on the ${formatLensLabel(activeLens)} lens yet — switch to Standard API above to inspect counterfactual API value bars.`;
       }
     }
 

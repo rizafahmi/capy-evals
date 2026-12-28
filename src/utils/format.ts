@@ -202,6 +202,20 @@ export function matchCommitStageId(
     if (explicitCustom) {
       return byUpper.get(explicitCustom[1].toUpperCase()) ?? null;
     }
+    const isCapyScalingStages =
+      stageIds.length === 6 &&
+      stageIds.every((id, idx) => id.toUpperCase() === `S${idx + 1}`);
+    if (isCapyScalingStages) {
+      const m2Text = message.toLowerCase();
+      if (/^init\b/.test(m2Text)) return null;
+      if (/increasing-load\s+experiments|complete\s+milestone\s+2/.test(m2Text)) return 'S6';
+      if (/contracted\s+json|machine-readable\s+results|--format\s+json/.test(m2Text)) return 'S5';
+      if (/delivered\s+load|failure\s+categories|achieved\s+load/.test(m2Text)) return 'S4';
+      if (/bounded\s+concurrent|concurrent\s+requests|race\s+accounting/.test(m2Text)) return 'S3';
+      if (/nonblocking\s+single-request|single-request\s+load/.test(m2Text)) return 'S2';
+      if (/1\s*ms\s*histogram|bound\s+latency\s+aggregation/.test(m2Text)) return 'S1';
+      return null;
+    }
     const isCapyCliStages =
       stageIds.length === 7 &&
       stageIds.every((id, idx) => id.toUpperCase() === `S${idx + 1}`);

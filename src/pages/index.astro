@@ -10,7 +10,6 @@ import {
 	formatProviderName,
 } from "../utils/format";
 import {
-	aggregateOverallRuns,
 	analyzeAndRankRuns,
 	computeLensFrontier,
 	computeStageBottleneckMatrix,
@@ -36,15 +35,13 @@ const allRuns = await getCollection(
 const allAnalyzedRuns = analyzeAndRankRuns(
 	allRuns.map((entry) => ({ id: entry.id, data: entry.data })),
 );
-const systemsTask = BENCHMARKS[DEFAULT_BENCHMARK_TASK_ID];
 const categoryTabs = BENCHMARK_CATEGORY_LIST.map((cat) => ({
 	...cat,
 	count: filterRunsByCategory(allAnalyzedRuns, cat.id).length,
+	taskTitle: cat.defaultTaskId ? (BENCHMARKS[cat.defaultTaskId]?.title ?? "") : "",
 }));
+const systemsTask = BENCHMARKS[DEFAULT_BENCHMARK_TASK_ID];
 const analyzedRuns = filterRunsByTask(allAnalyzedRuns, DEFAULT_BENCHMARK_TASK_ID);
-const overallAggregates = aggregateOverallRuns(allAnalyzedRuns);
-const overallByRunId = new Map<string, (typeof overallAggregates)[number]>();
-for (const agg of overallAggregates) for (const id of agg.runIds) overallByRunId.set(id, agg);
 const stageMatrix = computeStageBottleneckMatrix(analyzedRuns, DEFAULT_BENCHMARK_TASK_ID);
 const ablationPresets = discoverAblationPresets(analyzedRuns, DEFAULT_BENCHMARK_TASK_ID).slice(0, 3);
 
@@ -110,7 +107,17 @@ const providers = [...new Set(enrichedRuns.map((r) => r.data.provider))].sort(
 		}),
 );
 
-const fullPassRuns = enrichedRuns.filter((r) => r.plan.ratio === 1);
+const systemsEnrichedRuns = enrichedRuns.filter(
+	(r) => r.telemetry.category === DEFAULT_BENCHMARK_CATEGORY,
+);
+const categoryRankCounters = new Map<string, number>();
+const enrichedRunsWithCategoryRank = enrichedRuns.map((run) => {
+	const cat = run.telemetry.category;
+	const nextRank = (categoryRankCounters.get(cat) ?? 0) + 1;
+	categoryRankCounters.set(cat, nextRank);
+	return { ...run, categoryRank: nextRank };
+});
+const fullPassRuns = systemsEnrichedRuns.filter((r) => r.plan.ratio === 1);
 const fullPassCount = fullPassRuns.length;
 
 const paidFrontier = computeLensFrontier(analyzedRuns, {
@@ -221,8 +228,8 @@ const homePickCards = [
           Coding agents, <span class="muted">tested end to end.</span>
         </h1>
         <p class="reading-intro-description">
-          Same 7-stage Elixir/OTP CLI task across {enrichedRuns.length} model and harness runs:
-          compare completion, speed, and real billed cost.
+          Same 7-stage Elixir/OTP CLI task across {systemsEnrichedRuns.length} model and harness runs,
+          plus independent milestone category tracks: compare completion, speed, and real billed cost.
         </p>
         <p class="reading-intro-context">
           {enrichedRuns.length} published runs <span aria-hidden="true">·</span> Seven stages
@@ -249,23 +256,8 @@ const homePickCards = [
         aria-label="Benchmark categories"
         {...({ focusgroup: "tablist nomemory" } as any)}
       >
-        <button
-          type="button"
-          role="tab"
-          class="category-tab"
-          id="cat-tab-overall"
-          data-category-tab="overall"
-          data-category-label="Overall"
-          data-category-task="All categories"
-          aria-selected="true"
-          tabindex={0}
-          {...({ focusgroupstart: "" } as any)}
-        >
-          <span>Overall</span>
-          <span class="mono category-tab-count">{overallAggregates.length}</span>
-        </button>
         {categoryTabs.map((cat) => {
-          const isDefault = false;
+          const isDefault = cat.id === DEFAULT_BENCHMARK_CATEGORY;
           return (
             <button
               type="button"
@@ -274,7 +266,8 @@ const homePickCards = [
               id={`cat-tab-${cat.id}`}
               data-category-tab={cat.id}
               data-category-label={cat.label}
-              data-category-task={cat.id === DEFAULT_BENCHMARK_CATEGORY ? systemsTask.title : ""}
+              data-category-task={cat.taskTitle}
+              data-category-count={cat.count}
               aria-selected={isDefault ? "true" : "false"}
               tabindex={isDefault ? 0 : -1}
               {...(isDefault ? ({ focusgroupstart: "" } as any) : {})}
@@ -286,19 +279,19 @@ const homePickCards = [
         })}
       </div>
       <div class="category-task-meta" id="leaderboard-task-meta">
-        <span id="leaderboard-task-prefix">Coverage:</span>
-        <span class="category-task-code" id="leaderboard-task-label">All categories · 1/5</span>
+        <span id="leaderboard-task-prefix">Active task:</span>
+        <span class="category-task-code" id="leaderboard-task-label">{systemsTask?.title ?? ""}</span>
       </div>
     </div>
 
     <div
       role="tabpanel"
-      id="cat-panel-overall"
-      aria-labelledby="cat-tab-overall"
-      data-category-panel="overall"
+      id="cat-panel-systems"
+      aria-labelledby="cat-tab-systems"
+      data-category-panel="systems"
     >
     {homePickCards.length > 0 && (
-      <nav class="pick-strip" aria-label="Top picks by category">
+      <nav class="pick-strip" id="systems-pick-strip" aria-label="Top picks by category">
         {homePickCards.map((card) => (
           <a class="pick-strip-chip" href={`/runs/${card.run.id}/`}>
             <span class="hl hl-acid pick-strip-badge">{card.badges}</span>
@@ -317,7 +310,7 @@ const homePickCards = [
     <section class="run-ledger" aria-labelledby="runs-heading">
       <div class="ledger-heading-row">
         <h2 id="runs-heading">The runs</h2>
-        <span id="visible-count-badge" class="controls-result-count">{enrichedRuns.length} runs</span>
+        <span id="visible-count-badge" class="controls-result-count">{systemsEnrichedRuns.length} runs</span>
       </div>
       <search class="reading-controls" aria-label="Filter and sort benchmark runs">
         <div class="reading-toolbar">
@@ -448,7 +441,6 @@ const homePickCards = [
                   <span class="sort-indicator" aria-hidden="true">↓</span>
                 </button>
               </th>
-              <th scope="col">Coverage</th>
               <th scope="col" class="sortable" data-sort-col="tests">
                 <button
                   type="button"
@@ -503,9 +495,9 @@ const homePickCards = [
           </thead>
           <tbody id="leaderboard-tbody">
             {
-              enrichedRuns.map((run, index) => {
+              enrichedRunsWithCategoryRank.map((run) => {
                 const { data, plan, telemetry } = run;
-                const rank = index + 1;
+                const rank = run.categoryRank;
                 const hasTokens =
                   data.tokens && (data.tokens.input || data.tokens.output || data.tokens.cacheHitRate);
                 const incompleteStages = plan.entries
@@ -515,15 +507,21 @@ const homePickCards = [
                 const displayHarness = telemetry.displayHarness;
                 const displayProvider = telemetry.displayProvider;
                 const billedCost = data.costUsd;
-                const overallAgg = overallByRunId.get(run.id);
                 const standardCost = telemetry.costMetrics.standardApiCostUsd;
                 const uncachedCost = telemetry.costMetrics.uncachedCounterfactualCostUsd;
                 const cacheSavings = telemetry.costMetrics.cacheSavingsUsd;
 
+                const rowTaskStages = BENCHMARKS[telemetry.taskId]?.stages ?? BENCHMARK_STAGES;
+                const rowStagesHeading =
+                  rowTaskStages.length === 7
+                    ? 'The seven stages'
+                    : rowTaskStages.length === 6
+                      ? 'The six stages'
+                      : `The ${rowTaskStages.length} stages`;
                 const maxRowStageCost = Math.max(
                   0.01,
-                  ...BENCHMARK_STAGES.map(
-                    (st) => telemetry.stages[st.id as keyof typeof telemetry.stages]?.costUsd ?? 0
+                  ...rowTaskStages.map(
+                    (st) => telemetry.stages[st.id]?.costUsd ?? 0
                   )
                 );
                 const searchText = Array.from(new Set([
@@ -535,14 +533,15 @@ const homePickCards = [
                   data.effort ?? '',
                   telemetry.isParetoFrontier ? 'pareto frontier' : '',
                 ].filter(Boolean))).join(' ').toLowerCase();
-                const hasPerSlice = BENCHMARK_STAGES.some(
-                  (st) => (telemetry.stages[st.id as keyof typeof telemetry.stages]?.llmCalls ?? 0) > 0
+                const hasPerSlice = rowTaskStages.some(
+                  (st) => (telemetry.stages[st.id]?.llmCalls ?? 0) > 0
                 );
 
                 return (
                   <>
                     <tr
                       class="run-row"
+                      hidden={telemetry.category !== DEFAULT_BENCHMARK_CATEGORY}
                       data-run-id={run.id}
                       data-category={telemetry.category}
                       data-task-id={telemetry.taskId}
@@ -567,11 +566,6 @@ const homePickCards = [
                       data-turns-str={telemetry.llmCalls > 0 ? String(telemetry.llmCalls) : '—'}
                       data-tests={run.testsRatio}
                       data-tests-passed={run.testsPassed}
-                      data-overall-coverage={overallAgg?.categoryCount ?? 1}
-                      data-overall-ratio={overallAgg?.completionRatio ?? plan.ratio}
-                      data-overall-duration={overallAgg?.totalDurationMinutes ?? data.durationMinutes}
-                      data-overall-cost={overallAgg?.totalCostUsd ?? billedCost}
-                      data-coverage-label={overallAgg?.coverageLabel ?? '1/5'}
                     >
                       <td data-cell="Rank">
                         <span
@@ -641,15 +635,6 @@ const homePickCards = [
                             <path d="m5 6 3 3 3-3" />
                           </svg>
                         </button>
-                      </td>
-
-                      <td data-cell="Coverage">
-                        <div class="cell-stack">
-                          <div class="metric-primary">{overallAgg?.coverageLabel ?? '1/5'}</div>
-                          <div class="metric-sub extra-detail">
-                            {overallAgg ? `${overallAgg.completedStages}/${overallAgg.totalStages} stages · ${overallAgg.categories.length} categor${overallAgg.categories.length === 1 ? 'y' : 'ies'}` : ''}
-                          </div>
-                        </div>
                       </td>
 
                       <td data-cell="Agent tests">
@@ -773,12 +758,12 @@ const homePickCards = [
                       data-drawer-for={run.id}
                       hidden
                     >
-                      <td colspan="9" class="forensic-drawer-cell">
+                      <td colspan="8" class="forensic-drawer-cell">
                         <div class="forensic-drawer-inner">
                           <div class="forensic-stages-col">
                             <div class="forensic-col-head">
                               <span class="forensic-col-title">
-                                The seven stages
+                                {rowStagesHeading}
                               </span>
                               <span class="mono forensic-col-meta">
                                 {hasPerSlice
@@ -787,8 +772,8 @@ const homePickCards = [
                               </span>
                             </div>
                             <div class="forensic-stage-grid">
-                              {BENCHMARK_STAGES.map((st) => {
-                                const sCell = telemetry.stages[st.id as keyof typeof telemetry.stages];
+                              {rowTaskStages.map((st) => {
+                                const sCell = telemetry.stages[st.id];
                                 const barW = Math.min(100, ((sCell?.costUsd ?? 0) / maxRowStageCost) * 100).toFixed(0);
                                 return (
                                   <div
@@ -876,7 +861,7 @@ const homePickCards = [
               })
             }
             <tr id="empty-state-row" hidden>
-              <td colspan="9" class="empty-state-cell">
+              <td colspan="8" class="empty-state-cell">
                 <div class="empty-state-wrap">
                   <p id="empty-state-msg" class="empty-state-copy">
                     No benchmark runs match the current filters.
@@ -920,7 +905,7 @@ const homePickCards = [
       </div>
     </aside>
 
-    <section class="reading-exploration" aria-labelledby="exploration-heading">
+    <section class="reading-exploration" id="systems-exploration" aria-labelledby="exploration-heading">
       <h2 id="exploration-heading">Follow a question</h2>
       <p class="exploration-description">There’s more here when you want to look a little closer.</p>
       <details class="reading-disclosure" id="pareto-section">
@@ -966,7 +951,7 @@ const homePickCards = [
         <div class="panel-top-row">
           <p class="section-subnote">
             Compare completion, call share, cost share, and thinking tokens for each stage
-            across all {enrichedRuns.length} published runs.
+            across all {systemsEnrichedRuns.length} published Systems runs.
           </p>
           <a href="/about/#stages" class="action-link">
             Read the stage specifications <span aria-hidden="true">→</span>
@@ -1077,7 +1062,7 @@ const homePickCards = [
     </div>
 
     {categoryTabs
-      .filter((cat) => cat.id !== DEFAULT_BENCHMARK_CATEGORY)
+      .filter((cat) => cat.count === 0)
       .map((cat) => (
         <div
           role="tabpanel"
@@ -1090,7 +1075,7 @@ const homePickCards = [
             <span class="section-kicker">{cat.label} category</span>
             <h2 class="category-empty-heading">No runs published yet</h2>
             <p class="category-empty-copy">
-              {cat.description} Benchmark specifications and holdout verifiers for {cat.label} are in preparation. All {enrichedRuns.length} published runs currently live under Systems ({systemsTask.title}).
+              {cat.description} Benchmark specifications and holdout verifiers for {cat.label} are in preparation. Published runs currently live under Systems and Scaling.
             </p>
             <button
               type="button"
@@ -2083,7 +2068,7 @@ const homePickCards = [
   const taskLabelEl = document.getElementById('leaderboard-task-label');
   const taskPrefixEl = document.getElementById('leaderboard-task-prefix');
   const validCategories = new Set(categoryTabs.map((t) => t.dataset.categoryTab ?? ''));
-  let activeCategory = 'overall';
+  let activeCategory = 'systems';
   let activeQuickScenario = 'all';
   const expandedRunIds = new Set<string>();
   const pinnedRunIds: string[] = [];
@@ -2226,7 +2211,7 @@ const homePickCards = [
   ) {
     try {
       const params = new URLSearchParams(window.location.search);
-      if (activeCategory !== 'overall') params.set('category', activeCategory);
+      if (activeCategory !== 'systems') params.set('category', activeCategory);
       else params.delete('category');
 
       if (query) params.set('q', query);
@@ -2362,7 +2347,9 @@ const homePickCards = [
     applyPricingLensToRows(lens);
 
     const rows = Array.from(tbody.querySelectorAll<HTMLTableRowElement>('tr.run-row'));
-    const totalCount = rows.length;
+    const totalCount = rows.filter(
+      (r) => (r.dataset.category ?? '') === activeCategory
+    ).length;
 
     rows.forEach((row) => {
       const rowSearch = row.dataset.search ?? '';
@@ -2377,8 +2364,7 @@ const homePickCards = [
       const matchesProvider = provider === 'all' || rowProvider === provider;
       const matchesFullPass = !fullPassOnly || rowPlan === 1;
       const matchesPareto = !paretoOnly || rowPareto;
-      const matchesCategory =
-        activeCategory === 'overall' || (row.dataset.category ?? '') === activeCategory;
+      const matchesCategory = (row.dataset.category ?? '') === activeCategory;
       const matchesScenario =
         activeQuickScenario === 'under-1'
           ? rowCost < 1.0
@@ -2398,17 +2384,6 @@ const homePickCards = [
     });
 
     rows.sort((a, b) => {
-      if (activeCategory === 'overall' && sortBy === 'plan' && sortDir === 'desc') {
-        const covDiff = parseFloat(b.dataset.overallCoverage ?? '1') - parseFloat(a.dataset.overallCoverage ?? '1');
-        if (covDiff !== 0) return covDiff;
-        const ratioDiff = parseFloat(b.dataset.overallRatio ?? '0') - parseFloat(a.dataset.overallRatio ?? '0');
-        if (ratioDiff !== 0) return ratioDiff;
-        const durDiff = parseFloat(a.dataset.overallDuration ?? '0') - parseFloat(b.dataset.overallDuration ?? '0');
-        if (durDiff !== 0) return durDiff;
-        const testsDiff2 = parseFloat(b.dataset.testsPassed ?? '0') - parseFloat(a.dataset.testsPassed ?? '0');
-        if (testsDiff2 !== 0) return testsDiff2;
-        return parseFloat(a.dataset.overallCost ?? '0') - parseFloat(b.dataset.overallCost ?? '0');
-      }
       const valA = parseFloat(a.dataset[sortBy] ?? '0');
       const valB = parseFloat(b.dataset[sortBy] ?? '0');
 
@@ -2686,29 +2661,42 @@ const homePickCards = [
       tab.toggleAttribute('focusgroupstart', isSelected);
       if (isSelected) selectedTab = tab;
     }
+    const hasEmptyPanel = categoryPanels.some(
+      (p) =>
+        p.dataset.categoryPanel === activeCategory &&
+        !p.id.startsWith('cat-panel-systems')
+    );
     for (const panel of categoryPanels) {
       const panelCat = panel.dataset.categoryPanel;
-      panel.hidden = !(panelCat === activeCategory || (panelCat === 'overall' && activeCategory === 'systems'));
+      if (panelCat === 'systems') {
+        // Main leaderboard panel serves systems + other non-empty categories.
+        panel.hidden = hasEmptyPanel;
+        if (!hasEmptyPanel) {
+          panel.setAttribute('aria-labelledby', `cat-tab-${activeCategory}`);
+        }
+      } else {
+        panel.hidden = panelCat !== activeCategory;
+      }
     }
+    const sysPickStrip = document.getElementById('systems-pick-strip');
+    const sysExploration = document.getElementById('systems-exploration');
+    const showSystemsSummaries = activeCategory === 'systems';
+    if (sysPickStrip) sysPickStrip.hidden = !showSystemsSummaries;
+    if (sysExploration) sysExploration.hidden = !showSystemsSummaries;
+
     if (selectedTab) {
       selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       if (opts?.focusTab) selectedTab.focus();
       if (taskLabelEl) {
         const taskTitle = selectedTab.dataset.categoryTask;
-        if (activeCategory === 'overall') {
-          if (taskPrefixEl) taskPrefixEl.textContent = 'Coverage:';
-          taskLabelEl.textContent = 'All categories · 1/5';
-        } else {
-          if (taskPrefixEl) taskPrefixEl.textContent = 'Active task:';
-          taskLabelEl.textContent = taskTitle || 'In preparation';
-        }
+        if (taskPrefixEl) taskPrefixEl.textContent = 'Active task:';
+        taskLabelEl.textContent = taskTitle || 'In preparation';
       }
       if (opts?.announce && statusRegion) {
         const catLabel = selectedTab.dataset.categoryLabel ?? activeCategory;
-        statusRegion.textContent =
-          activeCategory === 'overall' || activeCategory === 'systems'
-            ? `Switched to ${catLabel}.`
-            : `${catLabel} category: No runs published yet.`;
+        statusRegion.textContent = !hasEmptyPanel
+          ? `Switched to ${catLabel}.`
+          : `${catLabel} category: No runs published yet.`;
       }
     }
   }

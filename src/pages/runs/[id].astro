@@ -569,7 +569,7 @@ const pageSections = [
                 <span class="detail-meta-sep" aria-hidden="true">·</span>
                 <span
                   class="detail-meta-pareto"
-                  title={`Pareto Frontier #${telemetry.paretoOrder}: non-dominated on 7/7 speed and cost`}
+                  title={`Pareto Frontier #${telemetry.paretoOrder}: non-dominated on ${plan.total}/${plan.total} speed and cost`}
                 >
                   Best speed/cost <strong class="mono">#{telemetry.paretoOrder}</strong>
                 </span>
@@ -637,8 +637,8 @@ const pageSections = [
               : plan.ratio < 1
                 ? `${d.verification?.unverifiedSlices?.length ? `Agent marked ${d.verification.agentClaimedPassed}/${d.verification.agentClaimedTotal} [x] (${d.verification.unverifiedSlices.join(', ')} failed audit)` : `${plan.total - plan.completed} spec ${plan.total - plan.completed === 1 ? 'stage' : 'stages'} missed`}${d.tests ? ` · ${d.tests.passed}/${d.tests.total} ExUnit tests passed` : ''}`
                 : d.tests
-                  ? `All 7 specification stages passed · ${d.tests.passed}/${d.tests.total} tests`
-                  : 'All 7 specification stages passed'}
+                  ? `All ${plan.total} specification stages passed · ${d.tests.passed}/${d.tests.total} tests`
+                  : `All ${plan.total} specification stages passed`}
           </dd>
         </div>
 
@@ -648,7 +648,7 @@ const pageSections = [
           <dd class="kpi-sub">
             {wallClockMinutes && wallClockMinutes > d.durationMinutes
               ? `Active (${formatDuration(wallClockMinutes)} wall-clock incl. halts) · range ${formatDuration(fastestMin)}–${formatDuration(slowestMin)}`
-              : `Range ${formatDuration(fastestMin)}–${formatDuration(slowestMin)} (${totalRuns} runs)`}
+              : `Range ${formatDuration(fastestMin)}–${formatDuration(slowestMin)} (${totalRuns} ${totalRuns === 1 ? 'run' : 'runs'})`}
           </dd>
         </div>
 
@@ -666,12 +666,14 @@ const pageSections = [
           <dd class="kpi-sub" title={telemetry.costMetrics.profile?.pricingStatusNote}>
             {telemetry.costMetrics.profile?.pricingBadge
               ? d.costUsd === 0
-                ? `${telemetry.costMetrics.profile.billedTier.label} (Nov 2026 · paid rate TBD)`
+                ? telemetry.costMetrics.standardApiCostUsd > 0
+                  ? `${telemetry.costMetrics.profile.billedTier.label} (${formatCost(telemetry.costMetrics.standardApiCostUsd)} Standard API)`
+                  : `${telemetry.costMetrics.profile.billedTier.label} (Nov 2026 · paid rate TBD)`
                 : telemetry.costMetrics.profile.billedTier.label
               : isCostLeader
-                ? `Lowest paid 7/7 leader · range ${formatCost(lowestCost)}–${formatCost(highestCost)}`
+                ? `Lowest paid ${plan.total}/${plan.total} leader · range ${formatCost(lowestCost)}–${formatCost(highestCost)}`
                 : isSubDollarPass
-                  ? `Sub-$1.00 7/7 pass · range ${formatCost(lowestCost)}–${formatCost(highestCost)}`
+                  ? `Sub-$1.00 ${plan.total}/${plan.total} pass · range ${formatCost(lowestCost)}–${formatCost(highestCost)}`
                   : `USD · range ${formatCost(lowestCost)}–${formatCost(highestCost)}`}
           </dd>
         </div>

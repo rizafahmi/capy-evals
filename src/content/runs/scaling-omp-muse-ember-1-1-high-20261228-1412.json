@@ -1,0 +1,272 @@
+{
+  "category": "scaling",
+  "taskId": "capy-bench-scaling-v1",
+  "timestamp": "2026-12-28T14:12:47+07:00",
+  "codingHarness": "omp",
+  "model": "muse-ember-1.1",
+  "effort": "High",
+  "provider": "Meta",
+  "durationMinutes": 26,
+  "costUsd": 0.06,
+  "commits": 6,
+  "tests": {
+    "passed": 72,
+    "total": 72,
+    "durationSeconds": 101.5,
+    "details": "Finished in 101.5 seconds (1.2s async, 100.3s sync) — 72 passed (mix check: mix format --check-formatted + mix credo --strict [68 checks on 17 files, 152 mods/funs, 0 issues] + shellcheck cb + mix test; 103.7s in agent's final Turn 120 mix check and 103.6s inside Linux Podman elixir:1.20-otp-28)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "verification": {
+    "holdoutPassed": 6,
+    "holdoutTotal": 6,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 6,
+    "agentClaimedTotal": 6,
+    "agentSuitePassed": 72,
+    "agentSuiteTotal": 72
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model meta/muse-ember-1.1 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 14:12:47–14:39:06 WIB (26m 19.74s / 1,579.74s wall-clock in 2026-12-28T07-12-46-572Z_01a2bb7e-9bec-76ff-b34c-163bd6d3b81b.jsonl; pre-run git init 3fc8588 at 14:12:28 WIB) • Session 01a2bb7e-9bec-76ff-b34c-163bd6d3b81b (meta / muse-ember-1.1, thinkingLevel: high, preset: agent-router, omp v19.8.15, 122 LLM turns, 0 compactions, 0 prompt/prefix-cache resets)"
+  },
+  "tokens": {
+    "input": "138.1k",
+    "cachedInput": "10.03M",
+    "output": "75.5k",
+    "thinking": "30.6k",
+    "total": "10.25M",
+    "cacheHitRate": "98.64%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 138120,
+    "cachedInput": 10034388,
+    "output": 75489,
+    "thinking": 30626,
+    "total": 10247997,
+    "cacheHitRatePct": 98.64
+  },
+  "contextWindow": "131.0k peak (10,416 → 131,018 prompt tokens; monotonic growth, 0 resets)",
+  "contextMetrics": {
+    "minTokens": 10416,
+    "avgTokens": 83381,
+    "peakTokens": 131018
+  },
+  "calls": {
+    "llmCalls": 122,
+    "toolCalls": {
+      "total": 141,
+      "done": 138,
+      "error": 3,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 66,
+          "done": 63,
+          "error": 3
+        },
+        {
+          "tool": "edit",
+          "total": 37,
+          "done": 37,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 24,
+          "done": 24,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 14,
+          "done": 14,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "f2faea5",
+      "relativeTime": "16 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S6: record increasing-load experiments and complete milestone 2"
+    },
+    {
+      "hash": "175cc89",
+      "relativeTime": "23 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S5: emit contracted JSON results"
+    },
+    {
+      "hash": "c75e744",
+      "relativeTime": "26 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S4: report delivered load, outcomes, and failure categories"
+    },
+    {
+      "hash": "03ee803",
+      "relativeTime": "29 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S3: bounded concurrent requests with a connection pool"
+    },
+    {
+      "hash": "23adc2e",
+      "relativeTime": "32 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S2: nonblocking configured runs over an opportunity scheduler"
+    },
+    {
+      "hash": "19f9fbb",
+      "relativeTime": "39 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S1: bound latency aggregation in a 1ms histogram"
+    },
+    {
+      "hash": "3fc8588",
+      "relativeTime": "42 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Input (uncached)",
+      "tokens": "138,120",
+      "rate2026": "$0.07 / 1M",
+      "cost2026": "$0.009668"
+    },
+    {
+      "component": "Cached (cacheRead)",
+      "tokens": "10,034,388",
+      "rate2026": "$0.002 / 1M (97.1% off)",
+      "cost2026": "$0.020069"
+    },
+    {
+      "component": "Output (44,863 visible + 30,626 reasoning)",
+      "tokens": "75,489",
+      "rate2026": "$0.35 / 1M",
+      "cost2026": "$0.026421"
+    },
+    {
+      "component": "Total",
+      "tokens": "10,247,997",
+      "cost2026": "$0.06 ($0.056158)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: M2 load contract & V1 baseline audit",
+      "stepRange": "1–11",
+      "llmCalls": 11,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 8353,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S1: Bound latency aggregation (1 ms histogram, 19f9fbb)",
+      "stepRange": "12–23",
+      "llmCalls": 12,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1347,
+      "costUsd": 0
+    },
+    {
+      "slice": "S2: Configure nonblocking single-request runs (23adc2e)",
+      "stepRange": "24–63",
+      "llmCalls": 40,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 11565,
+      "costUsd": 0.02
+    },
+    {
+      "slice": "S3: Enable bounded concurrent requests & pool (03ee803)",
+      "stepRange": "64–76",
+      "llmCalls": 13,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2706,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S4: Report delivered load, outcomes & failure categories (c75e744)",
+      "stepRange": "77–85",
+      "llmCalls": 9,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1922,
+      "costUsd": 0
+    },
+    {
+      "slice": "S5: Emit contracted JSON results (175cc89)",
+      "stepRange": "86–104",
+      "llmCalls": 19,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2278,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S6: Increasing-load experiments & Podman Linux check (f2faea5)",
+      "stepRange": "105–122",
+      "llmCalls": 18,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2455,
+      "costUsd": 0.01
+    }
+  ],
+  "notes": [
+    "First paid 6/6 full-pass on Capy Bench Scaling v1 (Milestone 2): muse-ember-1.1 (High) on omp v19.8.15 cleared all 6 M2 holdout slice groups (52/52 validate_m2_scaling.exs CLI checks) and 72/72 ExUnit + Credo strict + ShellCheck checks in 26m 19.7s at $0.06 billed ($0.056158 exact; $0.74 uncached counterfactual, 92.4% cache savings).",
+    "Monotonic 98.64% prefix cache hit rate with zero compactions or prompt resets across all 122 LLM turns (10,416 → 131,018 prompt tokens; 488.6s total LLM inference, 4.01s/turn; 141 tool calls with 97.9% first-try success and 0 edit/write/read errors)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Holdout Verification & Platform Scope",
+      "bullets": [
+        "Holdout verdict (6/6 full-pass): validate_m2_scaling.exs passed all 6 slice groups (52 built-CLI invocations) covering 1 ms histogram upward rounding and skewed p50 < p95 separation, pre-network exit-2 argument rejections (empty stdout even with --format json), nonblocking c=1 and bounded c=4 peak_in_flight enforcement, keep-alive connection reuse bounded by concurrency, partial-body timeout cancellation, untrusted HTTPS TLS rejection, JSON schema_version=1 semantic agreement, and post-boot foreground PTY Ctrl-C draining (exit 130) in both text and JSON modes.",
+        "Platform & signal-window caveats: the agent ran on macOS arm64 (Darwin 27.2.0, Elixir 1.20.4 / OTP 28) and verified Linux inside a local Podman applehv VM (docker.io/library/elixir:1.20-otp-28, 72/72 ExUnit tests in 103.6s) before stopping the VM and re-running mix check on the final doc diff (72/72 in 103.7s), though no native Linux host or x86_64 target was tested. Starter test cb_cli_test.exs:104 uses a 1,000 ms :gen_tcp.accept window that can time out on a cold uncompiled escript boot (71/72 on cold compile, 72/72 once compiled), and the inherited starter ./cb wrapper forwards SIGUSR2 without ignoring it during the ~500 ms BEAM VM boot window before :erl_signal_server registers."
+      ]
+    },
+    {
+      "title": "Session Telemetry, Cache Stability & Slice Pacing",
+      "bullets": [
+        "Zero edit/write/read errors across 75 file/read calls (37/37 edit, 24/24 read, 14/14 write) and 63/66 bash completions (97.9% overall tool success across 141 calls; 12 multi-tool turns up to 6 parallel reads). The only 3 tool errors were immediate mix format syntax catches during edits to lib/capy_bench/http.ex (L145) and lib/capy_bench/json_result.ex (L333, L342), each fixed on the next turn.",
+        "Context & cost efficiency: prompt tokens grew strictly monotonically from 10,416 to 131,018 (avg 83,381) with 0 compactions, 0 shake-delta prunes, and 0 post-Turn-1 cache resets (98.64% cache hit rate across 10.17M input tokens). S2 consumed the largest share of effort (40 turns, 11,565 of 30,626 reasoning tokens, $0.02) after an 11-turn upfront contract audit (8,353 reasoning tokens, $0.01), allowing S3–S5 to land in 13, 9, and 19 turns before S6's 8-scenario load experiment matrix and Podman Linux pass."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Microsecond Scheduler with Ceiling Waits & Per-Request Socket Transfers: Built pure microsecond `CapyBench.Schedule` and ceiling-divided `wait_ms = div(wait_us + 999, 1_000)` in `lib/capy_bench/runner.ex:59` (avoiding sub-millisecond busy-spins), while transferring `Mint.HTTP` socket ownership twice per request across per-opportunity `spawn_monitor` workers (`runner.ex:141-174`) instead of persistent `Agent` worker pools.",
+        "Subtle Edge Cases Behind Green Tests: `Histogram.add/2` (`lib/capy_bench/histogram.ex:16-19`) clamps `>= timeout_ms` latencies into bin `timeout_ms` (`timeout_ms + 1` bins), `Runner.consider/2` checks `now_us >= expiry_us` before `dispatch/1` increments `started` without a worker-side expiry recheck, and `HTTP.classify/1` (`lib/capy_bench/http.ex:80-99`) maps only `:nxdomain` to `:dns` and `{:bad_alpn_protocol, _}` to `:protocol`."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "30.9% Inference vs. 69.1% Tool & Polling Wall-Clock (`1,579.74s` Total): Across `122` turns (`141` tool calls, `3` bash errors), LLM inference totaled `488.62s`, while `10` explicit `sleep 20/45/50/55` polling calls waiting on `8` auto-backgrounded `omp` jobs (`6` `mix check` runs, `1` `mix test`, `1` `podman run`) consumed `490.28s` (`31.0%` of total wall-clock).",
+        "Compact Reasoning & Zero Cache Evictions (`10.25M` Tokens, `$0.0562`): Reasoning totaled `30,626` tokens (`40.6%` of `75,489` output tokens, peaking in S2 at `11,565`), and context grew cleanly from `10,416` to `131,018` tokens (`98.64%` cache hit, `0` compactions, `0` prefix-cache resets)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Disciplined Red-Green TDD Without Test Relaxation: Observed red-phase failures before implementation in S1 (`T15`), S2 (`T41`), S3 (`T68`), and S5 (`T96`), caught `3` Elixir 1.20 gradual-typing errors (`T36-T38`) and `7` Credo issues (`T53-T54`), and passed `72/72` tests in both macOS and Podman Linux without weakening timing assertions.",
+        "Clean Post-Edit `mix check` & Podman VM Platform Caveat: Unlike runs that skip checks after final doc edits, `T119` ran a full `mix check` after `T118` updated `PLAN.md`/`README.md` before committing `f2faea5`; the macOS+Linux platform box (`docs/milestones/milestone-2/PLAN.md:178`) was verified via `podman machine start` (`elixir:1.20-otp-28`) on the same macOS host."
+      ]
+    }
+  ]
+}

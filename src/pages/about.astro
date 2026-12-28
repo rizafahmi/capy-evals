@@ -42,9 +42,12 @@ const categorySummaries = BENCHMARK_CATEGORY_LIST.map((cat) => {
   };
 });
 
+const scalingTask = BENCHMARKS['capy-bench-scaling-v1'];
+
 const aboutSections = [
   { id: 'categories', label: 'Categories' },
-  { id: 'stages', label: 'S1–S7 Stages' },
+  { id: 'stages', label: 'M1 Stages (S1–S7)' },
+  { id: 'scaling-stages', label: 'M2 Scaling (S1–S6)' },
   { id: 'end-product', label: 'Target CLI Output' },
   { id: 'judging', label: 'Evaluation Rubric' },
   { id: 'plan-spec', label: 'PLAN.md' },
@@ -213,8 +216,8 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
         </div>
         <h2 class="about-parameters-title">Systems specification: {systemsTask.title} (<code>./cb</code>)</h2>
         <p class="hero-subtitle">
-          Capy Bench organizes evaluations across four engineering categories (<strong>Systems</strong>,{' '}
-          <strong>Concurrency</strong>, <strong>Backend</strong>, and <strong>Frontend</strong>) so
+          Capy Bench organizes evaluations across five independent engineering categories (<strong>Systems</strong>,{' '}
+          <strong>Scaling</strong>, <strong>Backend</strong>, <strong>Frontend</strong>, and <strong>Design</strong>) so
           Pareto frontiers, stage bottlenecks, and head-to-head comparisons stay scoped to a single
           task contract. Under <strong>Systems</strong>, each run builds <code>./cb</code>, a bounded
           HTTP benchmark CLI for macOS and Linux, progressing through seven outside-in TDD stages
@@ -284,8 +287,8 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
           <p class="section-lead">
             Every run belongs to a category and a specific task ID so speed-vs-cost frontiers,
             stage bottleneck matrices, and guided ablations never mix incompatible workloads.
-            The leaderboard's Overall tab aggregates the same model and harness across categories
-            with a coverage indicator, ranked by coverage first.
+            The five categories are independent tracks - Systems, Scaling, Backend, Frontend,
+            and Design each keep their own ranked leaderboard, frontier, and comparison suite.
           </p>
           <div class="about-category-ledger">
             {categorySummaries.map((cat) => (
@@ -393,6 +396,53 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
             ))}
           </ol>
         </section>
+
+        {scalingTask && (
+          <section class="doc-section col-12" id="scaling-stages" aria-labelledby="scaling-stages-heading">
+            <div class="doc-section-header">
+              <h2 id="scaling-stages-heading" class="card-heading headline-two-tone">
+                Milestone 2: Scaling{' '}
+                <span class="muted">/ {scalingTask.title} (S1–S6)</span>
+              </h2>
+              <span class="doc-section-meta">6 sequential load-engineering checkpoints</span>
+            </div>
+            <p class="section-lead">
+              Building on the V1 CLI starter, <strong>Scaling</strong> (<code>{scalingTask.id}</code>)
+              evaluates constant-rate HTTP load generation under bounded memory and bounded concurrency:
+              configurable <code>--duration</code>, <code>--timeout</code>, <code>--rate</code>,{' '}
+              <code>--concurrency</code>, and <code>--format text|json</code>, <code>1 ms</code> latency
+              histograms, explicit <code>concurrency_skips</code> vs. <code>scheduler_misses</code>{' '}
+              accounting, and stepped increasing-load experiments.
+            </p>
+
+            <ol class="stage-spec-grid" role="list">
+              {scalingTask.stages.map((stage) => (
+                <li id={`scaling-stage-${stage.id.toLowerCase()}`} class="stage-spec-card">
+                  <div class="stage-spec-gutter">
+                    <span class="stage-id-badge">{stage.id}</span>
+                    <span class="stage-check-count">{stage.deliverables.length} checks</span>
+                  </div>
+                  <div class="stage-spec-body">
+                    <h3 class="stage-spec-title">
+                      <span class="visually-hidden">{stage.id}: </span>{stage.title}
+                    </h3>
+                    <p class="stage-spec-desc">{stage.description}</p>
+                    <details class="reading-disclosure stage-checks">
+                      <summary>{stage.deliverables.length} things to check</summary>
+                      <ul class="stage-deliverables-list" role="list">
+                        {stage.deliverables.map((item) => (
+                          <li class="stage-deliverable-item">
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <details class="reading-disclosure doc-disclosure col-12" id="end-product">
           <summary>What does the finished CLI look like?</summary>

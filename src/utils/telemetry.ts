@@ -13,7 +13,6 @@ import {
 } from '../data/pricing.ts';
 import {
   BENCHMARKS,
-  BENCHMARK_CATEGORY_IDS,
   DEFAULT_BENCHMARK_CATEGORY,
   DEFAULT_BENCHMARK_TASK_ID,
   getStageIdsForTask,
@@ -232,82 +231,6 @@ export function filterRunsByCategory<
   return runs.filter((r) => getAnalyzedRunCategory(r) === category);
 }
 
-export interface OverallRunAggregate {
-  key: string;
-  model: string;
-  codingHarness: string;
-  effort: string;
-  provider: string;
-  runs: AnalyzedRun[];
-  runIds: string[];
-  categories: BenchmarkCategoryId[];
-  categoryCount: number;
-  coverageTotal: number;
-  coverageLabel: string;
-  completedStages: number;
-  totalStages: number;
-  completionRatio: number;
-  totalDurationMinutes: number;
-  totalCostUsd: number;
-  testsPassed: number;
-  testsTotal: number;
-  representativeRunId: string;
-}
-
-// Overall groups by (model, harness, effort): distinct efforts stay distinct
-// rows, so today's single-category board keeps all 29 published rows.
-export function aggregateOverallRuns(runs: readonly AnalyzedRun[]): OverallRunAggregate[] {
-  const groups = new Map<string, AnalyzedRun[]>();
-  for (const run of runs) {
-    const key = `${run.data.model}|${run.data.codingHarness}|${run.data.effort ?? ''}`;
-    const list = groups.get(key) ?? [];
-    list.push(run);
-    groups.set(key, list);
-  }
-  const aggregates: OverallRunAggregate[] = [...groups.entries()].map(([key, group]) => {
-    const categories = BENCHMARK_CATEGORY_IDS.filter((id) =>
-      group.some((r) => getAnalyzedRunCategory(r) === id)
-    );
-    const completedStages = group.reduce((s, r) => s + r.plan.completed, 0);
-    const totalStages = group.reduce((s, r) => s + r.plan.total, 0);
-    const first = group[0];
-    return {
-      key,
-      model: first.data.model,
-      codingHarness: first.data.codingHarness,
-      effort: first.data.effort ?? '',
-      provider: first.data.provider,
-      runs: group,
-      runIds: group.map((r) => r.id),
-      categories,
-      categoryCount: categories.length,
-      coverageTotal: BENCHMARK_CATEGORY_IDS.length,
-      coverageLabel: `${categories.length}/${BENCHMARK_CATEGORY_IDS.length}`,
-      completedStages,
-      totalStages,
-      completionRatio: totalStages > 0 ? completedStages / totalStages : 0,
-      totalDurationMinutes: group.reduce((s, r) => s + r.data.durationMinutes, 0),
-      totalCostUsd: group.reduce((s, r) => s + r.data.costUsd, 0),
-      testsPassed: group.reduce((s, r) => s + (r.data.tests?.passed ?? 0), 0),
-      testsTotal: group.reduce((s, r) => s + (r.data.tests?.total ?? 0), 0),
-      representativeRunId: group[0].id,
-    };
-  });
-  return aggregates.sort(compareOverallAggregates);
-}
-
-// Coverage first: a multi-category run never loses to a faster 1-category run.
-export function compareOverallAggregates(
-  a: Pick<OverallRunAggregate, 'categoryCount' | 'completionRatio' | 'totalDurationMinutes' | 'testsPassed' | 'totalCostUsd'>,
-  b: Pick<OverallRunAggregate, 'categoryCount' | 'completionRatio' | 'totalDurationMinutes' | 'testsPassed' | 'totalCostUsd'>
-): number {
-  if (a.categoryCount !== b.categoryCount) return b.categoryCount - a.categoryCount;
-  if (a.completionRatio !== b.completionRatio) return b.completionRatio - a.completionRatio;
-  if (a.totalDurationMinutes !== b.totalDurationMinutes)
-    return a.totalDurationMinutes - b.totalDurationMinutes;
-  if (a.testsPassed !== b.testsPassed) return b.testsPassed - a.testsPassed;
-  return a.totalCostUsd - b.totalCostUsd;
-}
 
 function parseExactIntString(raw?: string): number | null {
   if (!raw) return null;

@@ -394,7 +394,7 @@ const serializedRuns = allAnalyzedRuns.map((r) => {
       </details>
 
       <details class="reading-disclosure" id="stage-breakdown-details">
-        <summary>
+        <summary id="compare-stages-summary">
           The seven stages, side by side
         </summary>
         <div class="disclosure-body">
@@ -1283,6 +1283,13 @@ const serializedRuns = allAnalyzedRuns.map((r) => {
   }
 
   function computeAutoFinding(a: SerializedRun, b: SerializedRun): { badge: string; text: string } {
+    if (a.id === b.id) {
+      const taskTitle = tasksMap[activeTaskId]?.title ?? activeTaskId;
+      return {
+        badge: 'Single-run baseline',
+        text: `${a.harness} / ${a.model} is currently the sole published run on ${taskTitle} (${a.planCompleted}/${a.planTotal} stages, ${fmtDur(a.durationMinutes)}, ${usd.format(a.costUsd)}).`,
+      };
+    }
     const matchingPreset = presetsList.find(
       (p) => (p.runAId === a.id && p.runBId === b.id) || (p.runAId === b.id && p.runBId === a.id)
     );
@@ -1396,7 +1403,12 @@ const serializedRuns = allAnalyzedRuns.map((r) => {
       if (a.tokens.total && b.tokens.total && a.tokens.total !== b.tokens.total) {
         parts.push(`${a.tokens.total < b.tokens.total ? 'A' : 'B'} uses fewer tokens`);
       }
-      el.textContent = parts.length ? `${parts.join('; ')}.` : 'Evenly matched on speed, cost, and stages.';
+      el.textContent =
+        a.id === b.id
+          ? 'Single published run in this task so far — showing baseline self-comparison until a second run lands.'
+          : parts.length
+            ? `${parts.join('; ')}.`
+            : 'Evenly matched on speed, cost, and stages.';
     }
 
     const finding = computeAutoFinding(a, b);
@@ -1607,8 +1619,17 @@ const serializedRuns = allAnalyzedRuns.map((r) => {
       tbody.innerHTML = renderMetricRows(secondaryCoreRows);
     }
 
-    // 3. Stage-by-Stage S1-S7 Rows (Separate Disclosure Table)
+    // 3. Stage-by-Stage Rows (Separate Disclosure Table)
     {
+      const stCountWord =
+        stagesList.length === 7
+          ? 'seven'
+          : stagesList.length === 6
+            ? 'six'
+            : String(stagesList.length);
+      for (const el of qAll('[id="compare-stages-summary"]')) {
+        el.textContent = `The ${stCountWord} stages, side by side`;
+      }
       const maxStageCost = Math.max(
         0.01,
         ...stagesList.flatMap((s) => [

@@ -1,0 +1,270 @@
+{
+  "category": "scaling",
+  "taskId": "capy-bench-scaling-v1",
+  "timestamp": "2026-12-28T11:56:42+07:00",
+  "codingHarness": "OpenCode",
+  "model": "deepseek-v4.1-flash-free",
+  "effort": "Default",
+  "provider": "DeepSeek",
+  "durationMinutes": 44,
+  "costUsd": 0,
+  "commits": 6,
+  "tests": {
+    "passed": 73,
+    "total": 73,
+    "durationSeconds": 93.9,
+    "details": "Finished in 93.9 seconds (2.0s async, 91.9s sync) — 73 passed (mix check: mix format --check-formatted + mix credo --strict [68 checks on 18 files, 197 mods/funs, 0 issues] + shellcheck cb + mix test)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "verification": {
+    "holdoutPassed": 6,
+    "holdoutTotal": 6,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 6,
+    "agentClaimedTotal": 6,
+    "agentSuitePassed": 73,
+    "agentSuiteTotal": 73
+  },
+  "interface": {
+    "type": "cli",
+    "command": "opencode run --standalone --format json --thinking --auto --archived --model opencode/deepseek-v4.1-flash-free < PROMPT.md",
+    "details": "Run window: 11:56:42–12:41:11 WIB (44m 29.2s / 2,669.2s session wall-clock in opencode.db, 44m 27.5s / 2,667.5s in 20261228T045641Z.events.jsonl; workspace folder labeled scaling-opencode-deepseek-v4.1-flash-1214-high_20261228115256, 11:53:05 WIB git init fc205a8) • Session ses_d44fdf797ffezBueBQAI5MAbWO (opencode / deepseek-v4.1-flash-free, variant: default with --thinking enabled, canonical deepseek/deepseek-v4.1-flash, OpenCode v2.6.7, 132 steps, two prompt/prefix-cache resets at Step 68 (169,084 -> 38,140 tokens, cache.read hit 4.7%) and Step 121 (168,611 -> 32,371 tokens, 5.54% hit), likely OpenCode context/tool-output pruning (inference))"
+  },
+  "tokens": {
+    "input": "250.1k",
+    "cachedInput": "13.30M",
+    "output": "208.3k",
+    "thinking": "123.1k",
+    "total": "13.75M",
+    "cacheHitRate": "98.15%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 250103,
+    "cachedInput": 13295616,
+    "output": 208291,
+    "thinking": 123141,
+    "total": 13754010,
+    "cacheHitRatePct": 98.15
+  },
+  "contextWindow": "169.1k peak (2,066 → 169,084 prompt tokens; 171,226 total; 84.54% out of 200k)",
+  "contextMetrics": {
+    "minTokens": 2066,
+    "avgTokens": 102619,
+    "peakTokens": 169084,
+    "windowLimitTokens": 200000,
+    "peakUtilizationPct": 84.54
+  },
+  "calls": {
+    "llmCalls": 132,
+    "toolCalls": {
+      "total": 167,
+      "done": 167,
+      "error": 0,
+      "breakdown": [
+        {
+          "tool": "shell",
+          "total": 132,
+          "done": 132,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 18,
+          "done": 18,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 12,
+          "done": 12,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 5,
+          "done": 5,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "c709e5b",
+      "relativeTime": "26 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Record increasing-load experiments and complete Milestone 2"
+    },
+    {
+      "hash": "899b6b1",
+      "relativeTime": "37 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Add contracted JSON output and machine-readable results"
+    },
+    {
+      "hash": "37312a8",
+      "relativeTime": "41 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Report delivered load, rates, outcomes, and failure categories"
+    },
+    {
+      "hash": "3eccd6e",
+      "relativeTime": "44 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Enable bounded concurrent requests and verify race accounting"
+    },
+    {
+      "hash": "e6a1c5b",
+      "relativeTime": "52 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Add configurable nonblocking single-request load engine"
+    },
+    {
+      "hash": "b7a02b4",
+      "relativeTime": "63 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Bound latency aggregation with 1 ms histogram"
+    },
+    {
+      "hash": "fc205a8",
+      "relativeTime": "74 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input",
+      "tokens": "250,103",
+      "rate2026": "$0.00 / 1M (free tier)",
+      "cost2026": "$0.0000",
+      "rate2027": "$0.30 / 1M (Standard Peak)",
+      "cost2027": "$0.0750"
+    },
+    {
+      "component": "Cached Input (Read)",
+      "tokens": "13,295,616",
+      "rate2026": "$0.00 / 1M (free tier)",
+      "cost2026": "$0.0000",
+      "rate2027": "$0.006 / 1M (Standard Peak)",
+      "cost2027": "$0.0798"
+    },
+    {
+      "component": "Output (85,150 visible + 123,141 reasoning)",
+      "tokens": "208,291",
+      "rate2026": "$0.00 / 1M (free tier)",
+      "cost2026": "$0.0000",
+      "rate2027": "$1.20 / 1M (Standard Peak)",
+      "cost2027": "$0.2500"
+    },
+    {
+      "component": "Total",
+      "tokens": "13,754,010",
+      "cost2026": "$0.00",
+      "cost2027": "$0.40 ($0.20 Off-Peak)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: Bound latency aggregation (1 ms histogram)",
+      "stepRange": "1–22",
+      "llmCalls": 22,
+      "thinkingTokens": 16068,
+      "costUsd": 0
+    },
+    {
+      "slice": "S2: Configure nonblocking single-request runs",
+      "stepRange": "23–58",
+      "llmCalls": 36,
+      "thinkingTokens": 37067,
+      "costUsd": 0
+    },
+    {
+      "slice": "S3: Enable bounded concurrent requests",
+      "stepRange": "59–85",
+      "llmCalls": 27,
+      "thinkingTokens": 24939,
+      "costUsd": 0
+    },
+    {
+      "slice": "S4: Report delivered load and outcomes",
+      "stepRange": "86–91",
+      "llmCalls": 6,
+      "thinkingTokens": 8220,
+      "costUsd": 0
+    },
+    {
+      "slice": "S5: Emit machine-readable JSON results",
+      "stepRange": "92–103",
+      "llmCalls": 12,
+      "thinkingTokens": 8199,
+      "costUsd": 0
+    },
+    {
+      "slice": "S6: Increasing-load experiments & release verification",
+      "stepRange": "104–132",
+      "llmCalls": 29,
+      "thinkingTokens": 28648,
+      "costUsd": 0
+    }
+  ],
+  "notes": [
+    "First published Milestone 2 (Scaling / capy-bench-scaling-v1) run: 6/6 holdout slices passed across 52 CLI invocations in validate_m2_scaling.exs (1 ms upward-rounded histogram, pre-network argument validation even under --format json, nonblocking c=1 and bounded c=4 concurrency skips, HTTP/1.1 keep-alive socket reuse, 6-category transport failures, single-line schema_version=1 JSON, and script-backed foreground PTY Ctrl-C draining with exit 130).",
+    "Platform checkbox caveat: executed on a macOS arm64 host only; the agent checked the 'Verification covers supported macOS and Linux platforms' box in docs/milestones/milestone-2/PLAN.md using a local Podman linux/arm64 VM container (localhost/capybench-runtime:pilot) on the same macOS host rather than a separate native Linux/x86_64 machine, and holdout validate_m2_scaling.exs ran on macOS arm64.",
+    "Model & variant audit: workspace directory was labeled scaling-opencode-deepseek-v4.1-flash-1214-high_20261228115256, while OpenCode v2.6.7 session metadata (ses_d44fdf797ffezBueBQAI5MAbWO) recorded opencode/deepseek-v4.1-flash-free with variant: \"default\" ($0.00 free tier, 200k context cap) and --thinking active (123,141 reasoning tokens, 59.1% of total output).",
+    "Tool-bound execution profile: 66.1% of the 2,667.5s active window (1,763.0s across 167 tool calls, 0 tool-level errors) ran ExUnit, mix check, Podman Linux checks, and stepped load experiments, leaving 33.9% (904.4s, 6.85s/turn) in LLM inference with 98.15% prefix cache hit rate, with two prompt/prefix-cache resets at Step 68 (169,084 -> 38,140 tokens, cache.read hit 4.7%) and Step 121 (168,611 -> 32,371 tokens, 5.54% hit), likely OpenCode context/tool-output pruning (inference)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Holdout Verification & Platform Scope",
+      "bullets": [
+        "Holdout verdict (6/6 full-pass): validate_m2_scaling.exs passed all 6 slice groups (52 built-CLI invocations) covering skewed 15ms/90ms 1 ms histogram separation, 21 pre-network exit-2 argument rejections (0 canary TCP hits, empty stdout even with --format json), nonblocking c=1 and bounded c=4 server peak_in_flight enforcement, <=2 keep-alive TCP sockets across c=2 bursts, partial-body timeout socket closure, untrusted HTTPS TLS rejection, and foreground PTY Ctrl-C draining in both text and JSON modes.",
+        "macOS-only host caveat: the agent ran on Darwin 27.2.0 arm64 and checked the macOS + Linux platform completion box by syncing the tree into a local Podman linux/arm64 VM container (localhost/capybench-runtime:pilot) at Steps 113–127 — catching a real 101 ms Linux timer-jitter failure in test/capy_bench/engine_test.exs:59 at Step 113 (72/73) before passing 73/73 in Podman at Step 126 — but no separate Linux host or x86_64 target was verified, and Step 128 applied a final formatting/doc pass without re-running mix check before Step 130's commit (re-verified green 73/73 in 93.9s during holdout audit)."
+      ]
+    },
+    {
+      "title": "Session Telemetry, TDD Discipline & Counterfactual Cost",
+      "bullets": [
+        "Zero tool-call failures (167/167 completed): 132 shell, 18 read, 12 edit, and 5 write calls (1.27 tools/turn across 132 turns; 20 multi-tool turns peaking at 7 parallel read calls in Step 4). Inside shell executions, 18 non-green outputs reflected deliberate outside-in red-phase TDD assertions, 3 transient compile fixes during refactors (Steps 10, 33, 47), and the Step 113 Podman Linux timing catch; mix credo --strict reported 0 issues across all checks.",
+        "Context & counterfactual pricing: prompt context grew smoothly from 2,066 to 169,084 tokens (84.54% of OpenCode's 200k free-tier window; two prompt/prefix-cache resets at Step 68 (169,084 -> 38,140 tokens, cache.read hit 4.7%) and Step 121 (168,611 -> 32,371 tokens, 5.54% hit), likely OpenCode context/tool-output pruning (inference)). Billed $0.00 on OpenCode's limited-time free tier; at canonical DeepSeek V4.1 Flash Standard API rates ($0.30/$0.006/$1.20 Peak; $0.15/$0.003/$0.60 Off-Peak during 04:56–05:41 UTC), the 13.75M-token run equates to $0.40 Peak / $0.20 Off-Peak ($4.31 uncached counterfactual, 90.6% cache savings)."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "`lib/capy_bench/engine.ex:82` uses floor division (`div(wait_ns, 1_000_000)`) instead of ceiling division, causing a `receive ... after 0` busy-spin for up to `1 ms` before each dispatch opportunity.",
+        "`lib/capy_bench/statistics.ex:22-26` silently clamps `>= timeout_ms` (`timeout_ms + 1` bins) rather than guarding `< timeout_ms`, which could mask a late timeout bug.",
+        "Per-request `spawn_monitor` + twice-per-request `Mint.HTTP.controlling_process/2` socket ownership transfers (vs persistent workers), and `lib/capy_bench/http.ex:328-329` only maps `:nxdomain` to `:dns` (leaving `:servfail`, `:try_again`, etc. in `:other`)."
+      ]
+    },
+    {
+      "title": "Where the 44 Minutes Went",
+      "bullets": [
+        "`52.2%` of total wall-clock was just two drains: `mix check` (13 calls = `981.6s` / `36.8%`, peaking at `150.15s` in Step 66) and the Podman Linux VM loop (17 calls, Steps 106-127 = `411.8s` / `15.4%`).",
+        "S2 reasoning spike (`37,067` reasoning tokens = `30.1%` of all thinking), with `65%` concentrated in Steps 23, 29, and 30 designing `Options`/`Schedule`/`Engine`/`HTTP` upfront for S3 concurrency."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Genuine red-phase TDD in S1-S5; Step 129 caught and deleted a hallucinated Linux drain sentence before committing `c709e5b`.",
+        "When tight-window tests failed in Podman (Steps 113 & 117), Steps 114 & 118 replaced a real `:gen_tcp` test in `test/capy_bench/engine_test.exs` with an in-process stub and widened `101ms`/`20ms` windows to `381ms`/`100ms` (real sockets remained covered in `cb_cli_test.exs`), and Step 128 formatted docs without re-running `mix check`."
+      ]
+    }
+  ]
+}
