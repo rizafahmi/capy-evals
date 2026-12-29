@@ -386,7 +386,11 @@ const homePickCards = [
                     ? 'The seven stages'
                     : rowTaskStages.length === 6
                       ? 'The six stages'
-                      : `The ${rowTaskStages.length} stages`;
+                      : rowTaskStages.length === 5
+                        ? 'The five stages'
+                        : rowTaskStages.length === 4
+                          ? 'The four stages'
+                          : `The ${rowTaskStages.length} stages`;
                 const maxRowStageCost = Math.max(
                   0.01,
                   ...rowTaskStages.map(
@@ -776,7 +780,7 @@ const homePickCards = [
 
     <section class="reading-exploration" id="systems-exploration" aria-labelledby="exploration-heading">
       <h2 id="exploration-heading">Follow a question</h2>
-      <p class="exploration-description">There’s more here when you want to look a little closer.</p>
+      <p class="exploration-description">Frontier picks and stage-by-stage bottlenecks for this track.</p>
       <details class="reading-disclosure" id="pareto-section">
         <summary>Where do speed, outcome, and cost meet?</summary>
         <div class="disclosure-body analytics-panel">
@@ -822,7 +826,7 @@ const homePickCards = [
             Compare completion, call share, cost share, and thinking tokens for each stage
             across all {enrichedRuns.length} published {category.label} runs.
           </p>
-          <a href="/about/#stages" class="action-link">
+          <a href={`/${category.id}/spec/#stages`} class="action-link">
             Read the stage specifications <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -1375,7 +1379,7 @@ const homePickCards = [
 
   .forensic-stage-grid {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
     gap: 0.75rem;
   }
 
@@ -2521,10 +2525,8 @@ const homePickCards = [
       }
     }
     const sysPickStrip = document.getElementById('systems-pick-strip');
-    const sysExploration = document.getElementById('systems-exploration');
     const showSystemsSummaries = activeCategory === 'systems';
     if (sysPickStrip) sysPickStrip.hidden = !showSystemsSummaries;
-    if (sysExploration) sysExploration.hidden = !showSystemsSummaries;
 
     if (selectedTab) {
       selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -2549,43 +2551,6 @@ const homePickCards = [
     syncCategoryTabsUI(opts);
     applyLeaderboardUpdate();
   }
-
-  categoryTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const nextCat = tab.dataset.categoryTab;
-      if (nextCat && nextCat !== activeCategory) {
-        setActiveCategory(nextCat, { announce: true });
-      }
-    });
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('[data-switch-category]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextCat = btn.dataset.switchCategory;
-      if (nextCat) {
-        setActiveCategory(nextCat, { focusTab: true, announce: true });
-      }
-    });
-  });
-
-  categoryTablist?.addEventListener('keydown', (e) => {
-    const current = document.activeElement as HTMLButtonElement | null;
-    const idx = current ? categoryTabs.indexOf(current) : -1;
-    if (idx === -1) return;
-    let nextIdx: number | null = null;
-    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % categoryTabs.length;
-    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + categoryTabs.length) % categoryTabs.length;
-    else if (e.key === 'Home') nextIdx = 0;
-    else if (e.key === 'End') nextIdx = categoryTabs.length - 1;
-    if (nextIdx !== null) {
-      e.preventDefault();
-      const targetTab = categoryTabs[nextIdx];
-      const nextCat = targetTab?.dataset.categoryTab;
-      if (nextCat) {
-        setActiveCategory(nextCat, { focusTab: true, announce: true });
-      }
-    }
-  });
 
   hydrateFromUrlState();
   syncCategoryTabsUI();

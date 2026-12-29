@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 import { ACTIVE_BENCHMARK_CATEGORIES } from '../data/benchmark';
 
-const SITE = 'https://eval.rizafahmi.com';
+const SITE = (import.meta.env.SITE || 'https://capy.ai.id').replace(/\/+$/, '');
 
 function isoDate(value: string): string {
   const d = new Date(value);

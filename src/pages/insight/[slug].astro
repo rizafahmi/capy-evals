@@ -38,9 +38,9 @@ const relatedRuns = insight.relatedRunIds
     headline: insight.title,
     description: insight.seoDescription ?? insight.description,
     datePublished: insight.date,
-    image: `https://eval.rizafahmi.com/og/insight/${entry.id}.png`,
+    image: new URL(`/og/insight/${entry.id}.png`, Astro.site ?? 'https://capy.ai.id').toString(),
     author: { '@type': 'Person', name: 'Riza Fahmi', url: 'https://rizafahmi.com' },
-    mainEntityOfPage: `https://eval.rizafahmi.com/insight/${entry.id}/`,
+    mainEntityOfPage: new URL(`/insight/${entry.id}/`, Astro.site ?? 'https://capy.ai.id').toString(),
   }}
 >
   <header class="c-page-header">

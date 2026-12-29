@@ -369,7 +369,7 @@
   background-color: var(--hl-acid);
   color: var(--hl-ink);
   border-color: var(--raw-ebony);
-  box-shadow: inset 0 -4px 0 var(--raw-ebony);
+  border-block-end-width: 6px;
 }
 
 /* Related Runs & Utilities Footer below Carousel */

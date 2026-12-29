@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import {
   ACTIVE_BENCHMARK_CATEGORIES,
-  BENCHMARK_CATEGORY_LIST,
   BENCHMARKS,
 } from '../data/benchmark';
 import { analyzeAndRankRuns, filterRunsByCategory } from '../utils/telemetry';
@@ -24,7 +23,6 @@ const activeTrackCards = ACTIVE_BENCHMARK_CATEGORIES.map((cat) => {
     stageCount: task.stages.length,
   };
 });
-const upcomingTracks = BENCHMARK_CATEGORY_LIST.filter((cat) => cat.status === 'spec');
 ---
 
 <BaseLayout
@@ -39,7 +37,7 @@ const upcomingTracks = BENCHMARK_CATEGORY_LIST.filter((cat) => cat.status === 's
         I'm Riza Fahmi. <span class="muted">These are my field notes.</span>
       </h1>
       <p class="methodology-intro">
-        I'm Riza Fahmi. Capy Bench is my personal coding-agent evaluation across five progressive engineering layers - from a bounded Elixir/OTP HTTP CLI through constant-rate load testing, supervised sessions, LiveView security, and cascade-layer CSS. Everything published here is MIT-licensed at{' '}
+        Capy Bench is my personal coding-agent evaluation across five progressive engineering layers - from a bounded Elixir/OTP HTTP CLI through constant-rate load testing, supervised sessions, LiveView security, and cascade-layer CSS. Everything published here is MIT-licensed at{' '}
         <a href={SITE_REPO_URL} class="prose-link" target="_blank" rel="noopener noreferrer">{SITE_REPO_SLUG}</a>{' '}
         and backed by raw transcript logs and verified binaries.
       </p>
@@ -62,13 +60,13 @@ const upcomingTracks = BENCHMARK_CATEGORY_LIST.filter((cat) => cat.status === 's
     </section>
 
     <section class="methodology-section" id="holdout-verification" aria-labelledby="holdout-heading">
-      <h2 id="holdout-heading">Holdout verification (self-suite vs. external binary checks)</h2>
+      <h2 id="holdout-heading">Holdout verification (self-suite vs. external audits)</h2>
       <p>
         Agent-authored test suites are informative, not authoritative. Every published run records two separate stamps side by side:
       </p>
       <ul style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.45rem;">
         <li><strong>Self-suite:</strong> What the agent's own <code>mix check</code> / <code>mix test</code> suite reported, plus which slices it marked <code>[x]</code> in <code>PLAN.md</code>.</li>
-        <li><strong>Holdout audit:</strong> An external harness running the compiled <code>./cb</code> binary against local HTTP, TLS, timeout, malformed-response, concurrency, and foreground PTY Ctrl-C scenarios. Any slice where the agent claimed pass and the holdout disagreed is flagged explicitly as divergent.</li>
+        <li><strong>Holdout audit:</strong> An external harness tailored to each layer - compiled <code>./cb</code> binary checks for HTTP, TLS, timeout, concurrency, and PTY Ctrl-C (M1-M2); OTP supervision, <code>CapyBench.Session</code>, and bounded FIFO history probes (M3); and Phoenix LiveView, loopback/CSRF/Origin security guards, byte-exact exports, and bundler-free <code>@layer</code> CSS checks (M4-M5). Any slice where the agent claimed pass and the holdout disagreed is flagged explicitly as divergent.</li>
       </ul>
     </section>
 
@@ -83,9 +81,9 @@ const upcomingTracks = BENCHMARK_CATEGORY_LIST.filter((cat) => cat.status === 's
     </section>
 
     <section class="methodology-section" id="track-specs" aria-labelledby="track-specs-heading">
-      <h2 id="track-specs-heading">Track specifications (live &amp; roadmap)</h2>
+      <h2 id="track-specs-heading">Track specifications (M1-M5)</h2>
       <p>
-        Instead of cramming raw milestone plans into this page, each active track keeps its own copyable starter kit, stage list, and rubric:
+        Instead of cramming raw milestone plans into this page, each track keeps its own copyable starter kit, stage list, and rubric:
       </p>
       <div class="methodology-tracks-grid">
         {activeTrackCards.map(({ category, task, runCount, stageCount }) => (
@@ -98,16 +96,6 @@ const upcomingTracks = BENCHMARK_CATEGORY_LIST.filter((cat) => cat.status === 's
           </a>
         ))}
       </div>
-      {upcomingTracks.length > 0 && (
-        <div style="display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.5rem;">
-          {upcomingTracks.map((cat) => (
-            <div class={`callout callout-${cat.accent}`}>
-              <strong style="font-size: 0.9rem;">{cat.milestone} {cat.label} (In spec)</strong>
-              <span style="font-size: 0.875rem; color: var(--text-secondary);">{cat.specNote}</span>
-            </div>
-          ))}
-        </div>
-      )}
     </section>
 
     <section class="methodology-section" id="license" aria-labelledby="license-heading">

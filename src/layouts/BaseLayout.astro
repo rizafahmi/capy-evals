@@ -10,7 +10,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import { SITE_LICENSE_URL, SITE_REPO_SLUG, SITE_REPO_URL } from '../data/site';
 import {
-  BENCHMARK_CATEGORY_LIST,
+  ACTIVE_BENCHMARK_CATEGORIES,
   type BenchmarkCategoryId,
 } from '../data/benchmark';
 
@@ -44,7 +44,7 @@ const {
 
 const siteUrl = Astro.site ?? new URL('https://capy.ai.id');
 const siteOrigin = siteUrl.origin;
-const isPreview = siteUrl.hostname !== 'capy.ai.id';
+const isPreview = siteUrl.hostname === 'preview.capy.ai.id';
 const pathname = Astro.url.pathname.replace(/\/+$/, '');
 const canonicalUrl = pathname ? `${siteOrigin}${pathname}/` : `${siteOrigin}/`;
 const fullTitle = `${title} | Capy Bench`;
@@ -144,24 +144,26 @@ const jsonLd = jsonLdOverride ?? {
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
 
-    <script type="speculationrules" is:inline>
-      {
-        "prefetch": [
-          { "where": { "href_matches": "/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/systems/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/scaling/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/insight/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/about/" }, "eagerness": "moderate" }
-        ],
-        "prerender": [
-          { "where": { "href_matches": "/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/systems/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/scaling/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/insight/" }, "eagerness": "moderate" },
-          { "where": { "href_matches": "/about/" }, "eagerness": "moderate" }
-        ]
-      }
-    </script>
+    <script type="speculationrules" is:inline set:html={JSON.stringify({
+      prefetch: [
+        { where: { href_matches: '/' }, eagerness: 'moderate' },
+        ...ACTIVE_BENCHMARK_CATEGORIES.map((cat) => ({
+          where: { href_matches: `/${cat.id}/` },
+          eagerness: 'moderate',
+        })),
+        { where: { href_matches: '/insight/' }, eagerness: 'moderate' },
+        { where: { href_matches: '/about/' }, eagerness: 'moderate' },
+      ],
+      prerender: [
+        { where: { href_matches: '/' }, eagerness: 'moderate' },
+        ...ACTIVE_BENCHMARK_CATEGORIES.map((cat) => ({
+          where: { href_matches: `/${cat.id}/` },
+          eagerness: 'moderate',
+        })),
+        { where: { href_matches: '/insight/' }, eagerness: 'moderate' },
+        { where: { href_matches: '/about/' }, eagerness: 'moderate' },
+      ],
+    })} />
 
     {
       cfBeaconToken && (
@@ -225,8 +227,7 @@ const jsonLd = jsonLdOverride ?? {
                   </svg>
                 </summary>
                 <div class="nav-tracks-panel" role="menu" aria-label="Benchmark tracks">
-                  <div class="nav-tracks-group-label">Live tracks</div>
-                  {BENCHMARK_CATEGORY_LIST.filter((c) => c.status === 'active').map((cat) => (
+                  {ACTIVE_BENCHMARK_CATEGORIES.map((cat) => (
                     <a
                       href={`/${cat.id}/`}
                       class:list={['nav-tracks-link', { 'is-current': track === cat.id }]}
@@ -234,16 +235,7 @@ const jsonLd = jsonLdOverride ?? {
                     >
                       <span class={`hl hl-${cat.accent} nav-tracks-badge`}>{cat.milestone}</span>
                       <span class="nav-tracks-link-name">{cat.label}</span>
-                      <span class="nav-tracks-link-meta">Live -&gt;</span>
-                    </a>
-                  ))}
-                  <div class="nav-tracks-divider" aria-hidden="true"></div>
-                  <div class="nav-tracks-group-label">In spec roadmap</div>
-                  {BENCHMARK_CATEGORY_LIST.filter((c) => c.status === 'spec').map((cat) => (
-                    <a href={`/#milestone-${cat.id}`} class="nav-tracks-link is-upcoming" role="menuitem">
-                      <span class={`hl hl-${cat.accent} nav-tracks-badge`}>{cat.milestone}</span>
-                      <span class="nav-tracks-link-name">{cat.label}</span>
-                      <span class="nav-tracks-link-meta">In spec</span>
+                      <span class="nav-tracks-link-meta">-&gt;</span>
                     </a>
                   ))}
                 </div>
@@ -312,8 +304,9 @@ const jsonLd = jsonLdOverride ?? {
             <a href={SITE_LICENSE_URL} target="_blank" rel="noopener noreferrer">MIT License</a>
           </p>
           <nav aria-label="Footer">
-            <a href="/systems/">M1 Systems</a>
-            <a href="/scaling/">M2 Scaling</a>
+            {ACTIVE_BENCHMARK_CATEGORIES.map((cat) => (
+              <a href={`/${cat.id}/`}>{cat.milestone} {cat.label}</a>
+            ))}
             <a href="/insight/">Insights</a>
             <a href="/about/">Methodology</a>
             <a href={SITE_REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository (opens in a new tab)">GitHub</a>

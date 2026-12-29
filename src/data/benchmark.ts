@@ -633,7 +633,7 @@ overhaul, automatic ramps, non-GET workloads, and HTTP/2.`;
 const CAPY_BENCH_BACKEND_V1_README_CONTRACT = `## Milestone 3 engine contract
 
 Milestone 3 refactors Capy Bench into a supervised OTP benchmark engine and
-in-memory session API for programmatic callers—including a future local Phoenix
+in-memory session API for programmatic callers - including a future local Phoenix
 LiveView app (Milestone 4) consuming \`capy_bench\` as a path dependency. The
 Milestone 2 CLI contract remains unchanged in behavior, exit codes, output
 formats, JSON schema version, and standalone \`cb.escript\` packaging.

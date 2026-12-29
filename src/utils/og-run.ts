@@ -102,7 +102,7 @@ export async function renderRunOgPng(run: RunOgInput): Promise<Uint8Array> {
         metric('Cost', formatCost(run.costUsd)),
       ]),
       h('div', { display: 'flex', justifyContent: 'space-between', width: '100%' }, [
-        h('div', { display: 'flex', fontFamily: 'Martian Mono', fontWeight: 400, fontSize: 15, color: COLORS.muted }, 'eval.rizafahmi.com'),
+        h('div', { display: 'flex', fontFamily: 'Martian Mono', fontWeight: 400, fontSize: 15, color: COLORS.muted }, new URL(import.meta.env.SITE || 'https://capy.ai.id').hostname),
         h('div', { display: 'flex', fontFamily: 'Martian Mono', fontWeight: 400, fontSize: 15, color: COLORS.muted }, 'Speed · Cost'),
       ]),
     ]

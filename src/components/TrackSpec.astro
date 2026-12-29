@@ -17,15 +17,20 @@ const copyableDocs = [
   { id: 'prompt-spec', label: 'PROMPT.md', filename: 'PROMPT.md', content: task.prompt },
 ];
 
-const isScaling = category.id === 'scaling';
-const sampleOutput = isScaling
-  ? `$ ./cb http://127.0.0.1:4000/ --duration 10s --rate 50 --concurrency 8 --format json
-{"schema_version":1,"target":"http://127.0.0.1:4000/","completion":"completed",
- "config":{"duration_ms":10000,"timeout_ms":2000,"rate_per_second":50,"concurrency":8},
- "timing":{"start_window_ms":10000.0,"elapsed_ms":10012.4,"drain_ms":12.4},
- "counts":{"scheduled_opportunities":500,"started":500,"http_responses":500,"transport_failures":0,"concurrency_skips":0,"scheduler_misses":0},
- "latency":{"sample_count":500,"resolution_ms":1,"p50_ms":8,"p95_ms":15}}`
-  : `$ mix deps.get
+const TRACK_SPEC_COPY: Record<
+  BenchmarkCategoryDefinition['id'],
+  {
+    rubricAudit: string;
+    sampleCaption: string;
+    sampleOutput: string;
+    setupNote: string;
+  }
+> = {
+  systems: {
+    rubricAudit:
+      'Agent-authored tests are recorded for context, but pass/fail rank comes solely from running the built ./cb binary through the external M1 holdout suite.',
+    sampleCaption: 'Illustrative target CLI output (M1 contract shape, example values only)',
+    sampleOutput: `$ mix deps.get
 $ mix escript.build
 $ ./cb --help
 $ mix test
@@ -36,7 +41,70 @@ Elapsed: 5.02 s
 Started: 50
 HTTP responses: 49 (200: 48, 503: 1)
 Transport failures: 1
-Latency (HTTP responses): p50 38 ms, p95 91 ms`;
+Latency (HTTP responses): p50 38 ms, p95 91 ms`,
+    setupNote:
+      'Copy the four contract files above into a clean Elixir 1.20 repo, run your agent from @PROMPT.md, and compare your transcript logs with the published field reports.',
+  },
+  scaling: {
+    rubricAudit:
+      'Agent-authored tests are recorded for context, but pass/fail rank comes solely from running the built ./cb binary through the external M2 load, concurrency, and PTY Ctrl-C holdout suite.',
+    sampleCaption: 'Illustrative target CLI JSON output (M2 contract shape, example values only)',
+    sampleOutput: `$ ./cb http://127.0.0.1:4000/ --duration 10s --rate 50 --concurrency 8 --format json
+{"schema_version":1,"target":"http://127.0.0.1:4000/","completion":"completed",
+ "config":{"duration_ms":10000,"timeout_ms":2000,"rate_per_second":50,"concurrency":8},
+ "timing":{"start_window_ms":10000.0,"elapsed_ms":10012.4,"drain_ms":12.4},
+ "counts":{"scheduled_opportunities":500,"started":500,"http_responses":500,"transport_failures":0,"concurrency_skips":0,"scheduler_misses":0},
+ "latency":{"sample_count":500,"resolution_ms":1,"p50_ms":8,"p95_ms":15}}`,
+    setupNote:
+      'Copy the four contract files above into a clean M1 baseline Elixir 1.20 repo, run your agent from @PROMPT.md, and compare your transcript logs with the published field reports.',
+  },
+  backend: {
+    rubricAudit:
+      'Agent-authored tests are recorded for context, but pass/fail rank comes solely from running the external M3 holdout suite against CapyBench.Session, OTP supervision, bounded FIFO history, and ./cb parity.',
+    sampleCaption: 'Illustrative OTP session API usage (M3 contract shape, example values only)',
+    sampleOutput: `iex> {:ok, run_id} = CapyBench.Session.start_run(%{
+...>   target: "http://127.0.0.1:4000/",
+...>   duration: "5s", rate: 20, concurrency: 4
+...> })
+iex> {:ok, snapshot} = CapyBench.Session.snapshot(run_id)
+%{status: :running, started: 40, http_responses: 39, in_flight: 1}
+iex> {:ok, history} = CapyBench.Session.history()
+iex> {:ok, report} = CapyBench.Session.report(run_id)`,
+    setupNote:
+      'Copy the four contract files above into a clean M2 baseline Elixir 1.20 repo, run your agent from @PROMPT.md, and compare your OTP session audits with the published field reports.',
+  },
+  frontend: {
+    rubricAudit:
+      'Agent-authored tests are recorded for context, but pass/fail rank comes solely from running the external M4 holdout suite covering Phoenix LiveView controls, loopback/CSRF/Origin guards, byte-exact exports, and root CLI parity.',
+    sampleCaption: 'Illustrative loopback web & export verification (M4 contract shape, example values only)',
+    sampleOutput: `$ cd web && mix deps.get && mix check
+$ MIX_ENV=dev mix phx.server   # binds 127.0.0.1:4000 only
+
+GET /                              -> 200 OK (BenchmarkLive)
+GET /runs/<run_id>/export.txt      -> 200 OK (byte-exact CLI text report)
+GET /runs/<run_id>/export.json     -> 200 OK (schema_version=1 JSON)
+GET /runs/evicted/export.json      -> 404 Not Found
+Origin: https://evil.example       -> rejected by Origin check`,
+    setupNote:
+      'Copy the four contract files above into a clean M3 baseline repo (root + web/ Phoenix 1.8 app), run your agent from @PROMPT.md, and verify both packages with mix check.',
+  },
+  design: {
+    rubricAudit:
+      'Agent-authored tests are recorded for context, but pass/fail rank comes solely from running the external M5 holdout suite covering bundler-free @layer CSS, default.css removal, rate steppers, KPI/saturation telemetry, exports, and M4 security regressions.',
+    sampleCaption: 'Illustrative bundler-free console & CSS verification (M5 contract shape, example values only)',
+    sampleOutput: `# web/priv/static/assets/default.css removed (zero bundlers or CDNs)
+# web/priv/static/assets/css/app.css uses @layer reset, tokens, layout, components;
+
+$ cd web && mix check
+$ cd .. && mix check
+# Rate steppers: halve / double / +10 / +50 / +100 (clamped 1..10000)
+# Duration presets: 5s / 15s / 30s / 60s
+# Live telemetry: #window-progress-bar, #generator-health, KPI cards, #inspected-report`,
+    setupNote:
+      'Copy the four contract files above into a clean M4 baseline repo (root + web/ Phoenix 1.8 app), run your agent from @PROMPT.md, and capture 1280x900 desktop + 390x844 mobile screenshots.',
+  },
+};
+const specCopy = TRACK_SPEC_COPY[category.id];
 ---
 
 <div class="track-spec-page">
@@ -86,7 +154,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
       </article>
       <article class="spec-rubric-card">
         <h3>2. Self-suite vs. holdout</h3>
-        <p>Agent-authored tests are recorded for context, but pass/fail rank comes solely from running the built <code>./cb</code> binary through the external {category.milestone} holdout suite.</p>
+        <p>{specCopy.rubricAudit}</p>
       </article>
       <article class="spec-rubric-card">
         <h3>3. Conservation audit</h3>
@@ -96,9 +164,9 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
 
     <figure class="spec-sample-frame">
       <figcaption class="spec-sample-caption">
-        Illustrative target CLI output ({category.milestone} contract shape, example values only)
+        {specCopy.sampleCaption}
       </figcaption>
-      <pre class="spec-code-block"><code>{sampleOutput}</code></pre>
+      <pre class="spec-code-block"><code>{specCopy.sampleOutput}</code></pre>
     </figure>
   </section>
 
@@ -139,7 +207,7 @@ Latency (HTTP responses): p50 38 ms, p95 91 ms`;
       <span class={`hl hl-${category.accent}`}>Challenge your harness</span>
       <h2 id="spec-challenge-heading">Run {task.title} against your own setup</h2>
       <p>
-        Copy the four contract files above into a clean Elixir 1.20 repo, run your agent from <code>@PROMPT.md</code>, and compare your transcript logs with the published field reports.
+        {specCopy.setupNote}
       </p>
     </div>
     <div class="spec-challenge-actions">

@@ -1117,3 +1117,25 @@ test('Categories stay separate: published systems and scaling runs are never mer
   assert.ok(designRuns.every((r) => r.taskId === 'capy-bench-design-v1'));
   assert.ok(systemsRuns.every((r) => r.taskId === 'capy-bench-cli-v1'));
 });
+
+test('Every run screenshot src points to an existing file under public/', () => {
+  const publicDir = path.resolve(process.cwd(), 'public');
+  const runs = loadAllRunRecords();
+  let screenshotCount = 0;
+  for (const run of runs) {
+    const shots = run.data.screenshots ?? [];
+    for (const shot of shots) {
+      assert.ok(
+        shot.src.startsWith('/'),
+        `${run.id}: screenshot src must be root-relative, got ${shot.src}`
+      );
+      const diskPath = path.join(publicDir, shot.src.replace(/^\/+/, ''));
+      assert.ok(
+        fs.existsSync(diskPath),
+        `${run.id}: missing screenshot file ${diskPath}`
+      );
+      screenshotCount++;
+    }
+  }
+  assert.ok(screenshotCount > 0, 'Expected at least one screenshot file in public/');
+});

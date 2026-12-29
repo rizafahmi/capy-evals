@@ -445,7 +445,7 @@ export async function renderInsightOgPng(
           h(
             'div',
             { display: 'flex', color: COLORS.muted },
-            `eval.rizafahmi.com/insight/${slug}`
+            `${new URL(import.meta.env.SITE || 'https://capy.ai.id').hostname}/insight/${slug}`
           ),
         ]
       ),

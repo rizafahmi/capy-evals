@@ -1,21 +1,29 @@
-# Capy Bench (eval.rizafahmi.com)
+# Capy Bench (capy.ai.id)
 
-Riza Fahmi's personal coding-agent field notes. Coding agents (model + harness combinations) run the same 7-stage Elixir/OTP CLI task built outside-in with TDD, and are compared on stage completion (S1-S7 holdout), elapsed time, LLM turns, exact token usage, and real billed API cost. One stack, one workflow - a personal benchmark, not a universal ranking.
+Riza Fahmi's personal coding-agent field notes. Coding agents (model + harness combinations) run five progressive Elixir/OTP and Phoenix milestones built outside-in with TDD, and are compared independently per track on holdout stage completion, elapsed time, LLM turns, exact token usage, and real billed API cost. One stack, one workflow - a personal benchmark, not a universal ranking.
 
-## Main routes
+## Tracks (M1-M5)
 
-- [Leaderboard](https://eval.rizafahmi.com/): all published runs, filterable and sortable by completion, time, turns, tokens, cost (billed / standard API / uncached lenses), and agent-authored tests. Includes a top-picks strip (Cheapest / Balanced / Fastest 7/7).
-- [Frontier](https://eval.rizafahmi.com/frontier/): speed-vs-cost scatter plot of paid 7/7 runs with the Pareto frontier highlighted, plus By Speed and By Cost rankings and per-run inspector details.
-- [Compare](https://eval.rizafahmi.com/compare/): pick any two runs (or a cost-vs-speed preset) and compare outcomes, duration, cost, tokens, cache accounting, and stage-by-stage results side by side.
-- [Insight](https://eval.rizafahmi.com/insight/): visual slide decks distilled from individual runs and cross-run syntheses.
-- [About](https://eval.rizafahmi.com/about/): methodology, evaluation scope, stage definitions (S1-S7), scoring, pricing lenses, and how to reproduce a run.
+- [M1 Systems](https://capy.ai.id/systems/): 7-stage HTTP benchmark CLI (`./cb`, `S1-S7`). Also `/systems/frontier/`, `/systems/compare/`, `/systems/spec/`.
+- [M2 Scaling](https://capy.ai.id/scaling/): 6-stage controlled-rate load engine (`S1-S6`). Also `/scaling/frontier/`, `/scaling/compare/`, `/scaling/spec/`.
+- [M3 Backend](https://capy.ai.id/backend/): 5-stage supervised OTP engine and `CapyBench.Session` API (`S1-S5`). Also `/backend/frontier/`, `/backend/compare/`, `/backend/spec/`.
+- [M4 Frontend](https://capy.ai.id/frontend/): 5-stage loopback Phoenix LiveView UI with security guards and exports (`S1-S5`). Also `/frontend/frontier/`, `/frontend/compare/`, `/frontend/spec/`.
+- [M5 Design](https://capy.ai.id/design/): 4-stage bundler-free `@layer` telemetry console (`S1-S4`), with desktop/mobile Visual Showcase screenshots. Also `/design/frontier/`, `/design/compare/`, `/design/spec/`.
+
+## Site routes
+
+- [Atlas & Cross-Milestone Leaderboard](https://capy.ai.id/): overview of all five tracks (M1-M5), latest forensic dispatches, and exact `(model, harness)` cohort matrix.
+- [Insight](https://capy.ai.id/insight/): visual slide decks distilled from individual runs and cross-run syntheses.
+- [About](https://capy.ai.id/about/): methodology, evaluation scope, holdout verification, pricing lenses, and track spec links.
 
 ## Run dossiers
 
-Each published run has a dossier at `https://eval.rizafahmi.com/runs/<run-id>/` with the full telemetry: plan completion per stage, agent test results, commits, tool calls, token/cache accounting, cost breakdown, and field notes. Run ids look like `omp-muse-ember-1-1-high-20261218-1334` (harness-model-effort-date).
+Each published run has a dossier at `https://capy.ai.id/runs/<run-id>/` with full telemetry: plan completion per stage, agent test results, commits, tool calls, token/cache accounting, cost breakdown, forensic field notes, and (for M5) desktop/mobile screenshots.
 
 ## Notes
 
 - Costs default to the actually billed lens; standard API rates and an uncached counterfactual are available on every cost column.
-- Limited-time $0 promo runs are excluded from paid rankings by default and can be shown explicitly on the Frontier page.
-- Full route list: https://eval.rizafahmi.com/sitemap.xml
+- Limited-time $0 promo runs are excluded from paid rankings by default and can be shown explicitly on each track's Frontier page.
+- Legacy `/frontier/` and `/compare/` paths redirect to `/[track]/frontier/` and `/[track]/compare/`.
+- Fallback mirror: `eval.rizafahmi.com` serves the same static build if `capy.ai.id` is ever unavailable.
+- Full route list: https://capy.ai.id/sitemap.xml

@@ -208,7 +208,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   <section class="frontier-story-head">
     {isEarlyCohort ? (
       <>
-        <span class={`hl hl-${category.accent}`}>Early Cohort Plot (n={analyzedRuns.length})</span>
+        <span class={`hl hl-${category.accent}`}>{category.milestone} {category.label} · Early cohort</span>
         <h2 class="headline-two-tone frontier-story-title" id="swd-action-title">
           Early Cohort Plot (n={analyzedRuns.length}).<br />
           <span class="muted">
@@ -316,10 +316,12 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
           </div>
         </div>
 
-        <label class="swd-check">
-          <input type="checkbox" id="vf-toggle-promos" />
-          <span>Show {promoCount} limited-time $0 {promoCount === 1 ? 'promo' : 'promos'}</span>
-        </label>
+        {promoCount > 0 && (
+          <label class="swd-check">
+            <input type="checkbox" id="vf-toggle-promos" />
+            <span>Show {promoCount} limited-time $0 {promoCount === 1 ? 'promo' : 'promos'}</span>
+          </label>
+        )}
       </div>
 
       <div id="frontier-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -419,7 +421,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
               </div>
               <div class="vf-inspector-note" id="vf-ins-note">
                 {firstModelStat && firstHarnessStat
-                  ? `Model n=${firstModelStat.n} · Harness ${firstPt.harness} n=${firstHarnessStat.n}${firstHarnessStat.singlePeerCaveat ? ' (single-model harness — harness & model effects are confounded)' : ''}.`
+                  ? `Model n=${firstModelStat.n} · Harness ${firstPt.harness} n=${firstHarnessStat.n}${firstHarnessStat.singlePeerCaveat ? ' (single-model harness - harness & model effects are confounded)' : ''}.`
                   : ''}
               </div>
             </div>
@@ -520,11 +522,13 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
         </div>
       </div>
 
+      {partialRows.length + initialPairedBars.promoRows.length > 0 && (
       <details class="reading-disclosure vf-extra-disclosure" id="vf-extra-runs">
         <summary>
           See the {partialRows.length} partial runs (&lt;{stageRatio}) and {initialPairedBars.promoRows.length} limited-time $0 promos
         </summary>
         <div class="disclosure-body vf-extra-grid">
+          {partialRows.length > 0 && (
           <div>
             <div class="vf-bar-col-head">
               <span class="vf-bar-col-title">Partial Runs (&lt;{stageRatio})</span>
@@ -547,7 +551,9 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
               ))}
             </div>
           </div>
+          )}
 
+          {initialPairedBars.promoRows.length > 0 && (
           <div>
             <div class="vf-bar-col-head">
               <span class="vf-bar-col-title">$0 Limited-Time Promos</span>
@@ -570,8 +576,10 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
               ))}
             </div>
           </div>
+          )}
         </div>
       </details>
+      )}
     </section>
 
   <script
@@ -641,7 +649,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   /* 3 picks */
   .picks-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 1rem;
   }
 
@@ -652,7 +660,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
     gap: 0.35rem;
     padding: 1.15rem 1.25rem;
     border: var(--border-row);
-    border-block-start: 3px solid var(--hl-acid);
+    border-block-start: 3px solid var(--track-accent, var(--hl-acid));
     border-radius: var(--radius-none);
     background: var(--bg-surface);
     color: var(--text-primary);
@@ -667,7 +675,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   @media (hover: hover) {
     #frontier-workspace :global(.pick-card:hover) {
       border-color: var(--border-strong-color);
-      border-block-start-color: var(--hl-acid);
+      border-block-start-color: var(--track-accent, var(--hl-acid));
     }
 
     :global([data-theme="light"]) #frontier-workspace :global(.pick-card:hover) {
@@ -676,7 +684,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
   }
 
   #frontier-workspace :global(.pick-card[aria-pressed="true"]) {
-    outline: 2px solid var(--hl-acid);
+    outline: 2px solid var(--track-accent, var(--hl-acid));
     outline-offset: -2px;
   }
 
@@ -1718,7 +1726,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
       }
       if (mStat && hStat) {
         notes.push(
-          `Model n=${mStat.n} · Harness ${run.displayHarness} n=${hStat.n}${hStat.singlePeerCaveat ? ' (single-model harness — harness & model effects are confounded)' : ''}.`
+          `Model n=${mStat.n} · Harness ${run.displayHarness} n=${hStat.n}${hStat.singlePeerCaveat ? ' (single-model harness - harness & model effects are confounded)' : ''}.`
         );
       }
       vfInsNote.textContent = notes.join(' ');
@@ -1762,9 +1770,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
         frontierEmptyKicker.textContent = `${catMeta.label} category`;
       }
       if (frontierEmptyCopy && catMeta) {
-        const sysCount = filterRunsByTask(allRuns, DEFAULT_BENCHMARK_TASK_ID).length;
-        const sysTitle = frontierMeta.tasks[DEFAULT_BENCHMARK_TASK_ID]?.title ?? DEFAULT_BENCHMARK_TASK_ID;
-        frontierEmptyCopy.textContent = `${catMeta.description} Benchmark specifications and holdout verifiers for ${catMeta.label} are in preparation. All ${sysCount} published runs currently live under Systems (${sysTitle}).`;
+        frontierEmptyCopy.textContent = `${catMeta.description} No published runs on ${catMeta.label} yet.`;
       }
       if (actionTitle && leadCopy && catMeta) {
         actionTitle.innerHTML = `${catMeta.label} speed vs. cost frontier.<br /><span class="muted">No runs published yet.</span>`;
@@ -1903,7 +1909,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
         pairedSub.textContent =
           paidModel.points.length > 0
             ? `Only the ${paidModel.points.length} paid ${paidModel.points.length === 1 ? 'run' : 'runs'} that passed all ${stageTotal} stages. Highlighted bars are the ${pickCount} frontier ${pickCount === 1 ? 'pick' : 'picks'}; everything else sits in gray. Click any row to locate it on the chart.`
-            : `No paid runs on the ${formatLensLabel(activeLens)} lens yet — switch to Standard API above to inspect counterfactual API value bars.`;
+            : `No paid runs on the ${formatLensLabel(activeLens)} lens yet - switch to Standard API above to inspect counterfactual API value bars.`;
       }
     }
 
@@ -2043,7 +2049,7 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
                 'text-anchor': 'end',
                 class: 'vf-gray-callout',
               },
-              `Gray dots (${grayCount} runs): slower & pricier than a highlighted pick — tap or focus any dot`
+              `Gray dots (${grayCount} runs): slower & pricier than a highlighted pick - tap or focus any dot`
             )
           );
         }
@@ -2348,42 +2354,6 @@ const clientAnalyzedRunsPayload = analyzedRuns.map((r: AnalyzedRun) => ({
         : `${catMeta?.label ?? nextCat} category: No runs published yet`
     );
   }
-
-  categoryTabBtns.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const rawCat = tab.dataset.categoryTab;
-      if (rawCat && isBenchmarkCategoryId(rawCat) && rawCat !== activeCategory) {
-        setActiveFrontierCategory(rawCat);
-      }
-    });
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('#frontier-workspace [data-switch-category]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const rawCat = btn.dataset.switchCategory;
-      if (rawCat && isBenchmarkCategoryId(rawCat)) {
-        setActiveFrontierCategory(rawCat, true);
-      }
-    });
-  });
-
-  categoryTablist?.addEventListener('keydown', (e) => {
-    const current = document.activeElement as HTMLButtonElement | null;
-    const idx = current ? categoryTabBtns.indexOf(current) : -1;
-    if (idx === -1) return;
-    let nextIdx: number | null = null;
-    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % categoryTabBtns.length;
-    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + categoryTabBtns.length) % categoryTabBtns.length;
-    else if (e.key === 'Home') nextIdx = 0;
-    else if (e.key === 'End') nextIdx = categoryTabBtns.length - 1;
-    if (nextIdx !== null) {
-      e.preventDefault();
-      const rawCat = categoryTabBtns[nextIdx]?.dataset.categoryTab;
-      if (rawCat && isBenchmarkCategoryId(rawCat)) {
-        setActiveFrontierCategory(rawCat, true);
-      }
-    }
-  });
 
   vfModeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {

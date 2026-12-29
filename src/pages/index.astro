@@ -1,10 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import {
-  ACTIVE_BENCHMARK_CATEGORIES,
-  BENCHMARK_CATEGORY_LIST,
-} from '../data/benchmark';
+import { ACTIVE_BENCHMARK_CATEGORIES } from '../data/benchmark';
 import { formatCost, formatDuration } from '../utils/format';
 import { analyzeAndRankRuns } from '../utils/telemetry';
 import {
@@ -22,7 +19,6 @@ const allAnalyzedRuns = analyzeAndRankRuns(
 );
 
 const trackSummaries = computeTrackSummaries(allAnalyzedRuns);
-const upcomingTracks = BENCHMARK_CATEGORY_LIST.filter((c) => c.status === 'spec');
 const dispatches = computeLatestForensicDispatches(
   allAnalyzedRuns,
   allInsights.map((i) => ({
@@ -36,7 +32,6 @@ const dispatches = computeLatestForensicDispatches(
 const crossMilestoneRows = computeCrossMilestoneCohorts(allAnalyzedRuns);
 
 const activeTrackCount = ACTIVE_BENCHMARK_CATEGORIES.length;
-const specTrackCount = upcomingTracks.length;
 const totalPublishedRuns = allAnalyzedRuns.length;
 const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verification)).length;
 ---
@@ -51,7 +46,7 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
     name: 'Capy Bench',
     description:
       'I test coding agents across five progressive tracks - from a bounded HTTP CLI up to LiveView and cascade-layer CSS. Verified timing, token logs, and real billed cost.',
-    url: 'https://eval.rizafahmi.com/',
+    url: new URL('/', Astro.site ?? 'https://capy.ai.id').toString(),
     creator: {
       '@type': 'Person',
       name: 'Riza Fahmi',
@@ -74,8 +69,8 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
       </p>
       <div class="atlas-proof-strip" aria-label="Published evaluation summary">
         <div class="atlas-proof-item">
-          <span class="atlas-proof-val">{activeTrackCount} active</span>
-          <span class="atlas-proof-label">{specTrackCount > 0 ? `· ${specTrackCount} in spec` : '· all tracks live'}</span>
+          <span class="atlas-proof-val">{activeTrackCount}</span>
+          <span class="atlas-proof-label">engineering tracks (M1-M5)</span>
         </div>
         <div class="atlas-proof-item">
           <span class="atlas-proof-val">{totalPublishedRuns}</span>
@@ -95,7 +90,7 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
           <span class="section-kicker">Progressive milestone rail · M1 -&gt; M5</span>
           <h2 id="milestones-heading">Pick an engineering layer</h2>
           <p class="atlas-section-sub">
-            Each milestone builds on the previous layer and is ranked independently - no composite average across tracks.
+            Each milestone builds on the last and is ranked on its own - no composite score across tracks.
           </p>
         </div>
         <a href="/about/" class="action-link">Read methodology -&gt;</a>
@@ -110,7 +105,7 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
           >
             <div class="atlas-track-card-top">
               <span class={`hl hl-${summary.category.accent}`}>
-                {summary.category.milestone} {summary.category.label} · Live
+                {summary.category.milestone} {summary.category.label}
               </span>
               <span class="atlas-track-counts">
                 {summary.totalRuns} runs · {summary.stageCount} slices
@@ -123,40 +118,58 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
             </div>
 
             <dl class="atlas-pace-list">
-              <div class="atlas-pace-box">
-                <dt>Fastest full pass</dt>
-                <dd>
-                  {summary.fastestFull ? (
-                    <>
-                      <a href={`/runs/${summary.fastestFull.id}/`}>
-                        {summary.fastestFull.model} ({summary.fastestFull.harness})
-                      </a>
-                      <span class="atlas-pace-metric">
-                        {summary.fastestFull.completed}/{summary.fastestFull.total} · {formatDuration(summary.fastestFull.durationMinutes)} · {formatCost(summary.fastestFull.costUsd)}
-                      </span>
-                    </>
-                  ) : (
-                    <span class="atlas-pace-metric">None yet</span>
-                  )}
-                </dd>
-              </div>
-              <div class="atlas-pace-box">
-                <dt>Cheapest paid full</dt>
-                <dd>
-                  {summary.cheapestPaidFull ? (
-                    <>
-                      <a href={`/runs/${summary.cheapestPaidFull.id}/`}>
-                        {summary.cheapestPaidFull.model} ({summary.cheapestPaidFull.harness})
-                      </a>
-                      <span class="atlas-pace-metric">
-                        {summary.cheapestPaidFull.completed}/{summary.cheapestPaidFull.total} · {formatDuration(summary.cheapestPaidFull.durationMinutes)} · {formatCost(summary.cheapestPaidFull.costUsd)}
-                      </span>
-                    </>
-                  ) : (
-                    <span class="atlas-pace-metric">None yet</span>
-                  )}
-                </dd>
-              </div>
+              {summary.fastestFull &&
+              summary.cheapestPaidFull &&
+              summary.fastestFull.id === summary.cheapestPaidFull.id ? (
+                <div class="atlas-pace-box atlas-pace-box-wide">
+                  <dt>Pace leader (fastest &amp; cheapest)</dt>
+                  <dd>
+                    <a href={`/runs/${summary.fastestFull.id}/`}>
+                      {summary.fastestFull.model} ({summary.fastestFull.harness})
+                    </a>
+                    <span class="atlas-pace-metric">
+                      {summary.fastestFull.completed}/{summary.fastestFull.total} · {formatDuration(summary.fastestFull.durationMinutes)} · {formatCost(summary.fastestFull.costUsd)}
+                    </span>
+                  </dd>
+                </div>
+              ) : (
+                <>
+                  <div class="atlas-pace-box">
+                    <dt>Fastest full pass</dt>
+                    <dd>
+                      {summary.fastestFull ? (
+                        <>
+                          <a href={`/runs/${summary.fastestFull.id}/`}>
+                            {summary.fastestFull.model} ({summary.fastestFull.harness})
+                          </a>
+                          <span class="atlas-pace-metric">
+                            {summary.fastestFull.completed}/{summary.fastestFull.total} · {formatDuration(summary.fastestFull.durationMinutes)} · {formatCost(summary.fastestFull.costUsd)}
+                          </span>
+                        </>
+                      ) : (
+                        <span class="atlas-pace-metric">None yet</span>
+                      )}
+                    </dd>
+                  </div>
+                  <div class="atlas-pace-box">
+                    <dt>Cheapest paid full</dt>
+                    <dd>
+                      {summary.cheapestPaidFull ? (
+                        <>
+                          <a href={`/runs/${summary.cheapestPaidFull.id}/`}>
+                            {summary.cheapestPaidFull.model} ({summary.cheapestPaidFull.harness})
+                          </a>
+                          <span class="atlas-pace-metric">
+                            {summary.cheapestPaidFull.completed}/{summary.cheapestPaidFull.total} · {formatDuration(summary.cheapestPaidFull.durationMinutes)} · {formatCost(summary.cheapestPaidFull.costUsd)}
+                          </span>
+                        </>
+                      ) : (
+                        <span class="atlas-pace-metric">None yet</span>
+                      )}
+                    </dd>
+                  </div>
+                </>
+              )}
             </dl>
 
             <div class="atlas-track-actions">
@@ -170,25 +183,6 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
           </article>
         ))}
       </div>
-
-      {upcomingTracks.length > 0 && (
-        <div class="atlas-spec-grid" aria-label="Upcoming tracks in specification">
-          {upcomingTracks.map((cat) => (
-            <article
-              class="atlas-blueprint-card"
-              id={`milestone-${cat.id}`}
-              data-accent={cat.accent}
-            >
-              <div class="atlas-blueprint-top">
-                <span class={`hl hl-${cat.accent}`}>{cat.milestone} {cat.label}</span>
-                <span class="atlas-blueprint-status">In spec</span>
-              </div>
-              <h3>{cat.label} track</h3>
-              <p class="atlas-blueprint-note">{cat.specNote}</p>
-            </article>
-          ))}
-        </div>
-      )}
     </section>
 
     <!-- Band 3: Latest Forensic Dispatches -->
@@ -226,7 +220,7 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
             <span class="section-kicker">Same model + harness across tracks</span>
             <h2 id="cohort-heading">Cross-milestone leaderboard</h2>
             <p class="atlas-section-sub">
-              Exact (model, harness) pairs tested on multiple active tracks - ranked by total stages passed, then fastest combined duration.
+              Same (model, harness) pair tested across multiple tracks - ranked by total stages passed, then combined time.
             </p>
           </div>
         </div>
@@ -238,7 +232,10 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
                 <th scope="col">#</th>
                 <th scope="col">Model &amp; harness</th>
                 {ACTIVE_BENCHMARK_CATEGORIES.map((cat) => (
-                  <th scope="col">{cat.milestone} {cat.label}</th>
+                  <th scope="col">
+                    <span class="cohort-head-full">{cat.milestone} {cat.label}</span>
+                    <span class="cohort-head-short" aria-hidden="true">{cat.milestone}</span>
+                  </th>
                 ))}
                 <th scope="col">Total</th>
               </tr>
@@ -247,7 +244,7 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
               {crossMilestoneRows.map((row, rowIndex) => (
                 <tr>
                   <td class="mono">#{rowIndex + 1}</td>
-                  <th scope="row">
+                  <th scope="row" class="atlas-cohort-sticky">
                     <strong>{row.model}</strong>
                     <div class="mono" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400;">
                       {row.harness}
@@ -259,12 +256,13 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
                       <td>
                         {cell ? (
                           <a href={`/runs/${cell.runId}/`} class="atlas-cohort-cell-link">
-                            <span class={`hl hl-${cat.accent}`} style="font-size: 0.7rem; padding: 0.08rem 0.32rem;">
-                              {cell.completed}/{cell.total}
+                            <span class="cohort-cell-top">
+                              <span class={`hl hl-${cat.accent}`} style="font-size: 0.7rem; padding: 0.08rem 0.32rem;">
+                                {cell.completed}/{cell.total}
+                              </span>
+                              <span>{formatDuration(cell.durationMinutes)}</span>
                             </span>
-                            <span>{formatDuration(cell.durationMinutes)}</span>
-                            <span aria-hidden="true">·</span>
-                            <span>{formatCost(cell.costUsd)}</span>
+                            <span class="cohort-cell-cost">{formatCost(cell.costUsd)}</span>
                           </a>
                         ) : (
                           <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">-</span>
@@ -273,11 +271,14 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
                     );
                   })}
                   <td>
-                    <span class="atlas-cohort-cell-link">
-                      <strong>{row.totalPassed}/{row.totalStages}</strong>
-                      <span>{formatDuration(row.totalDurationMinutes)}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{formatCost(row.totalCostUsd)}</span>
+                    <span class="atlas-cohort-cell-link atlas-cohort-total">
+                      <span class="cohort-cell-top">
+                        <strong>{row.totalPassed}/{row.totalStages}</strong>
+                        <span>{formatDuration(row.totalDurationMinutes)}</span>
+                      </span>
+                      <span class="cohort-cell-cost">
+                        {formatCost(row.totalCostUsd)} · {row.trackCount}/{ACTIVE_BENCHMARK_CATEGORIES.length} tracks
+                      </span>
                     </span>
                   </td>
                 </tr>
