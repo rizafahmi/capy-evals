@@ -91,10 +91,8 @@ export const BENCHMARK_CATEGORIES: Record<BenchmarkCategoryId, BenchmarkCategory
     blurb: 'Supervised OTP engine, CapyBench.Session API, live snapshots, and fault isolation.',
     description:
       'Supervised OTP engine, CapyBench.Session API, live snapshots, fault isolation, bounded history.',
-    status: 'spec',
-    specNote:
-      'M3 holdout is in the workbench - locking down the CapyBench.Session fault-injection suite before running any agents.',
-    defaultTaskId: null,
+    status: 'active',
+    defaultTaskId: 'capy-bench-backend-v1',
   },
   frontend: {
     id: 'frontend',
@@ -474,6 +472,303 @@ const CAPY_BENCH_SCALING_V1_PROMPT = "Start by reviewing @AGENTS.md, @README.md,
 
 const CAPY_BENCH_SCALING_V1_AGENTS_MD = "## Agent instructions\n\nCapy Bench is an Elixir/OTP command-line HTTP benchmark. `README.md` defines the\nproduct contract. Root `PLAN.md` indexes milestones and identifies the active\nmilestone (`docs/milestones/milestone-2/PLAN.md`).\n\nFollow the unchecked slices (`S1` through `S6`) in\n`docs/milestones/milestone-2/PLAN.md` in order. For behavior changes, add one\nfailing test at a time and only the implementation it requires. Run\n`mix format`, `mix check`, and build `./cb` with `mix escript.build` to verify\neach slice. Keep code and documentation strictly within Milestone 2's scope.\n\nWhen given a milestone's `PROMPT.md`, select that milestone. Otherwise, use the\nactive milestone from the root index. The selected milestone's `PLAN.md` defines\nits scope, contract reference, implementation order, completion checks, and\nverification evidence. Follow its slices in order. Do not duplicate product\nrequirements or milestone progress here.\n\n## Coding conventions\n\n- Target Elixir 1.20.x and a supported Erlang/OTP version. When creating\n  `mix.exs`, constrain Elixir to `~> 1.20.0`.\n- Use Elixir 1.20's built-in gradual type checking. Treat compiler typing\n  warnings as defects: fix the code and test the affected behavior rather than\n  suppressing warnings or weakening checks to make compilation pass.\n- Use patterns and guards when they express real input constraints. Do not add\n  redundant guards or annotations solely to influence type inference.\n- Do not require `@spec` on every function or treat existing Erlang typespecs as\n  the new compiler's type signatures. Add a typespec when it clarifies a public\n  contract or supports a tool the project actually uses.\n- Prefer standard-library and OTP facilities. Justify any third-party dependency\n  by the capability it supplies.\n- Add comments, module documentation, or doctests when they explain a\n  non-obvious invariant, a public contract, or useful executable examples. Do\n  not restate the code.";
 
+const CAPY_BENCH_BACKEND_V1_STAGES: StageDefinition[] = [
+  {
+    id: 'S1',
+    title: 'Extract shared configuration and validation',
+    description:
+      'Introduce pure CapyBench.Config validation shared by CLI and OTP session API with M2 defaults, ranges, and syntax rules.',
+    deliverables: [
+      'Pure CapyBench.Config returning {:ok, config} or structured {:error, errors}',
+      'No System.halt/1 calls and zero network activity during validation',
+      'Route CapyBench.CLI argument validation through CapyBench.Config without regression',
+    ],
+  },
+  {
+    id: 'S2',
+    title: 'Decouple run lifecycle and cancellation from OS signals',
+    description:
+      'Replace hardcoded SIGUSR2 checks in CapyBench.Runner with an explicit programmatic cancellation handle while keeping SignalHandler wired to it.',
+    deliverables: [
+      'Programmatic cancellation stops dispatch immediately without depending on SIGUSR2',
+      'In-flight requests settle against original deadlines and close connections cleanly',
+      'Identical accounting invariants and completion: :interrupted across programmatic and CLI Ctrl-C',
+    ],
+  },
+  {
+    id: 'S3',
+    title: 'Emit bounded live progress snapshots',
+    description:
+      'Emit non-blocking periodic and phase-transition (:running, :draining, :completed, :interrupted) snapshots without unbounded logs or dispatch stalls.',
+    deliverables: [
+      'Snapshot carries run_id, phase, target, config, timing, counts, breakdowns, and bounded latency',
+      'Live invariant: started = http_responses + transport_failures + in_flight',
+      'Terminal snapshot has in_flight = 0 with finalized CapyBench.Report; zero CLI stdout/stderr leakage',
+    ],
+  },
+  {
+    id: 'S4',
+    title: 'Supervise runs and manage session history',
+    description:
+      'Add CapyBench.Application, subscriber Registry, run supervisor, and CapyBench.Session with fault isolation and bounded FIFO history.',
+    deliverables: [
+      'Single active run per session ({:error, :already_running} on overlap) and idempotent cancel',
+      'Status/latest-snapshot hydration, automatic subscriber cleanup, and caller/subscriber/run crash isolation',
+      'Bounded FIFO in-memory history (default 50), Report compatibility, no raw samples/bodies, clean shutdown',
+    ],
+  },
+  {
+    id: 'S5',
+    title: 'Wire CLI onto the refactored engine and verify parity',
+    description:
+      'Route CapyBench.CLI execution through the shared engine while keeping cb.escript lean (:mint only) with full M2 CLI parity.',
+    deliverables: [
+      'mix.exs remains free of Phoenix, web, database, and frontend dependencies',
+      'Full regression across unit tests, session integration tests, and built-CLI HTTP/HTTPS/timeout/JSON/text',
+      'PTY-backed Ctrl-C interruption verified on supported macOS and Linux platforms',
+    ],
+  },
+];
+
+const CAPY_BENCH_BACKEND_V1_PLAN = `# Milestone 3: Supervised OTP benchmark engine and session API
+
+## Goal
+
+Refactor Capy Bench into a supervised OTP benchmark engine and in-memory session
+API ready for a separate local Phoenix LiveView app (Milestone 4) to consume as
+a path dependency, while preserving Milestone 2's CLI contract and standalone
+\`cb.escript\` packaging verbatim.
+
+## Contract and prerequisites
+
+The [README](../../../README.md#milestone-3-engine-contract) owns the
+milestone-3 contract. Preserve V1 and Milestone 2 CLI contracts unchanged.
+
+Implementation requires Milestone 2's completion checks to pass and Milestone 3
+to be active in the root index.
+
+Follow \`AGENTS.md\`. Execute slices in order and record verification commands,
+observed results, and blockers beneath each item. Keep contract details in the
+README.
+
+## Implementation slices
+
+- [x] **Preparation: establish the engine contract and milestone docs.** Define
+      shared validation, programmatic cancellation, bounded live snapshots,
+      supervised single-active-run session coordination, bounded history, and
+      packaging boundaries in the README. Create Milestone 3 \`PLAN.md\` and
+      \`PROMPT.md\`, update root \`PLAN.md\`, and verify all milestone links and
+      contract anchors resolve. Verification: reviewed Milestone 3 engine
+      contract against S1–S5; confirmed \`PROMPT.md\` matches Milestone 2; all 12
+      milestone links and contract anchors resolved. Documentation checks only,
+      not CLI/runtime tests. Blockers: none.
+
+- [ ] **S1. Extract shared configuration and validation.** Introduce
+      \`CapyBench.Config\` to validate target URLs and workload options using
+      Milestone 2's exact defaults, ranges, and syntax rules, returning
+      \`{:ok, config}\` or structured \`{:error, errors}\` without calling
+      \`System.halt/1\` or touching the network. Route \`CapyBench.CLI\` argument
+      validation through \`CapyBench.Config\` and verify no CLI regression.
+
+- [ ] **S2. Decouple run lifecycle and cancellation from OS signals.** Replace
+      hardcoded \`{:signal, :sigusr2}\` checks in \`CapyBench.Runner\` with an
+      explicit programmatic cancellation handle while keeping CLI
+      \`SignalHandler\` wired to that handle. Verify identical stop, drain,
+      settlement, connection cleanup, and accounting invariants under both
+      programmatic cancellation and PTY-backed CLI Ctrl-C.
+
+- [ ] **S3. Emit bounded live progress snapshots.** Add non-blocking periodic
+      and phase-transition (\`:running\`, \`:draining\`, \`:completed\`,
+      \`:interrupted\`) snapshots from the runner without retaining unbounded
+      event history or perturbing dispatch/latency. Verify
+      \`started = http_responses + transport_failures + in_flight\` during live
+      runs, \`in_flight = 0\` with finalized \`CapyBench.Report\` on terminal
+      snapshots, and zero stdout/stderr progress leakage in CLI mode.
+
+- [ ] **S4. Supervise runs and manage session history.** Add
+      \`CapyBench.Application\`, a subscriber \`Registry\`, a run-execution
+      supervisor, and \`CapyBench.Session\`. Enforce at most one active run
+      (\`{:error, :already_running}\` on overlap), idempotent cancellation,
+      status/latest-snapshot hydration for reconnecting subscribers, automatic
+      subscriber cleanup on exit, isolation from caller/subscriber crashes,
+      clean recovery from an unexpected run crash, bounded FIFO in-memory run
+      history, and clean shutdown settlement.
+
+- [ ] **S5. Wire CLI onto the refactored engine and verify parity.** Route
+      \`CapyBench.CLI\` execution through the shared engine/config boundary while
+      keeping \`cb.escript\` lean (\`:mint\` only) and startup responsive. Verify
+      full regression across unit tests, session integration tests, and
+      built-CLI HTTP, HTTPS, concurrent timeout, JSON/text output, and
+      PTY-backed Ctrl-C checks on macOS and Linux.
+
+## Verification approach
+
+Use deterministic tests for \`CapyBench.Config\` validation, programmatic
+cancellation timing, snapshot invariants, single-active-run rejection, crash
+isolation/recovery, subscriber cleanup, and bounded history eviction.
+
+Use local HTTP and HTTPS servers for end-to-end session runs and built-CLI
+parity checks. Preserve regression coverage for all Milestone 1 and Milestone 2
+CLI guarantees.
+
+## Completion checks
+
+Complete only when every slice and check below is checked and supported by
+recorded verification evidence.
+
+- [ ] No blocking acceptance criteria remain.
+- [ ] Formatting, compilation (\`--warnings-as-errors\`), strict Credo,
+      ShellCheck, and all tests pass.
+- [ ] Programmatic session lifecycle (start, live snapshots, overlap rejection,
+      cancel/drain, crash recovery, bounded history, shutdown cleanup) passes
+      against local HTTP/HTTPS servers.
+- [ ] Built-CLI HTTP, HTTPS, concurrent timeout, JSON/text output, and
+      PTY-backed Ctrl-C checks pass without regression.
+- [ ] Verification covers supported macOS and Linux platforms.
+- [ ] \`mix.exs\` remains free of web/Phoenix dependencies and documentation
+      matches delivered behavior.
+
+## Non-goals
+
+Phoenix LiveView UI, HTTP server, browser origin/host checks, disk or database
+persistence, remote/multi-user hosting, SSRF filtering, high-rate scheduler
+overhaul, automatic ramps, non-GET workloads, and HTTP/2.`;
+
+const CAPY_BENCH_BACKEND_V1_README_CONTRACT = `## Milestone 3 engine contract
+
+Milestone 3 refactors Capy Bench into a supervised OTP benchmark engine and
+in-memory session API for programmatic callers—including a future local Phoenix
+LiveView app (Milestone 4) consuming \`capy_bench\` as a path dependency. The
+Milestone 2 CLI contract remains unchanged in behavior, exit codes, output
+formats, JSON schema version, and standalone \`cb.escript\` packaging.
+
+### Shared configuration and validation
+
+Validate target URLs and workload options through one pure \`CapyBench.Config\`
+module shared by the CLI and the OTP session API. Apply Milestone 2's exact
+defaults, ranges (\`duration\` \`1ms..1h\`, \`timeout\` \`1ms..60s\`, \`rate\` \`1..10000\`,
+\`concurrency\` \`1..1024\`), duration/integer syntax rules, and absolute HTTP/HTTPS
+URL rules.
+
+Return \`{:ok, config}\` or structured \`{:error, errors}\` field-level reasons
+without calling \`System.halt/1\` or initiating network activity. The CLI maps
+these errors to stderr and exit 2; programmatic callers consume them directly.
+
+### Programmatic lifecycle and cancellation
+
+Decouple run execution and interruption from OS signals. Runs accept explicit
+programmatic cancellation without depending on \`SIGUSR2\` in the runner's
+mailbox. In CLI mode, \`SignalHandler\` translates \`SIGUSR2\` (from terminal Ctrl-C
+via \`cb\`) into that same cancellation path.
+
+Cancellation preserves every Milestone 2 interruption rule: stop dispatching
+immediately, compute the effective start-window end, let in-flight requests
+settle against their original deadlines without granting fresh timeouts, close
+all HTTP connections, and produce a partial report with
+\`completion: :interrupted\`.
+
+### Bounded live progress snapshots
+
+While a run executes, the engine emits bounded, read-only progress snapshots on
+phase transitions (\`:running\`, \`:draining\`, \`:completed\`, \`:interrupted\`) and on
+a bounded periodic interval (default \`250 ms\`, configurable).
+
+Each snapshot includes \`run_id\`, \`phase\`, validated \`target\` and \`config\`,
+current \`start_window_ms\` and \`elapsed_ms\`, \`in_flight\`, live opportunity and
+outcome counts (\`scheduled_opportunities\`, \`started\`,
+\`http_responses\`, \`transport_failures\`, \`concurrency_skips\`, \`scheduler_misses\`),
+live \`responses_by_status\` and \`failures_by_category\`, and the current bounded
+completed-response \`latency\` summary (\`sample_count\`, \`resolution_ms\`, \`p50_ms\`,
+\`p95_ms\`).
+
+Require \`started = http_responses + transport_failures + in_flight\` on live
+snapshots. On terminal snapshots (\`:completed\` or \`:interrupted\`), \`in_flight\`
+must be \`0\`, all Milestone 2 final accounting invariants must hold, and the
+terminal event carries the finalized \`CapyBench.Report\`.
+
+Snapshot emission must be non-blocking, must retain no unbounded event log, and
+must not stall dispatch or skew latency when subscribers are slow, absent, or
+disconnected. CLI runs must not print progress snapshots to stdout or stderr.
+
+### Supervised session coordination and bounded history
+
+Start Capy Bench as an OTP application (\`CapyBench.Application\`) supervising a
+subscriber registry, run-execution supervisor, and session manager
+(\`CapyBench.Session\`).
+
+Enforce at most one active run at a time per session manager. Starting a run
+while another is \`:running\` or \`:draining\` returns \`{:error, :already_running}\`
+without disturbing the active run. Isolate active runs under supervision from
+callers and subscribers. A caller or subscriber crash must not abort an active
+run or leak sockets. An unexpected run-process crash must clean up, transition
+the manager back to \`:idle\`, notify subscribers of failure, and allow subsequent
+runs. Provide operations to start a run, cancel the active run (idempotent once
+draining or finished), inspect current status and latest active snapshot (so
+reconnecting UI clients hydrate immediately), subscribe to live events (with
+automatic cleanup on subscriber exit), and query finished runs by list or ID.
+Retain a bounded in-memory history of finished runs (default \`50\`,
+configurable), evicting oldest entries first. Each history entry
+stores the run ID, timestamps, configuration, completion state, and finalized
+\`CapyBench.Report\` (compatible with \`Report.format_text/1\` and
+\`Report.format_json/1\`). Never retain per-request samples or response bodies. On
+supervisor shutdown, cancel any active run and settle in-flight requests and
+connections cleanly within a bounded shutdown window.
+
+### Packaging and security boundary
+
+Keep \`capy_bench\` free of web, Phoenix, database, and frontend dependencies so
+\`mix escript.build\` continues to produce the standalone \`cb.escript\` executable.
+
+Preserve Milestone 2's local operator trust model: the engine allows localhost
+and provides no SSRF protection. Host/origin checks and local-only binding
+belong to Milestone 4's web interface.`;
+
+const CAPY_BENCH_BACKEND_V1_PROMPT = `Start by reviewing @AGENTS.md, @README.md, and
+@docs/milestones/milestone-3/PLAN.md to align with the project's objectives and
+Milestone 3 contract.
+
+Process the unchecked implementation slices (\`S1\` through \`S5\`) in
+@docs/milestones/milestone-3/PLAN.md one slice at a time until all done. For
+each unchecked task ([ ]): implement the logic with outside-in TDD, run
+\`mix format\` and \`mix check\`, record verification evidence, mark the slice
+complete ([x]), then commit your changes with a concise message.
+
+Complete all Milestone 3 work in this conversation.`;
+
+const CAPY_BENCH_BACKEND_V1_AGENTS_MD = `## Agent instructions
+
+Capy Bench is an Elixir/OTP command-line HTTP benchmark. \`README.md\` defines the
+product contract. Root \`PLAN.md\` indexes milestones and identifies the active
+milestone (\`docs/milestones/milestone-3/PLAN.md\`).
+
+Follow the unchecked slices (\`S1\` through \`S5\`) in
+\`docs/milestones/milestone-3/PLAN.md\` in order. For behavior changes, add one
+failing test at a time and only the implementation it requires. Run
+\`mix format\`, \`mix check\`, and build \`./cb\` with \`mix escript.build\` to verify
+each slice. Keep code and documentation strictly within Milestone 3's scope:
+\`mix.exs\` must stay free of web/Phoenix dependencies, and the CLI contract must
+not change.
+
+## Coding conventions
+
+- Target Elixir 1.20.x and a supported Erlang/OTP version. When creating
+  \`mix.exs\`, constrain Elixir to \`~> 1.20.0\`.
+- Use Elixir 1.20's built-in gradual type checking. Treat compiler typing
+  warnings as defects: fix the code and test the affected behavior rather than
+  suppressing warnings or weakening checks to make compilation pass.
+- Use patterns and guards when they express real input constraints. Do not add
+  redundant guards or annotations solely to influence type inference.
+- Prefer idiomatic Elixir pattern matching, multi-clause functions, and guards
+  over \`if\`/\`else\` expressions when they make control flow clearer.
+- Do not require \`@spec\` on every function or treat existing Erlang typespecs as
+  the new compiler's type signatures. Add a typespec when it clarifies a public
+  contract or supports a tool the project actually uses.
+- Prefer standard-library and OTP facilities. Justify any third-party dependency
+  by the capability it supplies.
+- Add comments, module documentation, or doctests when they explain a
+  non-obvious invariant, a public contract, or useful executable examples. Do
+  not restate the code.`;
+
 export const BENCHMARKS: Record<string, BenchmarkTaskDefinition> = {
   'capy-bench-cli-v1': {
     id: 'capy-bench-cli-v1',
@@ -515,6 +810,30 @@ export const BENCHMARKS: Record<string, BenchmarkTaskDefinition> = {
     readmeContract: CAPY_BENCH_SCALING_V1_README_CONTRACT,
     prompt: CAPY_BENCH_SCALING_V1_PROMPT,
     agentsMd: CAPY_BENCH_SCALING_V1_AGENTS_MD,
+  },
+  'capy-bench-backend-v1': {
+    id: 'capy-bench-backend-v1',
+    category: 'backend',
+    title: 'Capy Bench Backend v1',
+    shortTitle: 'cb Backend v1',
+    summary:
+      '5-stage Elixir/OTP refactor turning Capy Bench into a supervised benchmark engine and in-memory CapyBench.Session API with pure config validation, programmatic cancellation, bounded live snapshots, fault isolation, FIFO history, and full M2 CLI parity.',
+    capabilityTags: [
+      'otp',
+      'supervision',
+      'session-api',
+      'snapshots',
+      'fault-isolation',
+      'elixir-otp',
+    ],
+    status: 'active',
+    gradingType: 'deterministic',
+    runtimeLabel: 'Elixir / OTP',
+    stages: CAPY_BENCH_BACKEND_V1_STAGES,
+    plan: CAPY_BENCH_BACKEND_V1_PLAN,
+    readmeContract: CAPY_BENCH_BACKEND_V1_README_CONTRACT,
+    prompt: CAPY_BENCH_BACKEND_V1_PROMPT,
+    agentsMd: CAPY_BENCH_BACKEND_V1_AGENTS_MD,
   },
 };
 

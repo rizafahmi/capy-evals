@@ -1,0 +1,175 @@
+{
+  "category": "backend",
+  "taskId": "capy-bench-backend-v1",
+  "timestamp": "2026-12-29T10:40:07+07:00",
+  "codingHarness": "omp",
+  "model": "subq-savant-1.5",
+  "effort": "high",
+  "provider": "SubQ via custom proxy",
+  "durationMinutes": 54,
+  "costUsd": 0.69,
+  "commits": 6,
+  "tests": {
+    "passed": 89,
+    "total": 90,
+    "durationSeconds": 82.7,
+    "details": "Finished in 82.7 seconds (2.4s async, 80.3s sync) - 89/90 passed on full mix check (Credo strict: 68 checks on 27 files, 225 mods/funs, 0 issues; ShellCheck clean; 1 transient timeout flake at test/cb_cli_test.exs:304 which passed 1/1 in 7.6s on solo retry; agent reported 90/90 passing during session)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 5,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "agentSuitePassed": 89,
+    "agentSuiteTotal": 90
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/subq-savant-1.5 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 10:40:07-11:33:53 WIB (53m 45.5s / 3,225.5s wall-clock in JSONL; pre-run git init d125f4b excluded from commits) - Session 01a2bfe2-4503-74b5-bda1-e10c2ab6554f (crux / subq-savant-1.5, thinkingLevel: high, omp v19.8.15, 145 LLM turns, 0 compactions; real SSE usage recorded with 0 cacheRead across all turns and $1.3729 proxy-billed at $0.10/$0.50 per 1M, costed here at the catalogued $0.05/$0.005/$0.25 per 1M = $0.6865)"
+  },
+  "tokens": {
+    "input": "12.59M",
+    "cachedInput": "0",
+    "output": "227.9k",
+    "thinking": "0",
+    "total": "12.82M",
+    "cacheHitRate": "0.00%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 12589591,
+    "cachedInput": 0,
+    "output": 227945,
+    "total": 12817536,
+    "cacheHitRatePct": 0
+  },
+  "contextWindow": "148.3k peak (11,812 → 148,311 tokens)",
+  "contextMetrics": {
+    "minTokens": 11812,
+    "peakTokens": 148311
+  },
+  "calls": {
+    "llmCalls": 145,
+    "toolCalls": {
+      "total": 197,
+      "done": 192,
+      "error": 5,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 116,
+          "done": 115,
+          "error": 1
+        },
+        {
+          "tool": "edit",
+          "total": 37,
+          "done": 34,
+          "error": 3
+        },
+        {
+          "tool": "read",
+          "total": 26,
+          "done": 25,
+          "error": 1
+        },
+        {
+          "tool": "write",
+          "total": 18,
+          "done": 18,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "d46bf7a",
+      "relativeTime": "31 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Record milestone 3 completion checks and evidence"
+    },
+    {
+      "hash": "a7e7f36",
+      "relativeTime": "32 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Record S5 CLI parity and packaging verification"
+    },
+    {
+      "hash": "11c4516",
+      "relativeTime": "32 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Supervise benchmark runs and manage bounded session history"
+    },
+    {
+      "hash": "bc88677",
+      "relativeTime": "43 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Emit bounded live progress snapshots from the benchmark engine"
+    },
+    {
+      "hash": "c6a59da",
+      "relativeTime": "57 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Decouple runner cancellation from OS signals via CapyBench.Cancel"
+    },
+    {
+      "hash": "253de3b",
+      "relativeTime": "61 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Extract shared configuration and validation into CapyBench.Config"
+    },
+    {
+      "hash": "d125f4b",
+      "relativeTime": "85 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 22/22 checks in validate_m3_backend.exs + 6/6, 52/52 CLI runs in validate_m2_scaling.exs): First Milestone 3 (backend) run passes pure CapyBench.Config validation, programmatic CapyBench.Cancel interruption, bounded live/terminal snapshots, supervised CapyBench.Session fault isolation and FIFO history, and full M2 CLI parity with zero Phoenix/web deps.",
+    "53m 46s wall-clock across 145 turns with 0 compactions and 6 clean commits (253de3b..d46bf7a). Real SSE usage returned cacheRead: 0 on all turns (0.00% cache hit), with proxy-recorded cost $1.3729 at $0.10/$0.50 per 1M vs catalogued SubQ published rates ($0.05/$0.005/$0.25 per 1M = $0.69 billed).",
+    "Independent mix check passed 89/90 tests (Credo strict clean on 27 files, ShellCheck clean); test/cb_cli_test.exs:304 hit a transient timeout flake in full suite and passed 1/1 in 7.6s on solo retry."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Delivered all 5 Milestone 3 slices (`253de3b..d46bf7a`): pure `CapyBench.Config.validate/2`, dedicated `CapyBench.Cancel` handle, `CapyBench.Engine` with coalescing non-blocking snapshot emitter, `CapyBench.Session` GenServer + `Task.Supervisor`, and CLI parity.",
+        "Diverged from reference M3 (`d55cded`) in `CapyBench.Application` by using `:one_for_one` supervision without explicit `shutdown:` specs instead of `:rest_for_one`, while adding a dedicated `Cancel` struct and an `await_initial_snapshot/3` hydration guard in `Session.start_run/3`.",
+        "`mix.exs` stays free of Phoenix/web deps (`mint` + dev/test `credo` only), and `MIX_ENV=prod mix escript.build` produced a 1.67 MB `cb.escript` containing only `capy_bench`, `elixir`, `hpax`, `logger`, and `mint`."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "53m 45.9s (3,225.9s) across 145 turns: 2,182.3s (67.6%) in LLM inference and 1,035.4s (32.1%) in tool execution, with 0 compactions and $1.3729 total cost.",
+        "S1 (`T1-T61`, 23m 20s) was the heaviest phase, driven by three multi-minute planning/coding inferences (`T15` 223.2s, `T17` 111.8s, `T18` 267.4s) and `sleep 55-95` polls waiting on backgrounded `mix check` runs.",
+        "`crux/subq-savant-1.5` reported `cacheRead: 0` (0.00% reported cache hit rate) and emitted zero `thinking` blocks across all 145 turns."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Used `python3` heredocs for file edits and implemented S2 cancellation during S1's tail, stashing S2 to `/tmp/s2_save` (`T59`) to commit S1 (`253de3b`) before restoring and committing S2 (`c6a59da`) three turns later.",
+        "Clean 6-commit slice history with 90/90 tests passing in `mix check` (formatting, Credo strict, ShellCheck, `mix compile --force --warnings-as-errors`, and `cb_cli_test.exs` PTY Ctrl-C suite).",
+        "Left the macOS+Linux platform completion check honestly unchecked (`[ ]`) in `PLAN.md` after finding no running Docker/Podman runtime (`T139`) rather than fabricating Linux verification."
+      ]
+    }
+  ]
+}

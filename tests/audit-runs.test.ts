@@ -1102,8 +1102,12 @@ test('Categories stay separate: published systems and scaling runs are never mer
   const systemsRuns = filterRunsByCategory(analyzed, 'systems');
   const scalingRuns = filterRunsByCategory(analyzed, 'scaling');
 
+  const backendRuns = filterRunsByCategory(analyzed, 'backend');
+
   assert.equal(systemsRuns.length, 31);
   assert.equal(scalingRuns.length, 7);
+  assert.equal(backendRuns.length, 2);
   assert.ok(scalingRuns.every((r) => r.taskId === 'capy-bench-scaling-v1'));
+  assert.ok(backendRuns.every((r) => r.taskId === 'capy-bench-backend-v1'));
   assert.ok(systemsRuns.every((r) => r.taskId === 'capy-bench-cli-v1'));
 });

@@ -1,0 +1,168 @@
+{
+  "category": "backend",
+  "taskId": "capy-bench-backend-v1",
+  "timestamp": "2026-12-29T11:47:40+07:00",
+  "codingHarness": "omp",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "provider": "Anthropic via custom proxy",
+  "durationMinutes": 28,
+  "costUsd": 0.15,
+  "commits": 3,
+  "tests": {
+    "passed": 69,
+    "total": 70,
+    "durationSeconds": 73.6,
+    "details": "Finished in 73.6 seconds (2.3s async, 71.2s sync) - 69/70 passed on full mix check (Credo strict: 68 checks on 20 files, 157 mods/funs, 0 issues; ShellCheck clean; 1 transient timeout flake at test/cb_cli_test.exs:348 which passed 1/1 in 8.7s on solo retry; agent reported 70/70 passing during session)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": false,
+    "S4": false,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": false,
+    "S4": false,
+    "S5": false
+  },
+  "verification": {
+    "holdoutPassed": 3,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "partial-pass",
+    "agentClaimedPassed": 2,
+    "agentClaimedTotal": 5,
+    "agentSuitePassed": 69,
+    "agentSuiteTotal": 70
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/cc-claude-haiku-5-5 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 11:47:40-12:15:28 WIB (27m 48.3s / 1,668.3s wall-clock in JSONL; pre-run git init 6989251 excluded from commits) - Session 01a2c020-1e6c-765e-b709-9457e0d6df41 (crux / claude-haiku-5-5, thinkingLevel: high, omp v19.8.16, 73 LLM turns, 1 compaction at 110,088 tokens plus 2 compaction:handoff model_usage events, 2 length stops at 17,408 output tokens; $0.00 per-turn cost omitted by crux proxy so cost is estimated at catalogued Haiku 5.5 rates $0.10/$0.01/$0.50 per 1M = $0.1539; 7 turns T45-T51 peaked at 102k-109k tokens)"
+  },
+  "tokens": {
+    "input": "320.1k",
+    "cachedInput": "4.63M",
+    "output": "151.2k",
+    "thinking": "113.1k",
+    "total": "5.10M",
+    "cacheHitRate": "93.53%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 320091,
+    "cachedInput": 4626983,
+    "output": 151188,
+    "thinking": 113142,
+    "total": 5098262,
+    "cacheHitRatePct": 93.53
+  },
+  "contextWindow": "109.0k peak (18,266 -> 108,964 tokens)",
+  "contextMetrics": {
+    "minTokens": 18266,
+    "peakTokens": 108964
+  },
+  "calls": {
+    "llmCalls": 73,
+    "toolCalls": {
+      "total": 123,
+      "done": 116,
+      "error": 7,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 52,
+          "done": 49,
+          "error": 3
+        },
+        {
+          "tool": "read",
+          "total": 43,
+          "done": 43,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 17,
+          "done": 15,
+          "error": 2
+        },
+        {
+          "tool": "write",
+          "total": 11,
+          "done": 9,
+          "error": 2
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "9497079",
+      "relativeTime": "66 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Add engine with bounded live snapshots shared by CLI runs (S3 partial)"
+    },
+    {
+      "hash": "fc98bbc",
+      "relativeTime": "74 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Decouple run cancellation from OS signals via an explicit handle (S2)"
+    },
+    {
+      "hash": "80eae23",
+      "relativeTime": "80 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Extract shared config validation into CapyBench.Config (S1)"
+    },
+    {
+      "hash": "6989251",
+      "relativeTime": "2 hours ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (3/5 slices partial-pass; 4/6 stage groups, 10/22 checks in validate_m3_backend.exs + 6/6, 52/52 CLI runs in validate_m2_scaling.exs): Passed PKG (no web/Phoenix deps), S1 (CapyBench.Config.new/2), S2 (CapyBench.Cancellation.new/0), and S5 (full built-CLI parity). Failed S3 (3/3 checks) and S4 (9/9 checks) because CapyBench.Application and CapyBench.Session were not implemented.",
+    "Validator note: validate_m3_backend.exs gained contract-faithful adapters for CapyBench.Config.new/2, %URI{} target normalization, and CapyBench.Cancellation.{new/0, cancel/1} (none of those names are fixed by README.md); no check was relaxed, and subq-savant-1.5 regressed cleanly at 6/6 (22/22).",
+    "27m 48s wall-clock across 73 turns with 1 compaction (110,088 tokens) and 2 max_tokens length stops (T11, T63 at 17,408 output tokens); 3 commits (80eae23..9497079). Estimated cost $0.15 at catalogued Haiku 5.5 rates ($0.10/$0.01/$0.50 per 1M; crux proxy omitted per-turn cost).",
+    "Independent mix check passed 69/70 tests (Credo strict clean on 20 files, ShellCheck clean); test/cb_cli_test.exs:348 hit a transient timeout flake in full suite and passed 1/1 in 8.7s on solo retry."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 3/5 (Stopped at S3 Partial, Passed CLI Parity)",
+      "bullets": [
+        "Holdout verdict (3/5 slices, 4/6 stage groups, 10/22 checks): CapyBench.Config.new/2 (S1), CapyBench.Cancellation.new/0 (S2), packaging (no web/Phoenix deps), and all 5 built-CLI parity checks (S5, plus 6/6 and 52/52 CLI runs in validate_m2_scaling.exs) passed cleanly.",
+        "Why S5 passed even though PLAN.md left it unchecked: commit 9497079 already routed CapyBench.CLI through CapyBench.Engine, so after rebuilding cb.escript (deleted by test/cb_cli_test.exs:15 during mix check cleanup) the standalone binary passed HTTP, HTTPS, timeout, JSON/text parity, and PTY Ctrl-C checks with zero progress leakage.",
+        "Why S3 and S4 failed (12/12 checks): Haiku stopped before implementing CapyBench.Application or CapyBench.Session, leaving all 3 session-level snapshot checks (S3) and all 9 supervision, isolation, recovery, and FIFO history checks (S4) failing. Haiku itself noted its inline observer could block dispatch with a slow subscriber, so it left S3 unchecked.",
+        "Why it stopped after 73 turns (27m 48s): Two output-length truncations (T11 and T63 at 17,408 tokens), one context compaction at 110,088 tokens (with two compaction:handoff calls), and recurring cb.escript cleanup errors during direct test/cb_cli_test.exs runs led to an early handoff at S3 partial."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Stopped early at 2.5/5 slices (`80eae23`, `fc98bbc`, `9497079`): delivered pure `CapyBench.Config.new/2`, `:atomics`-backed `CapyBench.Cancellation`, and `CapyBench.Engine` shared with `CLI`, leaving S4 (`Application`/`Registry`/`Session`) and S5 unstarted.",
+        "S3 live snapshots satisfy `started = http_responses + transport_failures + in_flight` with 250 ms periodic and `:draining`/`:completed`/`:interrupted` transitions, but invoke the observer inline in the run process rather than via non-blocking message delivery.",
+        "`mix.exs` stays free of Phoenix/web deps (`mint` + dev/test `credo` only), adding `test/support` compilation for local HTTP/HTTPS `TestServer` fixtures."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "27m 48.3s (1,668.3s) across 73 turns before self-stopping at `T73` (`stopReason: stop`): 1,008.4s (60.4%) in LLM inference and 653.2s (39.2%) in tool execution, with 1 compaction (`T52`) and a 93.53% cache hit rate.",
+        "S1 (`T1-T40`) burned tool time (`483.7s`) troubleshooting foreground `cb_cli_test.exs` failures (`cb.escript: No such file`) until switching to detached `setsid` runs (32/32 pass).",
+        "Hit `max_tokens` (`17,408` output tokens) twice (`T11` in S1 and `T63` in S3), with `T64` suffering a full `cacheRead: 0` reset right before Haiku committed S3 partial and handed off."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Followed strict red-phase TDD across all three attempted slices: `config_test.exs` (`T14`), `runner_test.exs` (`T43`), and `engine_test.exs` (`T61-T62`) each ran and failed before their implementations were written.",
+        "Final `mix format` and `setsid mix check` (`T70-T71`) passed 70/70 tests, Credo strict, and ShellCheck cleanly after the last edit, leaving a clean 3-commit history.",
+        "`docs/milestones/milestone-3/PLAN.md` is completely honest: S3 is left unchecked (`[ ]`) with the inline-observer gap noted, and S4, S5, and all completion checks remain unchecked."
+      ]
+    }
+  ]
+}
