@@ -1,0 +1,190 @@
+{
+  "category": "design",
+  "taskId": "capy-bench-design-v1",
+  "timestamp": "2026-12-29T21:15:07+07:00",
+  "codingHarness": "omp",
+  "model": "qwen4-max",
+  "effort": "high",
+  "provider": "Qwen via custom proxy",
+  "durationMinutes": 32,
+  "costUsd": 1.47,
+  "commits": 4,
+  "tests": {
+    "passed": 118,
+    "total": 118,
+    "durationSeconds": 82.1,
+    "details": "Root mix check: 86/86 passed in 79.5s (2.3s async, 77.2s sync; Credo strict: 68 checks on 49 files, 368 mods/funs, 0 issues; ShellCheck passed). web/ mix check: 32/32 passed in 2.6s (2.1s async, 0.5s sync; Credo strict: 68 checks on 21 files, 118 mods/funs, 0 issues)."
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true
+  },
+  "verification": {
+    "holdoutPassed": 4,
+    "holdoutTotal": 4,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 4,
+    "agentClaimedTotal": 4,
+    "agentSuitePassed": 118,
+    "agentSuiteTotal": 118
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/qwen4-max --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 21:15:07-21:47:03 WIB (31m 55.3s / 1,915.3s wall-clock in JSONL; pre-run git init 907d00e excluded from commits) - Session 01a2c227-a321-7366-af2a-95315dd29bc4 (crux / qwen4-max, api: openai-completions, thinkingLevel: high, preset: agent-router, omp v19.8.16, 137 LLM turns, 0 compactions; real per-turn usage recorded with $1.4697 matching Alibaba Cloud Model Studio rates $1.50/$0.075/$4.50 per 1M; 2 early transient stream/network errors at turns 14 and 19; excludes 1 zero-token gemini-4-carbon sharpshooter:extract event)"
+  },
+  "tokens": {
+    "input": "274.3k",
+    "cachedInput": "9.88M",
+    "output": "70.5k",
+    "thinking": "30.7k",
+    "total": "10.22M",
+    "cacheHitRate": "97.30%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 274294,
+    "cachedInput": 9879040,
+    "output": 70511,
+    "thinking": 30674,
+    "total": 10223845,
+    "cacheHitRatePct": 97.3
+  },
+  "contextWindow": "114.1k peak (14,869 -> 114,140 tokens)",
+  "contextMetrics": {
+    "minTokens": 14869,
+    "peakTokens": 114140
+  },
+  "calls": {
+    "llmCalls": 137,
+    "toolCalls": {
+      "total": 149,
+      "done": 141,
+      "error": 8,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 87,
+          "done": 81,
+          "error": 6
+        },
+        {
+          "tool": "read",
+          "total": 25,
+          "done": 25,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 28,
+          "done": 26,
+          "error": 2
+        },
+        {
+          "tool": "write",
+          "total": 9,
+          "done": 9,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "f81dd43",
+      "relativeTime": "8 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S4: history selection, dismissible inspector, row exports, and release verification"
+    },
+    {
+      "hash": "6e32440",
+      "relativeTime": "8 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S3: window progress, occupancy, KPI cards, and generator-saturation telemetry"
+    },
+    {
+      "hash": "5ec1083",
+      "relativeTime": "8 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S2: stepped-rate controls and duration presets on the workload rail"
+    },
+    {
+      "hash": "933d266",
+      "relativeTime": "8 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S1: bundler-free telemetry console stylesheet and two-pane workspace shell"
+    },
+    {
+      "hash": "907d00e",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (4/4 slices full-pass; 6/6 stage groups, 23/23 checks in validate_m5_design.exs with zero validator changes): Third Milestone 5 (design) run passes PKG boundary checks, S1 default.css removal and 603-line layered app.css console shell, S2 PhoenixTest rate steppers and duration presets, S3 live progress/occupancy/KPI/saturation telemetry, S4 highlighted history rows, dismissible inspector, and byte-exact exports with FIFO eviction 404s, plus full M4 security and CLI parity regressions.",
+    "Clean 4-commit slice history (933d266..f81dd43) passing dual-package verification: root mix check 86/86 in 79.5s and web/ mix check 32/32 in 2.6s (118/118 total, Credo strict 0 issues on both packages; root mix.exs, lib/, test/, cb, and web/mix.exs untouched).",
+    "Fastest M5 completion so far at 31m 55.3s (1,915.3s) wall-clock across 137 LLM turns, 149 tool calls (8 errors), 0 compactions, and 97.30% cache hit rate (10.22M total tokens, 114.1k peak context). Recorded $1.47 ($1.4697 exact match to Alibaba Cloud Model Studio rates $1.50/$0.075/$4.50 per 1M), with 2 early transient stream/network errors at turns 14 and 19."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Deleted 2,590-line default.css and unused logo.svg, replacing them with a 603-line bundler-free app.css (627 diff lines; @layer reset, tokens, layout, components) with zero external CSS/JS bundlers or CDNs.",
+        "BenchmarkLive implements Config.validate/1-backed rate steppers (halve, double, +10, +50, +100 clamped 1..10000), duration presets (5s..60s), #window-progress-bar, #generator-health (clean vs. saturated), and four KPI cards.",
+        "Added data-inspected row highlighting, #close-inspected-report dismissal, row-level .txt/.json export links, and the missing-space notice fix while leaving root mix.exs, lib/, test/, cb, web/mix.exs, and all M4 security guards untouched."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "1,915.3s (31m 55.3s) across 137 assistant turns: 1,124.9s (58.7%) in LLM inference vs. 790.4s (41.3%) remaining wall-clock across 149 tool calls, at $1.4697 total cost with 0 compactions and 97.30% prefix-cache hit rate.",
+        "Per-slice breakdown: S1 763.1s, S2 168.8s, S3 273.2s, and S4 699.3s (fastest full M5 wall-clock across all tested models).",
+        "43.5% of output tokens (30,674 of 70,511) were reasoningTokens, enabling single-shot slice execution with minimal rework."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Outside-in red-phase LiveViewTest failures preceded S1-S4 implementations, plus 10 consecutive green full-suite runs (32/32) after de-flaking a draining-window test race.",
+        "Final macOS arm64 checks passed: web/ mix check (32/32 tests, strict Credo, dev/test --warnings-as-errors) and root mix check (86/86 tests, ShellCheck, mix escript.build, ./cb --help).",
+        "Headless Chrome Canary 162 CDP checks at 1440x1000 and 390x844 plus 5 native screenshot reads caught and fixed a 100% label wrap and verified live .txt/.json/404 exports; PLAN.md honestly notes Linux was not rerun."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Fastest, cleanest M5 Design run in the cohort (31m 55s, 4/4, 23/23 out of the box with zero validator adjustments), de-flaking a draining-window test race (10x consecutive green 32/32 runs) and fixing a 100% label wrap spotted via native Chrome Canary screenshot reads (white-space: nowrap).",
+        "M5 speed vs. value trade-off: 4m faster than claude-haiku-5-5 (32m vs. 36m) at ~6x the cost ($1.47 vs. $0.24), and faster than subq-savant-1.5 (1h 21m, $0.51, inflated by 52.6m of API stream stalls).",
+        "Full M1-M5 ladder (23/27, 4h 52m, $13.61): spotless 14/14 across M3-M5 (5/5, 5/5, 4/4) with its only miss across all 5 tracks being M2's missing rate-denominator text label (2/6), vs. subq-savant-1.5 at 27/27 (9h 20m, $5.87)."
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/runs/design-omp-qwen4-max-high-20261229-2115/desktop-idle.png",
+      "alt": "Capy Bench M5 telemetry console idle empty state by qwen4-max at 1280x900 desktop viewport",
+      "caption": "Initial two-pane console shell with workload rail, rate steppers, duration presets, and explicit idle empty states.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-qwen4-max-high-20261229-2115/desktop-completed.png",
+      "alt": "Capy Bench M5 telemetry console by qwen4-max after a completed 2s run with KPIs, highlighted history row, and report inspector open",
+      "caption": "Completed 2s run showing progress and occupancy meters, clean-dispatch health banner, KPI cards, open report inspector, and highlighted history row with direct exports.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-qwen4-max-high-20261229-2115/mobile.png",
+      "alt": "Capy Bench M5 telemetry console responsive single-column mobile layout by qwen4-max at 390x844",
+      "caption": "Single-column mobile layout at 390x844 after completing a run.",
+      "viewport": "390x844"
+    }
+  ]
+}

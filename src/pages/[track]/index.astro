@@ -27,6 +27,14 @@ export async function getStaticPaths() {
 
 const { category, task, analyzedRuns } = Astro.props;
 const fullPassCount = analyzedRuns.filter((r) => r.plan.ratio === 1).length;
+const showcaseRuns = analyzedRuns
+  .filter((r) => (r.data.screenshots?.length ?? 0) > 0)
+  .map((run) => {
+    const shots = run.data.screenshots!;
+    const primary =
+      shots.find((s) => s.src.includes('desktop-completed')) ?? shots[0];
+    return { run, primary, count: shots.length };
+  });
 ---
 
 <BaseLayout
@@ -42,6 +50,47 @@ const fullPassCount = analyzedRuns.filter((r) => r.plan.ratio === 1).length;
     runCount={analyzedRuns.length}
     fullPassCount={fullPassCount}
   />
+  {showcaseRuns.length > 0 && (
+    <section class="track-showcase" aria-labelledby="track-showcase-heading">
+      <div class="track-showcase-head">
+        <div>
+          <span class="section-kicker">Side-by-side console captures</span>
+          <h2 id="track-showcase-heading" class="headline-two-tone track-showcase-title">
+            Visual Showcase <span class="muted">/ {showcaseRuns.length} {showcaseRuns.length === 1 ? 'design' : 'designs'}</span>
+          </h2>
+        </div>
+        <span class={`hl hl-${category.accent}`}>{category.milestone} {category.label}</span>
+      </div>
+      <div class="track-showcase-grid">
+        {showcaseRuns.map(({ run, primary, count }) => (
+          <a
+            href={`/runs/${run.id}/#visual-showcase`}
+            class="card card-interactive track-showcase-card"
+          >
+            <div class="track-showcase-canvas">
+              <img
+                src={primary.src}
+                alt={primary.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              {primary.viewport && (
+                <span class={`hl hl-${category.accent} showcase-viewport-badge`}>
+                  {primary.viewport}
+                </span>
+              )}
+            </div>
+            <div class="track-showcase-meta">
+              <strong>{run.data.model}</strong>
+              <span class="mono">
+                {run.displayHarness} · {run.plan.completed}/{run.plan.total} · {count} views
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
   <TrackLeaderboard
     category={category}
     task={task}

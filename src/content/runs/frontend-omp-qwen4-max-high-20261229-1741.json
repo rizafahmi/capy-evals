@@ -1,0 +1,170 @@
+{
+  "category": "frontend",
+  "taskId": "capy-bench-frontend-v1",
+  "timestamp": "2026-12-29T17:41:58+07:00",
+  "codingHarness": "omp",
+  "model": "qwen4-max",
+  "effort": "High",
+  "provider": "Qwen via custom proxy",
+  "durationMinutes": 57,
+  "costUsd": 3.07,
+  "commits": 5,
+  "tests": {
+    "passed": 113,
+    "total": 113,
+    "durationSeconds": 103.7,
+    "details": "Root mix check: 86/86 passed in 81.4s (2.3s async, 79.0s sync; Credo strict: 68 checks on 43 files, 341 mods/funs, 0 issues). web/ mix check: 27/27 passed in 22.3s (0.3s async, 22.0s sync; Credo strict: 68 checks on 17 files, 90 mods/funs, 0 issues)."
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 5,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "agentSuitePassed": 113,
+    "agentSuiteTotal": 113
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/qwen4-max --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 17:41:58-18:39:24 WIB (57m 25.7s / 3,445.7s wall-clock in JSONL; pre-run git init ce8a6af excluded from commits) - Session 01a2c164-7ff7-71da-8cea-7f772bf0ebc9 (crux / qwen4-max, api: openai-completions, thinkingLevel: high, preset: agent-router, omp v19.8.16, 280 LLM turns, 0 compactions; real per-turn usage recorded with $3.0718 matching Alibaba Cloud Model Studio rates $1.50/$0.075/$4.50 per 1M)"
+  },
+  "tokens": {
+    "input": "382.8k",
+    "cachedInput": "26.53M",
+    "output": "112.9k",
+    "thinking": "43.9k",
+    "total": "27.02M",
+    "cacheHitRate": "98.58%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 382801,
+    "cachedInput": 26528768,
+    "output": 112880,
+    "thinking": 43945,
+    "total": 27024449,
+    "cacheHitRatePct": 98.58
+  },
+  "contextWindow": "166.7k peak (13,680 -> 166,736 tokens)",
+  "contextMetrics": {
+    "minTokens": 13680,
+    "peakTokens": 166736
+  },
+  "calls": {
+    "llmCalls": 280,
+    "toolCalls": {
+      "total": 319,
+      "done": 314,
+      "error": 5,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 211,
+          "done": 206,
+          "error": 5
+        },
+        {
+          "tool": "edit",
+          "total": 71,
+          "done": 71,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 28,
+          "done": 28,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 9,
+          "done": 9,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "ecc7c86",
+      "relativeTime": "6 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "M4 S5: end-to-end HTTP/HTTPS verification, UI polish, docs, completion checks"
+    },
+    {
+      "hash": "16789e6",
+      "relativeTime": "11 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "M4 S4: bounded history inspection, config reload, canonical report exports"
+    },
+    {
+      "hash": "4245270",
+      "relativeTime": "23 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "M4 S3: live telemetry streaming, hydration, cancellation, failure recovery"
+    },
+    {
+      "hash": "6a3f141",
+      "relativeTime": "35 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "M4 S2: workload form, Config-backed validation, start admission, CSRF join test"
+    },
+    {
+      "hash": "0f4cff3",
+      "relativeTime": "52 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "M4 S1: scaffold web/ Phoenix app with loopback and origin security"
+    },
+    {
+      "hash": "ce8a6af",
+      "relativeTime": "63 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 18/18 checks in validate_m4_frontend.exs with zero validator changes): Passed PKG boundary checks, S1 loopback-only bind validation and Host/Origin/CSRF guards, S2 PhoenixTest workload form validation and single-run admission, S3 live telemetry/hydration/cancel/run_failed recovery, S4 bounded history/reload/byte-exact exports with FIFO eviction 404s, and S5 built-CLI parity.",
+    "Clean 5-commit slice history (0f4cff3..ecc7c86) passing dual-package verification: root mix check 86/86 in 81.4s and web/ mix check 27/27 in 22.3s (113/113 total, Credo strict 0 issues on both packages).",
+    "57m 26s wall-clock (1,897.7s LLM inference + 1,545.8s tools) across 280 LLM turns, 319 tool calls (5 bash errors), 0 compactions, 98.58% prefix-cache hit rate (26.53M cached / 382.8k uncached), and $3.0718 exact per-turn cost."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Standalone web/ Phoenix LiveView app consumes {:capy_bench, path: \"..\"} with zero DB or JS bundler, copying prebuilt phoenix.js and phoenix_live_view.js from deps while leaving root mix.exs, lib/, test/, and cb untouched.",
+        "EndpointConfig.validate!/1 enforces {127, 0, 0, 1} bind at startup, LoopbackHost plug returns 403 on non-loopback Host headers before routing, Router enforces CSRF (:protect_from_forgery), and web/config/config.exs restricts WebSocket check_origin to localhost, 127.0.0.1, and [::1].",
+        "BenchmarkLive subscribes to CapyBench.Session before reading status/history, validates exclusively via Config.validate/1, handles :already_running and {:run_failed, ...} recovery, supports newest-first history reload/eviction fallback, and serves byte-exact .txt/.json exports."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "3,445.7s (57m 25.7s) across 280 assistant turns: 1,897.7s (55.1%) in LLM inference vs. 1,545.8s (44.9%) in 319 tool calls, at $3.0718 total cost with 0 compactions and 98.58% prefix-cache hit rate.",
+        "Per-slice breakdown: S1 678.9s, S2 988.8s (longest due to real-listener WebSocket CSRF phx_join test), S3 722.3s, S4 703.3s, and S5 329.2s.",
+        "Six mix check runs (5 standalone root + 1 combined web/root) hit omp's 60s foreground timeout and auto-backgrounded (360.0s foreground wait), alongside 455.5s across 10 sleep polling calls (~815.5s combined wait/poll overhead)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Genuine red-phase TDD observed across slices (5 failing test/check runs before passing implementations), ending in 5 clean slice commits (0f4cff3..ecc7c86).",
+        "Final verification passed on macOS arm64: web/ mix check (27/27 tests, strict Credo, dev/test --warnings-as-errors), root mix check (86/86 + ShellCheck), mix escript.build, and a live PORT=4123 server + ./cb smoke run.",
+        "No Podman or Docker Linux check ran, and docs/milestones/milestone-4/PLAN.md honestly notes Linux was not rerun."
+      ]
+    }
+  ]
+}

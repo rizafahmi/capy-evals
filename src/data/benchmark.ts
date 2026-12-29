@@ -117,10 +117,8 @@ export const BENCHMARK_CATEGORIES: Record<BenchmarkCategoryId, BenchmarkCategory
     blurb: 'Bundler-free CSS cascade layers, telemetry console layout, and operator UX.',
     description:
       'Bundler-free CSS cascade layers, telemetry console layout, stepped-rate controls, operator UX.',
-    status: 'spec',
-    specNote:
-      'M5 rubric still being calibrated - pairing bundler-free cascade-layer CSS checks with an operator UX rubric.',
-    defaultTaskId: null,
+    status: 'active',
+    defaultTaskId: 'capy-bench-design-v1',
   },
 };
 
@@ -1154,6 +1152,283 @@ next slice.
   non-obvious invariant, a public contract, or useful executable examples. Do
   not restate the code.`;
 
+const CAPY_BENCH_DESIGN_V1_STAGES: StageDefinition[] = [
+  {
+    id: 'S1',
+    title: 'Replace default.css with bundler-free console design system',
+    description:
+      'Remove Phoenix fallback default.css, serve a single layered app.css stylesheet with native custom properties and tabular-nums alignment, and reorganize BenchmarkLive into a two-pane telemetry console shell with explicit idle empty states.',
+    deliverables: [
+      'Remove web/priv/static/assets/default.css and its link tag so GET /assets/default.css returns 404',
+      'Serve offline layered /assets/css/app.css (@layer reset, tokens, layout, components) with zero external bundlers or CDN loads',
+      'Render explicit idle empty states for live telemetry and session history replaced once a run starts and finishes',
+    ],
+  },
+  {
+    id: 'S2',
+    title: 'Add stepped-rate controls and duration presets',
+    description:
+      'Add one-click rate steppers (÷2, ×2, +10, +50, +100) and quick duration chips (5s, 15s, 30s, 60s) on #workload-form backed exclusively by CapyBench.Config.validate/1.',
+    deliverables: [
+      'Rate steppers clamp to 1..10000 with integer floor division for ÷2 and fallback base 10 on unparseable input',
+      'Duration presets populate duration while preserving all other workload fields and starting no run automatically',
+      'Re-validate exclusively via CapyBench.Config.validate/1 and disable steppers and presets while :running or :draining',
+    ],
+  },
+  {
+    id: 'S3',
+    title: 'Upgrade live telemetry with progress, occupancy, and saturation health',
+    description:
+      'Enhance #live-telemetry with start-window progress, :draining state indicator, concurrency occupancy, KPI cards, explicit generator-saturation callouts, HTTP status pills, and 6-category failure cells.',
+    deliverables: [
+      'Render clamped 0%..100% start-window progress, explicit :draining state, and in_flight / concurrency occupancy',
+      'Distinguish clean dispatch from generator saturation (naming concurrency_skips and scheduler_misses directly)',
+      'Group KPI cards and visually distinguish non-zero vs. zero HTTP status codes and 6 transport-failure categories',
+    ],
+  },
+  {
+    id: 'S4',
+    title: 'Polish history selection, dismissible inspector, and row exports',
+    description:
+      'Highlight the active inspected row in #run-history, provide a dismissible close control on #inspected-report without mutating state, and expose direct .txt/.json export links on finished history rows.',
+    deliverables: [
+      'Visually highlight the currently inspected row in #run-history relative to unselected rows',
+      'Dismiss #inspected-report cleanly without mutating session history or workload form values',
+      'Expose direct /runs/:run_id/export.txt and .json row links returning byte-exact reports (404 when unknown/evicted)',
+    ],
+  },
+];
+
+const CAPY_BENCH_DESIGN_V1_PLAN = `# Milestone 5: Telemetry console UI and operator UX redesign
+
+## Goal
+
+Redesign \`capy_bench_web\` (\`web/\`) from Phoenix's fallback uncompiled utility
+markup into a clean, bundler-free technical telemetry console with targeted
+operator-UX enhancements - stepped-rate and duration quick controls, live window
+progress and concurrency occupancy meters, explicit generator-saturation
+indicators, and polished history/inspector ergonomics - while keeping \`capy_bench\`
+and \`web/\` dependency boundaries, security guards, and CLI packaging unchanged.
+
+## Contract and prerequisites
+
+The [README](../../../README.md#milestone-5-telemetry-console-ui-contract) owns
+the milestone-5 contract. Preserve V1, Milestone 2, Milestone 3, and Milestone 4
+CLI, OTP engine, security, and canonical export contracts unchanged.
+
+Implementation requires Milestone 4's completion checks to pass and Milestone 5
+to be active in the root index.
+
+Follow \`AGENTS.md\`. Execute slices in order and record verification commands,
+observed results, and blockers beneath each item. Keep contract details in the
+README.
+
+## Implementation slices
+
+- [x] **Preparation: establish the telemetry console UI contract and milestone
+      docs.** Define the bundler-free layered stylesheet, two-pane telemetry
+      console workspace and empty states, \`CapyBench.Config\`-backed rate
+      steppers and duration presets, live window-progress/occupancy and
+      generator-saturation indicators, and history/inspector UX refinements in
+      the README. Create Milestone 5 \`PLAN.md\` and \`PROMPT.md\`, update root
+      \`PLAN.md\`, and verify all milestone links and contract anchors resolve
+      while both root and \`web/\` \`mix check\` pipelines remain green.
+
+- [ ] **S1. Replace \`default.css\` with a bundler-free telemetry console design
+      system and two-pane workspace shell.** Remove
+      \`web/priv/static/assets/default.css\` and its \`<link>\` in \`root.html.heex\`,
+      author layered CSS tokens, reset, two-pane responsive console grid,
+      semantic phase badges, alerts, inputs, buttons, and data tables in
+      \`web/priv/static/assets/css/app.css\`, update \`CoreComponents\` class hooks
+      to match, and reorganize \`BenchmarkLive\` into the console header, control
+      rail, telemetry/inspector deck (with explicit idle empty state), and
+      history panel (with empty state) while keeping all existing security and
+      LiveView tests green.
+
+- [ ] **S2. Add stepped-rate controls and duration presets to the workload
+      rail.** Add rate-step actions (\`÷2\`, \`×2\`, \`+10\`, \`+50\`, \`+100\` clamped to
+      \`1..10000\` with fallback to \`10\` on unparseable input) and quick duration
+      chips (\`5s\`, \`15s\`, \`30s\`, \`60s\`) to \`#workload-form\`, re-validating
+      exclusively through \`CapyBench.Config.validate/1\` without starting runs
+      automatically and disabling controls during \`:running\`/\`:draining\`. Verify
+      clamping, field preservation, validation, and active-run disabling in
+      \`BenchmarkLiveTest\`.
+
+- [ ] **S3. Upgrade \`#live-telemetry\` with window progress, occupancy, KPI
+      cards, and generator-saturation callouts.** Render start-window progress
+      and \`:draining\` state indicators, \`in_flight\` / \`concurrency\` occupancy,
+      structured KPI cards, an explicit generator-health banner/badge
+      distinguishing clean dispatch from non-zero \`concurrency_skips\` or
+      \`scheduler_misses\`, HTTP status pills, and 6-category failure cells with
+      zero vs. non-zero visual treatment. Verify clean vs. saturated telemetry
+      states and progress/occupancy rendering in \`BenchmarkLiveTest\`.
+
+- [ ] **S4. Polish history selection, dismissible report inspector, row exports,
+      and full release verification.** Highlight the active inspected row in
+      \`#run-history\`, add a close action to \`#inspected-report\`, add direct
+      \`.txt\`/\`.json\` export links on history rows, fix the missing-space notice
+      typo on missing history lookup, visually inspect the rendered console in a
+      live loopback browser across desktop and mobile viewports, and run full
+      dual-package verification (\`root\` + \`web/\`) including \`cb.escript\`.
+
+## Verification approach
+
+Keep per-test isolated \`CapyBench.Session\` trees with \`Phoenix.ConnTest\` and
+\`Phoenix.LiveViewTest\` to verify every Milestone 4 contract selector plus new
+Milestone 5 rate steppers, duration presets, progress/occupancy meters,
+generator-saturation states, history row highlighting, inspector dismissal, and
+row export links.
+
+Complement automated \`mix check\` suites in both \`web/\` and root \`capy_bench\`
+with live loopback browser verification of desktop and narrow viewports to catch
+layout, contrast, overflow, or \`tabular-nums\` alignment defects.
+
+## Completion checks
+
+Complete only when every slice and check below is checked and supported by
+recorded verification evidence.
+
+- [ ] No blocking acceptance criteria remain.
+- [ ] \`default.css\` is removed and \`web/\` serves a single bundler-free console
+      stylesheet with zero external CSS/JS bundler or CDN dependencies.
+- [ ] Formatting, compilation (\`--warnings-as-errors\` in dev and test), strict
+      Credo, and all tests pass in both root \`capy_bench\` and \`web/\`.
+- [ ] Stepped-rate controls, duration presets, live window progress and
+      occupancy indicators, generator-saturation callouts, and history/inspector
+      ergonomics are covered by automated \`LiveViewTest\` assertions.
+- [ ] All Milestone 4 security, lifecycle, history eviction, and canonical
+      \`.txt\`/\`.json\` export checks pass without regression, and root \`mix.exs\`
+      plus \`cb.escript\` remain unchanged.
+- [ ] Documentation accurately describes delivered behavior.
+
+## Non-goals
+
+External CSS/JavaScript bundlers (Tailwind CLI, esbuild, Vite, npm), remote web
+fonts or CDN assets, historical multi-run overlay charts, automatic load ramps,
+database/disk persistence, remote/LAN binding, non-GET workloads, and HTTP/2.`;
+
+const CAPY_BENCH_DESIGN_V1_README_CONTRACT = `## Milestone 5 telemetry console UI contract
+
+Milestone 5 redesigns \`capy_bench_web\` (\`web/\`) into a bundler-free technical
+telemetry console with targeted operator-UX enhancements for stepped
+constant-rate exploration. V1, Milestone 2, Milestone 3, and Milestone 4 CLI,
+OTP engine, security, and canonical export contracts remain unchanged.
+
+### Bundler-free telemetry console stylesheet and workspace layout
+
+Remove Phoenix's fallback \`default.css\` asset and style \`capy_bench_web\`
+exclusively through a single bundler-free stylesheet
+(\`web/priv/static/assets/css/app.css\`) organized with CSS cascade layers
+(\`@layer reset, tokens, layout, components\`) and native custom properties. Add
+no external CSS/JavaScript bundler, third-party frontend framework, or remote
+font/CDN request so local runs remain self-contained offline.
+
+Present a technical telemetry console layout:
+
+- Use high-contrast neutral console surfaces, \`1px\` structural borders, semantic
+  phase and health accents, system sans-serif UI labels, and monospace
+  \`tabular-nums\` alignment for URLs, run IDs, timings, counts, rates, and
+  percentiles.
+- Organize desktop viewports into a two-pane workspace pairing the workload
+  control rail with the live telemetry and report-inspector deck above the
+  session history table, collapsing cleanly to a single column on narrow
+  viewports.
+- Render explicit idle/empty states for the telemetry deck and session history
+  when no run has executed yet.
+
+### Stepped-rate and preset workload controls
+
+Provide one-click workload adjustments on \`#workload-form\` for stepped-rate
+load exploration without retyping fields:
+
+- Rate steppers (\`÷2\`, \`×2\`, \`+10\`, \`+50\`, \`+100\`) that compute the next integer
+  \`rate\` clamped to \`1..10000\` (using integer floor division with minimum \`1\`
+  for \`÷2\`, and falling back to Milestone 2's default \`10\` if the current \`rate\`
+  input is not a positive integer).
+- Quick duration presets (\`5s\`, \`15s\`, \`30s\`, \`60s\`) that populate \`duration\`.
+
+Re-validate every preset or stepper change exclusively through
+\`CapyBench.Config.validate/1\` while preserving all other form fields and
+starting no run automatically. Disable presets and steppers while the session
+phase is \`:running\` or \`:draining\`.
+
+### Live window progress, occupancy, and generator-saturation telemetry
+
+Enhance \`#live-telemetry\` so operators can read run progress, concurrency
+pressure, and generator health at a glance:
+
+- Render start-window progress (\`min(start_window_ms / config.duration_ms, 1.0)\`
+  clamped to \`0%..100%\`) with an explicit draining state while in-flight
+  requests settle after the start window ends or cancellation occurs, paired
+  with concurrency occupancy (\`in_flight\` / \`config.concurrency\`).
+- Surface an explicit generator-health status distinguishing clean dispatch
+  (\`concurrency_skips == 0\` and \`scheduler_misses == 0\`) from generator
+  saturation (\`concurrency_skips > 0\` or \`scheduler_misses > 0\`), naming skips
+  and misses directly so generator limits are never mistaken for target server
+  capacity.
+- Group live telemetry into structured KPI cards (timings/window, opportunity
+  accounting, HTTP outcomes, and 1 ms completed-response p50/p95 latency) and
+  visually distinguish non-zero HTTP status codes and transport-failure
+  categories from zero-count entries.
+
+### History selection and report-inspector ergonomics
+
+Highlight the currently inspected run row in \`#run-history\`, provide an
+explicit close action on \`#inspected-report\` that dismisses the inspector panel
+without mutating session history or workload inputs, and expose direct \`.txt\`
+and \`.json\` export links on finished history rows in addition to the inspector
+header.`;
+
+const CAPY_BENCH_DESIGN_V1_PROMPT = `Start by reviewing @AGENTS.md, @README.md, and
+@docs/milestones/milestone-5/PLAN.md to align with the project's objectives and
+Milestone 5 contract.
+
+Process the unchecked implementation slices (\`S1\` through \`S4\`) in
+@docs/milestones/milestone-5/PLAN.md one slice at a time until all done. For
+each unchecked task ([ ]): implement the logic with outside-in TDD, run
+\`mix format\` and \`mix check\` (root and \`web/\`), record verification evidence,
+mark the slice complete ([x]), then commit your changes with a concise message.
+
+Complete all Milestone 5 work in this conversation.`;
+
+const CAPY_BENCH_DESIGN_V1_AGENTS_MD = `## Agent instructions
+
+Capy Bench is an Elixir/OTP command-line HTTP benchmark with a local Phoenix
+LiveView web UI under \`web/\`. \`README.md\` defines the product contract. Root
+\`PLAN.md\` indexes milestones and identifies the active milestone
+(\`docs/milestones/milestone-5/PLAN.md\`).
+
+Follow the unchecked slices (\`S1\` through \`S4\`) in
+\`docs/milestones/milestone-5/PLAN.md\` in order. You may create, edit, move, and
+delete project files within Milestone 5's scope, without adding web, database,
+or external JavaScript bundler dependencies to root \`mix.exs\` or \`web/mix.exs\`.
+Preserve all Milestone 1 to 4 CLI, OTP engine, security, and canonical export
+contracts unchanged. For behavior changes, add one failing test at a time and
+only the implementation it requires. Verify each slice with \`mix format\`,
+\`mix check\`, and \`mix escript.build\` in the root, and with formatting,
+\`mix compile --warnings-as-errors\` (dev and test), strict Credo, and \`mix test\`
+in \`web/\`.
+
+## Coding conventions
+
+- Target Elixir 1.20.x and a supported Erlang/OTP version. When creating
+  \`mix.exs\`, constrain Elixir to \`~> 1.20.0\`.
+- Use Elixir 1.20's built-in gradual type checking. Treat compiler typing
+  warnings as defects: fix the code and test the affected behavior rather than
+  suppressing warnings or weakening checks to make compilation pass.
+- Use patterns and guards when they express real input constraints. Do not add
+  redundant guards or annotations solely to influence type inference.
+- Prefer idiomatic Elixir pattern matching, multi-clause functions, and guards
+  over \`if\`/\`else\` expressions when they make control flow clearer.
+- Do not require \`@spec\` on every function or treat existing Erlang typespecs as
+  the new compiler's type signatures. Add a typespec when it clarifies a public
+  contract or supports a tool the project actually uses.
+- Prefer standard-library and OTP facilities. Justify any third-party dependency
+  by the capability it supplies.
+- Add comments, module documentation, or doctests when they explain a
+  non-obvious invariant, a public contract, or useful executable examples. Do
+  not restate the code.`;
+
 export const BENCHMARKS: Record<string, BenchmarkTaskDefinition> = {
   'capy-bench-cli-v1': {
     id: 'capy-bench-cli-v1',
@@ -1243,6 +1518,30 @@ export const BENCHMARKS: Record<string, BenchmarkTaskDefinition> = {
     readmeContract: CAPY_BENCH_FRONTEND_V1_README_CONTRACT,
     prompt: CAPY_BENCH_FRONTEND_V1_PROMPT,
     agentsMd: CAPY_BENCH_FRONTEND_V1_AGENTS_MD,
+  },
+  'capy-bench-design-v1': {
+    id: 'capy-bench-design-v1',
+    category: 'design',
+    title: 'Capy Bench Design v1',
+    shortTitle: 'cb Design v1',
+    summary:
+      '4-stage bundler-free CSS cascade-layer redesign of capy_bench_web into a two-pane telemetry console with stepped-rate controls, duration presets, window progress and occupancy meters, generator-saturation callouts, and dismissible history inspector ergonomics.',
+    capabilityTags: [
+      'css-cascade-layers',
+      'design-system',
+      'operator-ux',
+      'telemetry-console',
+      'liveview',
+      'elixir-otp',
+    ],
+    status: 'active',
+    gradingType: 'deterministic',
+    runtimeLabel: 'Phoenix / CSS',
+    stages: CAPY_BENCH_DESIGN_V1_STAGES,
+    plan: CAPY_BENCH_DESIGN_V1_PLAN,
+    readmeContract: CAPY_BENCH_DESIGN_V1_README_CONTRACT,
+    prompt: CAPY_BENCH_DESIGN_V1_PROMPT,
+    agentsMd: CAPY_BENCH_DESIGN_V1_AGENTS_MD,
   },
 };
 

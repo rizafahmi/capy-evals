@@ -75,11 +75,11 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
       <div class="atlas-proof-strip" aria-label="Published evaluation summary">
         <div class="atlas-proof-item">
           <span class="atlas-proof-val">{activeTrackCount} active</span>
-          <span class="atlas-proof-label">· {specTrackCount} in spec</span>
+          <span class="atlas-proof-label">{specTrackCount > 0 ? `· ${specTrackCount} in spec` : '· all tracks live'}</span>
         </div>
         <div class="atlas-proof-item">
           <span class="atlas-proof-val">{totalPublishedRuns}</span>
-          <span class="atlas-proof-label">published runs (M1 &amp; M2)</span>
+          <span class="atlas-proof-label">published runs (M1-M5)</span>
         </div>
         <div class="atlas-proof-item">
           <span class="atlas-proof-val">{holdoutVerifiedCount}/{totalPublishedRuns}</span>
@@ -171,22 +171,24 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
         ))}
       </div>
 
-      <div class="atlas-spec-grid" aria-label="Upcoming tracks in specification">
-        {upcomingTracks.map((cat) => (
-          <article
-            class="atlas-blueprint-card"
-            id={`milestone-${cat.id}`}
-            data-accent={cat.accent}
-          >
-            <div class="atlas-blueprint-top">
-              <span class={`hl hl-${cat.accent}`}>{cat.milestone} {cat.label}</span>
-              <span class="atlas-blueprint-status">In spec</span>
-            </div>
-            <h3>{cat.label} track</h3>
-            <p class="atlas-blueprint-note">{cat.specNote}</p>
-          </article>
-        ))}
-      </div>
+      {upcomingTracks.length > 0 && (
+        <div class="atlas-spec-grid" aria-label="Upcoming tracks in specification">
+          {upcomingTracks.map((cat) => (
+            <article
+              class="atlas-blueprint-card"
+              id={`milestone-${cat.id}`}
+              data-accent={cat.accent}
+            >
+              <div class="atlas-blueprint-top">
+                <span class={`hl hl-${cat.accent}`}>{cat.milestone} {cat.label}</span>
+                <span class="atlas-blueprint-status">In spec</span>
+              </div>
+              <h3>{cat.label} track</h3>
+              <p class="atlas-blueprint-note">{cat.specNote}</p>
+            </article>
+          ))}
+        </div>
+      )}
     </section>
 
     <!-- Band 3: Latest Forensic Dispatches -->

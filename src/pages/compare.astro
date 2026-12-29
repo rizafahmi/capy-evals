@@ -20,6 +20,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/scaling/compare/" class="btn btn-secondary">M2 Scaling Compare -&gt;</a>
       <a href="/backend/compare/" class="btn btn-secondary">M3 Backend Compare -&gt;</a>
       <a href="/frontend/compare/" class="btn btn-secondary">M4 Frontend Compare -&gt;</a>
+      <a href="/design/compare/" class="btn btn-secondary">M5 Design Compare -&gt;</a>
     </div>
   </section>
 
@@ -28,7 +29,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       var params = new URLSearchParams(window.location.search);
       var cat = params.get('category');
       params.delete('category');
-      var target = cat === 'scaling' ? '/scaling/compare/' : cat === 'backend' ? '/backend/compare/' : cat === 'frontend' ? '/frontend/compare/' : '/systems/compare/';
+      var target = cat === 'scaling' ? '/scaling/compare/' : cat === 'backend' ? '/backend/compare/' : cat === 'frontend' ? '/frontend/compare/' : cat === 'design' ? '/design/compare/' : '/systems/compare/';
       var qs = params.toString();
       window.location.replace(target + (qs ? '?' + qs : '') + window.location.hash);
     })();

@@ -139,6 +139,16 @@ const runs = defineCollection({
         })
       )
       .optional(),
+    screenshots: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          caption: z.string().optional(),
+          viewport: z.string().optional(),
+        })
+      )
+      .optional(),
   }),
 });
 

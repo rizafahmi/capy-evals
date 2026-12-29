@@ -125,6 +125,12 @@ export interface RunRecordData {
     title: string;
     bullets: string[];
   }>;
+  screenshots?: Array<{
+    src: string;
+    alt: string;
+    caption?: string;
+    viewport?: string;
+  }>;
 }
 
 export interface ExactTokenTelemetry {

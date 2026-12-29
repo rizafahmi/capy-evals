@@ -464,8 +464,12 @@ const hasSecondarySummary = Boolean(
   d.tests || d.tokens?.total || d.calls?.llmCalls !== undefined || d.commits !== undefined || d.contextWindow
 );
 
+const hasScreenshots = Boolean(d.screenshots && d.screenshots.length > 0);
 const pageSections = [
   { id: 'plan-section', label: `Plan (${plan.completed}/${plan.total})` },
+  ...(hasScreenshots
+    ? [{ id: 'visual-showcase', label: `Screenshots (${d.screenshots!.length})` }]
+    : []),
   ...(hasNotes
     ? [
         {
@@ -1063,6 +1067,82 @@ const pageSections = [
           }
         </ul>
       </section>
+
+      {
+        hasScreenshots && (
+          <section
+            class="card col-12"
+            id="visual-showcase"
+            aria-labelledby="visual-showcase-heading"
+          >
+            <div class="card-title">
+              <div class="card-title-group">
+                <h2 id="visual-showcase-heading" class="card-heading headline-two-tone">
+                  Visual Showcase{' '}
+                  <span class="muted">/ {d.screenshots!.length} captured views</span>
+                </h2>
+              </div>
+              <span class={`hl hl-${categoryDef.accent}`}>Click to zoom</span>
+            </div>
+
+            <div class="showcase-grid">
+              {d.screenshots!.map((shot, idx) => (
+                <figure class="showcase-item">
+                  <button
+                    type="button"
+                    class="showcase-trigger"
+                    data-lightbox-open
+                    data-lightbox-src={shot.src}
+                    data-lightbox-alt={shot.alt}
+                    data-lightbox-caption={shot.caption ?? ''}
+                    data-lightbox-viewport={shot.viewport ?? ''}
+                    aria-label={`Zoom screenshot ${idx + 1}: ${shot.alt}`}
+                  >
+                    <span class="showcase-canvas">
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    {shot.viewport && (
+                      <span class={`hl hl-${categoryDef.accent} showcase-viewport-badge`}>
+                        {shot.viewport}
+                      </span>
+                    )}
+                  </button>
+                  {shot.caption && (
+                    <figcaption class="showcase-caption">{shot.caption}</figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+
+            <dialog
+              id="showcase-lightbox"
+              class="showcase-dialog"
+              aria-labelledby="showcase-dialog-caption"
+            >
+              <div class="showcase-dialog-bar">
+                <span id="showcase-dialog-viewport" class={`hl hl-${categoryDef.accent}`}></span>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  data-lightbox-close
+                  aria-label="Close screenshot preview"
+                >
+                  Close (Esc)
+                </button>
+              </div>
+              <div class="showcase-dialog-body">
+                <img id="showcase-dialog-img" src="" alt="" />
+              </div>
+              <p id="showcase-dialog-caption" class="showcase-dialog-caption"></p>
+            </dialog>
+          </section>
+        )
+      }
 
       <!-- Promoted: Notes & Key Findings (Forensic Investigations) -->
       {
@@ -3405,4 +3485,38 @@ const pageSections = [
       toggleNotesBtn.click();
     }
   });
+
+  const lightbox = document.getElementById('showcase-lightbox') as HTMLDialogElement | null;
+  if (lightbox) {
+    const lbImg = document.getElementById('showcase-dialog-img') as HTMLImageElement | null;
+    const lbCap = document.getElementById('showcase-dialog-caption');
+    const lbVp = document.getElementById('showcase-dialog-viewport');
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!lbImg) return;
+        lbImg.src = btn.dataset.lightboxSrc ?? '';
+        lbImg.alt = btn.dataset.lightboxAlt ?? '';
+        if (lbCap) {
+          lbCap.textContent = btn.dataset.lightboxCaption ?? '';
+          lbCap.hidden = !btn.dataset.lightboxCaption;
+        }
+        if (lbVp) {
+          lbVp.textContent = btn.dataset.lightboxViewport ?? 'Screenshot';
+          lbVp.hidden = !btn.dataset.lightboxViewport;
+        }
+        lightbox.showModal();
+      });
+    });
+
+    lightbox.querySelector('[data-lightbox-close]')?.addEventListener('click', () => {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+  }
 </script>

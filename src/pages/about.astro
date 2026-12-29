@@ -98,14 +98,16 @@ const upcomingTracks = BENCHMARK_CATEGORY_LIST.filter((cat) => cat.status === 's
           </a>
         ))}
       </div>
-      <div style="display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.5rem;">
-        {upcomingTracks.map((cat) => (
-          <div class={`callout callout-${cat.accent}`}>
-            <strong style="font-size: 0.9rem;">{cat.milestone} {cat.label} (In spec)</strong>
-            <span style="font-size: 0.875rem; color: var(--text-secondary);">{cat.specNote}</span>
-          </div>
-        ))}
-      </div>
+      {upcomingTracks.length > 0 && (
+        <div style="display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.5rem;">
+          {upcomingTracks.map((cat) => (
+            <div class={`callout callout-${cat.accent}`}>
+              <strong style="font-size: 0.9rem;">{cat.milestone} {cat.label} (In spec)</strong>
+              <span style="font-size: 0.875rem; color: var(--text-secondary);">{cat.specNote}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
 
     <section class="methodology-section" id="license" aria-labelledby="license-heading">

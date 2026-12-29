@@ -786,6 +786,7 @@ export function enrichRunRecord(d: RunRecordData): RunRecordData {
     ...(d.sliceBreakdown !== undefined ? { sliceBreakdown: d.sliceBreakdown } : {}),
     ...(d.notes !== undefined ? { notes: d.notes } : {}),
     ...(d.notesDetails !== undefined ? { notesDetails: d.notesDetails } : {}),
+    ...(d.screenshots !== undefined ? { screenshots: d.screenshots } : {}),
   };
 
   return result;

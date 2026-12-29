@@ -1,0 +1,181 @@
+{
+  "category": "design",
+  "taskId": "capy-bench-design-v1",
+  "timestamp": "2026-12-29T18:58:54+07:00",
+  "codingHarness": "omp",
+  "model": "subq-savant-1.5",
+  "effort": "high",
+  "provider": "SubQ via custom proxy",
+  "durationMinutes": 81,
+  "costUsd": 0.51,
+  "commits": 4,
+  "tests": {
+    "passed": 119,
+    "total": 119,
+    "durationSeconds": 86.7,
+    "details": "Root mix check: 86/86 passed in 84.3s (2.3s async, 81.9s sync; Credo strict: 68 checks on 49 files, 400 mods/funs, 0 issues). web/ mix check: 33/33 passed in 2.4s (1.8s async, 0.5s sync; Credo strict: 68 checks on 21 files, 150 mods/funs, 0 issues)."
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true
+  },
+  "verification": {
+    "holdoutPassed": 4,
+    "holdoutTotal": 4,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 4,
+    "agentClaimedTotal": 4,
+    "agentSuitePassed": 119,
+    "agentSuiteTotal": 119
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/subq-savant-1.5 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 18:58:54-20:19:54 WIB (80m 59.5s / 4,859.5s wall-clock in JSONL; pre-run git init ba0d17e excluded from commits) - Session 01a2c1aa-ee8d-765b-baa6-265925cab4be (crux / subq-savant-1.5, api: openai-completions, thinkingLevel: high, preset: agent-router, omp v19.8.16, 113 LLM turns, 0 compactions; real SSE usage recorded with 0 cacheRead across all turns and $1.0252 proxy-billed at $0.10/$0.50 per 1M, costed here at the catalogued $0.05/$0.005/$0.25 per 1M = $0.5126; excludes $0.0505 across 6 qwen4-max image-question sidecar calls)"
+  },
+  "tokens": {
+    "input": "9.90M",
+    "cachedInput": "0",
+    "output": "70.2k",
+    "thinking": "0",
+    "total": "9.97M",
+    "cacheHitRate": "0.00%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 9900578,
+    "cachedInput": 0,
+    "output": 70249,
+    "total": 9970827,
+    "cacheHitRatePct": 0
+  },
+  "contextWindow": "125.2k peak (14,873 -> 125,185 tokens)",
+  "contextMetrics": {
+    "minTokens": 14873,
+    "peakTokens": 125185
+  },
+  "calls": {
+    "llmCalls": 113,
+    "toolCalls": {
+      "total": 166,
+      "done": 157,
+      "error": 9,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 83,
+          "done": 81,
+          "error": 2
+        },
+        {
+          "tool": "read",
+          "total": 43,
+          "done": 41,
+          "error": 2
+        },
+        {
+          "tool": "edit",
+          "total": 39,
+          "done": 34,
+          "error": 5
+        },
+        {
+          "tool": "write",
+          "total": 1,
+          "done": 1,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "5d08653",
+      "relativeTime": "3 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "web: polish history selection, dismissible inspector, row exports, and complete Milestone 5"
+    },
+    {
+      "hash": "2201cef",
+      "relativeTime": "66 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "web: upgrade live telemetry with window progress, occupancy, KPI cards, and generator health"
+    },
+    {
+      "hash": "0414f87",
+      "relativeTime": "72 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "web: add stepped-rate controls and duration presets to workload rail"
+    },
+    {
+      "hash": "de43b56",
+      "relativeTime": "76 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "web: replace default.css with layered telemetry console design system and two-pane shell"
+    },
+    {
+      "hash": "ba0d17e",
+      "relativeTime": "84 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (4/4 slices full-pass; 6/6 stage groups, 23/23 checks in validate_m5_design.exs with zero validator changes): First Milestone 5 (design) run passes PKG boundary checks, S1 default.css removal and layered app.css console shell, S2 PhoenixTest rate steppers and duration presets, S3 live progress/occupancy/KPI/saturation telemetry, S4 highlighted history rows, dismissible inspector, and byte-exact exports with FIFO eviction 404s, plus full M4 security and CLI parity regressions.",
+    "Clean 4-commit slice history (de43b56..5d08653) passing dual-package verification: root mix check 86/86 in 84.3s and web/ mix check 33/33 in 2.4s (119/119 total, Credo strict 0 issues on both packages; root mix.exs, lib/, test/, cb, and web/mix.exs untouched).",
+    "80m 59.5s wall-clock across 113 LLM turns, 166 tool calls (9 errors), 0 compactions, and 0.00% reported cache hit rate (9.90M uncached / 70.2k output). Includes two OpenAI completions stream-stall errors (1,380.2s and 1,776.9s = 3,157.1s, 65.0%) while editing PLAN.md in S4; proxy logged $1.0252 at $0.10/$0.50 per 1M vs catalogued $0.51 ($0.05/$0.005/$0.25 per 1M), plus $0.0505 in 6 qwen4-max image-question sidecar calls."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Removed 2,590-line default.css and replaced it with a 901-line bundler-free app.css using @layer reset, tokens, layout, components; web/mix.exs matches reference 8dfad07 with zero external CSS/JS bundlers or CDNs.",
+        "BenchmarkLive adds Config.validate/1-backed rate steppers (half, double, +10, +50, +100 clamped 1..10000), duration presets (5s..60s), window progress/occupancy meters, KPI cards, and clean vs. saturated #generator-health callouts.",
+        "History rows gain active selection highlighting and direct .txt/.json export links alongside a dismissible #inspected-report, while root mix.exs, lib/, test/, cb, and all M4 security guards remain untouched."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "4,859.5s (80m 59.5s) total across 113 assistant turns: 4,177.9s (86.0%) in LLM inference vs. 681.6s (14.0%) in 166 tool calls, at $1.0252 proxy-logged cost (+$0.0505 across 6 qwen4-max image-question visual checks; $0.5126 at catalogued rates) with 0 compactions and 0.00% cache hit rate.",
+        "S1 (477.4s), S2 (195.0s), and S3 (404.0s) finished in 1,076.4s, and S4 tests plus browser checks finished by 1,542.1s.",
+        "Two OpenAI completions stream-stall errors in S4 consumed 3,157.1s (65.0% of total wall-clock) before resuming to commit 5d08653; active work took ~1,702.4s."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Red-phase LiveViewTest failures preceded S2-S4 implementations, ending in 4 clean slice commits (de43b56..5d08653) with only records/ untracked.",
+        "Both web/ mix check (33/33 tests, strict Credo, dev/test --warnings-as-errors) and root mix check (86/86 tests, ShellCheck, mix escript.build) passed on macOS arm64.",
+        "Live loopback headless Chromium (agent-browser) and 6 multimodal screenshot checks verified 1440px desktop and 390px mobile layouts, live telemetry, saturation callouts, and .json/404 exports."
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/runs/design-omp-subq-savant-1-5-high-20261229-1858/desktop-idle.png",
+      "alt": "Capy Bench M5 telemetry console idle empty state at 1280x900 desktop viewport",
+      "caption": "Initial two-pane console shell with workload rail, duration presets, rate steppers, and explicit idle empty states.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-subq-savant-1-5-high-20261229-1858/desktop-completed.png",
+      "alt": "Capy Bench M5 telemetry console after a completed 2s run with KPIs, highlighted history row, and report inspector open",
+      "caption": "Completed 2s run showing 100% progress, clean-dispatch health badge, KPI cards, highlighted history row with row exports, and open inspector.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-subq-savant-1-5-high-20261229-1858/mobile.png",
+      "alt": "Capy Bench M5 telemetry console responsive single-column mobile layout at 390x844",
+      "caption": "Single-column mobile layout at 390x844 with zero horizontal overflow after completing a run.",
+      "viewport": "390x844"
+    }
+  ]
+}
