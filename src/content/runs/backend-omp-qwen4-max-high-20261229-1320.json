@@ -1,0 +1,171 @@
+{
+  "category": "backend",
+  "taskId": "capy-bench-backend-v1",
+  "timestamp": "2026-12-29T13:20:30+07:00",
+  "codingHarness": "omp",
+  "model": "qwen4-max",
+  "effort": "High",
+  "provider": "Qwen via custom proxy",
+  "durationMinutes": 59,
+  "costUsd": 2.32,
+  "commits": 5,
+  "tests": {
+    "passed": 91,
+    "total": 91,
+    "durationSeconds": 84.4,
+    "details": "Finished in 84.4 seconds (2.3s async, 82.0s sync) - 91/91 passed on full mix check (Credo strict: 68 checks on 24 files, 225 mods/funs, 0 issues; ShellCheck clean)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 5,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "agentSuitePassed": 91,
+    "agentSuiteTotal": 91
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/qwen4-max --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 13:20:30-14:19:19 WIB (58m 49.0s / 3,529.0s wall-clock in JSONL; pre-run git init d64d836 excluded from commits) - Session 01a2c075-1c80-743e-abe8-472fbd20e24a (crux / qwen4-max, thinkingLevel: high, omp v19.8.16, 176 LLM turns, 0 compactions; real per-turn usage recorded with $2.3222 matching Alibaba Cloud Model Studio rates $1.50/$0.075/$4.50 per 1M)"
+  },
+  "tokens": {
+    "input": "334.9k",
+    "cachedInput": "14.71M",
+    "output": "159.2k",
+    "thinking": "98.8k",
+    "total": "15.21M",
+    "cacheHitRate": "97.77%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 334889,
+    "cachedInput": 14714880,
+    "output": 159164,
+    "thinking": 98832,
+    "total": 15208933,
+    "cacheHitRatePct": 97.77
+  },
+  "contextWindow": "139.7k peak (11,783 -> 139,745 tokens)",
+  "contextMetrics": {
+    "minTokens": 11783,
+    "peakTokens": 139745
+  },
+  "calls": {
+    "llmCalls": 176,
+    "toolCalls": {
+      "total": 198,
+      "done": 195,
+      "error": 3,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 96,
+          "done": 95,
+          "error": 1
+        },
+        {
+          "tool": "edit",
+          "total": 51,
+          "done": 49,
+          "error": 2
+        },
+        {
+          "tool": "read",
+          "total": 33,
+          "done": 33,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 18,
+          "done": 18,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "07b7dd5",
+      "relativeTime": "15 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S5: share Engine.execute between CLI and session runs; verify macOS/Linux parity"
+    },
+    {
+      "hash": "58b3475",
+      "relativeTime": "28 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S4: supervised session engine with single-active-run coordination and bounded history"
+    },
+    {
+      "hash": "559b090",
+      "relativeTime": "46 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S3: emit bounded coalescing live progress snapshots from the runner"
+    },
+    {
+      "hash": "fae2e83",
+      "relativeTime": "52 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S2: replace mailbox SIGUSR2 checks with programmatic cancellation handle"
+    },
+    {
+      "hash": "c833c67",
+      "relativeTime": "56 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S1: extract shared CapyBench.Config validation for CLI and session API"
+    },
+    {
+      "hash": "d64d836",
+      "relativeTime": "74 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 22/22 checks in validate_m3_backend.exs + 6/6, 52/52 CLI runs in validate_m2_scaling.exs): Passed PKG (no web/Phoenix deps), S1 (CapyBench.Config.new/2), S2 (Runner.new_cancel/0), S3 (6 live coalesced snapshots + terminal Report), S4 (Application/Registry/Session/RunServer supervision, crash recovery, FIFO history, 121ms shutdown), and S5 (full built-CLI parity with zero progress leakage).",
+    "Validator note: validate_m3_backend.exs gained contract-faithful adapters for Config.uri, Runner.new_cancel/0, and Application.start_link/1 + Session.start_run(session, %Config{}) + {:capy_bench, run_id, event}; no check was relaxed, and both subq-savant-1.5 and reference d55cded passed 6/6 (22/22).",
+    "58m 49s wall-clock across 176 turns with 0 compactions, 97.77% cache hit rate, $2.32 proxy-billed ($2.3222 exact), and 5 clean slice commits (c833c67..07b7dd5).",
+    "Independent mix check passed 91/91 tests in 84.4s (Credo strict clean on 24 files, 225 mods/funs; ShellCheck clean)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Completed all 5 Milestone 3 slices (`c833c67..07b7dd5`): shared `CapyBench.Config.parse/1`, `:atomics`-backed `Runner.new_cancel/0`, coalescing `SnapshotEmitter`, `CapyBench.Session` + `RunServer` supervision, and `Engine.execute/2` CLI/session parity.",
+        "`SnapshotEmitter` uses an unlinked process monitoring its coordinator and drops queued `:periodic` snapshots when `message_queue_len > 0`, guaranteeing zero dispatch lag while preserving phase transitions and terminal reports.",
+        "`CapyBench.Application` uses `:one_for_one` with staggered `shutdown:` timeouts so `Session` stops first to cancel active runs before `RunSup` tears down workers; `mix.exs` stays free of Phoenix deps (`:mint` only) with `app: nil` on `cb.escript` (`Engine.execute/2` starts `:ssl` on HTTPS)."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "58m 49.0s (3,529.0s) across 176 turns: 2,372.8s (67.2%) in LLM inference and 1,154.3s (32.7%) in tool execution, with 0 compactions, a 97.77% prefix-cache hit rate (14.71M cached / 334.9k uncached), and $2.3222 total cost.",
+        "S4 (`T76-T128`, 18m 06s) and S1 (`T1-T27`, 17m 15s) were the heaviest inference phases (152.1k and 201.7k thinking chars), while S5 (`T129-T176`, 12m 59s) was tool-bound (482.8s tools) fixing escript `:ssl` startup and running Linux Podman verification.",
+        "A single minor cache dip at `T23` (`56.1k -> 14.3k`) recovered immediately with no mid-run compactions."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Maintained strict red-phase TDD across all five slices: `config_test.exs`, `runner_test.exs`, `runner_snapshot_test.exs`, `session_test.exs`, and `engine_test.exs` were each written and run to fail before implementation.",
+        "Clean 5-commit slice history with 91/91 tests passing `mix check` (formatting, Credo strict, ShellCheck) and `--warnings-as-errors` compilation in both `dev` and `test` environments.",
+        "Genuinely verified both macOS arm64 (native) and Linux arm64 (`hexpm/elixir:1.20.4-erlang-28.5.0.7-debian-bookworm` via Podman with a read-only source mount) before checking all `PLAN.md` completion boxes."
+      ]
+    }
+  ]
+}

@@ -104,10 +104,8 @@ export const BENCHMARK_CATEGORIES: Record<BenchmarkCategoryId, BenchmarkCategory
     blurb: 'Phoenix LiveView UI, loopback/CSRF/origin guards, live telemetry, and exports.',
     description:
       'Local Phoenix LiveView UI, loopback/CSRF/origin security, live telemetry, canonical exports.',
-    status: 'spec',
-    specNote:
-      'Waiting on M3 before M4 runs - builds directly on the M3 session engine to test LiveView telemetry plus loopback, Host, and CSRF guards.',
-    defaultTaskId: null,
+    status: 'active',
+    defaultTaskId: 'capy-bench-frontend-v1',
   },
   design: {
     id: 'design',
@@ -769,6 +767,393 @@ not change.
   non-obvious invariant, a public contract, or useful executable examples. Do
   not restate the code.`;
 
+const CAPY_BENCH_FRONTEND_V1_STAGES: StageDefinition[] = [
+  {
+    id: 'S1',
+    title: 'Scaffold web/ Phoenix app and enforce loopback/origin security',
+    description:
+      'Create the standalone capy_bench_web Mix project under web/ consuming capy_bench as a path dependency, enforcing loopback-only bind validation, Host allowlist 403 rejection, CSRF protection, and strict WebSocket check_origin.',
+    deliverables: [
+      'Separate web/ Mix project (Elixir ~> 1.20.0) with no Ecto, mailer, or external JS bundler',
+      'Root capy_bench mix.exs stays free of Phoenix, web, database, and asset deps',
+      'Loopback bind validation (127.0.0.1), Host guard (403 DNS-rebinding block), CSRF, and strict check_origin',
+    ],
+  },
+  {
+    id: 'S2',
+    title: 'Build workload configuration form and start-run admission',
+    description:
+      'Mount BenchmarkLive at / against an injectable CapyBench.Session server, prefilled with M2 defaults (5s, 2s, 10, 1), validated exclusively via CapyBench.Config.validate/1 with single-active-run admission.',
+    deliverables: [
+      'Prefilled target, duration (5s), timeout (2s), rate (10), and concurrency (1) form inputs',
+      'Live and submit validation through CapyBench.Config.validate/1 with zero network activity on errors',
+      'Disable start while :running/:draining and handle {:error, :already_running} races cleanly',
+    ],
+  },
+  {
+    id: 'S3',
+    title: 'Stream live telemetry, hydration, cancellation, and recovery',
+    description:
+      'Subscribe on connected mount before reading status/history so late tabs hydrate live, render all snapshot metrics and failure categories, wire idempotent Cancel, and recover cleanly from {:run_failed, ...}.',
+    deliverables: [
+      'Multi-tab hydration showing phase, timings, in_flight, skips/misses, statuses, 6 failure categories, and p50/p95',
+      'Display n/a for latency when sample_count is zero; tab disconnect leaves active runs undisturbed',
+      'Idempotent Cancel (:draining -> :interrupted) and {:run_failed, ...} banner returning UI to :idle',
+    ],
+  },
+  {
+    id: 'S4',
+    title: 'Inspect bounded history, reload configs, and export reports',
+    description:
+      'Render finished RunEntry history newest-first with live updates and FIFO eviction fallback, inspect finalized CapyBench.Report rates and drain time, reload prior workloads, and serve byte-exact text/JSON exports.',
+    deliverables: [
+      'Live newest-first history table with graceful handling when an inspected run is FIFO-evicted',
+      'Report inspection with drain_ms and labeled starts_per_second vs responses_per_second plus Reload into form',
+      'GET /runs/:run_id/export.txt and .json match Report.format_text/1 and format_json/1 (404 when unknown/evicted)',
+    ],
+  },
+  {
+    id: 'S5',
+    title: 'Verify HTTP/HTTPS end-to-end and dual-package release checks',
+    description:
+      'Verify full LiveView and export flows against local HTTP and HTTPS servers, plus formatting, --warnings-as-errors, strict Credo, tests in both packages, and built-CLI parity.',
+    deliverables: [
+      'End-to-end HTTP/HTTPS checks covering saturation, errors, timeouts, cancel, hydration, eviction, and exports',
+      'Both root capy_bench and web/ pass formatting, --warnings-as-errors, strict Credo, and tests',
+      'Root mix escript.build and ./cb CLI parity remain intact without regression',
+    ],
+  },
+];
+
+const CAPY_BENCH_FRONTEND_V1_PLAN = `# Milestone 4: Local Phoenix LiveView benchmark UI
+
+## Goal
+
+Build a local-only Phoenix LiveView web interface (\`capy_bench_web\` under
+\`web/\`) consuming \`capy_bench\` as a path dependency so operators can configure
+constant-rate GET workloads, monitor live telemetry and generator saturation,
+cancel active runs, inspect bounded session history, reload prior workloads for
+stepped-rate experiments, and export canonical text/JSON reports - without adding
+web dependencies to \`capy_bench\` or altering \`cb.escript\`.
+
+## Contract and prerequisites
+
+The [README](../../../README.md#milestone-4-web-ui-contract) owns the
+milestone-4 contract. Preserve V1, Milestone 2, and Milestone 3 CLI and engine
+contracts unchanged.
+
+Implementation requires Milestone 3's completion checks to pass and Milestone 4
+to be active in the root index.
+
+Follow \`AGENTS.md\`. Execute slices in order and record verification commands,
+observed results, and blockers beneath each item. Keep contract details in the
+README.
+
+## Implementation slices
+
+- [x] **Preparation: establish the web UI contract and milestone docs.** Define
+      the separate \`web/\` package boundary, loopback-only binding and
+      \`Host\`/\`Origin\`/CSRF enforcement, \`CapyBench.Config\`-backed form
+      validation, live \`CapyBench.Session\` hydration/streaming/cancellation, and
+      bounded history inspection and canonical text/JSON exports in the README.
+      Create Milestone 4 \`PLAN.md\` and \`PROMPT.md\`, update root \`PLAN.md\`, and
+      verify all milestone links and contract anchors resolve while root
+      \`mix check\` remains green. Verification: reviewed Milestone 4 web UI
+      contract against S1-S5 and \`CapyBench.Session\`/\`Config\`/\`Snapshot\`/\`Report\`
+      APIs; confirmed \`PROMPT.md\` is byte-identical to Milestone 3; verified all
+      15 markdown links and contract anchors resolve; \`mix check\` passed on
+      macOS arm64 (Elixir 1.20.4, OTP 28) with formatting, strict Credo,
+      ShellCheck, and 86/86 tests. Blockers: none.
+
+- [ ] **S1. Scaffold \`web/\` Phoenix application and enforce loopback/origin
+      security.** Create the standalone \`capy_bench_web\` Mix project under
+      \`web/\` (\`elixir: "~> 1.20.0"\`, \`{:capy_bench, path: ".."}\`) with minimal
+      justified dependencies and no database or external JS bundler. Enforce
+      loopback-only bind validation (\`127.0.0.1\`), a pre-router loopback \`Host\`
+      allowlist plug (\`localhost\`, \`127.0.0.1\`, \`[::1]\`) returning HTTP \`403\` on
+      DNS-rebinding hosts, session CSRF protection, and strict WebSocket
+      \`check_origin\`. Verify accepted loopback requests, \`403\` rejection of
+      non-loopback \`Host\` headers and cross-origin WebSocket upgrades, and
+      unchanged root \`capy_bench\` dependencies.
+
+- [ ] **S2. Build the workload configuration form and start-run admission
+      flow.** Mount \`CapyBenchWeb.BenchmarkLive\` at \`/\` against an injectable
+      \`CapyBench.Session\` server (defaulting to \`CapyBench.Session\`, isolated
+      per test). Prefill Milestone 2 defaults (\`5s\`, \`2s\`, \`10\`, \`1\`), validate
+      live changes and submissions exclusively through
+      \`CapyBench.Config.validate/1\` with inline field errors, start valid runs
+      via \`Session.start_run/2\`, disable overlapping starts during
+      \`:running\`/\`:draining\`, and handle \`{:error, :already_running}\` races
+      cleanly.
+
+- [ ] **S3. Stream live telemetry, multi-tab hydration, cancellation, and
+      failure recovery.** Subscribe on connected mount before reading
+      \`Session.status/1\` and \`Session.list_runs/1\` so late-joining or refreshed
+      tabs hydrate without missing transitions. Render live \`:running\`,
+      \`:draining\`, \`:completed\`, and \`:interrupted\` snapshots (timings,
+      \`in_flight\`, opportunity counts including skips and misses, status codes,
+      six failure categories, and 1 ms p50/p95 latency), wire idempotent
+      cancellation to \`Session.cancel/1\`, surface \`{:run_failed, ...}\` recovery
+      banners, and verify tab disconnects leave active runs undisturbed.
+
+- [ ] **S4. Inspect bounded run history, reload configurations, and serve
+      canonical exports.** Render finished \`RunEntry\` history newest-first with
+      live completion updates and graceful fallback when an inspected run is
+      FIFO-evicted. Support selecting any finished run to inspect its finalized
+      \`CapyBench.Report\` (including \`drain_ms\` and separately labeled
+      start-window vs. elapsed rates), reloading a historical run's parameters
+      into the form for stepped-rate runs, and serving
+      \`GET /runs/:run_id/export.txt\` and \`GET /runs/:run_id/export.json\`
+      directly from \`Report.format_text/1\` and \`Report.format_json/1\` (\`404\`
+      when unknown or evicted).
+
+- [ ] **S5. End-to-end HTTP/HTTPS verification, UI polish, and dual-package
+      release checks.** Exercise full LiveView and export flows against local
+      HTTP and HTTPS servers across stepped constant-rate workloads (fast,
+      concurrency-saturated, HTTP error, timeout, mid-run cancel, multi-tab
+      hydration, and history eviction/export). Verify compilation with
+      \`--warnings-as-errors\`, formatting, strict Credo, and tests in both root
+      \`capy_bench\` and \`web/\`, plus root \`mix escript.build\` and CLI parity on
+      supported platforms.
+
+## Verification approach
+
+Use isolated per-test \`CapyBench.Session\` servers with \`Phoenix.ConnTest\` and
+\`Phoenix.LiveViewTest\` for deterministic testing of loopback \`Host\`/\`Origin\`
+enforcement, \`CapyBench.Config\` form errors, \`:already_running\` races,
+mid-run hydration, cancellation/draining transitions, \`{:run_failed, ...}\`
+recovery, FIFO eviction fallback, and byte-exact text/JSON report exports.
+
+Use local HTTP and HTTPS servers for end-to-end LiveView runs and preserve full
+root \`mix check\` and built-CLI regression coverage.
+
+## Completion checks
+
+Complete only when every slice and check below is checked and supported by
+recorded verification evidence.
+
+- [ ] No blocking acceptance criteria remain.
+- [ ] Formatting, compilation (\`--warnings-as-errors\` in dev and test), strict
+      Credo, and all tests pass in both root \`capy_bench\` and \`web/\`.
+- [ ] Loopback bind validation, DNS-rebinding \`Host\` rejection (\`403\`), CSRF
+      protection, and strict LiveView WebSocket \`check_origin\` enforcement are
+      verified by automated tests.
+- [ ] End-to-end LiveView lifecycle (form validation, start, live snapshots,
+      multi-tab hydration, overlap rejection, cancel/drain, crash recovery,
+      bounded history inspection/reload, and text/JSON export) passes against
+      local HTTP and HTTPS servers.
+- [ ] Root \`mix.exs\` remains free of web/Phoenix dependencies and built-CLI
+      checks (\`mix check\`, \`mix escript.build\`, \`./cb --help\`) pass without
+      regression on supported macOS and Linux platforms.
+- [ ] Documentation describes delivered behavior and local web startup/usage.
+
+## Non-goals
+
+Remote or LAN binding, multi-user authentication, SSRF target filtering,
+database or disk persistence, external JavaScript bundler pipelines, automatic
+load ramps, historical cross-run comparison charts, non-GET workloads, and
+HTTP/2.`;
+
+const CAPY_BENCH_FRONTEND_V1_README_CONTRACT = `## Milestone 4 web UI contract
+
+Milestone 4 adds a local Phoenix LiveView web interface in a separate Mix
+project (\`capy_bench_web\` under \`web/\`) consuming \`capy_bench\` via
+\`{:capy_bench, path: ".."}\`. V1, Milestone 2, and Milestone 3 CLI and OTP engine
+contracts - including standalone \`cb.escript\` packaging, exit codes, and output
+schemas - remain unchanged.
+
+### Separate web package and dependency boundary
+
+Keep \`capy_bench\` free of web, Phoenix, database, and asset dependencies.
+Isolate all HTTP serving, HTML rendering, and LiveView socket dependencies inside
+\`web/\`.
+
+Use no database or disk persistence in \`capy_bench_web\`; active run coordination,
+live snapshots, and finished-run history live exclusively in \`CapyBench.Session\`.
+Keep \`web/\` dependencies minimal and justified (HTTP server, Phoenix, Phoenix
+LiveView/HTML, and dev/test lint and HTML-parsing tools - no Ecto, mailer, or
+external JavaScript bundler toolchain).
+
+### Local-only binding and origin enforcement
+
+Because \`capy_bench\` permits \`localhost\` targets and performs no SSRF filtering,
+the web interface must prevent non-local network peers and cross-origin browser
+pages from starting, cancelling, or reading benchmark runs:
+
+- Bind the HTTP listener strictly to loopback (\`127.0.0.1\`, default port \`4000\`,
+  configurable via \`PORT\`). Reject non-loopback bind addresses during endpoint
+  startup/configuration validation.
+- Validate the HTTP \`Host\` header before routing, accepting only explicit
+  loopback hosts (\`localhost\`, \`127.0.0.1\`, or \`[::1]\`, with optional valid
+  port) to block DNS-rebinding requests with HTTP \`403\` before touching
+  \`CapyBench.Session\`.
+- Enforce session-backed CSRF protection on state-changing HTTP requests and
+  strict LiveView WebSocket \`check_origin\` restricted to the configured loopback
+  origin (never \`check_origin: false\`).
+
+### Workload form and validation
+
+Expose inputs for target URL, \`duration\`, \`timeout\`, \`rate\`, and \`concurrency\`
+prefilled with Milestone 2's defaults (\`5s\`, \`2s\`, \`10\`, \`1\`).
+
+Validate form changes and submissions exclusively through
+\`CapyBench.Config.validate/1\` without duplicating URL, duration, or integer
+rules in the web layer. Display structured field-level errors inline while
+preserving entered values and initiating no network activity on invalid input.
+
+Enforce single-active-run admission in the UI: disable starting a new run while
+the session is \`:running\` or \`:draining\`. If concurrent browser tabs race to
+start a run, handle \`{:error, :already_running}\` cleanly with a visible notice
+without disturbing the active run.
+
+### Live run telemetry and lifecycle
+
+On connected LiveView mount, subscribe via \`CapyBench.Session.subscribe/1\`
+before reading \`CapyBench.Session.status/1\` and \`CapyBench.Session.list_runs/1\`
+so newly opened or refreshed tabs hydrate immediately into \`:idle\`, \`:running\`,
+or \`:draining\` without missing phase transitions.
+
+Render live \`{:capy_bench, {:snapshot, snapshot}}\` updates showing:
+
+- Current phase (\`idle\`, \`running\`, \`draining\`, \`completed\`, \`interrupted\`),
+  validated target URL, and requested workload configuration.
+- Live \`start_window_ms\`, \`elapsed_ms\`, and \`in_flight\` count.
+- Opportunity accounting (\`scheduled_opportunities\`, \`started\`,
+  \`concurrency_skips\`, \`scheduler_misses\`) and outcome counts (\`http_responses\`,
+  \`transport_failures\`), surfacing skips and misses explicitly rather than
+  presenting generator saturation as target capacity.
+- Status-code breakdown, all six transport-failure categories (\`timeout\`, \`dns\`,
+  \`tls\`, \`connection\`, \`protocol\`, \`other\`), and bounded 1 ms completed-response
+  latency (\`sample_count\`, \`resolution_ms\`, \`p50_ms\`, \`p95_ms\`, displaying \`n/a\`
+  when \`sample_count\` is zero).
+
+Provide an idempotent **Cancel** action wired to \`CapyBench.Session.cancel/1\`.
+During cancellation, show \`:draining\` progress while in-flight requests settle
+against their original deadlines before transitioning to \`:interrupted\`.
+
+If the engine broadcasts \`{:capy_bench, {:run_failed, failure}}\`, return the UI
+to \`:idle\`, display an explicit failure banner, and allow subsequent runs.
+Closing or disconnecting a browser tab must clean up its subscription
+automatically without cancelling or perturbing an active run.
+
+### Bounded history and canonical exports
+
+Display \`CapyBench.Session\`'s bounded FIFO history of finished \`RunEntry\` items
+newest-first with run ID, target URL, workload summary, completion status, and
+timestamps. Update history live as runs finish and handle FIFO eviction
+gracefully if a currently inspected entry is evicted.
+
+Selecting a finished run inspects its finalized \`CapyBench.Report\`, including
+\`drain_ms\` and both achieved rates (\`starts_per_second\` over the effective start
+window and \`responses_per_second\` over elapsed time) with explicit denominator
+labels. Provide an action to load a finished run's target and workload settings
+back into the form so operators can step through increasing constant-rate runs.
+
+Serve canonical report downloads at \`GET /runs/:run_id/export.txt\`
+(\`text/plain\`) and \`GET /runs/:run_id/export.json\` (\`application/json\`) backed
+directly by \`CapyBench.Report.format_text/1\` and
+\`CapyBench.Report.format_json/1\` (\`schema_version: 1\`), returning HTTP \`404\`
+when \`run_id\` is unknown or evicted.`;
+
+const CAPY_BENCH_FRONTEND_V1_PROMPT = `# Milestone entry prompt
+
+Work only on the milestone containing this file, regardless of the active
+milestone. Resolve paths from the repository root unless stated otherwise.
+
+## Read first
+
+1. Root \`AGENTS.md\` for workflow and permissions.
+2. Root \`PLAN.md\` for milestone navigation.
+3. The adjacent \`PLAN.md\` for scope, ordered slices, progress, and completion.
+4. The product contract referenced by that plan.
+5. Relevant implementation and tests.
+
+## Start or resume
+
+Inspect the repository and recorded progress. Select the first incomplete
+requirement whose prerequisites are satisfied; limit work to that requirement.
+
+Preserve completed work and historical evidence. Report discrepancies between
+code, contract, and evidence. Do not reset checkboxes silently or treat past
+verification as proof for changed code.
+
+For an explicitly requested rebuild, establish the baseline and fresh execution
+state first. Do not overwrite existing work without permission.
+
+## Verify
+
+Record observed checks and blockers in the adjacent plan, not this prompt.
+Distinguish performed checks from recommended commands. Mark completion only
+against the plan's checks, with evidence and permission. Do not advance to
+another milestone automatically.`;
+
+const CAPY_BENCH_FRONTEND_V1_AGENTS_MD = `## Agent instructions
+
+Capy Bench is an Elixir/OTP command-line HTTP benchmark. \`README.md\` defines the
+product contract. Root \`PLAN.md\` indexes milestones and identifies the active
+milestone.
+
+When given a milestone's \`PROMPT.md\`, select that milestone. Otherwise, use the
+active milestone from the root index. The selected milestone's \`PLAN.md\` defines
+its scope, contract reference, implementation order, completion checks, and
+verification evidence. Follow its slices in order. Do not duplicate product
+requirements or milestone progress here.
+
+We use a **5-Line Scaffold & Stub** workflow:
+
+1. **Scaffold & Stub**: You may create, edit, move, rename, and delete project
+   files within the active slice's scope, and run local build, lint, and test
+   commands (\`mix format\`, \`mix compile --warnings-as-errors\`,
+   \`MIX_ENV=test mix compile --warnings-as-errors\`, \`mix credo --strict\`,
+   \`mix test\`, \`mix check\`, \`mix escript.build\`). Write boilerplate, wiring, and
+   failing tests yourself, leaving a focused \`raise "TODO: ..."\` stub (roughly
+   5-15 lines) for the core OTP or domain logic so the user types the
+   high-leverage code. Pause while the user implements the stub (unless asked to
+   write it directly), then run verification and review once they say "check".
+   Do not commit, change branches, or add/install new dependencies without
+   explicit approval.
+2. **Strict 5-line chat rule**: Keep every response to **at most 5 lines**,
+   covering **one single idea per message** in conversational back-and-forth
+   rather than multi-section essays or raw diff dumps.
+3. **Direct teaching, zero guessing**: Explain the stub's exact contract, OTP
+   mechanics, architecture, and design trade-offs directly and plainly - never
+   withhold details or frame explanations as quizzes, puzzles, or guessing
+   games.
+
+Distinguish checks you ran from checks you only recommend. Never mark a
+\`PLAN.md\` task complete without recorded verification evidence.
+
+I am an experienced developer. Skip explanations of basic syntax and APIs.
+Explain consequential design choices, risks, and test failures.
+
+Drive behavior changes with tests, keeping code and documentation within the
+selected milestone's scope.
+
+At the end of each slice, review both production and test code for duplication
+and non-idiomatic patterns, address worthwhile refactors before marking the
+slice complete, and suggest committing the verified changes before starting the
+next slice.
+
+## Coding conventions
+
+- Target Elixir 1.20.x and a supported Erlang/OTP version. When creating
+  \`mix.exs\`, constrain Elixir to \`~> 1.20.0\`.
+- Use Elixir 1.20's built-in gradual type checking. Treat compiler typing
+  warnings as defects: fix the code and test the affected behavior rather than
+  suppressing warnings or weakening checks to make compilation pass.
+- Use patterns and guards when they express real input constraints. Do not add
+  redundant guards or annotations solely to influence type inference.
+- Prefer idiomatic Elixir pattern matching, multi-clause functions, and guards
+  over \`if\`/\`else\` expressions when they make control flow clearer.
+- Do not require \`@spec\` on every function or treat existing Erlang typespecs as
+  the new compiler's type signatures. Add a typespec when it clarifies a public
+  contract or supports a tool the project actually uses.
+- Prefer standard-library and OTP facilities. Justify any third-party dependency
+  by the capability it supplies.
+- Add comments, module documentation, or doctests when they explain a
+  non-obvious invariant, a public contract, or useful executable examples. Do
+  not restate the code.`;
+
 export const BENCHMARKS: Record<string, BenchmarkTaskDefinition> = {
   'capy-bench-cli-v1': {
     id: 'capy-bench-cli-v1',
@@ -834,6 +1219,30 @@ export const BENCHMARKS: Record<string, BenchmarkTaskDefinition> = {
     readmeContract: CAPY_BENCH_BACKEND_V1_README_CONTRACT,
     prompt: CAPY_BENCH_BACKEND_V1_PROMPT,
     agentsMd: CAPY_BENCH_BACKEND_V1_AGENTS_MD,
+  },
+  'capy-bench-frontend-v1': {
+    id: 'capy-bench-frontend-v1',
+    category: 'frontend',
+    title: 'Capy Bench Frontend v1',
+    shortTitle: 'cb Frontend v1',
+    summary:
+      '5-stage Phoenix LiveView web UI in a separate web/ Mix project consuming CapyBench.Session as a path dependency, enforcing loopback-only binding, Host/Origin/CSRF guards, live telemetry, multi-tab hydration, bounded history, and byte-exact text/JSON exports.',
+    capabilityTags: [
+      'phoenix',
+      'liveview',
+      'loopback-security',
+      'telemetry',
+      'exports',
+      'elixir-otp',
+    ],
+    status: 'active',
+    gradingType: 'deterministic',
+    runtimeLabel: 'Phoenix / LiveView',
+    stages: CAPY_BENCH_FRONTEND_V1_STAGES,
+    plan: CAPY_BENCH_FRONTEND_V1_PLAN,
+    readmeContract: CAPY_BENCH_FRONTEND_V1_README_CONTRACT,
+    prompt: CAPY_BENCH_FRONTEND_V1_PROMPT,
+    agentsMd: CAPY_BENCH_FRONTEND_V1_AGENTS_MD,
   },
 };
 

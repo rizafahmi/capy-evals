@@ -1,0 +1,145 @@
+{
+  "category": "frontend",
+  "taskId": "capy-bench-frontend-v1",
+  "timestamp": "2026-12-29T15:28:52+07:00",
+  "codingHarness": "omp",
+  "model": "subq-savant-1.5",
+  "effort": "high",
+  "provider": "SubQ via custom proxy",
+  "durationMinutes": 74,
+  "costUsd": 2.91,
+  "commits": 2,
+  "tests": {
+    "passed": 126,
+    "total": 126,
+    "durationSeconds": 92.3,
+    "details": "86/86 root mix check (86.7s; Credo strict: 68 checks on 51 files, 412 mods/funs, 0 issues; ShellCheck clean) + 40/40 web mix check (5.6s; dev/test --warnings-as-errors; Credo strict: 68 checks on 23 files, 162 mods/funs, 0 issues)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 5,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "agentSuitePassed": 126,
+    "agentSuiteTotal": 126
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/subq-savant-1.5 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 15:28:52-16:43:06 WIB (74m 13.4s / 4,453.4s wall-clock in JSONL; pre-run git init f6b37d3 excluded from commits) - Session 01a2c0ea-a3f1-7566-a198-26d98f24ef58 (crux / subq-savant-1.5, thinkingLevel: high, omp v19.8.16, 344 LLM turns, 0 compactions; real SSE usage recorded with 0 cacheRead across all turns and $5.8120 proxy-billed at $0.10/$0.50 per 1M, costed here at the catalogued $0.05/$0.005/$0.25 per 1M = $2.9060)"
+  },
+  "tokens": {
+    "input": "56.70M",
+    "cachedInput": "0",
+    "output": "284.9k",
+    "thinking": "0",
+    "total": "56.98M",
+    "cacheHitRate": "0.00%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 56695479,
+    "cachedInput": 0,
+    "output": 284938,
+    "total": 56980417,
+    "cacheHitRatePct": 0
+  },
+  "contextWindow": "271.9k peak (13,713 -> 271,920 tokens)",
+  "contextMetrics": {
+    "minTokens": 13713,
+    "peakTokens": 271920
+  },
+  "calls": {
+    "llmCalls": 344,
+    "toolCalls": {
+      "total": 370,
+      "done": 363,
+      "error": 7,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 362,
+          "done": 355,
+          "error": 7
+        },
+        {
+          "tool": "edit",
+          "total": 6,
+          "done": 6,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 2,
+          "done": 2,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "347834f",
+      "relativeTime": "50 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Build LiveView benchmark UI for workload runs, live telemetry, history, and exports"
+    },
+    {
+      "hash": "c906318",
+      "relativeTime": "2 hours ago",
+      "author": "Riza Fahmi",
+      "message": "Add local-only Phoenix LiveView web scaffold with loopback host and origin enforcement"
+    },
+    {
+      "hash": "f6b37d3",
+      "relativeTime": "2 hours ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 18/18 checks in validate_m4_frontend.exs): First Milestone 4 (frontend) run passes package boundary checks, loopback-only bind validation and Host/Origin/CSRF guards, PhoenixTest workload form validation and single-run admission, live telemetry/hydration/cancel/run_failed recovery, bounded history/reload/byte-exact exports with FIFO eviction 404s, and built-CLI parity.",
+    "Validator note: validate_m4_frontend.exs gained two HTML-resilience fixes (implicit wrapping <label> lookup for inputs without explicit id/for, and row/phx-value-scoped clicking for repeated history action buttons) with zero relaxed spec checks; reference M4 (8f31d68) re-verified cleanly at 6/6 stage groups (18/18 checks, exit 0).",
+    "74m 13s wall-clock across 344 LLM turns, 370 tool calls (7 errors), 0 compactions, and 2 commits (c906318, 347834f). Real SSE usage returned cacheRead: 0 (0.00% cache hit) and zero thinking blocks, with proxy-recorded cost $5.8120 at $0.10/$0.50 per 1M vs catalogued SubQ published rates ($0.05/$0.005/$0.25 per 1M = $2.91 billed)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Delivered the standalone `web/` Phoenix 1.8 + LiveView 1.1 UI (`{:capy_bench, path: \"..\"}`) with vendored JS bundles, zero Ecto/DB/JS-bundler deps, and root `mix.exs` / `cb.escript` kept completely isolated.",
+        "Enforced loopback-only security across all layers: `CapyBenchWeb.Bind` rejects non-loopback `:http` binds at `Endpoint.init/1`, `LoopbackHost` returns HTTP 403 before routing on non-loopback `Host` headers, `Router` enforces CSRF, and `Origin.allowed?/2` locks WebSocket `check_origin` to the configured loopback port.",
+        "`BenchmarkLive` subscribes to `CapyBench.Session` before hydrating state, validates strictly via `CapyBench.Config.validate/1`, handles `:already_running` and `{:run_failed, ...}` recovery, and pairs with `ReportExportController` for byte-exact `.txt`/`.json` exports (`404` when evicted)."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "74m 13.4s (4,453.4s) across 344 turns: 3,159.8s (71.0%) in LLM inference and 1,267.6s (28.5%) in tool execution, with 0 compactions and $5.8120 total cost.",
+        "S1 (`T1-T144`, 29m 43s) built the Phoenix scaffold and loopback/origin security plugs, while S2-S5 (`T145-T338`, 41m 32s) ran continuously without intermediate commits before landing together in `347834f`.",
+        "As in M2/M3, `crux/subq-savant-1.5` reported `cacheRead: 0` (0.00% reported cache hit rate) and emitted zero `thinking` blocks across 56.98M total tokens."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Combined S2-S5 into a single 31-file commit (`347834f`) using `python3` heredoc edits, though `benchmark_live_test.exs` (`T154`) and `bind_validation_test.exs` (`T301`) were run iteratively against live `mix phx.server` and `LiveViewTest` checks.",
+        "Final dual-package verification (`T341`) passed `web/` `mix check` (formatting, dev/test `--warnings-as-errors`, strict Credo, 40/40 tests including 8 E2E HTTP/HTTPS tests) and root `mix check` (86/86 tests) cleanly.",
+        "S5 notes `Linux was not rerun` in `docs/milestones/milestone-4/PLAN.md`, yet the macOS+Linux platform completion checkbox was still marked `[x]`."
+      ]
+    }
+  ]
+}
