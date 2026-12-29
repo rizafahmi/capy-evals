@@ -1,0 +1,219 @@
+{
+  "category": "scaling",
+  "taskId": "capy-bench-scaling-v1",
+  "timestamp": "2026-12-28T20:06:03+07:00",
+  "codingHarness": "omp",
+  "model": "subq-savant-1.5",
+  "effort": "high",
+  "provider": "SubQ via custom proxy",
+  "durationMinutes": 185,
+  "costUsd": 1.01,
+  "commits": 3,
+  "tests": {
+    "passed": 91,
+    "total": 91,
+    "durationSeconds": 99.5,
+    "details": "Finished in 99.5 seconds (1.2s async, 98.3s sync) - 91 passed (independent re-run: mix check = format --check-formatted + credo --strict [68 checks on 16 files, 207 mods/funs, 0 issues] + shellcheck cb + mix test; mix escript.build regenerated)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "verification": {
+    "holdoutPassed": 6,
+    "holdoutTotal": 6,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 6,
+    "agentClaimedTotal": 6,
+    "agentSuitePassed": 91,
+    "agentSuiteTotal": 91
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/subq-savant-1.5 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 20:06:03-23:10:48 WIB (3h 4m 45s / 11,085s wall-clock in JSONL; pre-run git init 8b4ea2a at 20:05:56 WIB excluded from commits) - Session 01a2bcc2-0c1e-77a0-bc20-32df5744b755 (crux / subq-savant-1.5, thinkingLevel: high, omp v19.8.15, 453 LLM turns; crux proxy omitted all per-turn SSE usage, so tokens were reconstructed by the omp zero-usage estimator calibrated on the M1 SubQ Savant 1.5 run and costed at the catalogued estimated $0.05/$0.005/$0.25 per 1M; 0 compactions)"
+  },
+  "tokens": {
+    "input": "577.7k",
+    "cachedInput": "165.02M",
+    "output": "617.9k",
+    "thinking": "393.5k",
+    "total": "166.22M",
+    "cacheHitRate": "99.65%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 577741,
+    "cachedInput": 165024192,
+    "output": 617888,
+    "thinking": 393524,
+    "total": 166219821,
+    "cacheHitRatePct": 99.65
+  },
+  "contextWindow": "563.4k peak (11,446 -> 563,434 tokens, reconstructed)",
+  "contextMetrics": {
+    "minTokens": 11446,
+    "peakTokens": 563434
+  },
+  "calls": {
+    "llmCalls": 453,
+    "toolCalls": {
+      "total": 549,
+      "done": 543,
+      "error": 6,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 345,
+          "done": 342,
+          "error": 3
+        },
+        {
+          "tool": "read",
+          "total": 100,
+          "done": 100,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 80,
+          "done": 77,
+          "error": 3
+        },
+        {
+          "tool": "write",
+          "total": 24,
+          "done": 24,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "f47c537",
+      "relativeTime": "8 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S6: record increasing-load experiments and milestone 2 verification evidence"
+    },
+    {
+      "hash": "dd566a5",
+      "relativeTime": "8 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S2-S5: constant-rate scheduling, concurrency, reporting, and JSON output"
+    },
+    {
+      "hash": "2354a9f",
+      "relativeTime": "10 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S1: bound completed-response latency aggregation with a 1 ms histogram"
+    },
+    {
+      "hash": "8b4ea2a",
+      "relativeTime": "11 hours ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (est.)",
+      "tokens": "577,741",
+      "rate2026": "$0.05 / 1M",
+      "cost2026": "$0.028887"
+    },
+    {
+      "component": "Cached Input (est., 90% off)",
+      "tokens": "165,024,192",
+      "rate2026": "$0.005 / 1M",
+      "cost2026": "$0.825121"
+    },
+    {
+      "component": "Output (est., incl. 393,524 reasoning)",
+      "tokens": "617,888",
+      "rate2026": "$0.25 / 1M",
+      "cost2026": "$0.154472"
+    },
+    {
+      "component": "Total",
+      "tokens": "166,219,821",
+      "cost2026": "$1.008480"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: M2 load-contract audit, V1 baseline & histogram design",
+      "stepRange": "1–259",
+      "llmCalls": 84,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 121903,
+      "costUsd": 0.1
+    },
+    {
+      "slice": "S1: bound completed-response latency aggregation with a 1 ms histogram (2354a9f)",
+      "stepRange": "260–336",
+      "llmCalls": 37,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 22348,
+      "costUsd": 0.06
+    },
+    {
+      "slice": "Combined S2-S5: constant-rate scheduling, concurrency pool, reporting & JSON output (dd566a5)",
+      "stepRange": "337–865",
+      "llmCalls": 263,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 223986,
+      "costUsd": 0.65
+    },
+    {
+      "slice": "S6: increasing-load experiments & release verification evidence (f47c537)",
+      "stepRange": "866–1004",
+      "llmCalls": 69,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 25287,
+      "costUsd": 0.2
+    }
+  ],
+  "notes": [
+    "6/6 full-pass on Capy Bench Scaling v1 (Milestone 2): subq-savant-1.5 (High) on omp v19.8.15 cleared all 6 holdout slice groups (26/26 checks across 52 built-CLI runs) and 91/91 mix check tests (Credo 0 issues) in 3h 4m 45s at $1.01 estimated. Previously scored 2/6 under stricter text-layout regexes before validate_m2_scaling.exs was aligned (with maintainer approval) to the README contract (lines 326-342): achieved-rate denominators/time units and the latency sample count, 1 ms resolution, and p50/p95 are no longer tied to literal `start rate:`/`throughput:` wording, while every behavioral, numeric, JSON schema v1, TLS, concurrency, timeout, and foreground PTY Ctrl-C check remains strict.",
+    "Estimated $1.01 at SubQ Savant 1.5 Catalog Rates ($0.05/$0.005/$0.25) - crux proxy omitted all SSE usage across 453 turns, so 166.22M tokens were reconstructed (99.65% cache hit, peak prompt 563,434)",
+    "Three-Commit Execution Shape (185m): S1 committed alone (2354a9f), S2-S5 built as one architecture and committed together (dd566a5), then S6 increasing-load experiments and release evidence (f47c537); 0 compactions"
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Bounded 1 ms histogram in `lib/capy_bench/statistics.ex` (`max_bin: timeout_ms`, `ceil_ms(0) -> 0`, `div(us + 999, 1_000)` upward rounding, overflow clamping, integer nearest-rank `div(p * total + 99, 100)`).",
+        "Constant-rate scheduler (`lib/capy_bench/schedule.ex`) uses `ceil_div(index * 1_000, rate)` for `opportunity_time_ms` and `div(elapsed_ms * rate, 1_000)` for `latest_due_index`, avoiding early dispatches on non-integer ms boundaries.",
+        "Coordinator (`Runner`) owns a bounded `idle_conns` pool and spawns monitored workers that transfer new sockets via `Mint.HTTP.controlling_process/2` (`cli.ex`), while `HTTP.get/3` enforces microsecond total deadlines and 6-category failure classification."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Marathon 184m 45.2s (11,085.2s) session across 453 turns: 8,738.2s (78.8%) in LLM inference, 2,308.1s (20.8%) in synchronous tools, and 42.1s (0.4%) in async background waits.",
+        "Heavy polling and test overhead: 77 `mix test` runs (1,024.5s sync), 22 `sleep` polling commands (616.2s sync, with `sleep-1..sleep-9` hitting the 60s background cap), 30 `podman` calls (525.2s sync), and 10 `mix check` runs (481.7s sync).",
+        "`crux/subq-savant-1.5` reported `0` tokens on all 453 `usage` blocks (preventing exact cache-rate math and likely masking compaction triggers), but emitted 211 `thinking` blocks totaling 1,275,182 characters (788k in S2-S5 alone)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Collapsed S2-S5 into a single 321-turn commit (`dd566a5`) rather than slice-by-slice commits, but maintained strict test quality (91/91 `mix check` tests passing, 33 built-CLI tests in `test/cb_cli_test.exs`, 0 Credo issues).",
+        "Post-commit verification (`T448-T450`) rebuilt `cb.escript` and re-ran `mix format --check-formatted`, `mix compile --warnings-as-errors`, and `mix test` cleanly.",
+        "Platform checkbox in `docs/milestones/milestone-2/PLAN.md` verified Linux (`debian-bookworm`, `linux/arm64`) via 30 local `podman` invocations on the same macOS arm64 host, with both `results_darwin.txt` and `results_linux.txt` recorded."
+      ]
+    }
+  ]
+}

@@ -222,9 +222,9 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
         <div class="atlas-section-head">
           <div>
             <span class="section-kicker">Same model + harness across tracks</span>
-            <h2 id="cohort-heading">Cross-milestone cohort matrix</h2>
+            <h2 id="cohort-heading">Cross-milestone leaderboard</h2>
             <p class="atlas-section-sub">
-              Side-by-side results for every exact (model, harness) pair with published runs on multiple active tracks. No composite score averaging.
+              Exact (model, harness) pairs tested on multiple active tracks - ranked by total stages passed, then fastest combined duration.
             </p>
           </div>
         </div>
@@ -233,15 +233,18 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
           <table class="atlas-cohort-table">
             <thead>
               <tr>
+                <th scope="col">#</th>
                 <th scope="col">Model &amp; harness</th>
                 {ACTIVE_BENCHMARK_CATEGORIES.map((cat) => (
                   <th scope="col">{cat.milestone} {cat.label}</th>
                 ))}
+                <th scope="col">Total</th>
               </tr>
             </thead>
             <tbody>
-              {crossMilestoneRows.map((row) => (
+              {crossMilestoneRows.map((row, rowIndex) => (
                 <tr>
+                  <td class="mono">#{rowIndex + 1}</td>
                   <th scope="row">
                     <strong>{row.model}</strong>
                     <div class="mono" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400;">
@@ -267,6 +270,14 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
                       </td>
                     );
                   })}
+                  <td>
+                    <span class="atlas-cohort-cell-link">
+                      <strong>{row.totalPassed}/{row.totalStages}</strong>
+                      <span>{formatDuration(row.totalDurationMinutes)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{formatCost(row.totalCostUsd)}</span>
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>

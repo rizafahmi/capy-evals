@@ -678,6 +678,50 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'Alibaba Cloud Model Studio qwen4-max rates ($1.50/$0.075/$4.50 per 1M) over transcript usage ($3.8124 recorded in JSONL; custom proxy crux/qwen4-max)',
   },
+  'claude-sonnet-5-6': {
+    modelKey: 'claude-sonnet-5-6',
+    displayName: 'claude-sonnet-5-6',
+    provider: 'Anthropic via custom proxy',
+    billedTier: {
+      label: '2026 Anthropic Claude Sonnet 5.6 API (95% cache off)',
+      inputPerMillionUsd: 2.0,
+      cachedInputPerMillionUsd: 0.1,
+      outputPerMillionUsd: 10.0,
+      notes:
+        'Official Anthropic Claude Sonnet 5.6 rates ($2.00/$0.10/$10.00 per 1M; crux proxy transcript recorded $0.00 per-turn cost)',
+    },
+    standardApiTier: {
+      label: '2026 Anthropic Claude Sonnet 5.6 API',
+      inputPerMillionUsd: 2.0,
+      cachedInputPerMillionUsd: 0.1,
+      outputPerMillionUsd: 10.0,
+    },
+    pricingBadge: '95% cache off ($0.10/1M)',
+    pricingStatusNote:
+      'Estimated from official Anthropic Claude Sonnet 5.6 rates ($2.00/$0.10/$10.00 per 1M) over real transcript usage (crux/claude-sonnet-5-6 recorded $0.00 per-turn cost in JSONL)',
+  },
+  'claude-haiku-5-5': {
+    modelKey: 'claude-haiku-5-5',
+    displayName: 'claude-haiku-5-5',
+    provider: 'Anthropic via custom proxy',
+    billedTier: {
+      label: '2026 Anthropic Claude Haiku 5.5 API (90% cache off)',
+      inputPerMillionUsd: 0.1,
+      cachedInputPerMillionUsd: 0.01,
+      outputPerMillionUsd: 0.5,
+      notes:
+        'Official Anthropic Claude Haiku 5.5 rates for prompts up to 100K tokens ($0.10/$0.01/$0.50 per 1M; crux proxy transcript recorded $0.00 per-turn cost)',
+    },
+    standardApiTier: {
+      label: '2026 Anthropic Claude Haiku 5.5 API',
+      inputPerMillionUsd: 0.1,
+      cachedInputPerMillionUsd: 0.01,
+      outputPerMillionUsd: 0.5,
+    },
+    pricingBadge: '90% cache off ($0.01/1M)',
+    pricingStatusNote:
+      'Estimated from official Anthropic Claude Haiku 5.5 rates for prompts up to 100K tokens ($0.10/$0.01/$0.50 per 1M) over real transcript usage (crux/claude-haiku-5-5 recorded $0.00 per-turn cost in JSONL)',
+  },
   'subq-savant-1.5': {
     modelKey: 'subq-savant-1.5',
     displayName: 'subq-savant-1.5',

@@ -2912,7 +2912,6 @@ a.commit-stage-badge:focus-visible {
   margin: 0.25rem 0 0;
   color: var(--text-muted);
   font-size: 0.95rem;
-  max-inline-size: 64ch;
 }
 
 /* 5-Step Milestone Progression Rail */

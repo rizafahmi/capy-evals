@@ -50,6 +50,11 @@ export interface CrossMilestoneCohortRow {
   harness: string;
   cells: Partial<Record<BenchmarkCategoryId, CrossMilestoneCell>>;
   trackCount: number;
+  totalPassed: number;
+  totalStages: number;
+  completionRatio: number;
+  totalDurationMinutes: number;
+  totalCostUsd: number;
 }
 
 export interface ForensicDispatchItem {
@@ -155,22 +160,33 @@ export function computeCrossMilestoneCohorts(
         timestamp: picked.data.timestamp,
       };
     }
+    const cellList = Object.values(cells);
+    const totalPassed = cellList.reduce((sum, cell) => sum + cell.completed, 0);
+    const totalStages = cellList.reduce((sum, cell) => sum + cell.total, 0);
     rows.push({
       pairKey,
       model: entry.model,
       harness: entry.harness,
       cells,
       trackCount: entry.byCat.size,
+      totalPassed,
+      totalStages,
+      completionRatio: totalStages > 0 ? totalPassed / totalStages : 0,
+      totalDurationMinutes: cellList.reduce((sum, cell) => sum + cell.durationMinutes, 0),
+      totalCostUsd: cellList.reduce((sum, cell) => sum + cell.costUsd, 0),
     });
   }
 
-  // Sort deterministically: more tracks first, then fastest M2/M1 representative
-  return rows.sort((a, b) => {
-    if (b.trackCount !== a.trackCount) return b.trackCount - a.trackCount;
-    const aTime = a.cells.scaling?.durationMinutes ?? a.cells.systems?.durationMinutes ?? 9999;
-    const bTime = b.cells.scaling?.durationMinutes ?? b.cells.systems?.durationMinutes ?? 9999;
-    return aTime - bTime || a.model.localeCompare(b.model);
-  });
+  // Ranked leaderboard: most total stages passed, then highest completion
+  // ratio, then fastest combined duration, then lowest combined cost.
+  return rows.sort(
+    (a, b) =>
+      b.totalPassed - a.totalPassed ||
+      b.completionRatio - a.completionRatio ||
+      a.totalDurationMinutes - b.totalDurationMinutes ||
+      a.totalCostUsd - b.totalCostUsd ||
+      a.model.localeCompare(b.model)
+  );
 }
 
 export function findCrossTrackRuns(

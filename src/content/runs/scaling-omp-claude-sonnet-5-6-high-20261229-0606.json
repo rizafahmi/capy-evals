@@ -1,0 +1,261 @@
+{
+  "category": "scaling",
+  "taskId": "capy-bench-scaling-v1",
+  "timestamp": "2026-12-29T06:06:47+07:00",
+  "codingHarness": "omp",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "provider": "Anthropic via custom proxy",
+  "durationMinutes": 60,
+  "costUsd": 9.42,
+  "commits": 6,
+  "tests": {
+    "passed": 68,
+    "total": 68,
+    "durationSeconds": 103.8,
+    "details": "Finished in 103.8 seconds (1.3s async, 102.4s sync) - 68 passed (independent re-run: mix check = format --check-formatted + credo --strict [68 checks on 24 files, 173 mods/funs, 0 issues] + shellcheck cb + mix test; mix escript.build regenerated)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "verification": {
+    "holdoutPassed": 6,
+    "holdoutTotal": 6,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 6,
+    "agentClaimedTotal": 6,
+    "agentSuitePassed": 68,
+    "agentSuiteTotal": 68
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/cc-claude-sonnet-5-6 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 06:06:47-07:06:54 WIB (60m 7s / 3,607s wall-clock in JSONL; pre-run git init b9fa834 at 06:06:14 WIB excluded from commits) - Session 01a2bee8-099a-76cb-98a5-4901835d38ea (crux / claude-sonnet-5-6, thinkingLevel: high, omp v19.8.15, 81 LLM turns; real per-turn token usage in JSONL, $0.00 per-turn cost omitted by crux proxy so cost is estimated at official Anthropic Sonnet 5.6 rates; 1 real compaction (handoff) at L260, 115,040 -> 28,764 tokens)"
+  },
+  "tokens": {
+    "input": "3.99M",
+    "cachedInput": "803.5k",
+    "output": "136.6k",
+    "thinking": "55.4k",
+    "total": "4.93M",
+    "cacheHitRate": "16.77%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 3987982,
+    "cachedInput": 803531,
+    "output": 136611,
+    "thinking": 55399,
+    "total": 4928124,
+    "cacheHitRatePct": 16.77
+  },
+  "contextWindow": "105.9k peak (16,283 → 105,872 tokens)",
+  "contextMetrics": {
+    "minTokens": 16283,
+    "peakTokens": 105872
+  },
+  "calls": {
+    "llmCalls": 81,
+    "toolCalls": {
+      "total": 121,
+      "done": 117,
+      "error": 4,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 95,
+          "done": 92,
+          "error": 3
+        },
+        {
+          "tool": "read",
+          "total": 9,
+          "done": 9,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 9,
+          "done": 8,
+          "error": 1
+        },
+        {
+          "tool": "edit",
+          "total": 8,
+          "done": 8,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "4c61581",
+      "relativeTime": "33 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Complete milestone 2: load experiments, mint 1.12, docs"
+    },
+    {
+      "hash": "c126813",
+      "relativeTime": "52 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Add versioned JSON results"
+    },
+    {
+      "hash": "4128f9e",
+      "relativeTime": "61 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Report delivered load and failure categories"
+    },
+    {
+      "hash": "3766288",
+      "relativeTime": "68 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Add bounded concurrent requests"
+    },
+    {
+      "hash": "6b0d321",
+      "relativeTime": "74 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Add duration, timeout, and rate options with nonblocking dispatch"
+    },
+    {
+      "hash": "0afadab",
+      "relativeTime": "86 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Bound latency aggregation with a 1 ms histogram"
+    },
+    {
+      "hash": "b9fa834",
+      "relativeTime": "2 hours ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (est.)",
+      "tokens": "3,987,982",
+      "rate2026": "$2.00 / 1M",
+      "cost2026": "$7.975964"
+    },
+    {
+      "component": "Cached Input (est., 95% off)",
+      "tokens": "803,531",
+      "rate2026": "$0.10 / 1M",
+      "cost2026": "$0.080353"
+    },
+    {
+      "component": "Output (est., incl. 55,399 reasoning)",
+      "tokens": "136,611",
+      "rate2026": "$10.00 / 1M",
+      "cost2026": "$1.366110"
+    },
+    {
+      "component": "Total",
+      "tokens": "4,928,124",
+      "cost2026": "$9.422427"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: M2 load-contract audit & starter review",
+      "stepRange": "1–24",
+      "llmCalls": 8,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 23729,
+      "costUsd": 0.44
+    },
+    {
+      "slice": "S1: bound latency aggregation with a 1 ms histogram (0afadab)",
+      "stepRange": "25–33",
+      "llmCalls": 3,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 797,
+      "costUsd": 0.14
+    },
+    {
+      "slice": "S2: duration, timeout & rate options with nonblocking dispatch (6b0d321)",
+      "stepRange": "34–62",
+      "llmCalls": 10,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 29803,
+      "costUsd": 0.82
+    },
+    {
+      "slice": "S3: bounded concurrent requests (3766288)",
+      "stepRange": "63–81",
+      "llmCalls": 8,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 126,
+      "costUsd": 0.8
+    },
+    {
+      "slice": "S4: delivered-load reporting & failure categories (4128f9e)",
+      "stepRange": "82–99",
+      "llmCalls": 8,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 276,
+      "costUsd": 0.98
+    },
+    {
+      "slice": "S5: versioned JSON results (c126813)",
+      "stepRange": "100–132",
+      "llmCalls": 14,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 191,
+      "costUsd": 2.44
+    },
+    {
+      "slice": "S6: increasing-load experiments & milestone completion (4c61581)",
+      "stepRange": "133–205",
+      "llmCalls": 30,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 477,
+      "costUsd": 3.8
+    }
+  ],
+  "notes": [
+    "6/6 Full-Pass Holdout: All six slice groups pass every validator check (26/26 checks across 52 built-CLI runs) under the README-aligned text checks, and the agent self-suite passes 68/68 under mix check",
+    "Estimated $9.42 at Anthropic Sonnet 5.6 Catalog Rates ($2.00/$0.10/$10.00) - crux proxy logged real per-turn tokens but $0.00 cost across 81 turns, so 4.93M tokens were costed at official rates (16.77% cache hit, peak prompt 105,872, 1 compaction)",
+    "Six-Commit Slice-by-Slice Execution (60m): S1-S5 each committed separately (0afadab-c126813), then S6 increasing-load experiments and milestone completion (4c61581); 81 LLM turns, 1 real compaction"
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Worker-owned connection pool in `lib/capy_bench/runner.ex`: each idle worker holds its `CapyBench.HTTP` socket across requests, re-checks `Schedule.admits?/3` after reservation, and is killed after `timeout_ms + 50 ms` grace on overrun.",
+        "Exact native-unit math in `lib/capy_bench/latency.ex` and `lib/capy_bench/schedule.ex`: upward rounding to 1 ms bins (`div(duration + per_ms - 1, per_ms)`), `ceil` opportunity timestamps, and sub-ms `Runner.await/2` polling.",
+        "Reconfigured `:logger` to `:standard_error` in `lib/capy_bench/cli.ex` so runtime diagnostics never pollute stdout JSON, and upgraded `mint` 1.11.0 to 1.12.2 after `mix hex.audit` flagged a critical hostname-check bypass."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "60m 07.1s (3,607.1s) across 81 turns: 1,498.2s (41.5%) in LLM inference and 2,108.6s (58.5%) in tool execution, with a 265.2s single-turn inference spike at `T12` (17,408 output tokens) during S2.",
+        "Repeated `sleep` polling (59-90s blocks across 13+ turns) waiting on backgrounded `mix check` and Linux Podman jobs accounted for a major share of tool-wait wall-clock.",
+        "Prefix cache hit 72-76% in Prep/S1/S2, then collapsed to 0% from `T20` through `T81` (16.77% session average across 4.93M total tokens), with one compaction at `23:52:27Z` (`tokensBefore=115,040`)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Clean 6-commit slice progression (`0afadab..4c61581`) with verified red-phase failing test runs in S1 (5/5), S3 (4/4), S4 (7/7), and S5 (5/5), plus an explicit disclosure that S2 lacked a captured failing run.",
+        "Candidly documented an unexplained 13-miss pacing test flake (passed 3x in isolation and in final runs) and cleaned up a stray `erl_crash.dump` from a `ulimit -n 64` probe before handoff.",
+        "Passed all 68 `mix check` tests (`mix format`, `credo --strict`, ShellCheck) on macOS arm64 and verified Linux aarch64 in a 5-CPU Podman VM (67/67 `mix check` + standalone IPv6 test; `x86_64` explicitly marked untested)."
+      ]
+    }
+  ]
+}

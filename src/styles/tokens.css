@@ -264,11 +264,19 @@ mark[data-hl] {
   white-space: nowrap;
 }
 
-.hl-acid,    mark[data-hl="acid"]    { background-color: var(--hl-acid); }
-.hl-violet,  mark[data-hl="violet"]  { background-color: var(--hl-violet); }
-.hl-mint,    mark[data-hl="mint"]    { background-color: var(--hl-mint); }
-.hl-sky,     mark[data-hl="sky"]     { background-color: var(--hl-sky); }
-.hl-magenta, mark[data-hl="magenta"] { background-color: var(--hl-magenta); }
+.hl-acid,    mark[data-hl="acid"]    { background-color: var(--hl-acid); color: var(--hl-ink); }
+.hl-violet,  mark[data-hl="violet"]  { background-color: var(--hl-violet); color: var(--hl-ink); }
+.hl-mint,    mark[data-hl="mint"]    { background-color: var(--hl-mint); color: var(--hl-ink); }
+.hl-sky,     mark[data-hl="sky"]     { background-color: var(--hl-sky); color: var(--hl-ink); }
+.hl-magenta, mark[data-hl="magenta"] { background-color: var(--hl-magenta); color: var(--hl-ink); }
+
+/* Highlighter badges always carry dark ink, even inside links or on hover,
+   where prose/card link colors would otherwise wash them out. */
+:is(a, .prose a, .prose-link):is(:link, :visited, :hover, :focus-visible, :active)
+  :is(.hl, .hl-acid, .hl-sky, .hl-mint, .hl-violet, .hl-magenta),
+:is(a, .prose-link):is(.hl, .hl-acid, .hl-sky, .hl-mint, .hl-violet, .hl-magenta) {
+  color: var(--hl-ink);
+}
 
 .tag-outline {
   display: inline-flex;

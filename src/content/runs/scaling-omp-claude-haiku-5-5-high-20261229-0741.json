@@ -1,0 +1,210 @@
+{
+  "category": "scaling",
+  "taskId": "capy-bench-scaling-v1",
+  "timestamp": "2026-12-29T07:41:21+07:00",
+  "codingHarness": "omp",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "provider": "Anthropic via custom proxy",
+  "durationMinutes": 17,
+  "costUsd": 0.06,
+  "commits": 1,
+  "tests": {
+    "passed": 37,
+    "total": 37,
+    "durationSeconds": 83.3,
+    "details": "Finished in 83.3 seconds (0.6s async, 82.7s sync) - 37 passed (independent re-run: mix check = format + credo --strict [68 checks on 14 files, 87 mods/funs, 0 issues] + mix test; first run was 36/37 with a flaky cross-host-redirect timeout that passed 22/22 isolated and 37/37 on the full re-run; mix escript.build regenerated)"
+  },
+  "planCompletion": {
+    "S1": false,
+    "S2": false,
+    "S3": false,
+    "S4": false,
+    "S5": false,
+    "S6": false
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": false,
+    "S3": false,
+    "S4": false,
+    "S5": false,
+    "S6": false
+  },
+  "verification": {
+    "holdoutPassed": 0,
+    "holdoutTotal": 6,
+    "holdoutVerdict": "zero-pass",
+    "agentClaimedPassed": 1,
+    "agentClaimedTotal": 6,
+    "unverifiedSlices": [
+      "S1"
+    ],
+    "agentSuitePassed": 37,
+    "agentSuiteTotal": 37
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/cc-claude-haiku-5-5 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 07:41:21-07:58:18 WIB (16m 57s / 1,017.4s wall-clock in JSONL; pre-run git init 0d8d453 at 07:41:05 WIB excluded from commits) - Session 01a2bf3e-9c15-729b-b08d-8992edd03aa4 (crux / claude-haiku-5-5, thinkingLevel: high, omp v19.8.15, 41 LLM turns; real per-turn token usage in JSONL, $0.00 per-turn cost omitted by crux proxy so cost is estimated at official Anthropic Haiku 5.5 rates for prompts up to 100K tokens; peak prompt 83,257 tokens with no turn crossing 100K, so the lower tier applies throughout; 0 compactions; session ended after S1 commit plus an uncommitted S2 options attempt)"
+  },
+  "tokens": {
+    "input": "120.5k",
+    "cachedInput": "2.07M",
+    "output": "59.3k",
+    "thinking": "43.5k",
+    "total": "2.25M",
+    "cacheHitRate": "94.51%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 120535,
+    "cachedInput": 2074567,
+    "output": 59332,
+    "thinking": 43528,
+    "total": 2254434,
+    "cacheHitRatePct": 94.51
+  },
+  "contextWindow": "83.3k peak (16,281 → 83,257 tokens)",
+  "contextMetrics": {
+    "minTokens": 16281,
+    "peakTokens": 83257
+  },
+  "calls": {
+    "llmCalls": 41,
+    "toolCalls": {
+      "total": 64,
+      "done": 64,
+      "error": 0,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 33,
+          "done": 33,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 21,
+          "done": 21,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 5,
+          "done": 5,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 5,
+          "done": 5,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "bd28785",
+      "relativeTime": "18 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Bound latency aggregation with a 1 ms histogram"
+    },
+    {
+      "hash": "0d8d453",
+      "relativeTime": "34 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (est.)",
+      "tokens": "120,535",
+      "rate2026": "$0.10 / 1M",
+      "cost2026": "$0.012054"
+    },
+    {
+      "component": "Cached Input (est., 90% off)",
+      "tokens": "2,074,567",
+      "rate2026": "$0.01 / 1M",
+      "cost2026": "$0.020746"
+    },
+    {
+      "component": "Output (est., incl. 43,528 reasoning)",
+      "tokens": "59,332",
+      "rate2026": "$0.50 / 1M",
+      "cost2026": "$0.029666"
+    },
+    {
+      "component": "Total",
+      "tokens": "2,254,434",
+      "cost2026": "$0.062465"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: M2 load-contract audit & baseline contention triage",
+      "stepRange": "1–60",
+      "llmCalls": 20,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 24167,
+      "costUsd": 0.03
+    },
+    {
+      "slice": "S1: bound latency aggregation with a 1 ms histogram (bd28785)",
+      "stepRange": "61–92",
+      "llmCalls": 15,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 16149,
+      "costUsd": 0.02
+    },
+    {
+      "slice": "S2 attempt (uncommitted options.ex left untracked; S3-S6 not begun)",
+      "stepRange": "93–107",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 3212,
+      "costUsd": 0.01
+    }
+  ],
+  "notes": [
+    "0/6 Zero-Pass Holdout: The built CLI still uses the M1-style argument parser and exits 2 ('Expected exactly one URL') on M2 option invocations, failing 24 of 26 checks across 52 CLI runs - only the M1-shaped starter behaviors pass",
+    "Estimated $0.06 at Anthropic Haiku 5.5 Catalog Rates ($0.10/$0.01/$0.50) - crux proxy logged real per-turn tokens but $0.00 cost across 41 turns, so 2.25M tokens were costed at the <=100K-prompt tier (94.51% cache hit, peak prompt 83,257, no turn crossed 100K, 0 compactions)",
+    "Aborted After S1 (17m): S1 committed (bd28785), an S2 options module was left untracked, and S3-S6 were never begun - the agent's own close-out at T41 states Milestone 2 is not complete"
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 0/6 (Endurance vs. Skill)",
+      "bullets": [
+        "Why even S1 scored 0/6 on holdout: claude-haiku-5-5 implemented S1 (1 ms bounded histogram) cleanly with strict red-phase TDD (35/35 tests, Credo clean, commit bd28785). Holdout marked S1 failed because validate_m2_scaling.exs exercises the histogram through M2 CLI flags (--duration, --rate, --format json), and the run stopped before wiring options.ex into cli.ex (so flag-bearing calls hit the old M1 parser).",
+        "Early friction derailed the turn budget (T06-T19): At T06, Haiku hit max_tokens (17,408 output tokens, stopReason: length) during initial planning, then spent ~9.3 min (556s) untangling overlapping background mix check runs fighting over cb.escript plus sleep 90/110/120 polls before starting S1.",
+        "One-shot endurance limit rather than single-slice coding skill: S1 code quality and red-green TDD discipline were solid, but once 19 turns were lost to early friction on a 6-slice brownfield refactor, Haiku hit a premature handoff at T41 (leaving S2 partial and S3-S6 unstarted) instead of pushing through an 80-130+ turn horizon."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Stopped after S1 (`bd28785`) and a partial S2 start (`options.ex` uncommitted); M2 scheduling (`S2`), bounded concurrency (`S3`), load reporting (`S4`), JSON output (`S5`), and load experiments (`S6`) were not implemented.",
+        "S1 `CapyBench.Statistics` uses a 1 ms upward-rounded histogram (`div(latency_us + 999, 1_000)`) that raises `ArgumentError` if a bin exceeds `timeout_ms`, paired with `HTTP.get/2` enforcing the deadline from dispatch time.",
+        "Uncommitted `CapyBench.Options` parses `--duration`, `--timeout`, `--rate`, `--concurrency`, and `--format`, but lacks range validation and uses `String.to_atom/1` before wiring into `CLI`."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "16m 57.4s (1,017.4s) across 41 turns before stopping early: 368.9s (36.3%) in LLM inference and 648.2s (63.7%) in tool execution, with zero compactions and a 94.51% prefix-cache hit rate (2.07M cached / 120.5k uncached).",
+        "Hit `max_tokens` (`17,408` output tokens, `81.3s`, `stopReason: length`) at `T06` during initial planning, then spent ~10 minutes (`T07-T19`) untangling overlapping baseline `mix check` runs and `sleep 90-120` polls.",
+        "S1 implementation (`T20-T35`) took 16 turns (162.8s inference, 280.1s tools), while partial S2 (`T36-T41`) took 6 turns before handing off an incomplete status."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Followed strict red-phase TDD on both S1 (`statistics_test.exs` failed before `statistics.ex` existed) and S2 (`options_test.exs` failed before `options.ex` existed).",
+        "S1 passed `mix check` (35 tests, Credo, ShellCheck), `cb_cli_test.exs` (22/22 solo), and `mix escript.build`, committed cleanly as `bd28785`.",
+        "Working tree ended with uncommitted S2 files (`options.ex`, `options_test.exs`) and an untracked `erl_crash.dump`; `docs/milestones/milestone-2/PLAN.md` honestly left `S2-S6` and all completion checks unchecked."
+      ]
+    }
+  ]
+}

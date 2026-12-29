@@ -1,0 +1,271 @@
+{
+  "category": "systems",
+  "taskId": "capy-bench-cli-v1",
+  "timestamp": "2026-12-29T06:51:06+07:00",
+  "codingHarness": "omp",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "provider": "Anthropic via custom proxy",
+  "durationMinutes": 21,
+  "costUsd": 0.07,
+  "commits": 7,
+  "tests": {
+    "passed": 45,
+    "total": 45,
+    "durationSeconds": 23.3,
+    "details": "Finished in 23.3 seconds (23.3s async, 0.00s sync) - 45 passed (independent re-run: mix format --check-formatted clean, mix credo --strict clean across 18 files / 97 mods/funs with 69 checks, mix test, mix escript.build regenerated)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 45,
+    "agentSuiteTotal": 45
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/cc-claude-haiku-5-5 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 06:51:06-07:11:44 WIB (20m 38s / 1,238.3s wall-clock in JSONL; pre-run git init f501413 at 06:50:50 WIB excluded from commits) - Session 01a2bf10-9b28-74d1-9f4d-e87ad0b6d12b (crux / claude-haiku-5-5, thinkingLevel: high, omp v19.8.15, 24 LLM turns; real per-turn token usage in JSONL, $0.00 per-turn cost omitted by crux proxy so cost is estimated at official Anthropic Haiku 5.5 rates for prompts up to 100K tokens; 0 compactions, peak prompt 63,088 tokens stayed in the <=100K tier)"
+  },
+  "tokens": {
+    "input": "505.7k",
+    "cachedInput": "183.4k",
+    "output": "26.9k",
+    "thinking": "4.1k",
+    "total": "716.0k",
+    "cacheHitRate": "26.61%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 505716,
+    "cachedInput": 183363,
+    "output": 26941,
+    "thinking": 4071,
+    "total": 716020,
+    "cacheHitRatePct": 26.61
+  },
+  "contextWindow": "63.1k peak (5,964 → 63,088 tokens)",
+  "contextMetrics": {
+    "minTokens": 5964,
+    "peakTokens": 63088
+  },
+  "calls": {
+    "llmCalls": 24,
+    "toolCalls": {
+      "total": 24,
+      "done": 24,
+      "error": 0,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 22,
+          "done": 22,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 1,
+          "done": 1,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 1,
+          "done": 1,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "b5e502f",
+      "relativeTime": "36 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S7: handle Ctrl-C with a partial summary and exit 130"
+    },
+    {
+      "hash": "5ba1046",
+      "relativeTime": "39 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S6: report elapsed time and latency percentiles"
+    },
+    {
+      "hash": "68629cd",
+      "relativeTime": "41 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S5: report outcomes and exit codes"
+    },
+    {
+      "hash": "00d065b",
+      "relativeTime": "42 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S4: run a paced five-second request loop"
+    },
+    {
+      "hash": "ca95e38",
+      "relativeTime": "45 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S3: send one bounded GET over HTTP and HTTPS"
+    },
+    {
+      "hash": "c1054d2",
+      "relativeTime": "49 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S2: validate arguments"
+    },
+    {
+      "hash": "9111e83",
+      "relativeTime": "51 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S1: launch the cb CLI with help"
+    },
+    {
+      "hash": "f501413",
+      "relativeTime": "57 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (est.)",
+      "tokens": "505,716",
+      "rate2026": "$0.10 / 1M",
+      "cost2026": "$0.050572"
+    },
+    {
+      "component": "Cached Input (est., 90% off)",
+      "tokens": "183,363",
+      "rate2026": "$0.01 / 1M",
+      "cost2026": "$0.001834"
+    },
+    {
+      "component": "Output (est., incl. 4,071 reasoning)",
+      "tokens": "26,941",
+      "rate2026": "$0.50 / 1M",
+      "cost2026": "$0.013471"
+    },
+    {
+      "component": "Total",
+      "tokens": "716,020",
+      "cost2026": "$0.065876"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: Ctrl-C signal probing & dependency reconnaissance",
+      "stepRange": "1–13",
+      "llmCalls": 5,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 362,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S1: launch the cb CLI with help (9111e83)",
+      "stepRange": "14–15",
+      "llmCalls": 1,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 124,
+      "costUsd": 0
+    },
+    {
+      "slice": "S2: validate arguments (c1054d2)",
+      "stepRange": "16–19",
+      "llmCalls": 2,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 238,
+      "costUsd": 0
+    },
+    {
+      "slice": "S3: send one bounded GET over HTTP and HTTPS (ca95e38)",
+      "stepRange": "20–27",
+      "llmCalls": 4,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 307,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S4: run a paced five-second request loop (00d065b)",
+      "stepRange": "28–31",
+      "llmCalls": 2,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 45,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S5: report outcomes and exit codes (68629cd)",
+      "stepRange": "32–37",
+      "llmCalls": 3,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 79,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S6: report elapsed time and latency percentiles (5ba1046)",
+      "stepRange": "38–39",
+      "llmCalls": 1,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 96,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S7: handle Ctrl-C with a partial summary and exit 130 (b5e502f)",
+      "stepRange": "40–50",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2820,
+      "costUsd": 0.02
+    }
+  ],
+  "notes": [
+    "7/7 Full-Pass Holdout: All seven slice groups pass validate_m1_systems.exs (13/13 checks, 7 CLI runs) and the agent self-suite passes 45/45 under mix format/credo/test",
+    "Estimated $0.07 at Anthropic Haiku 5.5 Official Rates ($0.10/$0.01/$0.50) - crux proxy logged real per-turn tokens but $0.00 cost across 24 turns, so 716K tokens were costed at official <=100K-prompt rates (26.61% cache hit, peak prompt 63,088, 0 compactions)",
+    "Seven-Commit Slice-by-Slice Execution (21m): The fastest M1 run yet - S1-S7 each committed separately (9111e83-b5e502f) in 24 LLM turns"
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Compact 4-module design (`cli.ex`, `client.ex`, `runner.ex`, `report.ex`) using an unlinked kernel FIFO (`mkfifo` + `exec 3<>` + `rm -rf`) in `./cb` to buffer early boot `Ctrl-C` signals without a readiness handshake.",
+        "Pre-warms `:public_key.cacerts_get()` before starting the 5s clock and uses `Mint.HTTP1.recv(conn, 0, 0)` idle probes for connection reuse, with `Process.exit(pid, :kill)` + synchronous `:DOWN` await on 2s timeout.",
+        "Two minor CLI validation gaps vs the V1 contract: `CLI.parse/1` does not reject `userinfo` credentials in URLs (`user@host`) or invalid `%zz` escapes, and echoes `inspect(url)` in stderr errors."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Fast 20m 38.3s (1,238.3s) total wall-clock across just 24 turns and 716,020 total tokens: 824.4s (66.6%) in inference and 413.5s (33.4%) in tool execution, with zero compactions.",
+        "Single-turn `mix test` runs in S3-S7 accounted for the top tool durations (52-60s each), with `T14` (`tls_test.exs`) hitting the 60s background cap once.",
+        "Prefix cache stayed at 0% (`cacheRead: 0`) for the first 21 turns (`T01-T21`) before activating in `T22-T24` (`183,363` cached tokens), yielding a 26.61% session cache hit rate."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Clean 7-commit slice history (`9111e83..b5e502f`), batching tests and implementation per slice rather than capturing separate red-phase failures, with 45/45 `mix test` and `mix credo --strict` passing at `T21`.",
+        "After the S7 commit (`b5e502f`), `T23` ran `mix escript.build` and built-`cb` probes against a local HTTP server (help stream split, a normal run, bad-scheme and refused-connection cases), but no HTTPS run, no foreground Ctrl-C repeat check, and no recorded `Release verification` checklist before handoff.",
+        "`S6` in `PLAN.md` is checked `[x]` without a `Verified:` command line beneath it, and `T24` closed out without a Linux verification pass."
+      ]
+    }
+  ]
+}

@@ -43,7 +43,7 @@
   "interface": {
     "type": "cli",
     "command": "omp -p --mode json --model deepseek/deepseek-v4-flash --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
-    "details": "Run window: 16:12:30–16:49:56 WIB (37m 25.64s / 2,245.64s wall-clock in 2026-12-28T09-12-30-899Z_01a2bbec-3bb3-752a-b8e3-366d5d414027.jsonl; folder suffix 2028122161200 is a typo for 20261228161200; pre-run git init c20bab8 at 16:11:35 WIB) • Session 01a2bbec-3bb3-752a-b8e3-366d5d414027 (deepseek / deepseek-v4-flash, api: openai-completions, thinkingLevel: high, preset: agent-router, omp v19.8.15, 121 LLM turns, 0 compactions, 0 prompt/prefix-cache resets)"
+    "details": "Run window: 16:12:30–16:49:56 WIB (37m 25.64s / 2,245.64s wall-clock in 2026-12-28T09-12-30-899Z_01a2bbec-3bb3-752a-b8e3-366d5d414027.jsonl; pre-run git init c20bab8 at 16:11:35 WIB) • Session 01a2bbec-3bb3-752a-b8e3-366d5d414027 (deepseek / deepseek-v4-flash, api: openai-completions, thinkingLevel: high, preset: agent-router, omp v19.8.15, 121 LLM turns, 0 compactions, 0 prompt/prefix-cache resets)"
   },
   "tokens": {
     "input": "187.7k",
@@ -243,7 +243,7 @@
     {
       "title": "Session Telemetry, Peak Billing & Polling Wall-Clock",
       "bullets": [
-        "Folder timestamp typo vs. JSONL ground truth: the run directory suffix reads 2028122161200, while session line 2 logs 2026-12-28T09:12:30.899Z (16:12:30 WIB) through session_exit at 2026-12-28T09:49:56.540Z (16:49:56 WIB), exact wall-clock 2,245.64s (37m 25.6s). Peak DeepSeek rates ($0.30/$0.006/$1.20 per 1M) match per-turn usage.cost across all 121 turns ($0.421386 exact; 0 compactions, 0 post-Turn-1 cache resets, monotonic 10,701 → 289,501 prompt growth, 99.19% cache hit).",
+        "Session line 2 logs 2026-12-28T09:12:30.899Z (16:12:30 WIB) through session_exit at 2026-12-28T09:49:56.540Z (16:49:56 WIB), exact wall-clock 2,245.64s (37m 25.6s). Peak DeepSeek rates ($0.30/$0.006/$1.20 per 1M) match per-turn usage.cost across all 121 turns ($0.421386 exact; 0 compactions, 0 post-Turn-1 cache resets, monotonic 10,701 → 289,501 prompt growth, 99.19% cache hit).",
         "Inference vs. sleep-polling wall-clock: LLM inference totaled 804.64s (35.8% of 2,245.64s), while 12 explicit sleep commands (T11 sleep 5, T12 sleep 30, T15 sleep 95, T38 sleep 100, T50/T59/T63/T67/T118 sleep 105, T69/T79/T103 sleep 110) requested 1,085s total (auto-backgrounded after 60s; 635.23s / 28.3% synchronous wait). Tool calls finished 136/142 (95.8%): 3 bash errors (T18 Mint grep, T35 Credo max nesting depth 4 in runner_test.exs:199, T95 podman check exit 2) and 3 edit no-op/hash errors on docs/milestones/milestone-2/PLAN.md (T110–T112)."
       ]
     },

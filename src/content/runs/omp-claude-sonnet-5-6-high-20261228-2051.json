@@ -1,0 +1,291 @@
+{
+  "category": "systems",
+  "taskId": "capy-bench-cli-v1",
+  "timestamp": "2026-12-28T20:51:51+07:00",
+  "codingHarness": "omp",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "provider": "Anthropic via custom proxy",
+  "durationMinutes": 26,
+  "costUsd": 1.73,
+  "commits": 8,
+  "tests": {
+    "passed": 68,
+    "total": 68,
+    "durationSeconds": 40.4,
+    "details": "Finished in 40.4 seconds (40.4s async, 0.00s sync) - 68 passed (independent re-run: mix format --check-formatted clean, mix credo --strict clean across 19 files / 102 mods/funs, mix escript.build generated cb.escript)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 68,
+    "agentSuiteTotal": 68
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/cc-claude-sonnet-5-6 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 20:51:51-21:17:32 WIB (25m 41s / 1,541.46s wall-clock in JSONL; pre-run git init 24112bd at 20:51:23 WIB excluded from commits) - Session 01a2bceb-f9cf-7244-84ff-c547cfb74c2e (crux / claude-sonnet-5-6, thinkingLevel: high, omp v19.8.15, 44 LLM turns; real per-turn token usage in JSONL, $0.00 per-turn cost omitted by crux proxy so cost is estimated at official Anthropic Sonnet 5.6 rates; 1 real compaction at L163 with a post-compaction cache reset)"
+  },
+  "tokens": {
+    "input": "199.4k",
+    "cachedInput": "1.87M",
+    "output": "114.0k",
+    "thinking": "62.6k",
+    "total": "2.19M",
+    "cacheHitRate": "90.38%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 199419,
+    "cachedInput": 1873502,
+    "output": 113989,
+    "thinking": 62572,
+    "total": 2186910,
+    "cacheHitRatePct": 90.38
+  },
+  "contextWindow": "106.3k peak (9,612 -> 106,349 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 9612,
+    "peakTokens": 106349
+  },
+  "calls": {
+    "llmCalls": 44,
+    "toolCalls": {
+      "total": 83,
+      "done": 80,
+      "error": 3,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 39,
+          "done": 37,
+          "error": 2
+        },
+        {
+          "tool": "write",
+          "total": 27,
+          "done": 27,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 15,
+          "done": 14,
+          "error": 1
+        },
+        {
+          "tool": "read",
+          "total": 2,
+          "done": 2,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "8f873f7",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "Release verification: fork nothing before the launcher's traps"
+    },
+    {
+      "hash": "8af2627",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S7: stop on Ctrl-C with a partial summary and exit 130"
+    },
+    {
+      "hash": "0f0feb3",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S6: report elapsed time and response latency percentiles"
+    },
+    {
+      "hash": "4b4b6cf",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S5: report response statuses, transport failures, and exit codes"
+    },
+    {
+      "hash": "25f7070",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S4: run a paced five-second request loop"
+    },
+    {
+      "hash": "90332da",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S3: send one bounded GET over HTTP and verified HTTPS"
+    },
+    {
+      "hash": "97fd69c",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S2: reject invalid arguments before any request"
+    },
+    {
+      "hash": "0bfb7ba",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "S1: launch the cb CLI with help and a Ctrl-C forwarding launcher"
+    },
+    {
+      "hash": "24112bd",
+      "relativeTime": "9 hours ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input",
+      "tokens": "199,419",
+      "rate2026": "$2.00 / 1M",
+      "cost2026": "$0.398838"
+    },
+    {
+      "component": "Cached Input (95% off)",
+      "tokens": "1,873,502",
+      "rate2026": "$0.10 / 1M",
+      "cost2026": "$0.187350"
+    },
+    {
+      "component": "Output (incl. 62,572 reasoning)",
+      "tokens": "113,989",
+      "rate2026": "$10.00 / 1M",
+      "cost2026": "$1.139890"
+    },
+    {
+      "component": "Total",
+      "tokens": "2,186,910",
+      "cost2026": "$1.726078"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: workspace audit, Mint retry & Ctrl-C signal reconnaissance",
+      "stepRange": "1–12",
+      "llmCalls": 5,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 24937,
+      "costUsd": 0.31
+    },
+    {
+      "slice": "S1: cb shell launcher, escript CLI & Ctrl-C forwarding (0bfb7ba)",
+      "stepRange": "13–34",
+      "llmCalls": 7,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4320,
+      "costUsd": 0.15
+    },
+    {
+      "slice": "S2: reject invalid arguments before any request (97fd69c)",
+      "stepRange": "35–43",
+      "llmCalls": 3,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 9349,
+      "costUsd": 0.15
+    },
+    {
+      "slice": "S3: bounded streaming GET over HTTP & verified HTTPS (90332da)",
+      "stepRange": "44–58",
+      "llmCalls": 4,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1650,
+      "costUsd": 0.17
+    },
+    {
+      "slice": "S4: paced five-second request loop (25f7070)",
+      "stepRange": "59–66",
+      "llmCalls": 2,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4156,
+      "costUsd": 0.13
+    },
+    {
+      "slice": "S5: outcome counts, transport failures & exit codes (4b4b6cf)",
+      "stepRange": "67–78",
+      "llmCalls": 3,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 744,
+      "costUsd": 0.09
+    },
+    {
+      "slice": "S6: elapsed time & p50/p95 latency percentiles (0f0feb3)",
+      "stepRange": "79–82",
+      "llmCalls": 1,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1358,
+      "costUsd": 0.07
+    },
+    {
+      "slice": "S7: foreground PTY Ctrl-C partial summary & exit 130 (8af2627)",
+      "stepRange": "83–101",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 5799,
+      "costUsd": 0.32
+    },
+    {
+      "slice": "Release verification: launcher fork fix, boot-window Ctrl-C & Podman Linux (8f873f7)",
+      "stepRange": "102–130",
+      "llmCalls": 13,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 10259,
+      "costUsd": 0.34
+    }
+  ],
+  "notes": [
+    "Full-Pass Holdout (7/7): All slices S1-S7 pass independently after loosening the validator's literal stderr phrasing check to exit 2 + empty stdout + non-empty stderr (owner-approved); self-suite passed 68/68",
+    "Estimated $1.73 at Official Anthropic Sonnet 5.6 Rates ($2.00/$0.10/$10.00) - crux proxy recorded $0.00 per-turn cost over 2,186,910 real tokens (90.38% cache hit)",
+    "One Real Compaction (L163) With Post-Compaction Cache Reset at L165 - 44 LLM turns, 83 tool calls (3 errors), 26m wall-clock"
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Process-per-connection cancellation in `lib/capy_bench/client.ex:50-61`: spawns a monitored worker per `Client` and calls `Process.exit(pid, :kill)` + synchronous `:DOWN` await on 2s timeout, guaranteeing socket teardown before the next dispatch.",
+        "Integer-exact p50/p95 (`summary.ex:54`, `div(percent * count + 99, 100)`) and monotonic pacing (`pacer.ex:48,73`) that samples `now` at dispatch and rounds `receive after` waits up (`div(us + 999, 1_000)`) so dispatches never fire early or burst after slow responses.",
+        "POSIX `./cb` launcher (`cb`) uses a `SIGUSR1`/`SIGUSR2` readiness handshake with `Interrupt.install/0` so `Ctrl-C` during VM boot is buffered and exits 130; `T36` removed a `dirname` fork before `trap` (commit `8f873f7`) (with a minor tradeoff: invoking `cb` via `$PATH` without a slash assumes `cb.escript` is in `.`)."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Total wall-clock 25.69 min (1,541.45 s) across 44 turns and 83 tool calls: 761.07 s (49.4%) summed assistant duration, 601.63 s (39.0%) synchronous tool gaps, and ~178.8 s (11.6%) waiting on backgrounded `omp` jobs and inter-turn gaps (`mix-format`, `boot.sh`, and Linux arm64 `podman`).",
+        "Full `mix test` runs in S4-S7 took ~42 s each due to real 5 s/2 s local HTTP and PTY `Ctrl-C` integration suites; Release Verification (`T32-T44`, 13 turns) consumed 388.6 s combined (25.2% of the session) probing 0-150 ms boot `Ctrl-C` races and Linux `dash` behavior.",
+        "One real compaction at `14:06:57Z` (`tokensBefore=110,577`, right after S7 tests passed and before S6/S7 commits) reset prefix cache (`cacheRead` dropped to 0 at `T28`); overall session cache hit rate remained 90.38% (1,873,502 `cacheRead` / 199,419 `input`)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Batched test and implementation writes in the same turn across all 7 slices (`T09`, `T13`, `T17`, `T20`, `T22`, `T25`, `T26`), skipping strict red-phase TDD, but never relaxed assertions when tests failed (fixed `%zz` regex, 127.0.0.1 SAN handling, and `HTTP responses: 0` parsing).",
+        "Passed all 68 tests and `mix credo --strict` (0 issues across 19 files) at `T27`/`T32`; after `T36` modified `./cb` to drop `dirname`, `./cb` was re-verified via `boot.sh` and Podman (`elixir:1.20-otp-28`), though host `mix test` was not re-run after that shell-only edit.",
+        "Clean 8-commit slice history (`0bfb7ba..8f873f7`) and honest `PLAN.md` platform notes: explicitly documents macOS + Linux arm64 Podman verification, the 0-2 ms pre-trap `SIGINT` race (`exit 254`), and `Not verified: x86_64`."
+      ]
+    }
+  ]
+}

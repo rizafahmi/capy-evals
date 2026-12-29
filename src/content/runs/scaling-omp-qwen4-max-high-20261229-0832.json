@@ -1,0 +1,192 @@
+{
+  "category": "scaling",
+  "taskId": "capy-bench-scaling-v1",
+  "timestamp": "2026-12-29T08:32:10+07:00",
+  "codingHarness": "omp",
+  "model": "qwen4-max",
+  "effort": "High",
+  "provider": "Qwen via custom proxy",
+  "durationMinutes": 61,
+  "costUsd": 2.94,
+  "commits": 6,
+  "tests": {
+    "passed": 79,
+    "total": 79,
+    "durationSeconds": 46.9,
+    "details": "Finished in 46.9 seconds (2.7s async, 44.2s sync) - 79 passed (mix check: mix format --check-formatted + mix credo --strict + shellcheck cb + mix test; verified on both macOS arm64 and Linux elixir:1.20-otp-28 via Podman)"
+  },
+  "planCompletion": {
+    "S1": false,
+    "S2": true,
+    "S3": false,
+    "S4": false,
+    "S5": false,
+    "S6": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "verification": {
+    "holdoutPassed": 2,
+    "holdoutTotal": 6,
+    "holdoutVerdict": "partial-pass",
+    "agentClaimedPassed": 6,
+    "agentClaimedTotal": 6,
+    "unverifiedSlices": [
+      "S1",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "agentSuitePassed": 79,
+    "agentSuiteTotal": 79
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/qwen4-max --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 08:32:10-09:33:26 WIB (61m 16.3s / 3,676.3s wall-clock in JSONL; pre-run git init 839f3a1 excluded from commits) - Session 01a2bf6d-2348-7146-9b8a-946e33a3e6e6 (crux / qwen4-max, thinkingLevel: high, omp v19.8.15, 229 LLM turns, 0 compactions)"
+  },
+  "tokens": {
+    "input": "352.0k",
+    "cachedInput": "24.51M",
+    "output": "128.5k",
+    "thinking": "36.4k",
+    "total": "24.99M",
+    "cacheHitRate": "98.58%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 351993,
+    "cachedInput": 24509184,
+    "output": 128489,
+    "thinking": 36447,
+    "total": 24989666,
+    "cacheHitRatePct": 98.58
+  },
+  "contextWindow": "194.0k peak (10,504 → 193,976 tokens)",
+  "contextMetrics": {
+    "minTokens": 10504,
+    "peakTokens": 193976
+  },
+  "calls": {
+    "llmCalls": 229,
+    "toolCalls": {
+      "total": 257,
+      "done": 254,
+      "error": 3,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 114,
+          "done": 111,
+          "error": 3
+        },
+        {
+          "tool": "edit",
+          "total": 90,
+          "done": 90,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 38,
+          "done": 38,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 15,
+          "done": 15,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "c12a938",
+      "relativeTime": "34 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S6: record increasing-load experiments on macOS and Linux; close milestone 2"
+    },
+    {
+      "hash": "bddc610",
+      "relativeTime": "40 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S5: emit contracted JSON results with schema version 1"
+    },
+    {
+      "hash": "5dbc7f9",
+      "relativeTime": "42 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S4: report delivered load, failure categories, and measurement windows"
+    },
+    {
+      "hash": "9945532",
+      "relativeTime": "44 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S3: verify bounded concurrent requests, deadline races, and concurrent shutdown"
+    },
+    {
+      "hash": "9768b5a",
+      "relativeTime": "49 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S2: configure nonblocking single-request runs with constant-rate scheduling"
+    },
+    {
+      "hash": "8ebef96",
+      "relativeTime": "83 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S1: bound latency aggregation with a 1 ms histogram"
+    },
+    {
+      "hash": "839f3a1",
+      "relativeTime": "2 hours ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (2/6 partial-pass; 22/26 checks passed across 52 CLI runs): S2 and S6 passed; S1, S3, S4, and S5 failed text-output validation because Achieved start rate (20.00/s) and Completed throughput (19.93/s) omitted the explicit start-window/elapsed rate denominators required by the M2 README contract (plus Workload: instead of Config:/Configuration:), while every JSON, concurrency, TLS, timeout, histogram, and PTY Ctrl-C check passed.",
+    "61m 16s wall-clock across 229 turns ($2.94 billed, 98.58% cache hit, 0 compactions), with S2 consuming 62% of the session (142/229 turns) largely on a 35-turn Agent.Server worker-checkout debugging loop before S3-S6 completed in 10-21 turns each.",
+    "Self-suite passed 79/79 in 46.9s with Credo strict and ShellCheck clean on both macOS arm64 and Linux (elixir:1.20-otp-28 via Podman)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 2/6 (One Text-Formatter Miss Across 4 Slices)",
+      "bullets": [
+        "Every engine and JSON check passed (22/26 holdout checks across 52 CLI runs): bounded concurrency, 1 ms histogram, TLS verification, timeout cancellation, JSON schema_version=1, and PTY Ctrl-C draining all worked cleanly alongside a 79/79 self-suite on macOS and Linux.",
+        "The genuine contract miss: the M2 README contract explicitly requires labeling both time units and rate denominators in text output, but qwen4-max printed 'Achieved start rate: 20.00/s' and 'Completed throughput: 19.93/s' without stating start-window vs. elapsed-time denominators (it also printed 'Workload:' instead of 'Config:'/'Configuration:').",
+        "Why one text bug knocked out 4 slices (S1, S3, S4, S5): validate_m2_scaling.exs runs text-output validation on one text probe inside each of S1 (zero-response n/a), S3 (PTY Ctrl-C text), S4 (text labels), and S5 (text-vs-JSON semantic agreement), leaving only S2 and S6 (tested via --format json) passing."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Completed all 6 slices cleanly (`8ebef96..c12a938`): `LatencyHistogram` rounds native durations up to 1 ms bins without internal clamping, relying on `HTTP.get/2` deadline checks (`finished_at >= deadline`) to bound bins to `0..timeout_ms`.",
+        "`Schedule` uses floor math for due times (`div(k * 1_000, rate)`) and ceil math for end-window exclusion, paired with a single-process `Runner` event loop and a lazy `Agent` worker pool where each worker owns one `:http1` `Mint.HTTP` socket for the whole run.",
+        "`ResultJSON` uses Elixir 1.20's built-in `JSON.encode!/1` for schema v1 with unrounded rate denominators, `null` percentiles when empty, and strict stderr separation (exit 2 on arg errors, exit 1 on zero completed responses, exit 130 on Ctrl-C)."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "61m 16.3s (3,676.3s) across 229 turns: 2,002.6s (54.5%) in LLM inference and 1,670.2s (45.4%) in tool execution, with zero compactions, a 98.58% prefix-cache hit rate (24.51M cached / 352k uncached), and $2.9444 total cost.",
+        "S2 consumed 62% of the session (142/229 turns, ~33.8m), largely from a 35-turn debugging loop (`T122-T156`) over an `Agent.Server` `{:request, 1}` worker-checkout bug in `CLI` plus `sleep 30-90` waits.",
+        "Explicit `thinking` output concentrated in Prep/S1 (94.7k chars) and S2 (50.1k chars) before dropping near zero across S3-S6 (10-21 turns per slice)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Mixed TDD discipline: followed red-phase TDD on S1 (`latency_histogram_test.exs`), S5 (`result_json_test.exs`), and S2 `Config`/`Schedule`, but wrote S2 `Runner`, `HTTP`, and `CLI` implementation-first before their tests.",
+        "Final `mix format`, `mix check` (Credo strict, ShellCheck, 79/79 tests in 46.9s), and `mix escript.build` all passed after the last edit (`T227`), leaving a clean 6-commit history.",
+        "Both macOS (native arm64) and Linux (`elixir:1.20-otp-28` via Podman) were genuinely verified with the full 79-test suite and the S6 increasing-load experiment matrix."
+      ]
+    }
+  ]
+}
