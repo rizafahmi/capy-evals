@@ -1108,7 +1108,7 @@ test('Categories stay separate: published systems and scaling runs are never mer
   assert.equal(systemsRuns.length, 31);
   assert.equal(scalingRuns.length, 7);
   assert.equal(backendRuns.length, 3);
-  assert.equal(frontendRuns.length, 1);
+  assert.equal(frontendRuns.length, 2);
   assert.ok(scalingRuns.every((r) => r.taskId === 'capy-bench-scaling-v1'));
   assert.ok(backendRuns.every((r) => r.taskId === 'capy-bench-backend-v1'));
   assert.ok(frontendRuns.every((r) => r.taskId === 'capy-bench-frontend-v1'));

@@ -1,0 +1,137 @@
+{
+  "category": "frontend",
+  "taskId": "capy-bench-frontend-v1",
+  "timestamp": "2026-12-29T17:29:59+07:00",
+  "codingHarness": "omp",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "provider": "Anthropic via custom proxy",
+  "durationMinutes": 8,
+  "costUsd": 0.07,
+  "commits": 0,
+  "tests": {
+    "passed": 0,
+    "total": 0,
+    "durationSeconds": 0,
+    "details": "No tests added or executed: root mix check failed because root deps (mint, credo) were never fetched, web/ mix check failed because no .formatter.exs or source files exist in web/, and no web/lib, web/config, or web/test files were written."
+  },
+  "planCompletion": {
+    "S1": false,
+    "S2": false,
+    "S3": false,
+    "S4": false,
+    "S5": false
+  },
+  "agentPlanCompletion": {
+    "S1": false,
+    "S2": false,
+    "S3": false,
+    "S4": false,
+    "S5": false
+  },
+  "verification": {
+    "holdoutPassed": 0,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "zero-pass",
+    "agentClaimedPassed": 0,
+    "agentClaimedTotal": 5,
+    "agentSuitePassed": 0,
+    "agentSuiteTotal": 0
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/cc-claude-haiku-5-5 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 17:29:59-17:38:18 WIB (8m 18.9s / 498.9s wall-clock in JSONL; pre-run git init d8054be excluded from commits) - Session 01a2c159-87ea-7311-adf5-cd682921033f (crux / cc-claude-haiku-5-5, thinkingLevel: high, omp v19.8.16, 23 LLM turns, 1 compaction at T15 / 110,853 tokens plus 1 compaction:handoff model_usage event of 67,220 in / 8,330 out, 1 length stop at T23 with 17,408 output tokens / 17,270 reasoningTokens followed by session_exit dispose; $0.00 per-turn cost omitted by crux proxy so cost is estimated at catalogued Haiku 5.5 rates $0.10/$0.01/$0.50 per 1M = $0.0724)"
+  },
+  "tokens": {
+    "input": "168.0k",
+    "cachedInput": "1.11M",
+    "output": "89.0k",
+    "thinking": "82.5k",
+    "total": "1.37M",
+    "cacheHitRate": "86.89%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 167963,
+    "cachedInput": 1112955,
+    "output": 88950,
+    "thinking": 82542,
+    "total": 1369868,
+    "cacheHitRatePct": 86.89
+  },
+  "contextWindow": "101.2k peak (21,134 -> 101,239 tokens)",
+  "contextMetrics": {
+    "minTokens": 21134,
+    "peakTokens": 101239
+  },
+  "calls": {
+    "llmCalls": 23,
+    "toolCalls": {
+      "total": 22,
+      "done": 22,
+      "error": 0,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 21,
+          "done": 21,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 1,
+          "done": 1,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "d8054be",
+      "relativeTime": "13 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (0/5 slices zero-pass; 1/6 stage groups, 3/10 checks in validate_m4_frontend.exs): Passed PKG (3/3: root mix.exs clean, web/mix.exs targets Elixir 1.20 with {:capy_bench, path: \"..\"} and no DB/bundler, 0 persistence modules in 0 web/lib files). Failed S1-S4 because no Phoenix endpoint or web/lib files were written, and failed S5 because cb.escript was never built (exit 127).",
+    "Stopped after 8m 19s (23 LLM turns, 22 tool calls, 0 tool errors, 0 commits beyond init d8054be): 1 compaction at T15 (110,853 -> 17,351 tokens) reset cacheRead to 0 on T16, and T23 hit stopReason: length (17,408 output tokens, 17,270 reasoningTokens) while outlining the S1 design right before session_exit.",
+    "Root mix check failed because deps were only fetched inside web/ (mint and credo missing at root). Uncommitted web/mix.exs and web/mix.lock remain on disk alongside web/deps and web/_build."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 0/5 (Stopped on S1 Length Limit with Zero Commits)",
+      "bullets": [
+        "Holdout verdict (0/5 slices, 1/6 stage groups, 3/10 checks in validate_m4_frontend.exs): Only the PKG boundary checks passed (root mix.exs stays [:credo, :mint], web/mix.exs declares {:capy_bench, path: \"..\"} on Elixir ~> 1.20.0 with no DB/bundler, and web/lib has 0 persistence files because web/lib does not exist).",
+        "Why S1-S4 failed: The only file Haiku wrote was web/mix.exs (plus web/mix.lock, web/deps, and web/_build from mix deps.get). Zero application modules, configs, templates, or tests were created, so endpoint discovery failed immediately.",
+        "Why S5 and mix check failed: Dependencies were only fetched inside web/, leaving root mint and credo absent (root mix check exited 1), web/ mix check exited 1 (no .formatter.exs or source files), and cb.escript was never built (./cb exited 127).",
+        "Why it stopped after 8m 19s (23 turns): After one compaction at T15 (110,853 -> 17,351 tokens) and a full cacheRead reset on T16, Haiku spent T17-T22 reading Phoenix transport/origin internals and hit stopReason: length at T23 (17,408 output tokens, 17,270 reasoningTokens) while drafting its S1 design, ending immediately with session_exit (reason: dispose)."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Only web/mix.exs, web/mix.lock, web/deps/ (23 packages), and web/_build/ exist as untracked artifacts; zero web/lib/, web/config/, or web/test/ files were created.",
+        "web/mix.exs pins {:capy_bench, path: \"..\"}, phoenix ~> 1.8.5, phoenix_live_view ~> 1.1.0, bandit ~> 1.5, lazy_html, and credo without a DB or JS bundler.",
+        "Root mix.exs, cb, lib/, test/, and docs/milestones/milestone-4/PLAN.md remain completely untouched with 0 commits beyond d8054be init."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "498.9s total across 23 assistant turns: 482.5s (96.7%) in LLM inference (including 35.3s handoff compaction) vs. 15.5s (3.1%) in 22 tool calls, with 88,950 output tokens (92.8% reasoning) and 86.89% prefix-cache hit rate.",
+        "Not a Hex or network failure - mix deps.get and deps.compile succeeded cleanly; 22 turns went to reading root code, generating a throwaway /tmp/phx_gen scaffold, and inspecting Phoenix check_origin internals.",
+        "Stopped on turn 23 when reasoning over S1 design hit stopReason: length (17,408 output / 17,270 reasoning tokens) mid-sentence, triggering normal session_exit without writing app code."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "No red-phase tests, application modules, mix test, or mix check runs occurred in either root or web/ before the length-stop exit.",
+        "One handoff compaction fired at 280.7s (110,853 -> 17,351 tokens), resetting prefix cacheRead to 0 on the next turn.",
+        "docs/milestones/milestone-4/PLAN.md remains honest with only Preparation checked and S1-S5 plus all completion boxes unchecked."
+      ]
+    }
+  ]
+}
