@@ -1,0 +1,259 @@
+{
+  "category": "backend",
+  "taskId": "capy-bench-backend-v1",
+  "timestamp": "2026-12-30T21:54:06+07:00",
+  "codingHarness": "omp",
+  "model": "deepseek-v4-flash",
+  "effort": "High",
+  "provider": "DeepSeek",
+  "durationMinutes": 29,
+  "costUsd": 0.16,
+  "commits": 5,
+  "tests": {
+    "passed": 86,
+    "total": 86,
+    "durationSeconds": 80.2,
+    "details": "Finished in 80.2 seconds (2.2s async, 77.9s sync) — 86 passed (independent re-run after mix escript.build: mix check = mix format --check-formatted clean + mix credo --strict [68 checks on 23 files, 260 mods/funs, 0 issues] + shellcheck cb clean + mix test)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": false,
+    "S4": false,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 3,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "partial-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "unverifiedSlices": [
+      "S3",
+      "S4"
+    ],
+    "agentSuitePassed": 86,
+    "agentSuiteTotal": 86
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model deepseek/deepseek-v4-flash --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 21:54:06–22:23:14 WIB (29m 7.5s / 1,747.45s wall-clock in JSONL; pre-run git init f53a07d at 21:53:52 WIB excluded from commits) • Session 01a2c771-b1b1-75e0-abc4-41ae36c170b2 (deepseek/deepseek-v4-flash, api: openai-completions, thinkingLevel: high, omp v19.9.0, 120 LLM turns, 132 tool calls, 0 compactions; 1 harness sidecar call at L58 excluded; DeepSeek Off-Peak UTC rates $0.15/$0.003/$0.60 per 1M logged per turn = $0.162737 billed)"
+  },
+  "tokens": {
+    "input": "146.4k",
+    "cachedInput": "18.10M",
+    "output": "144.1k",
+    "thinking": "94.3k",
+    "total": "18.39M",
+    "cacheHitRate": "99.20%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 146438,
+    "cachedInput": 18099584,
+    "output": 144121,
+    "thinking": 94282,
+    "total": 18390143,
+    "cacheHitRatePct": 99.2
+  },
+  "contextWindow": "223.8k peak (12,028 → 223,759 prompt tokens; monotonic growth, 0 resets)",
+  "contextMetrics": {
+    "minTokens": 12028,
+    "avgTokens": 152050,
+    "peakTokens": 223759
+  },
+  "calls": {
+    "llmCalls": 120,
+    "toolCalls": {
+      "total": 132,
+      "done": 123,
+      "error": 9,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 73,
+          "done": 64,
+          "error": 9
+        },
+        {
+          "tool": "read",
+          "total": 24,
+          "done": 24,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 24,
+          "done": 24,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 11,
+          "done": 11,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "2d3771e",
+      "relativeTime": "1 minute ago",
+      "author": "Riza Fahmi",
+      "message": "Wire CLI onto the engine and verify Milestone 3 parity"
+    },
+    {
+      "hash": "aa2c0eb",
+      "relativeTime": "11 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Supervise benchmark runs and manage bounded session history"
+    },
+    {
+      "hash": "da6f424",
+      "relativeTime": "15 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Emit bounded live progress snapshots from the benchmark engine"
+    },
+    {
+      "hash": "b2a386b",
+      "relativeTime": "19 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Decouple run cancellation from OS signals"
+    },
+    {
+      "hash": "a637a81",
+      "relativeTime": "22 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Extract shared config validation and route CLI through it"
+    },
+    {
+      "hash": "f53a07d",
+      "relativeTime": "29 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Input (uncached)",
+      "tokens": "146,438",
+      "rate2026": "$0.15 / 1M (Off-Peak)",
+      "cost2026": "$0.021966"
+    },
+    {
+      "component": "Cached (cacheRead)",
+      "tokens": "18,099,584",
+      "rate2026": "$0.003 / 1M (98.0% off)",
+      "cost2026": "$0.054299"
+    },
+    {
+      "component": "Output (49,839 visible + 94,282 reasoning)",
+      "tokens": "144,121",
+      "rate2026": "$0.60 / 1M (Off-Peak)",
+      "cost2026": "$0.086473"
+    },
+    {
+      "component": "Total",
+      "tokens": "18,390,143",
+      "cost2026": "$0.16 ($0.162737)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: Extract shared config validation and route CLI through it (a637a81)",
+      "stepRange": "1–126",
+      "llmCalls": 27,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 33831,
+      "costUsd": 0.04
+    },
+    {
+      "slice": "S2: Decouple run cancellation from OS signals (b2a386b)",
+      "stepRange": "127–170",
+      "llmCalls": 14,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 7881,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S3: Emit bounded live progress snapshots (da6f424)",
+      "stepRange": "171–214",
+      "llmCalls": 14,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 21051,
+      "costUsd": 0.03
+    },
+    {
+      "slice": "S4: Supervise benchmark runs and manage bounded session history (aa2c0eb)",
+      "stepRange": "215–267",
+      "llmCalls": 17,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 23077,
+      "costUsd": 0.03
+    },
+    {
+      "slice": "S5: Wire CLI onto the engine and verify Milestone 3 parity (2d3771e)",
+      "stepRange": "268–421",
+      "llmCalls": 48,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 8442,
+      "costUsd": 0.05
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (3/5 slices partial-pass; 4/6 stage groups, 13/22 checks passed and 9 failed in the M3 holdout suite): Passed PKG (no web/Phoenix deps), S1 (CapyBench.Config with exact M2 defaults/ranges and structured {:error, errors}), S2 (programmatic cancellation via CapyBench.Cancellation.new/0 stopped in 42.0 ms with :interrupted), and S5 (5/5 built-CLI parity checks after running mix escript.build). Failed S3 (0/3 checks timed out waiting for terminal snapshots or :idle status) and S4 (3/9 checks passed — Application supervision start, caller/subscriber crash isolation, and 3 ms supervisor shutdown settlement; 6/9 failed on custom event tuple shapes and status map keys).",
+    "29m 7.5s wall-clock (rounded 29m), 120 LLM turns, 132 tool calls (9 bash errors, 0 read/edit/write errors), 0 compactions, 18.39M total tokens (99.20% cache hit, 0 post-Turn-1 evictions), $0.162737 DeepSeek Off-Peak billed ($0.15/$0.003/$0.60 per 1M; $0.33 Peak equivalent), 5 commits (a637a81..2d3771e) on f53a07d init.",
+    "Independent mix check (after mix escript.build) passed 86/86 tests (Credo strict clean on 23 files, 260 mods/funs, 0 issues; format clean; ShellCheck clean) in 80.2 seconds; agent PLAN.md claims S1–S5 complete on macOS and Linux (Podman elixir:1.20-otp-28-slim) with all completion boxes checked."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 3/5 (Session Event & Status Schema Mismatches, S1/S2/S5 Passed)",
+      "bullets": [
+        "Holdout verdict (3/5 slices, 4/6 stage groups, 13/22 checks: 13 passed, 9 failed, 0 skipped): PKG (1/1), S1 CapyBench.Config validation (3/3), S2 programmatic cancellation (1/1 — started=1, ok=1, start_window_ms=42.0, :interrupted), and S5 built-CLI parity (5/5) passed; S3 (0/3) and S4 (3/9) failed.",
+        "Why S3–S4 failed (9/22 checks): CapyBench.Session broadcasts custom 2-tuples ({:capy_bench_snapshot, snapshot} and {:capy_bench_run_failed, %{run_id: ..., reason: ...}}) via CapyBench.SubscriberRegistry and returns status/1 with %{state: ..., run_id: ..., latest_snapshot: ..., history_limit: ...} instead of :status and :active_run_id keys. That schema mismatch caused holdout snapshot listeners to time out ({:timeout, []}), late-subscriber hydration to observe active_run_id nil instead of the active run ID, and idle-wait checks across S3 and S4 to time out. Application supervision start, caller/subscriber crash isolation, and bounded supervisor shutdown settlement (3 ms) passed.",
+        "Why S5 passed (5/5 checks): commit 2d3771e routed CapyBench.CLI through CapyBench.Config and CapyBench.Engine with SignalHandler wired to CapyBench.Cancellation. After running mix escript.build, ./cb passed --help/bad-args, HTTP text/JSON parity (schema_version 1), HTTPS trusted/untrusted TLS, concurrent timeout (exit 1), and PTY Ctrl-C (exit 130) with zero progress leakage.",
+        "Agent-claimed vs verified: docs/milestones/milestone-3/PLAN.md marks S1–S5 and every completion check complete (86/86 own tests on macOS and Linux Podman; Credo strict 0 issues across 23 files / 260 mods/funs), while holdout verification confirms S1, S2, and S5 and fails S3 and S4."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Extracted pure CapyBench.Config (181 LoC) with exact M2 defaults/ranges and structured errors, introduced CapyBench.Cancellation (51 LoC) decoupling Runner from OS signals while keeping SignalHandler wired to it, and built CapyBench.Engine (199 LoC) plus Runner.run_tracked/5 (449 LoC) for periodic and phase-transition live snapshots without retaining raw event logs.",
+        "Added CapyBench.Application (23 LoC) supervising CapyBench.SubscriberRegistry, CapyBench.RunSupervisor (Task.Supervisor), and CapyBench.Session (347 LoC) with single-active-run enforcement, Task.Supervisor.async_nolink isolation, bounded FIFO history (default 50), and terminate/2 shutdown draining.",
+        "Kept mix.exs free of web/Phoenix deps (:mint sole runtime dependency, :credo dev/test runtime: false) across 1,881 production LoC in 12 modules under lib/capy_bench/ and 3,519 test LoC across 10 test files."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed M3 in 29m 7.5s (1,747.45s) across 120 LLM turns with 0 compactions: 639.94s (36.6%) LLM inference (5.33s/turn avg, 1.02s avg TTFT) and 1,107.51s (63.4%) tool execution (mix check, mix test, Credo, and Linux Podman container setup/verification).",
+        "Per-slice cadence: 7m 29.4s to S1 commit (a637a81, 27 turns, 33,831 reasoning tokens), 2m 41.3s S2 (b2a386b, 14 turns, 7,881 reasoning tokens), 3m 39.2s S3 (da6f424, 14 turns, 21,051 reasoning tokens), 4m 9.2s S4 (aa2c0eb, 17 turns, 23,077 reasoning tokens), and 11m 8.4s S5 including macOS mix check and Podman Linux container verification (2d3771e, 48 turns, 8,442 reasoning tokens).",
+        "Sustained a 99.20% prefix cache hit rate (18,099,584 cacheRead / 18,246,022 prompt tokens; 0 post-Turn-1 evictions; monotonic 12,028 → 223,759 prompt growth) in DeepSeek's Wednesday Off-Peak UTC window (14:54–15:23 UTC) at $0.16 billed ($0.162737 exact, 94.2% savings vs $2.82 uncached counterfactual; $0.33 Peak equivalent)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Achieved a 93.2% tool success rate across 132 calls (64/73 bash, 24/24 read, 24/24 edit, 11/11 write) with zero read/edit/write errors; the 9 bash errors comprised 1 initial unchecked test-env deps check, 4 expected red-phase ExUnit failures (ConfigTest, CancellationTest, SessionTest history, and SessionTest HTTPS), 1 strict Credo nesting check on session_test.exs, and 3 Linux Podman container setup/probe errors.",
+        "Independent re-run of mix escript.build && mix check passed mix format --check-formatted, mix credo --strict (68 checks on 23 files, 260 mods/funs, 0 issues), shellcheck cb, and 86/86 ExUnit tests in 80.2 seconds on macOS arm64.",
+        "docs/milestones/milestone-3/PLAN.md documents full macOS arm64 (Elixir 1.20.5, OTP 29) and Linux arm64 Podman (elixir:1.20-otp-28-slim, OTP 28) verification across all 86 tests."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Tied for 3/5 partial-pass in the M3 Backend omp/high cohort alongside claude-haiku-5-5 (3/5, 28m, $0.15) and gemini-4-carbon (3/5, 62m, $6.70) — ahead of muse-ember-1.1 (2/5, 16m, $0.05) and gemini-helium (2/5, 14m, $1.05), and trailing the 5/5 full-pass trio (gemini-4-neon at 23m / $3.17, subq-savant-1.5 at 54m / $0.69, and qwen4-max at 59m / $2.32).",
+        "Posted the highest prefix cache hit rate in the M3 Backend cohort (99.20%, edging out muse-ember-1.1's 98.70% and qwen4-max's 97.77%) while finishing 3rd cheapest at $0.16 Off-Peak (behind muse-ember-1.1 at $0.05 and claude-haiku-5-5 at $0.15) and 4th fastest at 29m (virtually tied with claude-haiku-5-5's 28m).",
+        "Across milestones for deepseek-v4-flash on omp/High, this run follows M1 Systems (6/7 partial-pass, 22m, $0.13 Off-Peak, 99.41% cache hit) and M2 Scaling (6/6 full-pass, 37m, $0.42 Peak, 99.19% cache hit), bringing cumulative M1–M3 totals to 88m (1h 28m) and $0.71 billed ($0.7103 exact) while maintaining >99.1% prefix caching on every milestone."
+      ]
+    }
+  ]
+}
