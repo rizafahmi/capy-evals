@@ -1109,8 +1109,8 @@ test('Categories stay separate: published systems and scaling runs are never mer
   const designRuns = filterRunsByCategory(analyzed, 'design');
 
   assert.equal(systemsRuns.length, 32);
-  assert.equal(scalingRuns.length, 7);
-  assert.equal(backendRuns.length, 3);
+  assert.equal(scalingRuns.length, 8);
+  assert.equal(backendRuns.length, 4);
   assert.equal(frontendRuns.length, 3);
   assert.equal(designRuns.length, 3);
   assert.ok(scalingRuns.every((r) => r.taskId === 'capy-bench-scaling-v1'));
