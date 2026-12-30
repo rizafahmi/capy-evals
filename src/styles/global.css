@@ -2150,7 +2150,6 @@ a.commit-stage-badge:focus-visible {
 .note-bullet-item {
   position: relative;
   padding-inline-start: 1.15rem;
-  max-inline-size: 60ch;
 }
 
 .note-bullet-item:not(:last-child):not(.is-intro) {
