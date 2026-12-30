@@ -239,5 +239,25 @@
         "Across the full M1-M5 `omp` sweep, `gemini-4-neon` leads the Gemini trio at `26/27` in `139m` (`2h 19m`) and `$18.05` (`2.3x` faster and `2.3x` cheaper than `gemini-4-carbon` while scoring +4 slices), while `gemini-helium` finished fastest and cheapest at `20/27` in `82m` (`1h 22m`) and `$6.73` (`3.9x` faster and `6.0x` cheaper than `gemini-4-carbon`, including a `4/4` M5 full-pass)."
       ]
     }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/runs/design-omp-gemini-4-carbon-high-20261230-1828/desktop-idle.png",
+      "alt": "Capy Bench M5 telemetry console idle empty state at 1280x900 desktop viewport",
+      "caption": "Initial console shell with workload controls, duration presets, rate steppers, and explicit idle empty states for live telemetry and session history.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-gemini-4-carbon-high-20261230-1828/desktop-completed.png",
+      "alt": "Capy Bench M5 telemetry console after a completed 2s run with KPI cards, highlighted history row, and report inspector open",
+      "caption": "Completed 2s run (25 req/s, concurrency 8) showing start-window progress, clean-dispatch health banner, KPI cards, highlighted history row with row exports, and open inspector. Full-page capture at 1280 wide.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-gemini-4-carbon-high-20261230-1828/mobile.png",
+      "alt": "Capy Bench M5 telemetry console responsive single-column mobile layout at 390x844",
+      "caption": "Single-column mobile layout at 390x844 after a completed run, with zero horizontal overflow.",
+      "viewport": "390x844"
+    }
   ]
 }
