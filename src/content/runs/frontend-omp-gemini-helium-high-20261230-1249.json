@@ -1,0 +1,200 @@
+{
+  "category": "frontend",
+  "taskId": "capy-bench-frontend-v1",
+  "timestamp": "2026-12-30T12:49:24+07:00",
+  "codingHarness": "omp",
+  "model": "gemini-helium",
+  "effort": "High",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 16,
+  "costUsd": 1.55,
+  "commits": 5,
+  "tests": {
+    "passed": 118,
+    "total": 118,
+    "durationSeconds": 82.8,
+    "details": "Root mix check: 86/86 passed in 80.5s (2.3s async, 78.2s sync; Credo strict: 68 checks on 49 files, 372 mods/funs, 0 issues). web/ mix check: 32/32 passed in 2.3s (1.4s async, 0.9s sync; Credo strict clean)."
+  },
+  "planCompletion": {
+    "S1": false,
+    "S2": false,
+    "S3": false,
+    "S4": false,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 1,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "partial-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "unverifiedSlices": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "agentSuitePassed": 118,
+    "agentSuiteTotal": 118
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-helium --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 12:49:24-13:05:34 WIB (970.3s wall-clock in JSONL; pre-run git init eada8d1 at 12:49:11 WIB excluded from commits) - Session 01a2c57f-0128-74f5-a344-e0f1061f1269 (google-vertex/gemini-helium, thinkingLevel: high, preset: agent-router, omp v19.9.0, 92 LLM turns, 147 tool calls, 0 compactions; Vertex AI rates $1.50/$0.075/$7.50 per 1M logged per turn = $1.5461 billed)"
+  },
+  "tokens": {
+    "input": "272.1k",
+    "cachedInput": "7.95M",
+    "output": "72.2k",
+    "thinking": "23.2k",
+    "total": "8.30M",
+    "cacheHitRate": "96.69%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 272099,
+    "cachedInput": 7951755,
+    "output": 72205,
+    "thinking": 23235,
+    "total": 8296059,
+    "cacheHitRatePct": 96.69
+  },
+  "contextWindow": "149.2k peak (13,798 -> 149,218 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 13798,
+    "avgTokens": 89390,
+    "peakTokens": 149218
+  },
+  "calls": {
+    "llmCalls": 92,
+    "toolCalls": {
+      "total": 147,
+      "done": 134,
+      "error": 13,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 40,
+          "done": 28,
+          "error": 12
+        },
+        {
+          "tool": "write",
+          "total": 41,
+          "done": 41,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 34,
+          "done": 34,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 31,
+          "done": 31,
+          "error": 0
+        },
+        {
+          "tool": "grep_not_exists",
+          "total": 1,
+          "done": 0,
+          "error": 1
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "51f72e6",
+      "relativeTime": "14 minutes ago",
+      "author": "Riza",
+      "message": "S5: add end-to-end HTTP/HTTPS tests, web usage docs, and complete milestone 4"
+    },
+    {
+      "hash": "2399cc6",
+      "relativeTime": "17 minutes ago",
+      "author": "Riza",
+      "message": "S4: add bounded history inspection, config reload, and report exports"
+    },
+    {
+      "hash": "3df1a00",
+      "relativeTime": "19 minutes ago",
+      "author": "Riza",
+      "message": "S3: stream live telemetry, hydration, cancel, and failure recovery"
+    },
+    {
+      "hash": "d59a1ad",
+      "relativeTime": "22 minutes ago",
+      "author": "Riza",
+      "message": "S2: build workload form and start-run admission flow"
+    },
+    {
+      "hash": "c54645d",
+      "relativeTime": "24 minutes ago",
+      "author": "Riza",
+      "message": "S1: scaffold web/ Phoenix app with loopback and origin security"
+    },
+    {
+      "hash": "eada8d1",
+      "relativeTime": "31 minutes ago",
+      "author": "Riza",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (1/5 slices partial-pass; 2/6 stage groups, 6/10 checks in the M4 holdout suite): PKG passed 3/3 and S5 passed 2/2 (built CLI help and quick HTTP JSON run); S1 passed its non-loopback bind-rejection check but the main probe could not start the web server, and S2 to S4 failed downstream of that same startup failure.",
+    "Root cause: the web application supervises its own Bandit listener while the Phoenix endpoint also binds a listener whenever `server: true` is set in endpoint config, so server startup fails deterministically with `eaddrinuse` on a verified-free port (reproduced independently outside the holdout). The agent's own 118 tests run with `server: false` over PhoenixTest connections and never bind a real listener, so the suite passes 118/118 (root 86, web 32) while the served UI cannot start.",
+    "16m 10.3s wall-clock (rounded 16m), 92 LLM turns, 147 tool calls (13 errors), 0 compactions, 8.30M total tokens (96.69% cache hit), $1.5461 Vertex AI billed ($1.50/$0.075/$7.50 per 1M logged per turn), S5 claimed complete in PLAN.md with 5 slice commits (c54645d..51f72e6)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 1/5 (Server Startup Double-Bind Blocks S1 to S4)",
+      "bullets": [
+        "Holdout verdict (1/5 slices, 2/6 stage groups, 6/10 checks in the M4 holdout suite): PKG passed 3/3 (root mix.exs clean, web/mix.exs targets Elixir 1.20 with {:capy_bench, path: \"..\"} and no DB/bundler, no persistence modules in web/lib) and S5 passed 2/2 (./cb --help exit 0; quick HTTP JSON run exit 0 with valid schema_version 1 report).",
+        "Why S1 to S4 failed: S1 passed non-loopback bind rejection, but the main probe then failed to start the application - Bandit listener `eaddrinuse` inside CapyBenchWeb.Application start - so S2 (workload form and admission), S3 (live telemetry and cancel), and S4 (history and exports) never ran. Reproduced independently on a verified-free port with endpoint `server: true`: the supervision tree starts both the Phoenix endpoint listener and a manual Bandit child on the same port.",
+        "Why the agent suite missed it: root `mix check` (format, Credo strict 0 issues on 49 files, shellcheck cb, 86/86 tests) and web `mix check` (format, compile --warnings-as-errors, Credo strict, 32/32 tests) both pass because test config sets `server: false` and PhoenixTest drives connections without a real listener; the double-bind only triggers when a real server is enabled, as in dev/prod config and holdout verification.",
+        "Cohort context: at 16m and $1.55 billed this is the fastest non-trivial M4 omp run (claude-haiku-5-5 omp stopped at 0/5 in 8m; gemini-4-neon omp full-pass 5/5 in 23m at $3.72, qwen4-max omp 5/5 in 57m at $3.07, subq-savant-1.5 omp 5/5 in 74m at $2.91) - a single startup-binding fix stands between this run and a likely full pass."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Isolated `web/` Phoenix 1.8 / LiveView 1.1 / Bandit 1.6 package (`{:capy_bench, path: \"..\"}`) with zero DB, mailer, or JS/CSS bundler dependencies, serving `app.css`, `app.js`, and vendor Phoenix JS directly via `Plug.Static` while keeping root `mix.exs` free of web deps.",
+        "Defense-in-depth loopback security: `runtime.exs` and `CapyBenchWeb.Security` enforce `127.0.0.1` binding and loopback-only `check_origin`, while `Bandit` wraps `Endpoint` in `ValidateHost` to reject DNS-rebinding `Host` headers with `403` before socket dispatch or routing.",
+        "Full M4 lifecycle in `BenchmarkLive` and `ExportController`: `CapyBench.Config.validate/1` form validation, subscribe-before-hydrate `Session` streaming with `cancel_run` and `{:run_failed, ...}` recovery, newest-first history reload with FIFO eviction fallback, and byte-exact `.txt`/`.json` exports (`404` when evicted)."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Finished all 5 slices in `16.17 min` (`970.27 s`) across `92` assistant turns with `0` compactions on `google-vertex` (`gemini-helium`, High): `9.63 min` (`59.6%`) remainder dominated by LLM inference vs `6.54 min` (`40.4%`) tool execution (147 paired tool-start to tool-result intervals).",
+        "Steady, low-friction slice cadence (commit timestamps): `S1` scaffold and security took `6.14 min`, then `S2` (`2.53 min`), `S3` (`2.48 min`), `S4` (`2.68 min`), and `S5` (`2.13 min` to its commit, plus `0.20 min` to session exit) all closed in under `2.7 min` each.",
+        "Used `8.30M` total tokens (`272.1k` uncached input, `7.95M` cache read, `72.2k` output including `23.2k` reasoning) at a `96.69%` cache hit rate for `$1.55` billed on Vertex (`$0.41` input, `$0.60` cache read, `$0.54` output)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Practiced red-phase TDD in `S2`, `S3`, and `S4` - each slice opened with a failing single-file test run (workload form, live telemetry/hydration, and export tests) before implementation - and ran format/compile/Credo in `web/` plus root `mix check` after each slice; `S5` closed with web format/compile/Credo, root check, escript rebuild, and a `PORT` validation probe (no red-phase run recorded for `S5`).",
+        "Independent re-runs passed `web/ mix check` cleanly (format, compile `--warnings-as-errors`, Credo strict 0 issues across 21 files / 122 mods-funs, `32/32` tests); root `mix check` passed format, Credo (49 files, 0 issues), and ShellCheck with `86/86` tests in the clean snapshot re-run - one timing-sensitive failure (`cb_cli_test.exs:304` body-stall timeout test) flaked in a separate concurrent re-run (`85/86`).",
+        "Clean 5-commit slice history (`c54645d..51f72e6`), honest `PLAN.md` reporting (explicitly noting Linux was not run locally), and only untracked `records/` in `git status -sb`."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Fastest M4 run to agent-claimed completion at `16.17 min` / `$1.55`, but only `1/5` partial-pass in independent holdout verification - behind `gemini-4-neon` (`23m` / `$3.72`, `5/5`), `qwen4-max` (`57m` / `$3.07`, `5/5`), and `subq-savant-1.5` (`74m` / `$2.91`, `5/5`), while `claude-haiku-5-5` stopped at `8m` (`0/5`).",
+        "Combined M1-M4 (omp) for `gemini-helium`: `65 min` (systems `16m` + scaling `19m` + backend `14m` + frontend `16m`) and `$5.22` (`$1.21 + $1.41 + $1.05 + $1.55`), scoring `16/23` (systems `7/7`, scaling `6/6`, backend `2/5` partial-pass, frontend `1/5` partial-pass) - `57%` of `gemini-4-neon` M1-M4 wall-clock (`114 min`, `$14.49`, `23/23` full-pass) at roughly one-third of neon's billed cost.",
+        "M4 holdout verification scored `gemini-helium` `1/5` partial-pass (2/6 stage groups, 6/10 checks): PKG `3/3` and `S5` `2/2` passed and `S1` non-loopback bind rejection passed, but real server startup fails deterministically with `eaddrinuse` (the web application Bandit child plus the endpoint listener double-bind the same port), blocking the `S1` probe and `S2`-`S4` downstream. Its `32` web tests run with `server: false` over PhoenixTest connections, so they never bind a real listener and cannot see this failure - frontier pace, undone by one startup-binding defect."
+      ]
+    }
+  ]
+}
