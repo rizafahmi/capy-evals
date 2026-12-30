@@ -1,11 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BENCHMARK_CATEGORIES } from '../../data/benchmark';
 import '../../styles/insight.css';
 
 const insights = (await getCollection('insight'))
   .filter((entry) => entry.data.published !== false)
-  .sort((a, b) => a.data.order - b.data.order);
+  .sort((a, b) => b.data.order - a.data.order);
 
 const runs = await getCollection('runs', ({ data }) => data.published !== false);
 const modelByRunId = new Map(runs.map((r) => [r.id, r.data.model]));
@@ -23,7 +24,7 @@ const modelsFor = (entry: (typeof insights)[number]) =>
 
 <BaseLayout
   title="Coding Agent Eval Insights & Breakdowns"
-  description="Swipeable 7-slide breakdowns of real coding-agent runs on Capy Bench: compare models, harnesses, reasoning effort, and Ctrl-C edge cases in minutes."
+  description="Swipeable slide breakdowns of real coding-agent runs on Capy Bench across M1-M5 tracks: compare models, harnesses, reasoning effort, and failure modes in minutes."
   activeNav="insight"
   lang="en"
 >
@@ -58,12 +59,17 @@ const modelsFor = (entry: (typeof insights)[number]) =>
 
   <section class="c-index-grid" aria-label="Insight decks">
     {insights.map((entry) => {
-      const { part, date, title, subtitle, slides, tags } = entry.data;
+      const { part, date, title, subtitle, slides, tags, tracks } = entry.data;
       return (
         <a href={`/insight/${entry.id}/`} class="c-deck-card" data-tags={tags.join(' ')} data-models={modelsFor(entry)}>
           <div>
             <div class="c-deck-meta">
               <span class="hl hl-acid">{part}</span>
+              {tracks.map((track) => (
+                <span class={`hl hl-${BENCHMARK_CATEGORIES[track].accent}`}>
+                  {BENCHMARK_CATEGORIES[track].milestone} {BENCHMARK_CATEGORIES[track].label}
+                </span>
+              ))}
               <span>{slides.length} SLIDES · {date}</span>
             </div>
 
