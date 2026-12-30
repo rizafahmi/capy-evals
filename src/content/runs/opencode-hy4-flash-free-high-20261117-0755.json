@@ -1,7 +1,7 @@
 {
   "timestamp": "2026-11-17T07:55:23+07:00",
   "codingHarness": "OpenCode",
-  "model": "hy4-flash-free",
+  "model": "hy4-flash",
   "effort": "High",
   "provider": "Tencent",
   "durationMinutes": 45,
