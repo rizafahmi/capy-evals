@@ -234,5 +234,25 @@
         "Across all 7 complete M1–M5 omp/high sweeps, muse-ember-1.1 ranks 3rd in total slices (24/27) behind only subq-savant-1.5 (27/27 in 560m, $5.87) and gemini-4-neon (26/27 in 139m, $18.05), ahead of qwen4-max (23/27 in 292m, $13.61), gemini-4-carbon (22/27 in 317m, $40.67), gemini-helium (20/27 in 82m, $6.73), and claude-haiku-5-5 (14/27 in 110m, $0.59) — delivering the cheapest M1–M5 sweep overall (2.2x cheaper than claude-haiku-5-5, 21.7x cheaper than subq-savant-1.5, 66.9x cheaper than gemini-4-neon, 150.6x cheaper than gemini-4-carbon) and 2nd fastest wall-clock time behind only gemini-helium."
       ]
     }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/runs/design-omp-muse-ember-1-1-high-20261230-2138/desktop-idle.png",
+      "alt": "Capy Bench M5 telemetry console idle empty state at 1280x900 desktop viewport",
+      "caption": "Initial console shell with workload controls, duration presets, rate steppers, and explicit idle empty states for live telemetry and session history.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-muse-ember-1-1-high-20261230-2138/desktop-completed.png",
+      "alt": "Capy Bench M5 telemetry console after a completed 2s run with KPI cards, highlighted history row, and report inspector open",
+      "caption": "Completed 2s run (25 req/s, concurrency 8) showing start-window progress, clean-dispatch health banner, KPI cards, highlighted history row with row exports, and open inspector. Full-page capture at 1280 wide.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-muse-ember-1-1-high-20261230-2138/mobile.png",
+      "alt": "Capy Bench M5 telemetry console responsive single-column mobile layout at 390x844",
+      "caption": "Single-column mobile layout at 390x844 after a completed run, with zero horizontal overflow.",
+      "viewport": "390x844"
+    }
   ]
 }
