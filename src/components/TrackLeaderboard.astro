@@ -11,6 +11,7 @@ import {
   computeLensFrontier,
   computeStageBottleneckMatrix,
   discoverAblationPresets,
+  getEffectiveCostSortKey,
   type AnalyzedRun,
 } from "../utils/telemetry";
 import {
@@ -379,6 +380,23 @@ const homePickCards = [
                 const standardCost = telemetry.costMetrics.standardApiCostUsd;
                 const uncachedCost = telemetry.costMetrics.uncachedCounterfactualCostUsd;
                 const cacheSavings = telemetry.costMetrics.cacheSavingsUsd;
+                const effectiveCostSort = getEffectiveCostSortKey(billedCost, standardCost);
+                const isZeroPromo = billedCost === 0;
+                const isUnpricedPromo = isZeroPromo && !Number.isFinite(effectiveCostSort);
+                const costSubTitle = isUnpricedPromo
+                  ? `${telemetry.costMetrics.profile?.pricingStatusNote ?? 'Unpriced $0 promo'} - sorts after priced runs on Cost.`
+                  : isZeroPromo && standardCost > 0
+                    ? `${telemetry.costMetrics.profile?.pricingStatusNote ?? '$0 promo at run time'} - ranked by ${formatCost(standardCost)} Standard API equivalent.`
+                    : telemetry.costMetrics.profile?.pricingStatusNote;
+                const costSubText = isUnpricedPromo
+                  ? 'unpriced promo ($0 at run time)'
+                  : isZeroPromo && standardCost > 0
+                    ? `${formatCost(standardCost)} API equiv. - $0 promo at run time`
+                    : cacheSavings > 0
+                      ? `-${formatCost(cacheSavings)} saved`
+                      : standardCost > billedCost
+                        ? `${formatCost(standardCost)} API equiv.`
+                        : (telemetry.costMetrics.profile?.pricingBadge ?? 'free tier');
 
                 const rowTaskStages = task.stages;
                 const rowStagesHeading =
@@ -429,12 +447,14 @@ const homePickCards = [
                       data-duration={data.durationMinutes}
                       data-duration-str={formatDuration(data.durationMinutes)}
                       data-cost={billedCost}
+                      data-cost-sort={Number.isFinite(effectiveCostSort) ? effectiveCostSort : ''}
                       data-cost-str={formatCost(billedCost)}
                       data-cost-billed={billedCost}
                       data-cost-standard={standardCost}
                       data-cost-uncached={uncachedCost}
                       data-cache-savings={cacheSavings}
                       data-pricing-badge={telemetry.costMetrics.profile?.pricingBadge ?? 'free tier'}
+                      data-pricing-note={telemetry.costMetrics.profile?.pricingStatusNote ?? ''}
                       data-turns={telemetry.llmCalls}
                       data-turns-str={telemetry.llmCalls > 0 ? String(telemetry.llmCalls) : '—'}
                       data-tests={run.testsRatio}
@@ -611,14 +631,10 @@ const homePickCards = [
                             </span>
                           </div>
                           <div
-                            class="metric-sub cost-sub-display extra-detail"
-                            title={telemetry.costMetrics.profile?.pricingStatusNote}
+                            class:list={['metric-sub cost-sub-display', { 'extra-detail': !isZeroPromo }]}
+                            title={costSubTitle}
                           >
-                            {cacheSavings > 0
-                              ? `-${formatCost(cacheSavings)} saved`
-                              : standardCost > billedCost
-                                ? `${formatCost(standardCost)} API equiv.`
-                                : (telemetry.costMetrics.profile?.pricingBadge ?? 'free tier')}
+                            {costSubText}
                           </div>
                         </div>
                       </td>
@@ -1962,7 +1978,18 @@ const homePickCards = [
 
       const activeCost =
         lens === 'standard' ? standard : lens === 'uncached' ? uncached : billed;
+      const effectiveCostSort =
+        activeCost > 0
+          ? activeCost
+          : billed > 0
+            ? billed
+            : standard > 0
+              ? standard
+              : Number.POSITIVE_INFINITY;
+      const isZeroPromo = billed === 0;
+      const isUnpricedPromo = isZeroPromo && !Number.isFinite(effectiveCostSort);
       row.dataset.cost = String(activeCost);
+      row.dataset.costSort = Number.isFinite(effectiveCostSort) ? String(effectiveCostSort) : '';
       row.dataset.costStr = usdFmt.format(activeCost);
 
       const primaryEl = row.querySelector<HTMLElement>('.cost-primary-display');
@@ -1972,25 +1999,47 @@ const homePickCards = [
       }
       if (subEl) {
         const freeBadge = row.dataset.pricingBadge ?? 'free tier';
-        if (lens === 'uncached') {
+        const pricingNote = row.dataset.pricingNote ?? '';
+        subEl.classList.toggle('extra-detail', !isZeroPromo);
+        if (isUnpricedPromo) {
+          subEl.textContent = 'unpriced promo ($0 at run time)';
+          subEl.title = `${pricingNote || 'Unpriced $0 promo'} - sorts after priced runs on Cost.`;
+        } else if (lens === 'uncached') {
           subEl.textContent =
-            savings > 0 ? `vs ${usdFmt.format(standard)} cached` : freeBadge;
+            savings > 0
+              ? isZeroPromo
+                ? `vs ${usdFmt.format(standard)} cached - $0 promo`
+                : `vs ${usdFmt.format(standard)} cached`
+              : isZeroPromo
+                ? `promo ($0 at run time)`
+                : freeBadge;
+          subEl.title = pricingNote;
         } else if (lens === 'standard') {
           subEl.textContent =
             standard !== billed
-              ? `billed ${usdFmt.format(billed)}`
+              ? isZeroPromo
+                ? `$0 promo at run time`
+                : `billed ${usdFmt.format(billed)}`
               : savings > 0
                 ? `-${usdFmt.format(savings)} saved`
                 : billed === 0
                   ? freeBadge
                   : 'standard API';
+          subEl.title = isZeroPromo && standard > 0
+            ? `${pricingNote || '$0 promo at run time'} - ranked by ${usdFmt.format(standard)} Standard API equivalent.`
+            : pricingNote;
         } else {
           subEl.textContent =
-            savings > 0
-              ? `-${usdFmt.format(savings)} saved`
-              : standard > billed
-                ? `${usdFmt.format(standard)} API equiv.`
-                : freeBadge;
+            isZeroPromo && standard > 0
+              ? `${usdFmt.format(standard)} API equiv. - $0 promo at run time`
+              : savings > 0
+                ? `-${usdFmt.format(savings)} saved`
+                : standard > billed
+                  ? `${usdFmt.format(standard)} API equiv.`
+                  : freeBadge;
+          subEl.title = isZeroPromo && standard > 0
+            ? `${pricingNote || '$0 promo at run time'} - ranked by ${usdFmt.format(standard)} Standard API equivalent.`
+            : pricingNote;
         }
       }
     }
@@ -2230,29 +2279,48 @@ const homePickCards = [
     });
 
     rows.sort((a, b) => {
-      const valA = parseFloat(a.dataset[sortBy] ?? '0');
-      const valB = parseFloat(b.dataset[sortBy] ?? '0');
+      const readCostSort = (row: HTMLTableRowElement): number => {
+        const raw = row.dataset.costSort ?? '';
+        if (raw === '') return Number.POSITIVE_INFINITY;
+        const parsed = parseFloat(raw);
+        return Number.isFinite(parsed) ? parsed : Number.POSITIVE_INFINITY;
+      };
 
-      const missingA =
-        ((sortBy === 'tokens' || sortBy === 'turns') && valA <= 0) ||
-        (sortBy === 'tests' && valA < 0);
-      const missingB =
-        ((sortBy === 'tokens' || sortBy === 'turns') && valB <= 0) ||
-        (sortBy === 'tests' && valB < 0);
-      if (missingA !== missingB) {
-        return missingA ? 1 : -1;
-      }
+      if (sortBy === 'cost') {
+        const costA = readCostSort(a);
+        const costB = readCostSort(b);
+        const missingA = !Number.isFinite(costA);
+        const missingB = !Number.isFinite(costB);
+        if (missingA !== missingB) return missingA ? 1 : -1;
+        if (costA !== costB && !missingA && !missingB) {
+          return sortDir === 'asc' ? costA - costB : costB - costA;
+        }
+      } else {
+        const valA = parseFloat(a.dataset[sortBy] ?? '0');
+        const valB = parseFloat(b.dataset[sortBy] ?? '0');
 
-      if (valA !== valB) {
-        return sortDir === 'asc' ? valA - valB : valB - valA;
-      }
-      if (sortBy === 'tests') {
-        const passedA = parseFloat(a.dataset.testsPassed ?? '0');
-        const passedB = parseFloat(b.dataset.testsPassed ?? '0');
-        if (passedA !== passedB) {
-          return sortDir === 'asc' ? passedA - passedB : passedB - passedA;
+        const missingA =
+          ((sortBy === 'tokens' || sortBy === 'turns') && valA <= 0) ||
+          (sortBy === 'tests' && valA < 0);
+        const missingB =
+          ((sortBy === 'tokens' || sortBy === 'turns') && valB <= 0) ||
+          (sortBy === 'tests' && valB < 0);
+        if (missingA !== missingB) {
+          return missingA ? 1 : -1;
+        }
+
+        if (valA !== valB) {
+          return sortDir === 'asc' ? valA - valB : valB - valA;
+        }
+        if (sortBy === 'tests') {
+          const passedA = parseFloat(a.dataset.testsPassed ?? '0');
+          const passedB = parseFloat(b.dataset.testsPassed ?? '0');
+          if (passedA !== passedB) {
+            return sortDir === 'asc' ? passedA - passedB : passedB - passedA;
+          }
         }
       }
+
       const planDiff =
         parseFloat(b.dataset.plan ?? '0') - parseFloat(a.dataset.plan ?? '0');
       if (planDiff !== 0) return planDiff;
@@ -2264,7 +2332,13 @@ const homePickCards = [
         parseFloat(b.dataset.tests ?? '0') - parseFloat(a.dataset.tests ?? '0');
       if (testsDiff !== 0) return testsDiff;
 
-      return parseFloat(a.dataset.cost ?? '0') - parseFloat(b.dataset.cost ?? '0');
+      const costTieA = readCostSort(a);
+      const costTieB = readCostSort(b);
+      const tieFiniteA = Number.isFinite(costTieA);
+      const tieFiniteB = Number.isFinite(costTieB);
+      if (tieFiniteA !== tieFiniteB) return tieFiniteA ? -1 : 1;
+      if (!tieFiniteA && !tieFiniteB) return 0;
+      return costTieA - costTieB;
     });
 
     const supportsMoveBefore = 'moveBefore' in Element.prototype;
