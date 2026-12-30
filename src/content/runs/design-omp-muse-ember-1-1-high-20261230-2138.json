@@ -1,0 +1,238 @@
+{
+  "category": "design",
+  "taskId": "capy-bench-design-v1",
+  "timestamp": "2026-12-30T21:38:17+07:00",
+  "codingHarness": "omp",
+  "model": "muse-ember-1.1",
+  "effort": "High",
+  "provider": "Meta",
+  "durationMinutes": 13,
+  "costUsd": 0.04,
+  "commits": 4,
+  "tests": {
+    "passed": 117,
+    "total": 117,
+    "durationSeconds": 81.4,
+    "details": "Root mix check: 86/86 passed in 79.5s (2.2s async, 77.2s sync; Credo strict: 68 checks on 49 files, 391 mods/funs, 0 issues; format and ShellCheck clean). web/ mix check: 31/31 passed in 1.9s (1.4s async, 0.5s sync; Credo strict: 68 checks on 21 files, 141 mods/funs, 0 issues; format clean)."
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true
+  },
+  "verification": {
+    "holdoutPassed": 4,
+    "holdoutTotal": 4,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 4,
+    "agentClaimedTotal": 4,
+    "agentSuitePassed": 117,
+    "agentSuiteTotal": 117
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model meta/muse-ember-1.1 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 21:38:17–21:51:31 WIB (13m 13.2s / 793.23s wall-clock in JSONL; pre-run git init 70a6666 at 21:38:14 WIB excluded from commits) • Session 01a2c763-371d-7103-845c-0ceae8a3fcc6 (meta/muse-ember-1.1, thinkingLevel: high, preset: vertex-agentrouter, omp v19.9.0, 102 LLM turns, 120 tool calls, 0 compactions; Meta API rates $0.07/$0.002/$0.35 per 1M logged per turn = $0.039790 billed)"
+  },
+  "tokens": {
+    "input": "124.7k",
+    "cachedInput": "8.11M",
+    "output": "42.4k",
+    "thinking": "12.5k",
+    "total": "8.28M",
+    "cacheHitRate": "98.49%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 124653,
+    "cachedInput": 8109636,
+    "output": 42414,
+    "thinking": 12476,
+    "total": 8276703,
+    "cacheHitRatePct": 98.49
+  },
+  "contextWindow": "118.9k peak (14,523 → 118,907 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 14523,
+    "avgTokens": 80728,
+    "peakTokens": 118907
+  },
+  "calls": {
+    "llmCalls": 102,
+    "toolCalls": {
+      "total": 120,
+      "done": 116,
+      "error": 4,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 46,
+          "done": 45,
+          "error": 1
+        },
+        {
+          "tool": "edit",
+          "total": 38,
+          "done": 35,
+          "error": 3
+        },
+        {
+          "tool": "read",
+          "total": 35,
+          "done": 35,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 1,
+          "done": 1,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "3cb3397",
+      "relativeTime": "2 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S4: history/inspector polish and release verification"
+    },
+    {
+      "hash": "7ec8ba2",
+      "relativeTime": "6 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S3: live window progress, occupancy, and generator health"
+    },
+    {
+      "hash": "b34e969",
+      "relativeTime": "9 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S2: stepped-rate controls and duration presets"
+    },
+    {
+      "hash": "5df6e37",
+      "relativeTime": "13 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S1: telemetry console stylesheet and two-pane workspace"
+    },
+    {
+      "hash": "70a6666",
+      "relativeTime": "16 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Input (uncached)",
+      "tokens": "124,653",
+      "rate2026": "$0.07 / 1M",
+      "cost2026": "$0.008726"
+    },
+    {
+      "component": "Cached (cacheRead)",
+      "tokens": "8,109,636",
+      "rate2026": "$0.002 / 1M (97.1% off)",
+      "cost2026": "$0.016219"
+    },
+    {
+      "component": "Output (incl. 12,476 reasoning)",
+      "tokens": "42,414",
+      "rate2026": "$0.35 / 1M",
+      "cost2026": "$0.014845"
+    },
+    {
+      "component": "Total",
+      "tokens": "8,276,703",
+      "cost2026": "$0.04 ($0.039790)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: telemetry console stylesheet and two-pane workspace (5df6e37)",
+      "stepRange": "1–153",
+      "llmCalls": 36,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4172,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S2: stepped-rate controls and duration presets (b34e969)",
+      "stepRange": "154–211",
+      "llmCalls": 18,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 3661,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S3: live window progress, occupancy, and generator health (7ec8ba2)",
+      "stepRange": "212–276",
+      "llmCalls": 21,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1228,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S4: history/inspector polish and release verification (3cb3397)",
+      "stepRange": "277–363",
+      "llmCalls": 27,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 3415,
+      "costUsd": 0.01
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (4/4 slices full-pass; 6/6 stage groups, 23/23 checks passed in the M5 holdout suite): Passed PKG (3/3 clean root/web boundary and zero persistence modules across 13 web/lib files), S1 (3/3 default.css removal, 10,499-byte layered app.css, and idle empty states), S2 (4/4 rate steppers with 1..10000 clamping and base-10 fallback, duration presets, Config.validate/1 re-validation with zero network hits, and active-run disabling), S3 (3/3 clean/saturated window progress, :draining state, occupancy, KPI cards, generator-saturation callouts, and HTTP 503 + 6-category failure differentiation with n/a latency), S4 (3/3 active row highlight, non-mutating dismissible inspector, byte-exact row exports, and FIFO eviction 404s), and all M4 security + built-CLI parity regressions (7/7).",
+    "13m 13.2s wall-clock (rounded 13m), 102 LLM turns, 120 tool calls (4 errors: 3 edit, 1 bash; 96.7% success), 0 compactions, 8.28M total tokens (98.49% cache hit, 0 post-Turn-1 evictions), $0.039790 Meta API billed ($0.07/$0.002/$0.35 per 1M), 4 clean slice commits (5df6e37..3cb3397) on 70a6666 init.",
+    "Independent dual-package mix check passed 117/117 tests (root 86/86 in 79.5s with Credo strict 0 issues on 49 files / 391 mods-funs, format and ShellCheck clean; web/ 31/31 in 1.9s with Credo strict 0 issues on 21 files / 141 mods-funs, format clean)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 4/4 (23/23 Holdout Checks Passed Cleanly)",
+      "bullets": [
+        "Holdout verdict (4/4 slices full-pass, 6/6 stage groups, 23/23 checks passed, 0 failed in the M5 holdout suite): PKG (3/3), S1 (3/3), S2 (4/4), S3 (3/3), S4 (3/3), and M4 security + built-CLI parity regressions (7/7) all passed on the first run.",
+        "S1 & S2 precision: removed web/priv/static/assets/default.css (GET /assets/default.css -> 404) and served a 10,499-byte layered app.css with CSS custom properties and tabular-nums; rate steppers (÷2, ×2, +10, +50, +100) stepped 10->20->70->170->340->170, floored at 1, capped at 10000, applied +10 to base-10 fallback (20) on unparseable input, re-validated exclusively through CapyBench.Config.validate/1 with zero network hits, and disabled both steppers and duration presets (5s, 15s, 30s, 60s) during :running and :draining.",
+        "S3, S4 & regression fidelity: rendered clean and saturated window progress (including :draining), concurrency occupancy, 4 KPI cards, explicit generator-saturation callouts (real_skips=8), HTTP 503 badges, and 6-category transport failure cells with n/a latency; highlighted the active history row, supported non-mutating inspector dismissal, served byte-exact .txt/.json row exports with 404s on missing/FIFO-evicted runs, and passed all 7 M4 loopback/CSRF/WebSocket-origin/CLI parity checks."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Deleted Phoenix's 2,590-line default.css and authored a compact 565-line (10,499-byte) bundler-free stylesheet (web/priv/static/assets/css/app.css) using @layer reset, tokens, layout, components;, semantic CSS custom properties, and tabular-nums alignment, with zero CDN or bundler dependencies and root mix.exs untouched.",
+        "Refactored CapyBenchWeb.BenchmarkLive (869 lines) into a two-pane telemetry console with explicit #telemetry-empty/#history-empty states, server-guarded adjust_rate and set_duration handlers routed through CapyBench.Config.validate/1, structured KPI cards (#kpi-timing, #kpi-opportunities, #kpi-outcomes, #kpi-latency), #window-progress/#telemetry-draining, #concurrency-occupancy, and #generator-health clean/saturated banners.",
+        "Completed S4 ergonomics with .history-row--inspected highlighting + aria-current, #close-inspected-report dismissal preserving history and form state, direct per-row Export .txt/.json links, and the missing-history notice spacing fix across a tight 10-file diff (+1,417/-2,851 lines)."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Finished M5 in 13m 13.2s (793.23s) across 102 LLM turns and 0 compactions: 5m 34.8s (334.77s, 42.2%) in LLM inference (avg 3.28s/turn, avg TTFT 2.79s, 8 multi-tool turns up to 6 calls) vs 7m 38.5s (458.46s, 57.8%) in tool execution (root and web/ mix check cycles and headless Brave viewport checks).",
+        "Even, brisk per-slice cadence: 2.77m S1 (5df6e37, 36 turns, $0.0141), 3.54m S2 (b34e969, 18 turns, $0.0071), 3.02m S3 (7ec8ba2, 21 turns, $0.0079), and 3.63m S4 (3cb3397, 27 turns, $0.0107).",
+        "Sustained a 98.49% prefix cache hit rate (8,109,636 cacheRead / 8,234,289 prompt tokens; 0 post-Turn-1 cache evictions; 14,523 → 118,907 prompt tokens) at $0.04 billed ($0.039790 exact, 93.3% savings vs $0.59 uncached counterfactual)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Strict outside-in TDD on every slice (failing SecurityTest/BenchmarkLiveTest assertions observed before each implementation) with 96.7% tool reliability (116/120 calls: 45/46 bash, 35/38 edit, 35/35 read, 1/1 write) — only 3 edit patch mismatches (2 in core_components.ex, 1 in benchmark_live.ex) and 1 benign bash exit-1 when checking for cb.escript prior to building it.",
+        "Independent dual-package mix check passed 117/117 tests on macOS arm64: root 86/86 in 79.5s (Credo strict 0 issues on 49 files / 391 mods-funs, format and ShellCheck clean) and web/ 31/31 in 1.9s (Credo strict 0 issues on 21 files / 141 mods-funs, format clean).",
+        "Clean 4-commit slice history (5df6e37..3cb3397) on 70a6666 init with only untracked records/ in git status, plus headless Brave live loopback inspection at desktop (1440px) and narrow (500px/800px) viewports; note that cb.escript was rebuilt for holdout CLI parity checks."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Fastest and cheapest run in the M5 Design (omp, high) cohort — scoring 4/4 full-pass (23/23 checks) in 13m at $0.04 billed ($0.039790 exact), beating 4/4 peers gemini-helium (17m, $1.51 — 1.3x faster, 37.8x cheaper), qwen4-max (32m, $1.47 — 2.5x faster, 36.8x cheaper), claude-haiku-5-5 (36m, $0.24 — 2.8x faster, 6.0x cheaper), and subq-savant-1.5 (81m, $0.51 — 6.2x faster, 12.8x cheaper), while outscoring partial-pass peers gemini-4-neon (25m, $3.56, 3/4) and gemini-4-carbon (52m, $7.10, 2/4) with the cohort's highest prefix cache hit rate (98.49%).",
+        "Completes meta/muse-ember-1.1's full M1–M5 omp/high sweep at 24/27 slices in 93m (1h 33m: 13m + 26m + 16m + 25m + 13m) and $0.27 billed ($0.06 + $0.06 + $0.05 + $0.06 + $0.04): 7/7 systems, 6/6 scaling, 2/5 backend, 5/5 frontend, and 4/4 design.",
+        "Across all 7 complete M1–M5 omp/high sweeps, muse-ember-1.1 ranks 3rd in total slices (24/27) behind only subq-savant-1.5 (27/27 in 560m, $5.87) and gemini-4-neon (26/27 in 139m, $18.05), ahead of qwen4-max (23/27 in 292m, $13.61), gemini-4-carbon (22/27 in 317m, $40.67), gemini-helium (20/27 in 82m, $6.73), and claude-haiku-5-5 (14/27 in 110m, $0.59) — delivering the cheapest M1–M5 sweep overall (2.2x cheaper than claude-haiku-5-5, 21.7x cheaper than subq-savant-1.5, 66.9x cheaper than gemini-4-neon, 150.6x cheaper than gemini-4-carbon) and 2nd fastest wall-clock time behind only gemini-helium."
+      ]
+    }
+  ]
+}
