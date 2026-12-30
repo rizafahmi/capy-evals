@@ -801,11 +801,30 @@ export function isDeepSeekOffPeakUtc(timestamp?: string): boolean {
 
 export function getModelPricingProfile(
   model: string,
-  timestamp?: string
+  timestamp?: string,
+  provider?: string
 ): ModelPricingProfile | null {
   const normalized = model.trim().toLowerCase();
   for (const [key, profile] of Object.entries(MODEL_PRICING_CATALOG)) {
     if (key.toLowerCase() === normalized) {
+      if (
+        profile.modelKey === 'gemini-4-neon' &&
+        provider?.toLowerCase().includes('vertex')
+      ) {
+        return {
+          ...profile,
+          billedTier: {
+            label: 'Google Vertex AI (95% cache off)',
+            inputPerMillionUsd: 3.0,
+            cachedInputPerMillionUsd: 0.15,
+            outputPerMillionUsd: 15.0,
+            notes: 'Exact Vertex AI rates logged per turn in JSONL ($3.00/$0.15/$15.00 per 1M)',
+          },
+          pricingBadge: 'Vertex ($3/$0.15/$15)',
+          pricingStatusNote:
+            'Transcript-logged Google Vertex AI rates ($3.00/$0.15/$15.00 per 1M) vs 2026 Standard API ($2.00/$0.10/$10.00 per 1M)',
+        };
+      }
       if (
         profile.modelKey === 'deepseek-flash' &&
         profile.comparisonTier &&
@@ -866,9 +885,10 @@ export function computeCostEconometrics(
   tokens: NumericTokenBag,
   model: string,
   recordedCostUsd: number,
-  timestamp?: string
+  timestamp?: string,
+  provider?: string
 ): ComputedCostMetrics {
-  const profile = getModelPricingProfile(model, timestamp);
+  const profile = getModelPricingProfile(model, timestamp, provider);
   if (!profile) {
     return {
       profile: null,
