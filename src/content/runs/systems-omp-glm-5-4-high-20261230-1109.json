@@ -1,0 +1,195 @@
+{
+  "category": "systems",
+  "taskId": "capy-bench-cli-v1",
+  "timestamp": "2026-12-30T11:09:39+07:00",
+  "codingHarness": "omp",
+  "model": "glm-5.4",
+  "effort": "High",
+  "provider": "crux",
+  "durationMinutes": 103,
+  "costUsd": 12.34,
+  "commits": 8,
+  "tests": {
+    "passed": 36,
+    "total": 36,
+    "durationSeconds": 125.2,
+    "details": "Finished in 125.2 seconds (1.5s async, 123.7s sync) - 36 passed (mix format --check-formatted clean; credo and mix check tasks are not defined in this zero-dependency project, so neither was run; shellcheck cb clean)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 36,
+    "agentSuiteTotal": 36
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/glm-5.4 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 11:09:39-12:52:47 WIB (103m 7.8s / 6187.85s wall-clock in JSONL) - Session 01a2c523-ac11-71a0-a08f-5bb0bc9b5f74 (crux/glm-5.4, thinkingLevel: high, preset: agent-router, omp v19.9.0, 349 LLM turns, 433 tool calls, 0 compactions; crux rates $1.40/$0.26/$4.40 per 1M logged per turn = $12.3433 billed)"
+  },
+  "tokens": {
+    "input": "949.8k",
+    "cachedInput": "40.09M",
+    "output": "133.9k",
+    "thinking": "21.4k",
+    "total": "41.18M",
+    "cacheHitRate": "97.69%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 949754,
+    "cachedInput": 40094656,
+    "output": 133870,
+    "thinking": 21438,
+    "total": 41178280,
+    "cacheHitRatePct": 97.69
+  },
+  "contextWindow": "208.2k peak (6,074 -> 208,221 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 6074,
+    "avgTokens": 117606,
+    "peakTokens": 208221
+  },
+  "calls": {
+    "llmCalls": 349,
+    "toolCalls": {
+      "total": 433,
+      "done": 415,
+      "error": 18,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 322,
+          "done": 313,
+          "error": 9
+        },
+        {
+          "tool": "edit",
+          "total": 78,
+          "done": 69,
+          "error": 9
+        },
+        {
+          "tool": "write",
+          "total": 32,
+          "done": 32,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 1,
+          "done": 1,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "d10a5a9",
+      "relativeTime": "7 minutes ago",
+      "author": "Riza",
+      "message": "Report failed requests on stderr and record release verification"
+    },
+    {
+      "hash": "fffb887",
+      "relativeTime": "16 minutes ago",
+      "author": "Riza",
+      "message": "S7: handle Ctrl-C with a partial summary and exit 130"
+    },
+    {
+      "hash": "e086867",
+      "relativeTime": "32 minutes ago",
+      "author": "Riza",
+      "message": "S6: report elapsed time and completed-response p50/p95"
+    },
+    {
+      "hash": "91b03d7",
+      "relativeTime": "39 minutes ago",
+      "author": "Riza",
+      "message": "S5: report outcomes by status with transport failures and exit codes"
+    },
+    {
+      "hash": "2d3266b",
+      "relativeTime": "46 minutes ago",
+      "author": "Riza",
+      "message": "S4: paced single-flight request loop with deterministic timing tests"
+    },
+    {
+      "hash": "bd86128",
+      "relativeTime": "61 minutes ago",
+      "author": "Riza",
+      "message": "S3: bounded streaming GET with TLS verification, total timeout, no redirects or retries"
+    },
+    {
+      "hash": "b1a9e08",
+      "relativeTime": "78 minutes ago",
+      "author": "Riza",
+      "message": "S2: validate CLI arguments before any request"
+    },
+    {
+      "hash": "be11ab0",
+      "relativeTime": "82 minutes ago",
+      "author": "Riza",
+      "message": "S1: launch the cb CLI with Ctrl-C-capable entry point"
+    }
+  ],
+  "notes": [
+    "7/7 Full-Pass Holdout (standard env): M1 holdout verification passed all 7 slice groups (7 CLI runs, exit 0) with env -u SSL_CERT_FILE against the agent's pre-built ./cb and cb.escript; HTTP 45/45 (301, p50 102 ms / p95 129 ms), HTTPS 16/16 (200, p50 296 ms / p95 655 ms), Ctrl-C 2/2 (200, p50 286 ms / p95 454 ms, elapsed 0.74 s).",
+    "Env & checks notes: the standard env strips SSL_CERT_FILE so the client uses the system CA store; mix format --check-formatted and shellcheck cb are clean, while credo and mix check are not defined in this zero-dependency project (no deps in mix.exs), so neither could run.",
+    "103m 7.8s wall-clock (rounded 103m), 349 LLM turns, 433 tool calls (18 errors), 0 compactions, 41.18M total tokens (97.69% cache hit), $12.3433 crux billed ($1.40/$0.26/$4.40 per 1M logged per turn), 36/36 ExUnit tests, 8 commits (be11ab0..d10a5a9)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Zero-dependency Elixir 1.20 / OTP CLI (`deps: []` in `mix.exs`): `CapyBench.Http` (268 lines) implements bounded HTTP/1.1 GET directly on `:gen_tcp` and `:ssl` with `Connection: close`, rejecting `:httpc` because it buffers non-200 bodies, does not report streamed status codes, and lacks a total timeout that cancels the connection.",
+        "Ctrl-C uses `+Bi` on `cb.escript` so the BEAM ignores `SIGINT`, paired with a 20-line POSIX `sh` wrapper (`cb`) that forwards `SIGINT` as `SIGTERM`; `CapyBench.main/1` deletes `:erl_signal_handler` and traps `:sigterm` to print a partial summary and exit `130` (asserted by the pseudo-terminal Ctrl-C tests).",
+        "Single monotonic deadline spans connect, TLS (`:verify_peer`, hostname match, optional `CB_CACERTFILE`), headers, and streaming body discard, while `CapyBench.Runner` enforces single-flight 100 ms pacing (`@max 50`), `CapyBench.Percentile` selects the `ceil(p * count)` rank, and failed requests are reported on `:stderr`."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed all 7 slices in `103.13 min` (`6,187.85 s`) across `349` assistant turns with `0` compactions on `crux` (`glm-5.4`, High): `47.38 min` (`45.9%`) LLM inference vs `55.07 min` (`53.4%`) tool execution.",
+        "Front-loaded and back-loaded on PTY signal work (by commit timestamps): `S1` took `27.08 min` from session start (signal/escript probing in `/tmp/probe_erl`) and `S7` took `16.05 min` (`expect` Ctrl-C debugging), while `S2` (`3.60 min`), `S5` (`7.10 min`), and `S6` (`6.95 min`) moved quickly.",
+        "Consumed `41.18M` total tokens (`949.8k` uncached input, `40.09M` cache read, `133.9k` output including `21.4k` reasoning) at a `97.69%` cache hit rate for `$12.34` billed (`$10.42` cache read, `$1.33` input, `$0.59` output)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Transcript shows failing-then-passing test cycles (`Result: X/Y passed, Failed: N`) in the `S1`, `S2`, `S3`, and `S7` windows, with suites growing from 1 test at S1 to `36` passing tests recorded in `PLAN.md` at S7.",
+        "Independent re-run confirmed `mix format --check-formatted` clean, `mix test` 36/36 passed, and `shellcheck cb` (`exit 0`, zero warnings); one unused `@trusted` attribute sits at `test/capy_bench/cli_http_test.exs:6` (defined once, referenced nowhere else in the file).",
+        "Git hygiene caveat: `records/` was omitted from `.gitignore` (which lists only `_build/`, `deps/`, `cb.escript`, and `test/tmp/`), so `git add -A` tracked session logs under `records/` in all 8 commits (`be11ab0..d10a5a9`) and left the session `records/*.jsonl` modified in the working tree after the final commit."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Compared with `glm-5.3` (`ZCode` High, `96m`, `$12.90`, `263` turns, `45.22M` tokens, `99.42%` cache, `80` tests, `7/7` M1 holdout verification), `glm-5.4` (`103m`, `$12.34`, `349` turns, `41.18M` tokens, `97.69%` cache, `36` tests, `7/7` full-pass) landed at nearly identical cost and slightly slower wall-clock.",
+        "Compared with `glm-5.3-flash` (`ZCode` High, `71m`, `$0.87`, `190` turns, `25.80M` tokens, `99.15%` cache, `7/7` M1 holdout verification), `glm-5.4` took `1.45x` longer and cost `14.2x` more.",
+        "Across the M1 Systems `omp` cohort, `glm-5.4` (`103m` / `$12.34`) is the costliest M1 `omp` run so far and roughly `4x` to `8.6x` slower than the fastest omp cohort runs - `gpt-6.3-astra` (`12m` / `$2.25`), `muse-ember-1.1` (`13m` / `$0.06`), `gemini-helium` (`16m` / `$1.21`), `claude-haiku-5-5` (`21m` / `$0.07`), `gemini-4-neon` (`25m` / `$3.12`), and `claude-sonnet-5-6` (`26m` / `$1.73`)."
+      ]
+    }
+  ]
+}
