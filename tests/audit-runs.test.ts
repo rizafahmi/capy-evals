@@ -4,12 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   analyzeAndRankRuns,
+  compareEffectiveCost,
   computeGroupSampleStats,
   filterRunsByCategory,
   computeLensFrontier,
   computePairedValueBars,
   computeStageBottleneckMatrix,
   discoverAblationPresets,
+  getEffectiveCostSortKey,
   getRunLensCost,
   isZeroCostPromoRun,
   type PricingLens,
@@ -556,11 +558,11 @@ test('Value & Execution Frontier separates paid vs $0 promos cleanly across all 
     );
     assert.ok(
       !paidFrontier.frontierIds.includes('opencode-hy4-flash-free-high-20261117-0755'),
-      `${lens}: $0 promo hy4-flash-free must not be in default paid frontier`
+      `${lens}: $0 promo hy4-flash must not be in default paid frontier`
     );
     assert.ok(
       !paidFrontier.frontierIds.includes('opencode-inkling-2-small-free-high-20261111-0745'),
-      `${lens}: $0 promo inkling-2-small-free must not be in default paid frontier`
+      `${lens}: $0 promo inkling-2-small must not be in default paid frontier`
     );
     assert.ok(
       paidFrontier.frontierIds.includes('omp-muse-ember-1-1-high-20261218-1334'),
@@ -1138,4 +1140,68 @@ test('Every run screenshot src points to an existing file under public/', () => 
     }
   }
   assert.ok(screenshotCount > 0, 'Expected at least one screenshot file in public/');
+});
+
+test('Fair cost ranking keeps $0 promos from jumping ahead of paid models', () => {
+  // Paid run uses its billed/lens cost
+  assert.equal(getEffectiveCostSortKey(0.06, 0.06), 0.06);
+  // $0 promo with Standard API equivalent ranks by standardCost on billed lens, and lensCost when positive
+  assert.equal(getEffectiveCostSortKey(0, 0.4048), 0.4048);
+  assert.equal(getEffectiveCostSortKey(0, 0.4048, 4.3137), 4.3137);
+  // Unpriced/stealth $0 promo has Infinity sort key so it always sorts after priced runs
+  assert.equal(getEffectiveCostSortKey(0, 0), Number.POSITIVE_INFINITY);
+  assert.equal(getEffectiveCostSortKey(0, 0, 0), Number.POSITIVE_INFINITY);
+
+  // Ordering checks across both ascending and descending Cost sorts
+  const cheapPaid = getEffectiveCostSortKey(0.06, 0.06);
+  const pricedPromo = getEffectiveCostSortKey(0, 0.4048);
+  const expensivePaid = getEffectiveCostSortKey(1.25, 1.25);
+  const unpricedPromo = getEffectiveCostSortKey(0, 0);
+
+  const asc = [unpricedPromo, expensivePaid, cheapPaid, pricedPromo].sort((a, b) =>
+    compareEffectiveCost(a, b, 'asc')
+  );
+  assert.deepEqual(asc, [0.06, 0.4048, 1.25, Number.POSITIVE_INFINITY]);
+
+  const desc = [unpricedPromo, expensivePaid, cheapPaid, pricedPromo].sort((a, b) =>
+    compareEffectiveCost(a, b, 'desc')
+  );
+  assert.deepEqual(desc, [1.25, 0.4048, 0.06, Number.POSITIVE_INFINITY]);
+
+  // Two unpriced promos tie cleanly (never NaN)
+  assert.equal(compareEffectiveCost(unpricedPromo, unpricedPromo, 'asc'), 0);
+  assert.equal(compareEffectiveCost(unpricedPromo, unpricedPromo, 'desc'), 0);
+
+  // Verify against real published $0 promo runs
+  const published = loadAllRunRecords().filter((r) => r.data.published !== false);
+  const analyzed = analyzeAndRankRuns(published);
+
+  const deepseekFree = analyzed.find(
+    (r) => r.id === 'scaling-opencode-deepseek-v4-1-flash-free-default-20261228-1156'
+  );
+  assert.ok(deepseekFree, 'Expected scaling deepseek-v4.1-flash run');
+  assert.equal(deepseekFree.data.model, 'deepseek-v4.1-flash');
+  assert.equal(deepseekFree.data.costUsd, 0);
+  assert.equal(deepseekFree.costMetrics.standardApiCostUsd, 0.4048);
+  assert.equal(
+    getEffectiveCostSortKey(deepseekFree.data.costUsd, deepseekFree.costMetrics.standardApiCostUsd),
+    deepseekFree.costMetrics.standardApiCostUsd
+  );
+
+  // Paid deepseek-v4.1-flash (Netra) must still keep its Netra pricing profile untouched
+  const deepseekNetra = analyzed.find(
+    (r) => r.id === 'omp-deepseek-v4-1-flash-high-20261129-1949'
+  );
+  assert.ok(deepseekNetra, 'Expected Netra deepseek-v4.1-flash run');
+  assert.equal(deepseekNetra.data.costUsd, 1.17);
+  assert.equal(deepseekNetra.costMetrics.profile?.provider, 'Netra');
+
+  const tinselAlpha = analyzed.find((r) => r.id === 'omp-tinsel-alpha-high-20261205-0955');
+  assert.ok(tinselAlpha, 'Expected tinsel-alpha run');
+  assert.equal(tinselAlpha.data.costUsd, 0);
+  assert.equal(tinselAlpha.costMetrics.standardApiCostUsd, 0);
+  assert.equal(
+    getEffectiveCostSortKey(tinselAlpha.data.costUsd, tinselAlpha.costMetrics.standardApiCostUsd),
+    Number.POSITIVE_INFINITY
+  );
 });
