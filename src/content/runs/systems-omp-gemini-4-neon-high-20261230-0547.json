@@ -1,0 +1,303 @@
+{
+  "category": "systems",
+  "taskId": "capy-bench-cli-v1",
+  "timestamp": "2026-12-30T05:47:41+07:00",
+  "codingHarness": "omp",
+  "model": "gemini-4-neon",
+  "effort": "High",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 25,
+  "costUsd": 3.12,
+  "commits": 7,
+  "tests": {
+    "passed": 53,
+    "total": 53,
+    "durationSeconds": 23.9,
+    "details": "Finished in 23.9 seconds (23.8s async, 0.04s sync) - 53 passed (independent re-run: mix format --check-formatted clean, mix credo --strict clean across 23 files / 154 mods/funs with 69 checks, shellcheck cb 2 minor notes SC1007/SC2016)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 53,
+    "agentSuiteTotal": 53
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-4-neon --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 05:47:41-06:12:24 WIB (24m 43.1s / 1,483.1s wall-clock in JSONL; pre-run git init 22e574d at 05:47:30 WIB excluded from commits) - Session 01a2c3fc-e6c9-7671-be91-f29becd68670 (google-vertex/gemini-4-neon, thinkingLevel: high, preset: agent-router, omp v19.8.16, 90 LLM turns, 122 tool calls, 0 compactions; Vertex AI rates $3.00/$0.15/$15.00 per 1M logged per turn = $3.1229 billed vs $2.0820 at 2026 Standard API catalog rates $2.00/$0.10/$10.00)"
+  },
+  "tokens": {
+    "input": "288.5k",
+    "cachedInput": "5.48M",
+    "output": "95.7k",
+    "thinking": "44.8k",
+    "total": "5.86M",
+    "cacheHitRate": "95.00%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 288471,
+    "cachedInput": 5478804,
+    "output": 95713,
+    "thinking": 44782,
+    "total": 5862988,
+    "cacheHitRatePct": 95
+  },
+  "contextWindow": "129.0k peak (6,415 -> 129,016 prompt tokens; 130,198 total)",
+  "contextMetrics": {
+    "minTokens": 6415,
+    "avgTokens": 64081,
+    "peakTokens": 129016
+  },
+  "calls": {
+    "llmCalls": 90,
+    "toolCalls": {
+      "total": 122,
+      "done": 107,
+      "error": 15,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 50,
+          "done": 35,
+          "error": 15
+        },
+        {
+          "tool": "edit",
+          "total": 32,
+          "done": 32,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 32,
+          "done": 32,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 8,
+          "done": 8,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "0554e31",
+      "relativeTime": "38 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S7: handle foreground Ctrl-C with partial summary and exit 130"
+    },
+    {
+      "hash": "e434d13",
+      "relativeTime": "40 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S6: report elapsed time and completed-response p50/p95 latencies"
+    },
+    {
+      "hash": "0e20edb",
+      "relativeTime": "42 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S5: report HTTP status breakdown, transport failures, and exit codes"
+    },
+    {
+      "hash": "1cc7ec7",
+      "relativeTime": "44 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S4: implement paced five-second single-in-flight benchmark loop"
+    },
+    {
+      "hash": "80f9f13",
+      "relativeTime": "48 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S3: implement bounded streaming HTTP/HTTPS GET with Mint"
+    },
+    {
+      "hash": "7768278",
+      "relativeTime": "53 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S2: validate CLI arguments and URLs before network activity"
+    },
+    {
+      "hash": "d55d104",
+      "relativeTime": "55 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S1: launch cb CLI with help output and Ctrl-C wrapper"
+    },
+    {
+      "hash": "22e574d",
+      "relativeTime": "61 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (Vertex AI)",
+      "tokens": "288,471",
+      "rate2026": "$3.00 / 1M",
+      "cost2026": "$0.8654",
+      "rate2027": "$4.00 / 1M (catalog)",
+      "cost2027": "$1.1539"
+    },
+    {
+      "component": "Cached Input (Vertex AI, cacheRead)",
+      "tokens": "5,478,804",
+      "rate2026": "$0.15 / 1M (95% off)",
+      "cost2026": "$0.8218",
+      "rate2027": "$0.20 / 1M (catalog)",
+      "cost2027": "$1.0958"
+    },
+    {
+      "component": "Output (Vertex AI, incl. 44,782 reasoning)",
+      "tokens": "95,713",
+      "rate2026": "$15.00 / 1M",
+      "cost2026": "$1.4357",
+      "rate2027": "$20.00 / 1M (catalog)",
+      "cost2027": "$1.9143"
+    },
+    {
+      "component": "Total (Vertex billed vs catalog 2027)",
+      "tokens": "5,862,988",
+      "cost2026": "$3.12 ($3.1229)",
+      "cost2027": "$4.16 ($4.1639)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "Preparation: workspace audit & Ctrl-C signal probing",
+      "stepRange": "1-33",
+      "llmCalls": 13,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 7659,
+      "costUsd": 0.29
+    },
+    {
+      "slice": "S1: launch cb CLI with help output & Ctrl-C wrapper (d55d104)",
+      "stepRange": "34-63",
+      "llmCalls": 14,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 3523,
+      "costUsd": 0.29
+    },
+    {
+      "slice": "S2: validate CLI arguments & URLs before network activity (7768278)",
+      "stepRange": "64-85",
+      "llmCalls": 10,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4075,
+      "costUsd": 0.25
+    },
+    {
+      "slice": "S3: bounded streaming HTTP/HTTPS GET with Mint (80f9f13)",
+      "stepRange": "86-124",
+      "llmCalls": 16,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 11273,
+      "costUsd": 0.68
+    },
+    {
+      "slice": "S4: paced 5s single-in-flight benchmark loop (1cc7ec7)",
+      "stepRange": "125-148",
+      "llmCalls": 11,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 8399,
+      "costUsd": 0.47
+    },
+    {
+      "slice": "S5: HTTP status breakdown, transport failures & exit codes (0e20edb)",
+      "stepRange": "149-167",
+      "llmCalls": 7,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 1413,
+      "costUsd": 0.28
+    },
+    {
+      "slice": "S6: elapsed time & completed-response p50/p95 latencies (e434d13)",
+      "stepRange": "168-183",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 3191,
+      "costUsd": 0.26
+    },
+    {
+      "slice": "S7: foreground Ctrl-C partial summary & exit 130 (0554e31)",
+      "stepRange": "184-205",
+      "llmCalls": 9,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4430,
+      "costUsd": 0.43
+    },
+    {
+      "slice": "Release verification: format, compile, Credo, escript & live PTY check",
+      "stepRange": "206-212",
+      "llmCalls": 4,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 819,
+      "costUsd": 0.16
+    }
+  ],
+  "notes": [
+    "7/7 Full-Pass Holdout: All seven slice groups pass validate_m1_systems.exs against pre-built ./cb and 53/53 ExUnit tests pass with 0 Credo strict issues",
+    "1.78x Faster & 59% Fewer Tokens vs Nov 19 agy Run: 24m 43.1s (90 turns, 5.86M tokens, 95.00% cache hit, 0 compactions) on google-vertex/gemini-4-neon at $3.12 billed ($2.08 at 2026 Standard API catalog rates)",
+    "Seven Clean Slice Commits (d55d104-0554e31): POSIX INT-to-SIGUSR2 wrapper, bounded Mint HTTP/1.1 streaming with controlling_process/2, no-catch-up pacing, and exact integer ceil(p * count) percentiles"
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Seven clean slice commits (`d55d104..0554e31` on top of pre-run `22e574d init`) spanning `cli.ex`, `args.ex`, `http.ex`, `runner.ex`, `report.ex`, `stats.ex`, and `signal.ex`, keeping each concern small and testable.",
+        "Entry-point wrapper `./cb` traps `INT`, forwards `SIGUSR2` to the `+Bi` `cb.escript` BEAM child, loops `wait \"$child\"` across interrupted waits, and exits `130` if interrupted with a signal exit status (`> 128`).",
+        "`CapyBench.HTTP` wraps passive `Mint` HTTP/1.1 over `:gen_tcp`/`:ssl` with explicit `Mint.HTTP.controlling_process/2` handoff to/from a per-request worker, a single 2s monotonic total deadline across connect/TLS/headers/body, streaming chunk discard, strict TLS verification, and synchronous worker kill on timeout.",
+        "`CapyBench.Runner` enforces >=100 ms spacing anchored to actual dispatch time with no catch-up bursts and waits to the deadline before exit; `CapyBench.Stats` computes exact integer nearest-rank percentiles via `div(pct * count + 99, 100) - 1` (`ceil(p * count)`)."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Wall-clock runtime was 24m 43.1s (`1,483.1s`) across `90` LLM turns and `122` tool calls: `1,154.2s` (`77.8%`) in model inference (`12.82s/turn` average from `message.duration`) and `328.3s` (`22.1%`) in tool execution.",
+        "Processed `5,862,988` total tokens (`288,471` uncached input, `5,478,804` cached input at `95.00%` hit rate, `95,713` output with `44,782` reasoning tokens = `46.8%`), peaking at `129,016` prompt tokens with `0` compactions.",
+        "Google Vertex AI billed `$3.1229` (`$3.00/$0.15/$15.00` per 1M logged per turn, saving `$15.61` vs uncached Vertex) compared to `$2.0820` at the repo's 2026 Standard API catalog rates (`$2.00/$0.10/$10.00`).",
+        "Against the Nov 19 `antigravity cli` run on the same `gemini-4-neon` model (`43m 55.5s`, `151` turns, `14.44M` tokens, `$3.69` catalog), `omp` finished `1.78x` faster with `40.4%` fewer turns and `59.4%` fewer total tokens."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "100% file-tool accuracy (`8/8` read, `32/32` edit, `32/32` write); all `15` non-zero `bash` exits were `10` red-phase/TDD `mix test` runs across `S1-S7`, `3` `mix format`/compile/`mix credo --strict` checks (catching cyclomatic complexity in `S2` and line length in `S4`), and `2` early OTP signal-API discovery probes (`:os.set_signal(:sigint, :handle)` and `:erl_pp.clause/1`).",
+        "Independent post-run verification: `validate_m1_systems.exs` passed `7/7` slice groups (`0` failures) against the agent's pre-built `./cb` and `cb.escript` before running `mix test`; `mix format --check-formatted` passed, `mix test` passed `53/53` in `23.9s`, and `mix credo --strict` reported `0` issues across `23` files / `154` mods/funs.",
+        "`shellcheck cb` flagged `2` minor non-breaking notes (`SC1007` warning on line 10 `CDPATH= cd` and `SC2016` info on line 14 backticks inside single-quoted `printf`). `README.md` states macOS and Linux support, while verification ran on macOS only (`PLAN.md` does not explicitly list Linux as unverified)."
+      ]
+    },
+    {
+      "title": "Harness & Provider Takeaways",
+      "bullets": [
+        "Same-model harness comparison (`omp` vs. `agy` Nov 19): `1.8x` faster (`25m` vs. `44m`) and `59%` fewer total tokens (`5.86M` vs. `14.44M`) while expanding test coverage (`53/53` vs. `49/49`, both `7/7` holdout) - driven by finishing in `90` turns with `15` non-zero `bash` exits and `0` file-tool errors (vs. `151` turns and `24` non-zero command exits on `agy`, also `0` file-tool errors), not cache hit rate (`95.0%` vs. `96.0%`).",
+        "Vertex AI's 50% markup (`$3.00 / $0.15 / $15.00` per 1M) billed `$3.12` vs. `$2.08` at standard 2026 Gemini API rates, nearly masking the `59%` token drop relative to `agy`'s `$3.69`.",
+        "Productive reasoning: `46.8%` of output tokens (`44.8k`) went to reasoning with `0` compactions, landing all 7 slices cleanly without truncation stalls."
+      ]
+    }
+  ]
+}
