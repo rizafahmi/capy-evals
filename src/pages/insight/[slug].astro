@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import InsightSlide from '../../components/InsightSlide.astro';
+import { BENCHMARK_CATEGORIES } from '../../data/benchmark';
 import '../../styles/insight.css';
 
 export async function getStaticPaths() {
@@ -18,7 +19,7 @@ const { entry } = Astro.props;
 const insight = entry.data;
 const isDev = import.meta.env.DEV;
 
-const allRuns = await getCollection('runs');
+const allRuns = await getCollection('runs', ({ data }) => data.published !== false);
 const relatedRuns = insight.relatedRunIds
   .map((id) => allRuns.find((r) => r.id === id))
   .filter((r): r is NonNullable<typeof r> => Boolean(r));
@@ -46,7 +47,7 @@ const relatedRuns = insight.relatedRunIds
   <header class="c-page-header">
     <nav aria-label="Breadcrumb" style="margin-bottom: 0.75rem;">
       <ol class="app-breadcrumbs">
-        <li><a href="/">Leaderboard</a></li>
+        <li><a href="/">Tracks</a></li>
         <li aria-hidden="true">/</li>
         <li><a href="/insight/">Insight</a></li>
         <li aria-hidden="true">/</li>
@@ -59,6 +60,13 @@ const relatedRuns = insight.relatedRunIds
       <span class="muted">{insight.subtitle}</span>
     </h1>
     <p class="c-page-desc">{insight.description}</p>
+    <div class="row-wrap" style="margin-top: 0.75rem;">
+      {insight.tracks.map((track) => (
+        <span class={`hl hl-${BENCHMARK_CATEGORIES[track].accent}`}>
+          {BENCHMARK_CATEGORIES[track].milestone} {BENCHMARK_CATEGORIES[track].label}
+        </span>
+      ))}
+    </div>
   </header>
 
   <!-- Export Studio Bar (hidden in production unless ?export=1) -->
@@ -228,14 +236,16 @@ const relatedRuns = insight.relatedRunIds
 
   <!-- Related Run Data Links + Print Fallback -->
   <aside class="c-related-bar" aria-label="Related links">
-    <div class="c-related-links">
-      <span class="subnav-meta">FULL DATA &amp; LOGS:</span>
-      {relatedRuns.map((run) => (
-        <a href={`/runs/${run.id}/`} class="action-link">
-          {run.data.model} ({run.data.codingHarness}) →
-        </a>
-      ))}
-    </div>
+    {relatedRuns.length > 0 && (
+      <div class="c-related-links">
+        <span class="subnav-meta">FULL DATA &amp; LOGS:</span>
+        {relatedRuns.map((run) => (
+          <a href={`/runs/${run.id}/`} class="action-link">
+            {run.data.model} ({run.data.codingHarness}) →
+          </a>
+        ))}
+      </div>
+    )}
 
     <div class="row-wrap">
       <button type="button" class="btn btn-sm btn-secondary" id="c-btn-public-print">
