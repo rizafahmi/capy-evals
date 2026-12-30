@@ -1,0 +1,202 @@
+{
+  "category": "design",
+  "taskId": "capy-bench-design-v1",
+  "timestamp": "2026-12-30T01:38:36.183Z",
+  "codingHarness": "omp",
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 25,
+  "costUsd": 3.56,
+  "commits": 4,
+  "tests": {
+    "passed": 114,
+    "total": 114,
+    "durationSeconds": 81.9,
+    "details": "Root mix check: 86/86 passed in 79.9s (2.3s async, 77.6s sync). web/ mix check: 28/28 passed in 2.0s (1.5s async, 0.5s sync; strict Credo and --warnings-as-errors green on both packages)."
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": false,
+    "S4": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true
+  },
+  "verification": {
+    "holdoutPassed": 3,
+    "holdoutTotal": 4,
+    "holdoutVerdict": "partial-pass",
+    "agentClaimedPassed": 4,
+    "agentClaimedTotal": 4,
+    "unverifiedSlices": [
+      "S3"
+    ],
+    "agentSuitePassed": 114,
+    "agentSuiteTotal": 114
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-4-neon --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 08:38:36-09:03:07 WIB (24m 31.6s / 1,471.6s wall-clock in JSONL; pre-run git init be239b4 excluded from commits) - Session 01a2c499-6217-705e-9699-f7b4574048f8 (google-vertex/gemini-4-neon, thinkingLevel: high, 90 LLM turns, 133 tool calls, 0 compactions; Vertex AI rates $3.00/$0.15/$15.00 per 1M logged per turn = $3.5555 billed)"
+  },
+  "tokens": {
+    "input": "306.9k",
+    "cachedInput": "10.38M",
+    "output": "71.8k",
+    "thinking": "21.3k",
+    "total": "10.76M",
+    "cacheHitRate": "97.13%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 306863,
+    "cachedInput": 10383601,
+    "output": 71825,
+    "thinking": 21262,
+    "total": 10762289,
+    "cacheHitRatePct": 97.13
+  },
+  "contextWindow": "180.2k peak (14,995 → 180,169 tokens)",
+  "contextMetrics": {
+    "minTokens": 14995,
+    "peakTokens": 180169
+  },
+  "calls": {
+    "llmCalls": 90,
+    "toolCalls": {
+      "total": 133,
+      "done": 123,
+      "error": 10,
+      "breakdown": [
+        {
+          "tool": "read",
+          "total": 72,
+          "done": 67,
+          "error": 5
+        },
+        {
+          "tool": "bash",
+          "total": 39,
+          "done": 34,
+          "error": 5
+        },
+        {
+          "tool": "edit",
+          "total": 16,
+          "done": 16,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 6,
+          "done": 6,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "73ae450",
+      "relativeTime": "9 minutes ago",
+      "author": "Riza",
+      "message": "Milestone 5 S4: polish history selection, inspector close, row exports, and release checks"
+    },
+    {
+      "hash": "f0d1e9d",
+      "relativeTime": "19 minutes ago",
+      "author": "Riza",
+      "message": "Milestone 5 S3: upgrade live telemetry with meters, KPI cards, and health status"
+    },
+    {
+      "hash": "d3e608c",
+      "relativeTime": "22 minutes ago",
+      "author": "Riza",
+      "message": "Milestone 5 S2: add stepped-rate controls and duration presets"
+    },
+    {
+      "hash": "f6c2bca",
+      "relativeTime": "25 minutes ago",
+      "author": "Riza",
+      "message": "Milestone 5 S1: replace default.css with layered telemetry console shell"
+    },
+    {
+      "hash": "be239b4",
+      "relativeTime": "33 minutes ago",
+      "author": "Riza",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (3/4 slices partial-pass; 5/6 stage groups, 22/23 checks in validate_m5_design.exs with zero validator changes): Passed PKG boundary checks, S1 default.css removal and layered app.css console shell, S2 PhoenixTest rate steppers and duration presets, S3 progress/occupancy/clean-health/saturation/503-category checks, and S4 highlighted history rows, dismissible inspector, and byte-exact exports with FIFO eviction 404s, plus full M4 security and CLI parity regressions. Failed S3 clean-run KPI check: structured KPI card labels (start window, elapsed, opportunities, p50, p95) must appear as visible text, and the grouped Timings & Window card leaves the elapsed and start-window values unlabeled in live telemetry.",
+    "No validator change was made: passing reference runs (Savant, Haiku, qwen4-max) label Start window and Elapsed explicitly in KPI cards, while this run hyphenates Start-Window Progress and shows the elapsed value (2001.6 ms) under an unlabeled Timings & Window heading; the underlying values are correct and fully labeled in the inspected report (Start Window / Elapsed / Drain).",
+    "24m 31.6s wall-clock across 4 clean slice commits (f6c2bca..73ae450; S1 8m 08s, S2 2m 57s, S3 3m 12s, S4 10m 04s), 90 LLM turns, 133 tool calls (10 errors), 0 compactions, 97.13% cache hit rate, and $3.5555 Vertex AI billed."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 3/4 (S3 KPI Card Labels Unlabeled in Live Telemetry)",
+      "bullets": [
+        "Holdout verdict (3/4 slices): S1, S2, and S4 passed fully, along with the PKG boundary, M4 security, and built-CLI parity regressions; S3 failed one of its three checks in validate_m5_design.exs (22/23 checks overall, 5/6 stage groups) with zero validator changes.",
+        "Why S3 failed: after a clean run, the validator requires structured KPI card labels - start window, elapsed, opportunities, p50, p95 - as visible text. This run groups them as Timings & Window (elapsed value shown without an Elapsed label, start window shown as a Window meta line), Opportunity Accounting, and Completed Latency, and hyphenates the progress heading as Start-Window Progress; the words start window and elapsed appear only inside the inspected report, not in live KPI cards. Passing runs label Start window and Elapsed explicitly, so this is a labeling shortfall, not a validator bug.",
+        "What still passed in S3: 100% start-window progress, 0 / 8 concurrency occupancy, clean generator-health banner, saturated-run callout with draining state, and HTTP 503 plus 6 transport-failure categories. The inspector proves the data itself is right (2000.0 ms start window / 2001.6 ms elapsed / 1.6 ms drain, 50/50 opportunities, p50 2 ms / p95 4 ms in our capture) - visitors just cannot tell which unlabeled KPI number is which without opening the report.",
+        "Agent claimed 4/4 (clean S1-S4 commits f6c2bca..73ae450 on be239b4 init, records/ untracked only) and its own suites pass (root 86/86, web 28/28); the miss is visible-label legibility in live telemetry, scored strictly per the holdout contract."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Removed default.css (2,590 lines) and authored a 1,033-line @layer-structured app.css in web/priv/static/assets/css/app.css with zero external CSS/JS bundlers or CDN links.",
+        "Added Config.validate/1-backed rate steppers (÷2, ×2, +10, +50, +100) and duration presets (5s, 15s, 30s, 60s), #window-progress and #concurrency-occupancy meters, 2x2 KPI cards, and #generator-health saturation callouts.",
+        "Polished history selection (.row-inspected), dismissible inspector (#close-inspected-report), and direct row .txt/.json exports while keeping mix.exs and web/mix.exs untouched."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed M5 in 24.53m (1,471.69s) across 90 assistant turns with 0 compactions: 889.63s (60.4%) LLM inference vs 581.43s (39.5%) tool execution (579.12s in 39 bash calls).",
+        "Per-slice cadence was 55.9s recon, 7m 09s S1, 2m 57s S2, 3m 12s S3, and 10m 19s S4 (10m 04s to commit plus 14.9s wrap-up, with ~7.1m in live headless Chrome Canary 162 visual inspection and 2 CSS polish passes).",
+        "Achieved a 97.13% cache hit rate (10,383,601 cacheRead / 10,690,464 prompt tokens, 71,825 output, 26,131 thinking chars) at $3.56 Vertex billed ($2.37 at 2026 standard API pricing)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Followed strict red-phase TDD across all 4 slices, running failing mix test suites (T12, T36, T45, T56) before implementing each feature.",
+        "Verified live loopback rendering at http://127.0.0.1:4099/ in headless Chrome Canary 162 across 1440x900 desktop and 390x844 mobile viewports, inspecting screenshots and iterating twice on layout.",
+        "Passed full dual-package release checks on macOS arm64 (28/28 web tests, 86/86 root tests, 0 Credo issues, ShellCheck 0.11.0, mix escript.build) matching docs/milestones/milestone-5/PLAN.md."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Finished M5 in 24.53m - faster than qwen4-max (32m), claude-haiku-5-5 (36m), and subq-savant-1.5 (81m) - even while spending ~7.1m on real headless browser screenshot verification.",
+        "Priced at $2.37 on 2026 standard API ($3.56 Vertex billed) with 97.13% prefix caching, trading higher token throughput than haiku ($0.24) and savant ($0.51) for speed and zero compactions.",
+        "Brings gemini-4-neon (omp) to 26/27 across M1-M5 (3/4 partial-pass on M5) in 2h 19m total wall-clock (vs subq-savant-1.5's 27/27 in 9h 20m), maintaining consistent ~23-25m velocity across M3, M4, and M5."
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/runs/design-omp-gemini-4-neon-high-20261230-0838/desktop-idle.png",
+      "alt": "Capy Bench M5 telemetry console idle empty state at 1280x900 desktop viewport",
+      "caption": "Initial console shell with workload rail, rate steppers, duration presets, and explicit idle empty states for telemetry and session history.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-gemini-4-neon-high-20261230-0838/desktop-completed.png",
+      "alt": "Capy Bench M5 telemetry console after a completed 2s run with KPI cards, highlighted history row, and report inspector open",
+      "caption": "Completed 2s run showing 100% start-window progress, clean-dispatch health banner, KPI cards, highlighted history row with row exports, and open inspector.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-gemini-4-neon-high-20261230-0838/mobile.png",
+      "alt": "Capy Bench M5 telemetry console responsive single-column mobile layout at 390x844",
+      "caption": "Single-column mobile layout at 390x844 after a completed run, with zero horizontal overflow.",
+      "viewport": "390x844"
+    }
+  ]
+}
