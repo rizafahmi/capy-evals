@@ -1,0 +1,2036 @@
+---
+import { ACTIVE_BENCHMARK_CATEGORIES } from '../data/benchmark';
+import { formatCost, formatDuration } from '../utils/format';
+import {
+  buildSweepPlotModel,
+  computeSweepAnalysis,
+  formatCostPerSlice,
+  type SweepAnalysis,
+  type SweepAxisView,
+} from '../utils/sweep-frontier';
+import type { AnalyzedRun, PricingLens } from '../utils/telemetry';
+
+interface Props {
+  allAnalyzedRuns: AnalyzedRun[];
+}
+
+const { allAnalyzedRuns } = Astro.props;
+
+const lenses: PricingLens[] = ['billed', 'standard', 'uncached'];
+const views: SweepAxisView[] = ['cost-slices', 'duration-slices', 'cost-duration'];
+
+const analysesByLens = Object.fromEntries(
+  lenses.map((lens) => [lens, computeSweepAnalysis(allAnalyzedRuns, lens)])
+) as Record<PricingLens, SweepAnalysis>;
+
+const plotsByLensAndView = Object.fromEntries(
+  lenses.map((lens) => [
+    lens,
+    Object.fromEntries(
+      views.map((view) => [view, buildSweepPlotModel(analysesByLens[lens], view, null)])
+    ),
+  ])
+);
+
+const initialAnalysis = analysesByLens.billed;
+const initialPlot = plotsByLensAndView.billed['cost-slices'];
+const frontierCount = initialAnalysis.frontierSweeps.length;
+const dominatedCount = initialAnalysis.dominatedSweeps.length;
+const totalSweeps = initialAnalysis.sweeps.length;
+const totalSweepRuns = totalSweeps * ACTIVE_BENCHMARK_CATEGORIES.length;
+
+const milestoneColorVar: Record<string, string> = {
+  systems: 'var(--milestone-m1)',
+  scaling: 'var(--milestone-m2)',
+  backend: 'var(--milestone-m3)',
+  frontend: 'var(--milestone-m4)',
+  design: 'var(--milestone-m5)',
+};
+
+const clientPayload = {
+  analyses: analysesByLens,
+  plots: plotsByLensAndView,
+};
+---
+
+<div class="sweep-frontier-page" id="sweep-frontier-workspace">
+  <!-- Band 0: Masthead -->
+  <section class="atlas-hero sweep-masthead" aria-labelledby="sweep-frontier-heading">
+    <span class="section-kicker">
+      M1-M5 FULL-SWEEP PARETO · {totalSweeps} COMPLETE COHORTS
+    </span>
+    <h1 id="sweep-frontier-heading" class="headline-two-tone atlas-hero-title">
+      {frontierCount} {frontierCount === 1 ? 'model defines' : 'models define'} the M1-M5 frontier.{' '}
+      <span class="muted">
+        {dominatedCount} {dominatedCount === 1 ? 'other pays' : 'others pay'} more for less.
+      </span>
+    </h1>
+    <p class="atlas-hero-subhead">
+      Strict 3-axis Pareto dominance across all 27 holdout slices, combined wall-clock time, and real billed cost. A sweep sits on the frontier only when no peer beats or matches it on all three axes at once.
+    </p>
+    <p class="atlas-proof-strip" aria-label="Full sweep summary">
+      {totalSweeps} complete 5-track sweeps · {totalSweepRuns} verified runs · 27 holdout slices · {frontierCount} Pareto leaders · {dominatedCount} dominated
+    </p>
+  </section>
+
+  <!-- Band 1: 4 Frontier Crown Cards -->
+  <section class="sweep-crowns-section" aria-label="Frontier crown champions">
+    <div class="sweep-crowns-grid" id="sweep-crowns-grid">
+      {initialAnalysis.crowns.map((crown) => (
+        <button
+          type="button"
+          class="sweep-crown-card"
+          data-sweep-focus={crown.sweepId}
+          data-crown-accent={crown.accent}
+          aria-pressed="false"
+        >
+          <div class="sweep-crown-top">
+            <span class={`hl hl-${crown.accent} sweep-crown-badge`}>{crown.badgeLabel}</span>
+            <span class="mono sweep-crown-cps">{formatCostPerSlice(crown.costPerSlice)}</span>
+          </div>
+          <strong class="sweep-crown-model">{crown.model}</strong>
+          <span class="mono sweep-crown-meta">{crown.harness} · {crown.effort}</span>
+          <div class="mono sweep-crown-metrics">
+            <span class="sweep-crown-frac">{crown.totalPassed}/{crown.totalStages}</span>
+            <span aria-hidden="true">·</span>
+            <span>{formatDuration(crown.totalDurationMinutes)}</span>
+            <span aria-hidden="true">·</span>
+            <span>{formatCost(crown.lensCostUsd)}</span>
+          </div>
+          <div class="sweep-mini-strip" aria-label={`Milestone breakdown for ${crown.model}`}>
+            {crown.tracks.map((cell) => {
+              const state = cell.completed === cell.total ? 'full' : cell.completed === 0 ? 'zero' : 'partial';
+              return (
+                <span class={`sweep-mini-cell is-${state}`} title={`${cell.milestone} ${cell.label}: ${cell.completed}/${cell.total}`}>
+                  <span class="sweep-mini-ms">{cell.milestone}</span>
+                  <span class="sweep-mini-val">{cell.completed}/{cell.total}</span>
+                </span>
+              );
+            })}
+          </div>
+          <p class="sweep-crown-hook">{crown.proofHook}</p>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <!-- Band 2: Interactive 3-Axis SVG Pareto Plot + Dominance Inspector -->
+  <section class="sweep-plot-section" id="sweep-plot" aria-labelledby="sweep-plot-heading">
+    <div class="sweep-plot-head">
+      <div>
+        <span class="section-kicker">Interactive 3-axis Pareto plane</span>
+        <h2 id="sweep-plot-heading">Inspect dominance across accuracy, time, and cost</h2>
+      </div>
+      <div class="sweep-legend mono" aria-hidden="true">
+        <span class="sweep-leg-item"><span class="sweep-leg-dot is-on"></span>Frontier (on plane)</span>
+        <span class="sweep-leg-item"><span class="sweep-leg-dot is-off"></span>Frontier (3rd axis)</span>
+        <span class="sweep-leg-item"><span class="sweep-leg-dot is-dom"></span>Dominated</span>
+      </div>
+    </div>
+
+    <div class="swd-controls-row">
+      <div
+        class="vf-toolbar"
+        role="toolbar"
+        aria-label="Axis view and pricing lens"
+        aria-controls="sweep-svg vf-inspector"
+      >
+        <div class="vf-toolbar-group" role="group" aria-label="Axis view">
+          <button type="button" class="vf-ctrl-btn" data-sweep-view="cost-slices" aria-pressed="true">
+            Cost vs. Slices
+          </button>
+          <button type="button" class="vf-ctrl-btn" data-sweep-view="duration-slices" aria-pressed="false">
+            Duration vs. Slices
+          </button>
+          <button type="button" class="vf-ctrl-btn" data-sweep-view="cost-duration" aria-pressed="false">
+            Duration vs. Cost
+          </button>
+        </div>
+
+        <span class="vf-toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+        <div class="vf-toolbar-group" role="group" aria-label="Pricing lens">
+          <button type="button" class="vf-ctrl-btn" data-sweep-lens="billed" aria-pressed="true">
+            Billed
+          </button>
+          <button type="button" class="vf-ctrl-btn" data-sweep-lens="standard" aria-pressed="false">
+            Standard API
+          </button>
+          <button type="button" class="vf-ctrl-btn" data-sweep-lens="uncached" aria-pressed="false">
+            Uncached
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="sweep-frontier-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <button
+      type="button"
+      class="btn btn-secondary vf-chart-toggle"
+      id="vf-chart-toggle"
+      aria-expanded="false"
+      aria-controls="sweep-figure"
+    >
+      Show 3-axis Pareto chart
+    </button>
+
+    <figure class="vf-figure sweep-figure" id="sweep-figure">
+      <svg
+        id="sweep-svg"
+        viewBox={`0 0 ${initialPlot.width} ${initialPlot.height}`}
+        class="vf-svg sweep-svg"
+        role="img"
+        aria-labelledby="sweep-svg-title sweep-svg-desc"
+      >
+        <title id="sweep-svg-title">Capy Bench M1-M5 Full-Sweep 3-Axis Pareto Frontier</title>
+        <desc id="sweep-svg-desc">
+          Interactive scatter plot of {totalSweeps} complete M1-M5 sweeps. {frontierCount} 3D Pareto frontier leaders are highlighted; {dominatedCount} strictly dominated sweeps appear in muted gray. Click or focus any node to inspect dominance vectors.
+        </desc>
+
+        <defs>
+          <marker id="vf-arrow-win" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 9 5 L 0 9 z" class="vf-marker-win" />
+          </marker>
+          <marker id="vf-arrow-mid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 9 5 L 0 9 z" class="vf-marker-mid" />
+          </marker>
+          <marker id="vf-arrow-ray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 9 5 L 0 9 z" class="vf-marker-ray" />
+          </marker>
+        </defs>
+
+        <g id="vf-layer-axes">
+          <line
+            x1={initialPlot.padL}
+            y1={initialPlot.padT}
+            x2={initialPlot.padL}
+            y2={initialPlot.height - initialPlot.padB}
+            class="vf-axis-line"
+          />
+          <line
+            x1={initialPlot.padL}
+            y1={initialPlot.height - initialPlot.padB}
+            x2={initialPlot.width - initialPlot.padR}
+            y2={initialPlot.height - initialPlot.padB}
+            class="vf-axis-line"
+          />
+          {initialPlot.xTicks.map((t) => (
+            <g class="vf-tick">
+              <line
+                x1={t.pos}
+                y1={initialPlot.height - initialPlot.padB}
+                x2={t.pos}
+                y2={initialPlot.height - initialPlot.padB + 5}
+                class="vf-axis-line"
+              />
+              <text x={t.pos} y={initialPlot.height - initialPlot.padB + 20} text-anchor="middle" class="vf-tick-label">
+                {t.label}
+              </text>
+            </g>
+          ))}
+          {initialPlot.yTicks.map((t) => (
+            <g class="vf-tick">
+              <line x1={initialPlot.padL - 5} y1={t.pos} x2={initialPlot.padL} y2={t.pos} class="vf-axis-line" />
+              <text x={initialPlot.padL - 10} y={t.pos + 4} text-anchor="end" class="vf-tick-label">
+                {t.label}
+              </text>
+            </g>
+          ))}
+          <text x={initialPlot.paidXStart + 12} y={initialPlot.padT + 14} text-anchor="start" class="vf-ideal-hint" id="sweep-ideal-hint">
+            {initialPlot.idealHint}
+          </text>
+          <text x={(initialPlot.paidXStart + initialPlot.width - initialPlot.padR) / 2} y={initialPlot.height - 8} text-anchor="middle" class="vf-axis-title" id="sweep-x-title">
+            {initialPlot.xLabel}
+          </text>
+          <text
+            x={18}
+            y={initialPlot.padT + (initialPlot.height - initialPlot.padT - initialPlot.padB) / 2}
+            text-anchor="middle"
+            transform={`rotate(-90 18 ${initialPlot.padT + (initialPlot.height - initialPlot.padT - initialPlot.padB) / 2})`}
+            class="vf-axis-title"
+            id="sweep-y-title"
+          >
+            {initialPlot.yLabel}
+          </text>
+        </g>
+
+        <g id="vf-layer-envelope">
+          {initialPlot.envelopeStepPath && (
+            <path d={initialPlot.envelopeStepPath} class="vf-envelope-path" fill="none" />
+          )}
+        </g>
+
+        <g id="vf-layer-dominance"></g>
+
+        <g id="vf-layer-labels">
+          {initialPlot.labels.map((lbl) => {
+            const pt = initialPlot.points.find((p) => p.id === lbl.id);
+            const isFront = pt?.sweep.isFrontier ?? false;
+            return (
+              <text
+                x={lbl.x}
+                y={lbl.y}
+                text-anchor={lbl.anchor}
+                class:list={['vf-node-label', { 'is-frontier': isFront }]}
+                data-label-id={lbl.id}
+              >
+                {lbl.text}
+              </text>
+            );
+          })}
+        </g>
+
+        <g id="vf-layer-points">
+          {initialPlot.points.map((pt, idx) => (
+            <g
+              class:list={[
+                'vf-point',
+                {
+                  'is-frontier': pt.sweep.isFrontier,
+                  'is-on-envelope': pt.onActiveEnvelope,
+                  'is-dominated': !pt.sweep.isFrontier,
+                },
+              ]}
+              data-sweep-id={pt.id}
+              role="button"
+              tabindex={idx === 0 ? '0' : '-1'}
+              aria-label={`${pt.sweep.model} (${pt.sweep.harness}, ${pt.sweep.effort}): ${pt.sweep.totalPassed}/${pt.sweep.totalStages} slices, ${formatDuration(pt.sweep.totalDurationMinutes)}, ${formatCost(pt.sweep.lensCostUsd)}. ${pt.sweep.isFrontier ? 'Pareto frontier leader.' : `Strictly dominated by ${pt.sweep.dominatedBy.length} peers.`}`}
+            >
+              <circle cx={pt.cx} cy={pt.cy} r="18" class="vf-hit-target" />
+              {pt.sweep.isFrontier ? (
+                pt.onActiveEnvelope ? (
+                  <circle cx={pt.cx} cy={pt.cy} r="9" class="vf-dot-frontier" />
+                ) : (
+                  <>
+                    <circle cx={pt.cx} cy={pt.cy} r="9" class="vf-dot-bullseye-outer" />
+                    <circle cx={pt.cx} cy={pt.cy} r="4" class="vf-dot-bullseye-inner" />
+                  </>
+                )
+              ) : (
+                <circle cx={pt.cx} cy={pt.cy} r="6" class="vf-dot-dominated" />
+              )}
+            </g>
+          ))}
+        </g>
+      </svg>
+
+      <!-- Dominance Inspector -->
+      <div class="vf-inspector-bar sweep-inspector" id="vf-inspector" aria-live="polite">
+        <div class="sweep-inspector-main" id="vf-inspector-body">
+          <div class="sweep-inspector-idle">
+            <span class="hl hl-acid">Inspector</span>
+            <p class="sweep-inspector-prompt">
+              Click or focus any node on the chart, a Crown Card above, or a status chip below to draw exact 3-axis dominance vectors and jump directly to track frontiers.
+            </p>
+          </div>
+        </div>
+        <div class="vf-inspector-actions" id="vf-inspector-actions">
+          <button type="button" class="btn btn-sm btn-secondary" id="vf-copy-link-btn" hidden>
+            Copy link
+          </button>
+          <button type="button" class="btn btn-sm btn-secondary" id="vf-clear-btn" hidden>
+            Clear (Esc)
+          </button>
+          <span class="visually-hidden" id="vf-copy-link-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- Band 3: M1-M5 Sweep Heatmap & Dominance Ledger -->
+  <section class="atlas-section sweep-ledger-section" id="sweep-ledger" aria-labelledby="sweep-ledger-heading">
+    <div class="atlas-section-head">
+      <div>
+        <span class="section-kicker">Full 5-track matrix</span>
+        <h2 id="sweep-ledger-heading">M1-M5 sweep heatmap &amp; dominance ledger</h2>
+        <p class="atlas-section-sub">
+          Frontier leaders sit above the divider; strictly dominated sweeps sit below. Click any status chip to draw its dominance vectors, or any cell to open that run's forensic dossier.
+        </p>
+      </div>
+    </div>
+
+    <div class="atlas-cohort-wrap sweep-ledger-wrap" tabindex="0" role="region" aria-labelledby="sweep-ledger-heading">
+      <table class="atlas-cohort-table sweep-ledger-table" id="sweep-ledger-table">
+        <thead>
+          <tr>
+            <th scope="col" class="sweep-col-model">Model &amp; status</th>
+            <th scope="col">Sweep total</th>
+            {ACTIVE_BENCHMARK_CATEGORIES.map((cat) => (
+              <th
+                scope="col"
+                class="sweep-col-track"
+                style={`border-block-end: 3px solid ${milestoneColorVar[cat.id]};`}
+              >
+                <a href={`/${cat.id}/frontier/`} class="sweep-track-th-link">
+                  <span class="cohort-head-full">{cat.milestone} {cat.label} -&gt;</span>
+                  <span class="cohort-head-short" aria-hidden="true">{cat.milestone}</span>
+                </a>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody id="sweep-ledger-tbody">
+          {initialAnalysis.frontierSweeps.map((sweep) => {
+            const primaryCrown = initialAnalysis.crowns.find((c) => c.sweepId === sweep.id);
+            const chipLabel = primaryCrown ? `Frontier · ${primaryCrown.badgeLabel}` : 'Frontier';
+            return (
+              <tr data-ledger-sweep={sweep.id} class="is-frontier-row">
+                <th scope="row" class="atlas-cohort-sticky sweep-sticky-cell">
+                  <div class="sweep-model-row">
+                    <strong>{sweep.model}</strong>
+                    <span class="mono sweep-model-sub">{sweep.harness} · {sweep.effort}</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="sweep-status-chip is-frontier"
+                    data-sweep-focus={sweep.id}
+                    aria-pressed="false"
+                  >
+                    {chipLabel}
+                  </button>
+                </th>
+                <td class="mono sweep-total-cell">
+                  <strong class="sweep-total-frac">{sweep.totalPassed}/{sweep.totalStages}</strong>
+                  <span class="sweep-total-meta">{formatDuration(sweep.totalDurationMinutes)} · {formatCost(sweep.lensCostUsd)}</span>
+                  <span class="sweep-total-cps">{formatCostPerSlice(sweep.costPerSlice)}</span>
+                </td>
+                {ACTIVE_BENCHMARK_CATEGORIES.map((cat) => {
+                  const cell = sweep.tracks[cat.id];
+                  const state = cell.completed === cell.total ? 'full' : cell.completed === 0 ? 'zero' : 'partial';
+                  return (
+                    <td class="sweep-heat-td">
+                      <a href={`/runs/${cell.runId}/`} class={`sweep-heat-cell is-${state}`}>
+                        <span class="sweep-heat-top mono">
+                          {state === 'zero' ? (
+                            <span class="hl hl-magenta">{cell.completed}/{cell.total}</span>
+                          ) : (
+                            <span class="sweep-heat-frac">
+                              {cell.completed}/{cell.total}
+                              {state === 'full' && <span class="sweep-heat-check" aria-hidden="true"> ✓</span>}
+                            </span>
+                          )}
+                          <span class="sweep-heat-dur">{formatDuration(cell.durationMinutes)}</span>
+                        </span>
+                        {state === 'partial' && (
+                          <span class="sweep-seg-bar" aria-hidden="true">
+                            {Array.from({ length: cell.total }).map((_, i) => (
+                              <span class:list={['sweep-seg-pip', { 'is-on': i < cell.completed }]} />
+                            ))}
+                          </span>
+                        )}
+                        <span class="sweep-heat-cost mono">{formatCost(cell.lensCostUsd)}</span>
+                      </a>
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+
+          {initialAnalysis.dominatedSweeps.length > 0 && (
+            <tr class="sweep-divider-row">
+              <td colspan={ACTIVE_BENCHMARK_CATEGORIES.length + 2} class="mono">
+                Strictly dominated across all 3 axes (at least one peer matches or beats on slices, time, and cost)
+              </td>
+            </tr>
+          )}
+
+          {initialAnalysis.dominatedSweeps.map((sweep) => (
+            <tr data-ledger-sweep={sweep.id} class="is-dominated-row">
+              <th scope="row" class="atlas-cohort-sticky sweep-sticky-cell">
+                <div class="sweep-model-row">
+                  <strong>{sweep.model}</strong>
+                  <span class="mono sweep-model-sub">{sweep.harness} · {sweep.effort}</span>
+                </div>
+                <button
+                  type="button"
+                  class="sweep-status-chip is-dominated"
+                  data-sweep-focus={sweep.id}
+                  aria-pressed="false"
+                >
+                  Dominated by {sweep.dominatedBy.length} ↑
+                </button>
+              </th>
+              <td class="mono sweep-total-cell">
+                <strong class="sweep-total-frac">{sweep.totalPassed}/{sweep.totalStages}</strong>
+                <span class="sweep-total-meta">{formatDuration(sweep.totalDurationMinutes)} · {formatCost(sweep.lensCostUsd)}</span>
+                <span class="sweep-total-cps">{formatCostPerSlice(sweep.costPerSlice)}</span>
+              </td>
+              {ACTIVE_BENCHMARK_CATEGORIES.map((cat) => {
+                const cell = sweep.tracks[cat.id];
+                const state = cell.completed === cell.total ? 'full' : cell.completed === 0 ? 'zero' : 'partial';
+                return (
+                  <td class="sweep-heat-td">
+                    <a href={`/runs/${cell.runId}/`} class={`sweep-heat-cell is-${state}`}>
+                      <span class="sweep-heat-top mono">
+                        {state === 'zero' ? (
+                          <span class="hl hl-magenta">{cell.completed}/{cell.total}</span>
+                        ) : (
+                          <span class="sweep-heat-frac">
+                            {cell.completed}/{cell.total}
+                            {state === 'full' && <span class="sweep-heat-check" aria-hidden="true"> ✓</span>}
+                          </span>
+                        )}
+                        <span class="sweep-heat-dur">{formatDuration(cell.durationMinutes)}</span>
+                      </span>
+                      {state === 'partial' && (
+                        <span class="sweep-seg-bar" aria-hidden="true">
+                          {Array.from({ length: cell.total }).map((_, i) => (
+                            <span class:list={['sweep-seg-pip', { 'is-on': i < cell.completed }]} />
+                          ))}
+                        </span>
+                      )}
+                      <span class="sweep-heat-cost mono">{formatCost(cell.lensCostUsd)}</span>
+                    </a>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sweep-ledger-footnote">
+      Showing {totalSweeps} complete 5-track cohorts (27/27 stages tested).
+      {initialAnalysis.partialMultiTrackCount > 0 && (
+        <>
+          {' '}
+          {initialAnalysis.partialMultiTrackCount} additional partial multi-track{' '}
+          {initialAnalysis.partialMultiTrackCount === 1 ? 'cohort lives' : 'cohorts live'} on the{' '}
+          <a href="/#cohort-matrix">cross-milestone leaderboard -&gt;</a>
+        </>
+      )}
+    </p>
+  </section>
+
+  <script
+    is:inline
+    id="sweep-frontier-data"
+    type="application/json"
+    set:html={JSON.stringify(clientPayload)}
+  />
+</div>
+
+<script>
+  import { copyWithFeedback } from '../utils/clipboard';
+
+  const dataEl = document.getElementById('sweep-frontier-data');
+  if (dataEl?.textContent) {
+    const payload = JSON.parse(dataEl.textContent);
+
+    type PricingLens = 'billed' | 'standard' | 'uncached';
+    type SweepAxisView = 'cost-slices' | 'duration-slices' | 'cost-duration';
+
+    let activeLens: PricingLens = 'billed';
+    let activeView: SweepAxisView = 'cost-slices';
+    let selectedId: string | null = null;
+    let hoveredId: string | null = null;
+
+    const svgEl = document.getElementById('sweep-svg');
+    const axesLayer = document.getElementById('vf-layer-axes');
+    const envelopeLayer = document.getElementById('vf-layer-envelope');
+    const dominanceLayer = document.getElementById('vf-layer-dominance');
+    const labelsLayer = document.getElementById('vf-layer-labels');
+    const pointsLayer = document.getElementById('vf-layer-points');
+    const inspectorBody = document.getElementById('vf-inspector-body');
+    const copyLinkBtn = document.getElementById('vf-copy-link-btn') as HTMLButtonElement | null;
+    const clearBtn = document.getElementById('vf-clear-btn') as HTMLButtonElement | null;
+    const copyStatus = document.getElementById('vf-copy-link-status');
+    const liveStatus = document.getElementById('sweep-frontier-status');
+    const chartToggle = document.getElementById('vf-chart-toggle') as HTMLButtonElement | null;
+    const figureEl = document.getElementById('sweep-figure');
+    const crownsGrid = document.getElementById('sweep-crowns-grid');
+    const ledgerTbody = document.getElementById('sweep-ledger-tbody');
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number> = {}, text?: string) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, String(v));
+      }
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function fmtCost(v: number): string {
+      if (!Number.isFinite(v)) return 'n/a';
+      if (v === 0) return '$0.00';
+      if (v < 0.1) return `$${v.toFixed(3)}`;
+      return `$${v.toFixed(2)}`;
+    }
+
+    function fmtCps(v: number): string {
+      if (!Number.isFinite(v)) return 'n/a';
+      if (v === 0) return '$0.00/slice';
+      if (v < 0.1) return `$${v.toFixed(3)}/slice`;
+      return `$${v.toFixed(2)}/slice`;
+    }
+
+    function fmtDur(mins: number): string {
+      return `${Math.round(mins)}m`;
+    }
+
+    function announce(msg: string) {
+      if (!liveStatus) return;
+      liveStatus.textContent = '';
+      requestAnimationFrame(() => {
+        if (liveStatus) liveStatus.textContent = msg;
+      });
+    }
+
+    function ensureMobileChartOpen() {
+      if (chartToggle && figureEl && chartToggle.getAttribute('aria-expanded') === 'false') {
+        const style = window.getComputedStyle(chartToggle);
+        if (style.display !== 'none') {
+          chartToggle.setAttribute('aria-expanded', 'true');
+          chartToggle.textContent = 'Hide 3-axis Pareto chart';
+          figureEl.classList.add('is-open');
+        }
+      }
+    }
+
+    function syncUrl() {
+      const url = new URL(window.location.href);
+      if (selectedId) url.searchParams.set('highlight', selectedId);
+      else url.searchParams.delete('highlight');
+      if (activeView !== 'cost-slices') url.searchParams.set('view', activeView);
+      else url.searchParams.delete('view');
+      if (activeLens !== 'billed') url.searchParams.set('lens', activeLens);
+      else url.searchParams.delete('lens');
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function getCurrentAnalysis() {
+      return payload.analyses[activeLens];
+    }
+
+    function getCurrentPlot() {
+      return payload.plots[activeLens][activeView];
+    }
+
+    function renderPlot() {
+      const analysis = getCurrentAnalysis();
+      const plot = getCurrentPlot();
+      const focusId = selectedId ?? hoveredId;
+      const focusSweep = focusId ? analysis.sweeps.find((s: any) => s.id === focusId) : null;
+
+      if (!axesLayer || !envelopeLayer || !dominanceLayer || !labelsLayer || !pointsLayer) return;
+
+      // 1. Axes
+      axesLayer.innerHTML = '';
+      axesLayer.appendChild(
+        el('line', {
+          x1: plot.padL,
+          y1: plot.padT,
+          x2: plot.padL,
+          y2: plot.height - plot.padB,
+          class: 'vf-axis-line',
+        })
+      );
+      axesLayer.appendChild(
+        el('line', {
+          x1: plot.padL,
+          y1: plot.height - plot.padB,
+          x2: plot.width - plot.padR,
+          y2: plot.height - plot.padB,
+          class: 'vf-axis-line',
+        })
+      );
+      if (plot.promoBreakX !== null && plot.promoGutterCenter !== null) {
+        axesLayer.appendChild(
+          el('line', {
+            x1: plot.promoBreakX,
+            y1: plot.padT,
+            x2: plot.promoBreakX,
+            y2: plot.height - plot.padB,
+            class: 'vf-promo-divider',
+          })
+        );
+        axesLayer.appendChild(
+          el('text', {
+            x: plot.promoGutterCenter,
+            y: plot.height - plot.padB + 20,
+            'text-anchor': 'middle',
+            class: 'vf-tick-label',
+          }, '$0 promo')
+        );
+      }
+      for (const t of plot.xTicks) {
+        const g = el('g', { class: 'vf-tick' });
+        g.appendChild(
+          el('line', {
+            x1: t.pos,
+            y1: plot.height - plot.padB,
+            x2: t.pos,
+            y2: plot.height - plot.padB + 5,
+            class: 'vf-axis-line',
+          })
+        );
+        g.appendChild(
+          el('text', {
+            x: t.pos,
+            y: plot.height - plot.padB + 20,
+            'text-anchor': 'middle',
+            class: 'vf-tick-label',
+          }, t.label)
+        );
+        axesLayer.appendChild(g);
+      }
+      for (const t of plot.yTicks) {
+        const g = el('g', { class: 'vf-tick' });
+        g.appendChild(
+          el('line', {
+            x1: plot.padL - 5,
+            y1: t.pos,
+            x2: plot.padL,
+            y2: t.pos,
+            class: 'vf-axis-line',
+          })
+        );
+        g.appendChild(
+          el('text', {
+            x: plot.padL - 10,
+            y: t.pos + 4,
+            'text-anchor': 'end',
+            class: 'vf-tick-label',
+          }, t.label)
+        );
+        axesLayer.appendChild(g);
+      }
+      axesLayer.appendChild(
+        el('text', {
+          x: plot.paidXStart + 12,
+          y: plot.padT + 14,
+          'text-anchor': 'start',
+          class: 'vf-ideal-hint',
+        }, plot.idealHint)
+      );
+      axesLayer.appendChild(
+        el('text', {
+          x: (plot.paidXStart + plot.width - plot.padR) / 2,
+          y: plot.height - 8,
+          'text-anchor': 'middle',
+          class: 'vf-axis-title',
+        }, plot.xLabel)
+      );
+      const yMid = plot.padT + (plot.height - plot.padT - plot.padB) / 2;
+      axesLayer.appendChild(
+        el('text', {
+          x: 18,
+          y: yMid,
+          'text-anchor': 'middle',
+          transform: `rotate(-90 18 ${yMid})`,
+          class: 'vf-axis-title',
+        }, plot.yLabel)
+      );
+
+      // 2. Stepped 2D Envelope
+      envelopeLayer.innerHTML = '';
+      if (plot.envelopeStepPath) {
+        envelopeLayer.appendChild(
+          el('path', {
+            d: plot.envelopeStepPath,
+            class: focusSweep ? 'vf-envelope-path is-dimmed' : 'vf-envelope-path',
+            fill: 'none',
+          })
+        );
+      }
+
+      // 3. Dominance Vector Arrows + 1 On-Canvas Pill
+      dominanceLayer.innerHTML = '';
+      const pointById = new Map<string, any>(plot.points.map((p: any) => [p.id, p]));
+      const activeSet = new Set<string>();
+
+      if (focusSweep) {
+        activeSet.add(focusSweep.id);
+        const src = pointById.get(focusSweep.id);
+        if (src) {
+          if (!focusSweep.isFrontier && focusSweep.dominatedBy.length > 0) {
+            let pillDrawn = false;
+            for (const edge of focusSweep.dominatedBy) {
+              const dst = pointById.get(edge.dominatorId);
+              if (!dst) continue;
+              activeSet.add(dst.id);
+              const dx = dst.cx - src.cx;
+              const dy = dst.cy - src.cy;
+              const dist = Math.hypot(dx, dy) || 1;
+              const padStart = 12;
+              const padEnd = 13;
+              const x1 = src.cx + (dx / dist) * padStart;
+              const y1 = src.cy + (dy / dist) * padStart;
+              const x2 = dst.cx - (dx / dist) * padEnd;
+              const y2 = dst.cy - (dy / dist) * padEnd;
+
+              dominanceLayer.appendChild(
+                el('line', {
+                  x1: x1.toFixed(1),
+                  y1: y1.toFixed(1),
+                  x2: x2.toFixed(1),
+                  y2: y2.toFixed(1),
+                  class: edge.dominatorIsFrontier ? 'vf-vec-frontier' : 'vf-vec-mid',
+                  'marker-end': edge.dominatorIsFrontier ? 'url(#vf-arrow-win)' : 'url(#vf-arrow-mid)',
+                })
+              );
+
+              if (!pillDrawn && edge.dominatorIsFrontier) {
+                pillDrawn = true;
+                const mx = (x1 + x2) / 2;
+                const my = (y1 + y2) / 2 - 12;
+                const pillText = edge.summaryLabel;
+                const pillW = Math.min(310, Math.max(120, pillText.length * 6.5 + 16));
+                const clampedX = Math.max(plot.padL + pillW / 2 + 6, Math.min(plot.width - plot.padR - pillW / 2 - 6, mx));
+                const clampedY = Math.max(plot.padT + 20, Math.min(plot.height - plot.padB - 14, my));
+
+                const pillG = el('g', { class: 'vf-vector-pill' });
+                pillG.appendChild(
+                  el('rect', {
+                    x: (clampedX - pillW / 2).toFixed(1),
+                    y: (clampedY - 11).toFixed(1),
+                    width: pillW.toFixed(1),
+                    height: 22,
+                    class: 'vf-vector-pill-bg',
+                  })
+                );
+                pillG.appendChild(
+                  el('text', {
+                    x: clampedX.toFixed(1),
+                    y: (clampedY + 4).toFixed(1),
+                    'text-anchor': 'middle',
+                    class: 'vf-vector-pill-text',
+                  }, pillText)
+                );
+                dominanceLayer.appendChild(pillG);
+              }
+            }
+          } else if (focusSweep.isFrontier && focusSweep.dominates.length > 0) {
+            for (const edge of focusSweep.dominates) {
+              const dst = pointById.get(edge.victimId);
+              if (!dst) continue;
+              activeSet.add(dst.id);
+              const dx = dst.cx - src.cx;
+              const dy = dst.cy - src.cy;
+              const dist = Math.hypot(dx, dy) || 1;
+              const x1 = src.cx + (dx / dist) * 13;
+              const y1 = src.cy + (dy / dist) * 13;
+              const x2 = dst.cx - (dx / dist) * 10;
+              const y2 = dst.cy - (dy / dist) * 10;
+              dominanceLayer.appendChild(
+                el('line', {
+                  x1: x1.toFixed(1),
+                  y1: y1.toFixed(1),
+                  x2: x2.toFixed(1),
+                  y2: y2.toFixed(1),
+                  class: 'vf-vec-ray',
+                  'marker-end': 'url(#vf-arrow-ray)',
+                })
+              );
+            }
+          }
+        }
+      }
+
+      // 4. Labels
+      labelsLayer.innerHTML = '';
+      for (const lbl of plot.labels) {
+        const pt = pointById.get(lbl.id);
+        const isFront = pt?.sweep.isFrontier ?? false;
+        const isDimmed = Boolean(focusSweep) && !activeSet.has(lbl.id);
+        const isFocused = focusSweep?.id === lbl.id;
+        const cls = ['vf-node-label'];
+        if (isFront) cls.push('is-frontier');
+        if (isDimmed) cls.push('is-dimmed');
+        if (isFocused) cls.push('is-focused');
+        labelsLayer.appendChild(
+          el('text', {
+            x: lbl.x,
+            y: lbl.y,
+            'text-anchor': lbl.anchor,
+            class: cls.join(' '),
+            'data-label-id': lbl.id,
+          }, lbl.text)
+        );
+      }
+
+      // 5. Points
+      const activeElem = document.activeElement as Element | null;
+      const focusedNodeId = activeElem?.getAttribute('data-sweep-id') ?? null;
+
+      pointsLayer.innerHTML = '';
+      plot.points.forEach((pt: any, idx: number) => {
+        const isFocus = focusSweep?.id === pt.id;
+        const isDominatorOfFocus =
+          Boolean(focusSweep) &&
+          !focusSweep.isFrontier &&
+          focusSweep.dominatedBy.some((e: any) => e.dominatorId === pt.id);
+        const isDimmed = Boolean(focusSweep) && !activeSet.has(pt.id);
+
+        const cls = ['vf-point'];
+        if (pt.sweep.isFrontier) cls.push('is-frontier');
+        else cls.push('is-dominated');
+        if (pt.onActiveEnvelope) cls.push('is-on-envelope');
+        if (isFocus) cls.push('is-selected');
+        if (isDominatorOfFocus) cls.push('is-dominator-ring');
+        if (isDimmed) cls.push('is-dimmed');
+
+        const tabIndex =
+          selectedId ? (selectedId === pt.id ? '0' : '-1') : idx === 0 ? '0' : '-1';
+
+        const g = el('g', {
+          class: cls.join(' '),
+          'data-sweep-id': pt.id,
+          role: 'button',
+          tabindex: tabIndex,
+          'aria-pressed': selectedId === pt.id ? 'true' : 'false',
+          'aria-label': `${pt.sweep.model} (${pt.sweep.harness}, ${pt.sweep.effort}): ${pt.sweep.totalPassed}/${pt.sweep.totalStages} slices, ${fmtDur(pt.sweep.totalDurationMinutes)}, ${fmtCost(pt.sweep.lensCostUsd)}. ${pt.sweep.isFrontier ? 'Pareto frontier leader.' : `Strictly dominated by ${pt.sweep.dominatedBy.length} peers.`}`,
+        });
+
+        g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 18, class: 'vf-hit-target' }));
+
+        if (isDominatorOfFocus) {
+          g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 13, class: 'vf-dominator-halo' }));
+        }
+
+        if (isFocus && pt.sweep.isFrontier) {
+          g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 15, class: 'vf-focus-halo' }));
+          g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 11, class: 'vf-dot-frontier' }));
+        } else if (isFocus && !pt.sweep.isFrontier) {
+          g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 14, class: 'vf-focus-halo-dom' }));
+          g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 10, class: 'vf-dot-dominated-selected' }));
+        } else if (pt.sweep.isFrontier) {
+          if (pt.onActiveEnvelope) {
+            g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 9, class: 'vf-dot-frontier' }));
+          } else {
+            g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 9, class: 'vf-dot-bullseye-outer' }));
+            g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 4, class: 'vf-dot-bullseye-inner' }));
+          }
+        } else {
+          g.appendChild(el('circle', { cx: pt.cx, cy: pt.cy, r: 6, class: 'vf-dot-dominated' }));
+        }
+
+        g.addEventListener('click', () => {
+          selectSweep(selectedId === pt.id ? null : pt.id, true);
+        });
+        g.addEventListener('mouseenter', () => {
+          if (!selectedId) {
+            hoveredId = pt.id;
+            renderPlot();
+            renderInspector();
+          }
+        });
+        g.addEventListener('mouseleave', () => {
+          if (!selectedId && hoveredId === pt.id) {
+            hoveredId = null;
+            renderPlot();
+            renderInspector();
+          }
+        });
+        g.addEventListener('keydown', (ev) => {
+          const key = (ev as KeyboardEvent).key;
+          if (key === 'Enter' || key === ' ') {
+            ev.preventDefault();
+            selectSweep(selectedId === pt.id ? null : pt.id, true);
+            return;
+          }
+          if (key === 'Escape') {
+            ev.preventDefault();
+            selectSweep(null, true);
+            return;
+          }
+          if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(key)) {
+            ev.preventDefault();
+            const sorted = [...plot.points].sort((a: any, b: any) =>
+              key === 'ArrowUp' || key === 'ArrowDown' ? a.cy - b.cy : a.cx - b.cx
+            );
+            const curIdx = sorted.findIndex((p: any) => p.id === pt.id);
+            let nextIdx = curIdx;
+            if (key === 'Home') nextIdx = 0;
+            else if (key === 'End') nextIdx = sorted.length - 1;
+            else if (key === 'ArrowRight' || key === 'ArrowDown') nextIdx = (curIdx + 1) % sorted.length;
+            else if (key === 'ArrowLeft' || key === 'ArrowUp') nextIdx = (curIdx - 1 + sorted.length) % sorted.length;
+            const nextPt = sorted[nextIdx];
+            if (nextPt) {
+              selectSweep(nextPt.id, false);
+              const nextEl = pointsLayer.querySelector(`[data-sweep-id="${nextPt.id}"]`) as HTMLElement | null;
+              nextEl?.focus();
+            }
+          }
+        });
+
+        pointsLayer.appendChild(g);
+      });
+
+      if (focusedNodeId) {
+        const restored = pointsLayer.querySelector(`[data-sweep-id="${focusedNodeId}"]`) as HTMLElement | null;
+        restored?.focus();
+      }
+    }
+
+    function renderInspector() {
+      if (!inspectorBody) return;
+      const analysis = getCurrentAnalysis();
+      const focusId = selectedId ?? hoveredId;
+      const sweep = focusId ? analysis.sweeps.find((s: any) => s.id === focusId) : null;
+
+      if (copyLinkBtn) copyLinkBtn.hidden = !selectedId;
+      if (clearBtn) clearBtn.hidden = !selectedId;
+
+      if (!sweep) {
+        inspectorBody.innerHTML = `
+          <div class="sweep-inspector-idle">
+            <span class="hl hl-acid">Inspector</span>
+            <p class="sweep-inspector-prompt">
+              Click or focus any node on the chart, a Crown Card above, or a status chip below to draw exact 3-axis dominance vectors and jump directly to track frontiers.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const crown = analysis.crowns.find((c: any) => c.sweepId === sweep.id);
+      const badgeHtml = sweep.isFrontier
+        ? `<span class="hl hl-${crown ? crown.accent : 'acid'}">Frontier${crown ? ` · ${crown.badgeLabel}` : ''}</span>`
+        : `<span class="hl hl-magenta">Dominated by ${sweep.dominatedBy.length}</span>`;
+
+      const statsLine = `${sweep.totalPassed}/${sweep.totalStages} slices · ${fmtDur(sweep.totalDurationMinutes)} · ${fmtCost(sweep.lensCostUsd)} (${fmtCps(sweep.costPerSlice)})`;
+
+      if (sweep.isFrontier) {
+        const trackPills = ['systems', 'scaling', 'backend', 'frontend', 'design']
+          .map((catId) => {
+            const cell = sweep.tracks[catId];
+            return `<a href="/${catId}/frontier/?highlight=${encodeURIComponent(cell.runId)}" class="sweep-jump-pill mono">${cell.milestone} ${cell.completed}/${cell.total} -&gt;</a>`;
+          })
+          .join('');
+        const dominatesNote =
+          sweep.dominates.length > 0
+            ? `Strictly dominates ${sweep.dominates.length} ${sweep.dominates.length === 1 ? 'peer' : 'peers'}: ${sweep.dominates.map((d: any) => d.victimModel).join(', ')}.`
+            : 'Undominated across all 3 axes; occupies a unique speed/accuracy/cost corner.';
+
+        inspectorBody.innerHTML = `
+          <div class="sweep-ins-head">
+            ${badgeHtml}
+            <strong class="sweep-ins-title">${sweep.model}</strong>
+            <span class="mono sweep-ins-meta">${sweep.harness} · ${sweep.effort}</span>
+          </div>
+          <div class="mono sweep-ins-stats">${statsLine}</div>
+          <p class="sweep-ins-proof">${crown ? crown.proofHook : ''} ${dominatesNote}</p>
+          <div class="sweep-jump-row" aria-label="Jump to track frontiers">${trackPills}</div>
+        `;
+      } else {
+        const rows = sweep.dominatedBy
+          .map((edge: any) => {
+            const kindBadge = edge.dominatorIsFrontier
+              ? '<span class="hl hl-mint sweep-dom-tag">Frontier</span>'
+              : '<span class="sweep-dom-tag is-mid mono">Intermediate</span>';
+            return `
+              <button type="button" class="sweep-dom-row" data-jump-sweep="${edge.dominatorId}">
+                <span class="sweep-dom-who">${kindBadge} <strong>${edge.dominatorModel}</strong></span>
+                <span class="mono sweep-dom-delta">${edge.summaryLabel}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        inspectorBody.innerHTML = `
+          <div class="sweep-ins-head">
+            ${badgeHtml}
+            <strong class="sweep-ins-title">${sweep.model}</strong>
+            <span class="mono sweep-ins-meta">${sweep.harness} · ${sweep.effort}</span>
+          </div>
+          <div class="mono sweep-ins-stats">${statsLine}</div>
+          <div class="sweep-dom-list" aria-label="Dominating peers">${rows}</div>
+        `;
+
+        inspectorBody.querySelectorAll<HTMLButtonElement>('[data-jump-sweep]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-jump-sweep');
+            if (target) selectSweep(target, true);
+          });
+        });
+      }
+    }
+
+    function syncPressedStates() {
+      document.querySelectorAll<HTMLButtonElement>('[data-sweep-focus]').forEach((btn) => {
+        const id = btn.getAttribute('data-sweep-focus');
+        btn.setAttribute('aria-pressed', selectedId === id ? 'true' : 'false');
+      });
+      document.querySelectorAll<HTMLElement>('[data-ledger-sweep]').forEach((row) => {
+        row.classList.toggle('is-active-row', row.getAttribute('data-ledger-sweep') === selectedId);
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-sweep-view]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-sweep-view') === activeView ? 'true' : 'false');
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-sweep-lens]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-sweep-lens') === activeLens ? 'true' : 'false');
+      });
+    }
+
+    function selectSweep(id: string | null, shouldAnnounce: boolean) {
+      selectedId = id;
+      hoveredId = null;
+      if (id) ensureMobileChartOpen();
+      syncPressedStates();
+      renderPlot();
+      renderInspector();
+      syncUrl();
+      if (shouldAnnounce) {
+        if (!id) {
+          announce('Cleared sweep focus.');
+        } else {
+          const s = getCurrentAnalysis().sweeps.find((x: any) => x.id === id);
+          if (s) {
+            announce(
+              s.isFrontier
+                ? `Focused frontier leader ${s.model}: ${s.totalPassed}/${s.totalStages} slices, ${fmtDur(s.totalDurationMinutes)}, ${fmtCost(s.lensCostUsd)}.`
+                : `Focused dominated sweep ${s.model}: strictly dominated by ${s.dominatedBy.length} peers.`
+            );
+          }
+        }
+      }
+    }
+
+    // Bind toolbar controls
+    document.querySelectorAll<HTMLButtonElement>('[data-sweep-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('data-sweep-view') as SweepAxisView | null;
+        if (!next || next === activeView) return;
+        activeView = next;
+        syncPressedStates();
+        renderPlot();
+        syncUrl();
+        announce(`Axis view switched to ${btn.textContent?.trim()}.`);
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-sweep-lens]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('data-sweep-lens') as PricingLens | null;
+        if (!next || next === activeLens) return;
+        activeLens = next;
+        syncPressedStates();
+        renderPlot();
+        renderInspector();
+        syncUrl();
+        announce(`Pricing lens switched to ${btn.textContent?.trim()}.`);
+      });
+    });
+
+    // Bind crown cards & ledger status chips
+    document.querySelectorAll<HTMLButtonElement>('[data-sweep-focus]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-sweep-focus');
+        if (!id) return;
+        selectSweep(selectedId === id ? null : id, true);
+        if (selectedId) {
+          document.getElementById('sweep-plot')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+
+    clearBtn?.addEventListener('click', () => selectSweep(null, true));
+
+    copyLinkBtn?.addEventListener('click', () => {
+      void copyWithFeedback({
+        text: window.location.href,
+        button: copyLinkBtn,
+        status: copyStatus,
+        copiedText: 'Copied!',
+        statusText: 'Link copied.',
+        failureStatusText: 'Copy failed.',
+      });
+    });
+
+    chartToggle?.addEventListener('click', () => {
+      if (!figureEl) return;
+      const expanded = chartToggle.getAttribute('aria-expanded') === 'true';
+      chartToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      chartToggle.textContent = expanded ? 'Show 3-axis Pareto chart' : 'Hide 3-axis Pareto chart';
+      figureEl.classList.toggle('is-open', !expanded);
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && selectedId) {
+        selectSweep(null, true);
+      }
+    });
+
+    // Hydrate from URL query params (?highlight=...&view=...&lens=...)
+    const params = new URLSearchParams(window.location.search);
+    const paramLens = params.get('lens') as PricingLens | null;
+    const paramView = params.get('view') as SweepAxisView | null;
+    const paramHighlight = params.get('highlight');
+
+    if (paramLens && ['billed', 'standard', 'uncached'].includes(paramLens)) activeLens = paramLens;
+    if (paramView && ['cost-slices', 'duration-slices', 'cost-duration'].includes(paramView)) activeView = paramView;
+    if (paramHighlight && getCurrentAnalysis().sweeps.some((s: any) => s.id === paramHighlight)) {
+      selectedId = paramHighlight;
+      ensureMobileChartOpen();
+    }
+
+    syncPressedStates();
+    renderPlot();
+    renderInspector();
+  }
+</script>
+
+<style>
+  .sweep-frontier-page {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+    padding-block-end: 3rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Band 1: 4 Frontier Crown Cards */
+  .sweep-crowns-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 1024px) {
+    .sweep-crowns-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .sweep-crowns-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sweep-crown-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 1.1rem 1.15rem;
+    border: var(--border-row);
+    border-block-start: 4px solid var(--hl-acid);
+    border-radius: var(--radius-none);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .sweep-crown-card[data-crown-accent='violet'] {
+    border-block-start-color: var(--hl-violet);
+  }
+  .sweep-crown-card[data-crown-accent='mint'] {
+    border-block-start-color: var(--hl-mint);
+  }
+  .sweep-crown-card[data-crown-accent='sky'] {
+    border-block-start-color: var(--hl-sky);
+  }
+
+  :global([data-theme='light']) .sweep-crown-card[data-crown-accent='acid'] {
+    border-block-start-color: var(--accent-cobalt);
+  }
+
+  @media (hover: hover) {
+    .sweep-crown-card:hover {
+      border-color: var(--border-strong-color);
+    }
+  }
+
+  .sweep-crown-card[aria-pressed='true'] {
+    outline: 2px solid var(--hl-acid);
+    outline-offset: -2px;
+  }
+
+  :global([data-theme='light']) .sweep-crown-card[aria-pressed='true'] {
+    outline-color: var(--accent-cobalt);
+  }
+
+  .sweep-crown-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    inline-size: 100%;
+  }
+
+  .sweep-crown-badge {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .sweep-crown-cps {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .sweep-crown-model {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.02rem;
+    line-height: 1.25;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .sweep-crown-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .sweep-crown-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-block: 0.15rem;
+  }
+
+  .sweep-crown-frac {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .sweep-mini-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+    inline-size: 100%;
+    margin-block: 0.2rem;
+  }
+
+  .sweep-mini-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.22rem 0.15rem;
+    border: 1px solid var(--border-subtle-color);
+    border-block-start-width: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    line-height: 1.2;
+  }
+
+  .sweep-mini-cell.is-full {
+    border-block-start-color: var(--hl-mint);
+  }
+  .sweep-mini-cell.is-partial {
+    border-block-start-color: var(--hl-sky);
+  }
+  .sweep-mini-cell.is-zero {
+    border-block-start-color: var(--hl-magenta);
+  }
+
+  .sweep-mini-ms {
+    color: var(--text-muted);
+  }
+
+  .sweep-mini-val {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .sweep-crown-hook {
+    margin: 0.15rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  /* Band 2: Interactive 3-Axis SVG Plot */
+  .sweep-plot-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .sweep-plot-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .sweep-plot-head h2 {
+    margin: 0.25rem 0 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  }
+
+  .sweep-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .sweep-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .sweep-leg-dot {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .sweep-leg-dot.is-on {
+    background: var(--hl-acid);
+  }
+  .sweep-leg-dot.is-off {
+    border: 2px solid var(--hl-acid);
+    background: radial-gradient(circle, var(--hl-acid) 0 2.5px, transparent 3px);
+  }
+  .sweep-leg-dot.is-dom {
+    background: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  :global([data-theme='light']) .sweep-leg-dot.is-on {
+    background: var(--accent-cobalt);
+  }
+  :global([data-theme='light']) .sweep-leg-dot.is-off {
+    border-color: var(--accent-cobalt);
+    background: radial-gradient(circle, var(--accent-cobalt) 0 2.5px, transparent 3px);
+  }
+
+  .swd-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .vf-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .vf-toolbar-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: var(--border-row);
+    background: var(--bg-surface);
+  }
+
+  .vf-ctrl-btn {
+    padding: 0.45rem 0.85rem;
+    min-block-size: 2.5rem;
+    border: 0;
+    border-inline-end: var(--border-row);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .vf-ctrl-btn:last-child {
+    border-inline-end: 0;
+  }
+
+  .vf-ctrl-btn[aria-pressed='true'] {
+    background: var(--hl-acid);
+    color: var(--hl-ink);
+  }
+
+  :global([data-theme='light']) .vf-ctrl-btn[aria-pressed='true'] {
+    background: var(--accent-cobalt);
+    color: #fff;
+  }
+
+  .vf-toolbar-sep {
+    inline-size: 1px;
+    block-size: 1.5rem;
+    background: var(--border-subtle-color);
+  }
+
+  .vf-chart-toggle {
+    display: none;
+    align-self: flex-start;
+  }
+
+  .sweep-figure {
+    margin: 0;
+    border: var(--border-frame);
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 720px) {
+    .vf-chart-toggle {
+      display: inline-flex;
+    }
+    .sweep-figure:not(.is-open) {
+      display: none;
+    }
+  }
+
+  .sweep-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    user-select: none;
+  }
+
+  #sweep-svg :global(.vf-axis-line) {
+    stroke: var(--border-strong-color);
+    stroke-width: 1.25;
+  }
+
+  #sweep-svg :global(.vf-promo-divider) {
+    stroke: var(--border-subtle-color);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+
+  #sweep-svg :global(.vf-tick-label) {
+    fill: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  #sweep-svg :global(.vf-axis-title) {
+    fill: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  #sweep-svg :global(.vf-ideal-hint) {
+    fill: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  #sweep-svg :global(.vf-envelope-path) {
+    stroke: var(--hl-acid);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+    opacity: 0.7;
+  }
+
+  #sweep-svg :global(.vf-envelope-path.is-dimmed) {
+    opacity: 0.2;
+  }
+
+  :global([data-theme='light']) #sweep-svg :global(.vf-envelope-path) {
+    stroke: var(--accent-cobalt);
+  }
+
+  #sweep-svg :global(.vf-hit-target) {
+    fill: transparent;
+    cursor: pointer;
+  }
+
+  #sweep-svg :global(.vf-point) {
+    cursor: pointer;
+    outline: none;
+  }
+
+  #sweep-svg :global(.vf-point:focus-visible .vf-hit-target) {
+    stroke: var(--hl-acid);
+    stroke-width: 2;
+  }
+
+  :global([data-theme='light']) #sweep-svg :global(.vf-point:focus-visible .vf-hit-target) {
+    stroke: var(--accent-cobalt);
+  }
+
+  #sweep-svg :global(.vf-point.is-dimmed) {
+    opacity: 0.16;
+  }
+
+  #sweep-svg :global(.vf-dot-frontier) {
+    fill: var(--hl-acid);
+    stroke: var(--bg-surface);
+    stroke-width: 2;
+  }
+
+  #sweep-svg :global(.vf-dot-bullseye-outer) {
+    fill: var(--bg-surface);
+    stroke: var(--hl-acid);
+    stroke-width: 2.5;
+  }
+
+  #sweep-svg :global(.vf-dot-bullseye-inner) {
+    fill: var(--hl-acid);
+  }
+
+  :global([data-theme='light']) #sweep-svg :global(.vf-dot-frontier),
+  :global([data-theme='light']) #sweep-svg :global(.vf-dot-bullseye-inner) {
+    fill: var(--accent-cobalt);
+  }
+
+  :global([data-theme='light']) #sweep-svg :global(.vf-dot-bullseye-outer) {
+    stroke: var(--accent-cobalt);
+  }
+
+  #sweep-svg :global(.vf-dot-dominated) {
+    fill: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  #sweep-svg :global(.vf-dot-dominated-selected) {
+    fill: var(--hl-magenta);
+    stroke: var(--bg-surface);
+    stroke-width: 2;
+  }
+
+  #sweep-svg :global(.vf-focus-halo) {
+    fill: none;
+    stroke: var(--hl-acid);
+    stroke-width: 2;
+  }
+
+  :global([data-theme='light']) #sweep-svg :global(.vf-focus-halo) {
+    stroke: var(--accent-cobalt);
+  }
+
+  #sweep-svg :global(.vf-focus-halo-dom) {
+    fill: none;
+    stroke: var(--hl-magenta);
+    stroke-width: 2;
+  }
+
+  #sweep-svg :global(.vf-dominator-halo) {
+    fill: none;
+    stroke: var(--hl-mint);
+    stroke-width: 2.5;
+  }
+
+  #sweep-svg :global(.vf-vec-frontier) {
+    stroke: var(--hl-mint);
+    stroke-width: 2;
+  }
+
+  #sweep-svg :global(.vf-vec-mid) {
+    stroke: var(--text-secondary);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+  }
+
+  #sweep-svg :global(.vf-vec-ray) {
+    stroke: var(--hl-acid);
+    stroke-width: 1.75;
+    stroke-dasharray: 5 4;
+  }
+
+  :global([data-theme='light']) #sweep-svg :global(.vf-vec-ray) {
+    stroke: var(--accent-cobalt);
+  }
+
+  #sweep-svg :global(.vf-marker-win) {
+    fill: var(--hl-mint);
+  }
+  #sweep-svg :global(.vf-marker-mid) {
+    fill: var(--text-secondary);
+  }
+  #sweep-svg :global(.vf-marker-ray) {
+    fill: var(--hl-acid);
+  }
+  :global([data-theme='light']) #sweep-svg :global(.vf-marker-ray) {
+    fill: var(--accent-cobalt);
+  }
+
+  #sweep-svg :global(.vf-vector-pill-bg) {
+    fill: var(--bg-surface);
+    stroke: var(--hl-mint);
+    stroke-width: 1.5;
+  }
+
+  #sweep-svg :global(.vf-vector-pill-text) {
+    fill: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  #sweep-svg :global(.vf-node-label) {
+    fill: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    pointer-events: none;
+  }
+
+  #sweep-svg :global(.vf-node-label.is-frontier) {
+    fill: var(--text-primary);
+    font-weight: 700;
+  }
+
+  #sweep-svg :global(.vf-node-label.is-focused) {
+    fill: var(--text-primary);
+    font-weight: 700;
+  }
+
+  #sweep-svg :global(.vf-node-label.is-dimmed) {
+    opacity: 0.16;
+  }
+
+  /* Inspector */
+  .sweep-inspector {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    border-block-start: var(--border-frame);
+    background: var(--bg-canvas);
+  }
+
+  .sweep-inspector-main {
+    flex: 1 1 28rem;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sweep-inspector-idle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .sweep-inspector-prompt {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .vf-inspector-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  #vf-inspector :global(.sweep-ins-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.65rem;
+  }
+
+  #vf-inspector :global(.sweep-ins-title) {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+
+  #vf-inspector :global(.sweep-ins-meta) {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  #vf-inspector :global(.sweep-ins-stats) {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  #vf-inspector :global(.sweep-ins-proof) {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  #vf-inspector :global(.sweep-jump-row) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block-start: 0.25rem;
+  }
+
+  #vf-inspector :global(.sweep-jump-pill) {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.55rem;
+    border: var(--border-row);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.74rem;
+    text-decoration: none;
+  }
+
+  #vf-inspector :global(.sweep-jump-pill:hover) {
+    background: var(--hl-acid);
+    color: var(--hl-ink);
+    border-color: var(--hl-acid);
+  }
+
+  #vf-inspector :global(.sweep-dom-list) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-block-start: 0.25rem;
+  }
+
+  #vf-inspector :global(.sweep-dom-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.85rem;
+    padding: 0.45rem 0.65rem;
+    border: var(--border-row);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: start;
+  }
+
+  #vf-inspector :global(.sweep-dom-row:hover) {
+    border-color: var(--hl-mint);
+  }
+
+  #vf-inspector :global(.sweep-dom-who) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+  }
+
+  #vf-inspector :global(.sweep-dom-tag) {
+    font-size: 0.68rem;
+    padding: 0.08rem 0.35rem;
+  }
+
+  #vf-inspector :global(.sweep-dom-tag.is-mid) {
+    border: 1px solid var(--border-subtle-color);
+    color: var(--text-muted);
+  }
+
+  #vf-inspector :global(.sweep-dom-delta) {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  /* Band 3: Heatmap & Dominance Ledger */
+  .sweep-ledger-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  .sweep-track-th-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .sweep-track-th-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .sweep-sticky-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .sweep-model-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .sweep-model-sub {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .sweep-status-chip {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.18rem 0.45rem;
+    border: 1px solid var(--border-strong-color);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: start;
+  }
+
+  .sweep-status-chip.is-frontier {
+    border-color: var(--hl-acid);
+  }
+
+  :global([data-theme='light']) .sweep-status-chip.is-frontier {
+    border-color: var(--accent-cobalt);
+  }
+
+  .sweep-status-chip.is-dominated {
+    border-color: var(--hl-magenta);
+    color: var(--text-secondary);
+  }
+
+  .sweep-status-chip[aria-pressed='true'] {
+    background: var(--hl-acid);
+    color: var(--hl-ink);
+    border-color: var(--hl-acid);
+  }
+
+  :global([data-theme='light']) .sweep-status-chip[aria-pressed='true'] {
+    background: var(--accent-cobalt);
+    color: #fff;
+    border-color: var(--accent-cobalt);
+  }
+
+  .sweep-total-cell {
+    white-space: nowrap;
+  }
+
+  .sweep-total-frac {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .sweep-total-meta {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+
+  .sweep-total-cps {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .sweep-divider-row td {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    background: var(--bg-canvas);
+    border-block: var(--border-frame);
+  }
+
+  tr.is-active-row {
+    outline: 2px solid var(--hl-acid);
+    outline-offset: -2px;
+  }
+
+  :global([data-theme='light']) tr.is-active-row {
+    outline-color: var(--accent-cobalt);
+  }
+
+  .sweep-heat-td {
+    padding: 0.35rem;
+    vertical-align: stretch;
+  }
+
+  .sweep-heat-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.25rem;
+    padding: 0.45rem 0.55rem;
+    min-inline-size: 6.5rem;
+    border: 1px solid var(--border-subtle-color);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .sweep-heat-cell.is-full {
+    border-block-start: 3px solid var(--hl-mint);
+  }
+
+  .sweep-heat-cell.is-partial {
+    border-block-start: 3px solid var(--hl-sky);
+  }
+
+  .sweep-heat-cell.is-zero {
+    border: 1px dashed var(--hl-magenta);
+  }
+
+  @media (hover: hover) {
+    .sweep-heat-cell:hover {
+      background: var(--hl-acid);
+      color: var(--hl-ink);
+      border-color: var(--hl-acid);
+    }
+    .sweep-heat-cell:hover .sweep-heat-dur,
+    .sweep-heat-cell:hover .sweep-heat-cost,
+    .sweep-heat-cell:hover .sweep-heat-check {
+      color: var(--hl-ink);
+    }
+    :global([data-theme='light']) .sweep-heat-cell:hover {
+      background: var(--accent-cobalt);
+      color: #fff;
+      border-color: var(--accent-cobalt);
+    }
+    :global([data-theme='light']) .sweep-heat-cell:hover .sweep-heat-dur,
+    :global([data-theme='light']) .sweep-heat-cell:hover .sweep-heat-cost,
+    :global([data-theme='light']) .sweep-heat-cell:hover .sweep-heat-check {
+      color: #fff;
+    }
+  }
+
+  .sweep-heat-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+  }
+
+  .sweep-heat-frac {
+    font-weight: 700;
+  }
+
+  .sweep-heat-check {
+    color: var(--hl-mint);
+  }
+
+  .sweep-heat-dur {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .sweep-seg-bar {
+    display: flex;
+    gap: 2px;
+    block-size: 4px;
+    inline-size: 100%;
+  }
+
+  .sweep-seg-pip {
+    flex: 1 1 0;
+    background: var(--border-subtle-color);
+  }
+
+  .sweep-seg-pip.is-on {
+    background: var(--hl-sky);
+  }
+
+  .sweep-heat-cost {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+  }
+
+  .sweep-ledger-footnote {
+    margin: 0.85rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+</style>

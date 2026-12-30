@@ -147,6 +147,7 @@ const jsonLd = jsonLdOverride ?? {
     <script type="speculationrules" is:inline set:html={JSON.stringify({
       prefetch: [
         { where: { href_matches: '/' }, eagerness: 'moderate' },
+        { where: { href_matches: '/frontier/' }, eagerness: 'moderate' },
         ...ACTIVE_BENCHMARK_CATEGORIES.map((cat) => ({
           where: { href_matches: `/${cat.id}/` },
           eagerness: 'moderate',
@@ -156,6 +157,7 @@ const jsonLd = jsonLdOverride ?? {
       ],
       prerender: [
         { where: { href_matches: '/' }, eagerness: 'moderate' },
+        { where: { href_matches: '/frontier/' }, eagerness: 'moderate' },
         ...ACTIVE_BENCHMARK_CATEGORIES.map((cat) => ({
           where: { href_matches: `/${cat.id}/` },
           eagerness: 'moderate',
@@ -216,7 +218,6 @@ const jsonLd = jsonLdOverride ?? {
                       'is-active':
                         activeNav === 'tracks' ||
                         activeNav === 'leaderboard' ||
-                        activeNav === 'frontier' ||
                         activeNav === 'compare',
                     },
                   ]}
@@ -240,6 +241,15 @@ const jsonLd = jsonLdOverride ?? {
                   ))}
                 </div>
               </details>
+            </li>
+            <li>
+              <a
+                href="/frontier/"
+                class:list={['app-nav-item', { 'is-active': activeNav === 'frontier' }]}
+                aria-current={activeNav === 'frontier' ? 'page' : undefined}
+              >
+                Frontier
+              </a>
             </li>
             <li>
               <a
@@ -307,6 +317,7 @@ const jsonLd = jsonLdOverride ?? {
             {ACTIVE_BENCHMARK_CATEGORIES.map((cat) => (
               <a href={`/${cat.id}/`}>{cat.milestone} {cat.label}</a>
             ))}
+            <a href="/frontier/">Frontier</a>
             <a href="/insight/">Insights</a>
             <a href="/about/">Methodology</a>
             <a href={SITE_REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository (opens in a new tab)">GitHub</a>

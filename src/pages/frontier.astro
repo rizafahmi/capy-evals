@@ -1,37 +1,29 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SweepFrontier from '../components/SweepFrontier.astro';
+import { analyzeAndRankRuns } from '../utils/telemetry';
+
+const rawRuns = await getCollection('runs', ({ data }) => data.published !== false);
+const allAnalyzedRuns = analyzeAndRankRuns(rawRuns);
 ---
 
 <BaseLayout
-  title="Redirecting to Track Frontier"
-  description="Track frontiers live at /systems/frontier/, /scaling/frontier/, /backend/frontier/, /frontend/frontier/, and /design/frontier/ (M1-M5)."
-  activeNav="tracks"
+  title="M1-M5 Full-Sweep Pareto Frontier"
+  description="Strict 3-axis Pareto frontier across all 27 M1-M5 Capy Bench slices, combined wall-clock time, and real billed cost - with interactive dominance vectors and 5-track heatmap."
+  activeNav="frontier"
 >
-  <section class="card" style="margin-block: 3rem; max-inline-size: 620px;">
-    <span class="section-kicker">Moved to track routes</span>
-    <h1 class="headline-two-tone" style="font-size: 1.5rem;">
-      Opening the <span class="muted">track frontier.</span>
-    </h1>
-    <p style="color: var(--text-secondary); margin: 0;">
-      Each milestone now has its own dedicated frontier plot. Choose a track if you are not redirected automatically:
-    </p>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem;">
-      <a href="/systems/frontier/" class="btn">M1 Systems Frontier -&gt;</a>
-      <a href="/scaling/frontier/" class="btn btn-secondary">M2 Scaling Frontier -&gt;</a>
-      <a href="/backend/frontier/" class="btn btn-secondary">M3 Backend Frontier -&gt;</a>
-      <a href="/frontend/frontier/" class="btn btn-secondary">M4 Frontend Frontier -&gt;</a>
-      <a href="/design/frontier/" class="btn btn-secondary">M5 Design Frontier -&gt;</a>
-    </div>
-  </section>
-
   <script is:inline>
     (function () {
       var params = new URLSearchParams(window.location.search);
       var cat = params.get('category');
+      if (!cat) return;
       params.delete('category');
       var target = cat === 'scaling' ? '/scaling/frontier/' : cat === 'backend' ? '/backend/frontier/' : cat === 'frontend' ? '/frontend/frontier/' : cat === 'design' ? '/design/frontier/' : '/systems/frontier/';
       var qs = params.toString();
       window.location.replace(target + (qs ? '?' + qs : '') + window.location.hash);
     })();
   </script>
+
+  <SweepFrontier allAnalyzedRuns={allAnalyzedRuns} />
 </BaseLayout>
