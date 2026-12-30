@@ -823,6 +823,24 @@ export function getModelPricingProfile(
   for (const [key, profile] of Object.entries(MODEL_PRICING_CATALOG)) {
     if (key.toLowerCase() === normalized) {
       if (
+        profile.modelKey === 'gemini-4-carbon' &&
+        provider?.toLowerCase().includes('vertex')
+      ) {
+        return {
+          ...profile,
+          billedTier: {
+            label: 'Google Vertex AI (95% cache off)',
+            inputPerMillionUsd: 4.0,
+            cachedInputPerMillionUsd: 0.2,
+            outputPerMillionUsd: 20.0,
+            notes: 'Exact Vertex AI rates logged per turn in JSONL ($4.00/$0.20/$20.00 per 1M)',
+          },
+          pricingBadge: 'Vertex ($4/$0.20/$20)',
+          pricingStatusNote:
+            'Transcript-logged Google Vertex AI rates ($4.00/$0.20/$20.00 per 1M) vs 2026 Standard API ($2.00/$0.10/$10.00 per 1M)',
+        };
+      }
+      if (
         profile.modelKey === 'gemini-4-neon' &&
         provider?.toLowerCase().includes('vertex')
       ) {
