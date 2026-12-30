@@ -9,7 +9,7 @@
   "description": "A 7-slide meta-synthesis of all 21 published Capy Bench runs: where the 7 partial runs failed (S5 & S7), why duration and turns don't predict success, the Speed × Cost Pareto frontier, and what actually separates 7/7 winners.",
   "seoTitle": "What Separates 7/7 From 6/7 Across 21 Runs",
   "seoDescription": "7-slide synthesis of 21 Capy Bench runs: why S5 live HTTP and S7 Ctrl-C gatekeep 7/7, the Speed × Cost Pareto frontier, and harness multipliers.",
-  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "brandLabel": "CAPY.AI.ID",
   "footerLeft": "@rizafahmi · Personal Eval",
   "defaultRatio": "4:5",
   "tags": [

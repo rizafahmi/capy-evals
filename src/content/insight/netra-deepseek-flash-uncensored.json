@@ -9,7 +9,7 @@
   "description": "A 7-slide visual breakdown of Netra Runtime's deepseek-v4.1-flash:uncensored on omp v19.3.0: 642 tok/s decode (3x DeepSeek Direct), 22.5% inference wall-clock, the SIGCONT 50 ms boot-race fix, 6m05s lost to sleep waits, and flat $0.275/1M pricing.",
   "seoTitle": "Netra DeepSeek Flash: 642 tok/s & 7/7 Pass",
   "seoDescription": "7-slide breakdown of Netra deepseek-v4.1-flash:uncensored on omp: 642 tok/s decode, 7/7 SIGCONT Ctrl-C, 22.5% inference clock, and flat $0.275/1M pricing.",
-  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "brandLabel": "CAPY.AI.ID",
   "footerLeft": "@rizafahmi · Personal Eval",
   "defaultRatio": "4:5",
   "tags": [

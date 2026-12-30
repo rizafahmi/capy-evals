@@ -9,7 +9,7 @@
   "description": "A 7-slide breakdown of OpenAI's gpt-6-sol (Codex CLI) and gpt-6.1-sol (Pi): how they claimed the #1 fastest (25m) and #1 leanest (6.50M tokens, 75k peak context) 7/7 spots despite the highest tool error rates on the leaderboard.",
   "seoTitle": "gpt-6-sol vs gpt-6.1-sol: Speed & Context",
   "seoDescription": "7-slide breakdown of gpt-6-sol (Codex CLI) and gpt-6.1-sol (Pi): #1 fastest (25m) and #1 leanest (6.50M tokens, 75k context) 7/7 runs on the board.",
-  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "brandLabel": "CAPY.AI.ID",
   "footerLeft": "@rizafahmi · Personal Eval",
   "defaultRatio": "4:5",
   "tags": [

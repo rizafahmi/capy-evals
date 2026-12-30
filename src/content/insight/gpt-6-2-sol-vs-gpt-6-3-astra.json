@@ -9,7 +9,7 @@
   "description": "A 7-slide breakdown of OpenAI's gpt-6.3-astra and gpt-6.2-sol on omp: how Astra claimed #1 fastest 7/7 (11m 33s, $2.25) with 2.56M tokens, how 6.2-sol beat gpt-6-sol on speed and cost (21m 19s, $1.33), and where Luna and Terra stalled.",
   "seoTitle": "gpt-6.3-astra vs 6.2-sol: Speed & Token Economy",
   "seoDescription": "7-slide Capy Bench breakdown of gpt-6.3-astra (11m 33s, 64 turns, $2.25) and gpt-6.2-sol (21m 19s, $1.33) on omp across 24 published 7/7 runs.",
-  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "brandLabel": "CAPY.AI.ID",
   "footerLeft": "@rizafahmi · Personal Eval",
   "defaultRatio": "4:5",
   "tags": [

@@ -9,7 +9,7 @@
   "description": "A 7-slide breakdown of Thinking Machines' inkling-2-small-free (17B-active MoE) on OpenCode v2.2.7: where 390 turns went, how it compares to small & flash peers, OTP :httpc source audit, PTY signal fixes, and counterfactual cost.",
   "seoTitle": "inkling-2-small: Slowest 7/7, Most Thorough",
   "seoDescription": "7-slide deep dive into Thinking Machines inkling-2-small-free on OpenCode: 390 turns, small/flash peer comparison, OTP :httpc audit, and PTY fixes.",
-  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "brandLabel": "CAPY.AI.ID",
   "footerLeft": "@rizafahmi · Personal Eval",
   "defaultRatio": "4:5",
   "tags": [

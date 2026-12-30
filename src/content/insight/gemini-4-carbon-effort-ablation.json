@@ -9,7 +9,7 @@
   "description": "7-slide 3-tier effort study of Gemini 4 Carbon (Low, Medium, High) on Antigravity CLI: U-shaped turn counts (122 → 97 → 198), zero thinking tokens on Low ($2.97, 54m), and 50 ms cold-boot Ctrl-C hardening.",
   "seoTitle": "Gemini 4 Carbon: Low vs Medium vs High Effort",
   "seoDescription": "Gemini 4 Carbon Low ($2.97, 54m, 122 turns), Medium ($3.35, 53m, 97 turns), and High ($7.16, 88m, 198 turns) all pass 7/7 on Antigravity CLI.",
-  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "brandLabel": "CAPY.AI.ID",
   "footerLeft": "@rizafahmi · Personal Eval",
   "defaultRatio": "4:5",
   "tags": [

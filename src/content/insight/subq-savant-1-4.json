@@ -9,7 +9,7 @@
   "description": "A 7-slide visual breakdown of SubQ Savant 1.4 on OMP v19.0.1: 1.82s/turn inference speed, head-to-head with deepseek-v4-flash on OMP, why deferring S1 broke S7 Ctrl-C, S3 micro-turn churn, and field caveats.",
   "seoTitle": "SubQ Savant 1.4 on OMP: 1.8s/Turn, 6/7",
   "seoDescription": "7-slide breakdown of SubQ Savant 1.4 on OMP v19.0.1: 1.82s/turn speed, deepseek-v4-flash comparison, why deferring S1 broke S7 Ctrl-C, and caveats.",
-  "brandLabel": "EVAL.RIZAFAHMI.COM",
+  "brandLabel": "CAPY.AI.ID",
   "footerLeft": "@rizafahmi · Personal Eval",
   "defaultRatio": "4:5",
   "tags": [
