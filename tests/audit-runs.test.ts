@@ -1108,11 +1108,11 @@ test('Categories stay separate: published systems and scaling runs are never mer
   const frontendRuns = filterRunsByCategory(analyzed, 'frontend');
   const designRuns = filterRunsByCategory(analyzed, 'design');
 
-  assert.equal(systemsRuns.length, 32);
-  assert.equal(scalingRuns.length, 8);
+  assert.equal(systemsRuns.length, 33);
+  assert.equal(scalingRuns.length, 9);
   assert.equal(backendRuns.length, 4);
   assert.equal(frontendRuns.length, 4);
-  assert.equal(designRuns.length, 3);
+  assert.equal(designRuns.length, 4);
   assert.ok(scalingRuns.every((r) => r.taskId === 'capy-bench-scaling-v1'));
   assert.ok(backendRuns.every((r) => r.taskId === 'capy-bench-backend-v1'));
   assert.ok(frontendRuns.every((r) => r.taskId === 'capy-bench-frontend-v1'));
