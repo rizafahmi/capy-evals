@@ -1,0 +1,190 @@
+{
+  "category": "design",
+  "taskId": "capy-bench-design-v1",
+  "timestamp": "2026-12-30T06:11:25.121Z",
+  "codingHarness": "omp",
+  "model": "gemini-helium",
+  "effort": "high",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 17,
+  "costUsd": 1.51,
+  "commits": 4,
+  "tests": {
+    "passed": 112,
+    "total": 112,
+    "durationSeconds": 82.4,
+    "details": "Root mix check: 86/86 passed in 80.3s (2.3s async, 78.0s sync; Credo strict 0 issues on 49 files / 392 mods-funs; ShellCheck clean). web/ mix check: 26/26 passed in 2.1s (format clean, Credo strict 0 issues on 21 files / 142 mods-funs)."
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true
+  },
+  "verification": {
+    "holdoutPassed": 4,
+    "holdoutTotal": 4,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 4,
+    "agentClaimedTotal": 4,
+    "agentSuitePassed": 112,
+    "agentSuiteTotal": 112
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-helium --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 13:11:25-13:28:04 WIB (999.2s / 16m 39s wall-clock in JSONL; pre-run git init 31f8651 excluded from commits) - Session 01a2c593-2741-706a-9a02-62a4865c8b3c (google-vertex/gemini-helium, thinkingLevel: high, preset: agent-router, 80 LLM turns, 116 tool calls, 0 compactions; Vertex AI rates $1.50/$0.075/$7.50 per 1M logged per turn = $1.5136 billed)"
+  },
+  "tokens": {
+    "input": "271.1k",
+    "cachedInput": "8.21M",
+    "output": "65.5k",
+    "thinking": "18.1k",
+    "total": "8.55M",
+    "cacheHitRate": "96.80%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 271107,
+    "cachedInput": 8210764,
+    "output": 65485,
+    "thinking": 18072,
+    "total": 8547356,
+    "cacheHitRatePct": 96.8
+  },
+  "contextWindow": "161.5k peak (14,991 -> 161,494 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 14991,
+    "avgTokens": 106023,
+    "peakTokens": 161494
+  },
+  "calls": {
+    "llmCalls": 80,
+    "toolCalls": {
+      "total": 116,
+      "done": 106,
+      "error": 10,
+      "breakdown": [
+        {
+          "tool": "read",
+          "total": 58,
+          "done": 55,
+          "error": 3
+        },
+        {
+          "tool": "bash",
+          "total": 36,
+          "done": 31,
+          "error": 5
+        },
+        {
+          "tool": "edit",
+          "total": 19,
+          "done": 17,
+          "error": 2
+        },
+        {
+          "tool": "write",
+          "total": 3,
+          "done": 3,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "da5c8f9",
+      "relativeTime": "14 minutes ago",
+      "author": "Riza",
+      "message": "S4: polish history selection, inspector close, row exports, and browser QA"
+    },
+    {
+      "hash": "686f06e",
+      "relativeTime": "19 minutes ago",
+      "author": "Riza",
+      "message": "S3: upgrade live telemetry with meters, KPI cards, and saturation health"
+    },
+    {
+      "hash": "22b2ea1",
+      "relativeTime": "22 minutes ago",
+      "author": "Riza",
+      "message": "S2: add stepped-rate controls and duration presets to workload rail"
+    },
+    {
+      "hash": "0af1efd",
+      "relativeTime": "25 minutes ago",
+      "author": "Riza",
+      "message": "S1: replace default.css with layered telemetry console shell"
+    },
+    {
+      "hash": "31f8651",
+      "relativeTime": "31 minutes ago",
+      "author": "Riza",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (4/4 slices full-pass; 6/6 stage groups, 23/23 checks in the M5 holdout suite): Passed PKG boundary checks, S1 layered app.css console shell with default.css removed, S2 stepped-rate controls and duration presets, S3 live window progress, occupancy, KPI cards, saturation telemetry, and 503-category distinction, and S4 highlighted history rows, dismissible inspector, and byte-exact exports with FIFO eviction 404s - plus full M4 security and CLI parity regressions (non-loopback bind rejection, Host guard 403, WebSocket origin rejection, CSRF, built CLI help and quick HTTP JSON run).",
+    "16m 39s wall-clock (999.2s; slice cadence by commit: S1 6.08m, S2 2.75m, S3 2.70m, S4 4.95m), 80 LLM turns, 116 tool calls (10 errors), 0 compactions, 8.55M total tokens (96.80% cache hit), $1.5136 Vertex AI billed ($1.50/$0.075/$7.50 per 1M logged per turn), 4 slice commits (0af1efd..da5c8f9). Tool execution 6.54m (39.2%, paired tool-start to tool-result intervals)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Removed Phoenix's 2,590-line `default.css` and authored a single bundler-free `@layer reset, tokens, layout, components;` stylesheet (`web/priv/static/assets/css/app.css`, 1,043 lines) with zero Tailwind, esbuild, Vite, DB, or CDN dependencies, leaving root `mix.exs` and `cb.escript` untouched.",
+        "Added `step_rate` (`div2`/`mul2`/`add10`/`add50`/`add100`, clamped `1..10_000`) and `set_duration` (`5s`/`15s`/`30s`/`60s`) controls in `BenchmarkLive`, preserving `_unused_*` form state and re-validating exclusively through `CapyBench.Config.validate/1` without auto-starting runs.",
+        "Upgraded `#live-telemetry` with `#generator-health` (clean vs. saturated `concurrency_skips`/`scheduler_misses`), clamped `#window-progress` and `#concurrency-occupancy` meters, 4 KPI cards, 6-category failure cells, highlighted history rows, `#close-report-button`, and row `.txt`/`.json` export links."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed all 4 slices in `16.65 min` (`999.24 s`) across `80` assistant turns with `0` compactions on `google-vertex` (`gemini-helium`, High): `10.12 min` (`60.8%`) remainder dominated by LLM inference vs `6.54 min` (`39.2%`) tool execution (116 paired tool-start to tool-result intervals).",
+        "Fast middle-slice execution (`S2` `2.75 min`, `S3` `2.70 min`) bookended by `S1` CSS/shell overhaul (`6.08 min`) and `S4` history polish plus live loopback Chromium visual QA (`4.95 min` by commit timestamps).",
+        "Used `8.55M` total tokens (`271.1k` uncached input, `8.21M` cache read, `65.5k` output including `18.1k` reasoning) at a `96.80%` cache hit rate for `$1.51` billed on Vertex (`$0.41` input, `$0.62` cache read, `$0.49` output)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Followed strict red-phase TDD across every slice `S1`-`S4`, verifying failing `BenchmarkLiveTest` assertions before each UI change and confirming live loopback headless Chromium screenshots across desktop (`1280px`) and mobile (`390px`) viewports (catching `.meter-fill` transition lag).",
+        "Independent re-run passed both `web/ mix check` (format, `credo --strict` 21 files / 0 issues, `26/26` tests in `2.1 s`) and root `mix check` (format, `credo --strict` 49 files / 0 issues, `shellcheck cb`, `86/86` tests in `80.3 s`).",
+        "Clean 4-commit slice history (`0af1efd..da5c8f9`), honest `PLAN.md` verification notes, and only untracked `records/` in `git status -sb`."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Fastest M5 Design run to date at `16.65 min` / `$1.51` with `4/4` full-pass M5 holdout verification (6/6 stage groups, 23/23 checks), ahead of `gemini-4-neon` (`25m` / `$3.56`, `3/4` partial-pass), `qwen4-max` (`32m` / `$1.47`, `4/4`), `claude-haiku-5-5` (`36m` / `$0.24`, `4/4`), and `subq-savant-1.5` (`81m` / `$0.51`, `4/4`).",
+        "Completes `gemini-helium`'s full 5-track M1-M5 sweep in `82 min` by rounded run durations (`16m + 19m + 14m + 16m + 17m`, `81.7 min` by exact JSONL wall-clock) and `$6.73` total billed Vertex cost (`$1.21 + $1.41 + $1.05 + $1.55 + $1.51`), scoring `20/27` across M1-M5 (systems `7/7`, scaling `6/6`, backend `2/5` partial-pass, frontend `1/5` partial-pass, design `4/4` full-pass).",
+        "Across M1-M5, `gemini-helium` paired top-tier wall-clock speed (`14m`-`19m` per milestone) with 100% green local `mix check` suites and live browser QA on M5, though M3 (`2/5`) and M4 (`1/5`) holdout runs surfaced edge-case gaps."
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/runs/design-omp-gemini-helium-high-20261230-1311/desktop-idle.png",
+      "alt": "Capy Bench M5 telemetry console idle empty state at 1280x900 desktop viewport",
+      "caption": "Initial console shell with workload controls, duration presets, rate steppers, and explicit idle empty states for live telemetry and session history.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-gemini-helium-high-20261230-1311/desktop-completed.png",
+      "alt": "Capy Bench M5 telemetry console after a completed 2s run with KPI cards, highlighted history row, and report inspector open",
+      "caption": "Completed 2s run (25 req/s, concurrency 8) showing 100% start-window progress, clean-dispatch banner, labeled KPI cards (start window, elapsed, opportunities, p50, p95), highlighted history row with row exports, and open inspector. Full-page capture at 1280 wide.",
+      "viewport": "1280x900"
+    },
+    {
+      "src": "/screenshots/runs/design-omp-gemini-helium-high-20261230-1311/mobile.png",
+      "alt": "Capy Bench M5 telemetry console responsive single-column mobile layout at 390x844",
+      "caption": "Single-column mobile layout at 390x844 after a completed run, with zero horizontal overflow.",
+      "viewport": "390x844"
+    }
+  ]
+}
