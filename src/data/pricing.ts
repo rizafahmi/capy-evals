@@ -319,6 +319,27 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
       outputPerMillionUsd: 4.4,
     },
   },
+  'glm-5.4': {
+    modelKey: 'glm-5.4',
+    displayName: 'glm-5.4',
+    provider: 'Z.ai via custom proxy',
+    billedTier: {
+      label: 'crux/glm-5.4 API (81.4% cache off)',
+      inputPerMillionUsd: 1.4,
+      cachedInputPerMillionUsd: 0.26,
+      outputPerMillionUsd: 4.4,
+      notes: 'Transcript-logged crux rates ($1.40/$0.26/$4.40 per 1M)',
+    },
+    standardApiTier: {
+      label: '2026 Z.ai Flagship API',
+      inputPerMillionUsd: 1.4,
+      cachedInputPerMillionUsd: 0.26,
+      outputPerMillionUsd: 4.4,
+    },
+    pricingBadge: '81.4% cache off ($0.26/1M)',
+    pricingStatusNote:
+      'Transcript-logged crux/glm-5.4 rates ($1.40/$0.26/$4.40 per 1M, 81.4% cache off; $12.3433 total in JSONL)',
+  },
   'deepseek-flash': {
     modelKey: 'deepseek-flash',
     displayName: 'deepseek-flash',
