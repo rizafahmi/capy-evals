@@ -138,7 +138,7 @@
     }
   ],
   "notes": [
-    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 18/18 checks in validate_m4_frontend.exs with zero validator changes): Passed PKG package/dependency boundary checks, S1 loopback-only bind with Host/Origin/CSRF guards, S2 PhoenixTest workload form validation and single-run admission, S3 live telemetry, multi-tab hydration, cancel and run_failed recovery, S4 bounded history, config reload and byte-exact exports with FIFO eviction, and S5 built-CLI parity.",
+    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 18/18 checks in the M4 holdout suite): Passed PKG package/dependency boundary checks, S1 loopback-only bind with Host/Origin/CSRF guards, S2 PhoenixTest workload form validation and single-run admission, S3 live telemetry, multi-tab hydration, cancel and run_failed recovery, S4 bounded history, config reload and byte-exact exports with FIFO eviction, and S5 built-CLI parity.",
     "Clean 5-commit slice history (18936c1..73b626e) passing dual-package verification: root mix check 86/86 in 80.7s and web/ mix check 39/39 in 2.1s (125/125 total, Credo strict 0 issues on both packages).",
     "23m 31s wall-clock (917.4s LLM inference + 492.8s tools) across 79 LLM turns, 128 tool calls (bash 28/38; 0 file-tool errors), 0 compactions, 93.95% prefix-cache hit rate, and $3.7205 Vertex AI billed ($2.4803 at 2026 standard API rates). PLAN.md honestly leaves the final root/Linux completion box unchecked (verified on macOS arm64; Linux not run because the local Podman VM is stopped)."
   ],

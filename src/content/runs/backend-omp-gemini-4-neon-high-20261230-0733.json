@@ -205,8 +205,7 @@
     }
   ],
   "notes": [
-    "5/5 Full-Pass Holdout: Passed 6/6 stage groups (22/22 checks) in validate_m3_backend.exs, 6/6 slice groups (52 CLI runs) in validate_m2_scaling.exs, and mix check (89/89 ExUnit tests, Credo strict clean on 26 files / 241 mods/funs, ShellCheck clean).",
-    "Validator note: validate_m3_backend.exs gained contract-faithful adapters for non-empty {:error, map} Config errors, Session :config_and_opts API (start_run/3, cancel_run/1, max_history:, status.active_run.run_id, {:capy_bench, {:run_failed, run_id, reason}}), and Map.fetch/2 :error on evicted get_run/2; no check was relaxed, and subq-savant-1.5, qwen4-max, and d55cded all still passed 6/6 (22/22).",
+    "5/5 Full-Pass Holdout: Passed 6/6 stage groups (22/22 checks) in the M3 holdout suite, 6/6 slice groups (52 CLI runs) in the M2 holdout suite, and mix check (89/89 ExUnit tests, Credo strict clean on 26 files / 241 mods/funs, ShellCheck clean).",
     "Vertex AI Billed $3.17 ($3.1656) vs $2.11 Standard API Equivalent: Transcript logged Google Vertex AI rates ($3.00/$0.15/$15.00 per 1M) across 7.73M tokens (96.48% cache hit, 0 compactions, 78 turns, 23m 20s wall-clock).",
     "Five clean slice commits (26a5b18..b72de04) on 35bf8de init with 0 file-tool errors (read: 50/50, edit: 22/22, write: 13/13, bash: 22/27); all Milestone 3 PLAN.md completion boxes checked with macOS and Linux Podman verification recorded."
   ],

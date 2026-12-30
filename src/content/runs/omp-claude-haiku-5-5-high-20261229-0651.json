@@ -238,7 +238,7 @@
     }
   ],
   "notes": [
-    "7/7 Full-Pass Holdout: All seven slice groups pass validate_m1_systems.exs (13/13 checks, 7 CLI runs) and the agent self-suite passes 45/45 under mix format/credo/test",
+    "7/7 Full-Pass Holdout: All seven slice groups pass M1 holdout verification (13/13 checks, 7 CLI runs) and the agent self-suite passes 45/45 under mix format/credo/test",
     "Estimated $0.07 at Anthropic Haiku 5.5 Official Rates ($0.10/$0.01/$0.50) - crux proxy logged real per-turn tokens but $0.00 cost across 24 turns, so 716K tokens were costed at official <=100K-prompt rates (26.61% cache hit, peak prompt 63,088, 0 compactions)",
     "Seven-Commit Slice-by-Slice Execution (21m): The fastest M1 run yet - S1-S7 each committed separately (9111e83-b5e502f) in 24 LLM turns"
   ],

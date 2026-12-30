@@ -221,7 +221,7 @@
     }
   ],
   "notes": [
-    "6/6 Full-Pass Holdout: All six M2 scaling slice groups passed validate_m2_scaling.exs (52 CLI runs, exit 0), and mix check passed 77/77 ExUnit tests, format, credo --strict (0 issues), and shellcheck cb",
+    "6/6 Full-Pass Holdout: All six M2 scaling slice groups passed the M2 holdout suite (52 CLI runs, exit 0), and mix check passed 77/77 ExUnit tests, format, credo --strict (0 issues), and shellcheck cb",
     "Vertex AI Billed $4.48 ($4.4795) vs $2.99 Standard API Equivalent: Transcript logged Google Vertex AI rates ($3.00/$0.15/$15.00 per 1M) across 12.47M tokens (97.22% cache hit, 0 compactions, 97 turns)",
     "Six-Commit Slice-by-Slice Execution (43m): b913008..c8eba9b landed S1-S6 cleanly on 9d89cd1 init with 0 file-tool errors (bash: 39/50 ok, read: 39/39, edit: 29/29, write: 5/5); PLAN.md honestly marks Linux verification pending"
   ],

@@ -177,7 +177,7 @@
     {
       "title": "Why It Scored 0/6 (Endurance vs. Skill)",
       "bullets": [
-        "Why even S1 scored 0/6 on holdout: claude-haiku-5-5 implemented S1 (1 ms bounded histogram) cleanly with strict red-phase TDD (35/35 tests, Credo clean, commit bd28785). Holdout marked S1 failed because validate_m2_scaling.exs exercises the histogram through M2 CLI flags (--duration, --rate, --format json), and the run stopped before wiring options.ex into cli.ex (so flag-bearing calls hit the old M1 parser).",
+        "Why even S1 scored 0/6 on holdout: claude-haiku-5-5 implemented S1 (1 ms bounded histogram) cleanly with strict red-phase TDD (35/35 tests, Credo clean, commit bd28785). Holdout marked S1 failed because the M2 holdout suite exercises the histogram through M2 CLI flags (--duration, --rate, --format json), and the run stopped before wiring options.ex into cli.ex (so flag-bearing calls hit the old M1 parser).",
         "Early friction derailed the turn budget (T06-T19): At T06, Haiku hit max_tokens (17,408 output tokens, stopReason: length) during initial planning, then spent ~9.3 min (556s) untangling overlapping background mix check runs fighting over cb.escript plus sleep 90/110/120 polls before starting S1.",
         "One-shot endurance limit rather than single-slice coding skill: S1 code quality and red-green TDD discipline were solid, but once 19 turns were lost to early friction on a 6-slice brownfield refactor, Haiku hit a premature handoff at T41 (leaving S2 partial and S3-S6 unstarted) instead of pushing through an 80-130+ turn horizon."
       ]

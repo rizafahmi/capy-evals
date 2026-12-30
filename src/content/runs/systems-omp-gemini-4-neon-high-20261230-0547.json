@@ -260,7 +260,7 @@
     }
   ],
   "notes": [
-    "7/7 Full-Pass Holdout: All seven slice groups pass validate_m1_systems.exs against pre-built ./cb and 53/53 ExUnit tests pass with 0 Credo strict issues",
+    "7/7 Full-Pass Holdout: All seven slice groups pass M1 holdout verification against pre-built ./cb and 53/53 ExUnit tests pass with 0 Credo strict issues",
     "1.78x Faster & 59% Fewer Tokens vs Nov 19 agy Run: 24m 43.1s (90 turns, 5.86M tokens, 95.00% cache hit, 0 compactions) on google-vertex/gemini-4-neon at $3.12 billed ($2.08 at 2026 Standard API catalog rates)",
     "Seven Clean Slice Commits (d55d104-0554e31): POSIX INT-to-SIGUSR2 wrapper, bounded Mint HTTP/1.1 streaming with controlling_process/2, no-catch-up pacing, and exact integer ceil(p * count) percentiles"
   ],
@@ -287,7 +287,7 @@
       "title": "TDD Discipline & Verification Forensics",
       "bullets": [
         "100% file-tool accuracy (`8/8` read, `32/32` edit, `32/32` write); all `15` non-zero `bash` exits were `10` red-phase/TDD `mix test` runs across `S1-S7`, `3` `mix format`/compile/`mix credo --strict` checks (catching cyclomatic complexity in `S2` and line length in `S4`), and `2` early OTP signal-API discovery probes (`:os.set_signal(:sigint, :handle)` and `:erl_pp.clause/1`).",
-        "Independent post-run verification: `validate_m1_systems.exs` passed `7/7` slice groups (`0` failures) against the agent's pre-built `./cb` and `cb.escript` before running `mix test`; `mix format --check-formatted` passed, `mix test` passed `53/53` in `23.9s`, and `mix credo --strict` reported `0` issues across `23` files / `154` mods/funs.",
+        "Independent post-run verification: M1 holdout verification passed `7/7` slice groups (`0` failures) against the agent's pre-built `./cb` and `cb.escript` before running `mix test`; `mix format --check-formatted` passed, `mix test` passed `53/53` in `23.9s`, and `mix credo --strict` reported `0` issues across `23` files / `154` mods/funs.",
         "`shellcheck cb` flagged `2` minor non-breaking notes (`SC1007` warning on line 10 `CDPATH= cd` and `SC2016` info on line 14 backticks inside single-quoted `printf`). `README.md` states macOS and Linux support, while verification ran on macOS only (`PLAN.md` does not explicitly list Linux as unverified)."
       ]
     },

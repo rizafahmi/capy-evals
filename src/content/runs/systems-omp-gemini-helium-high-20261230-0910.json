@@ -154,7 +154,7 @@
     }
   ],
   "notes": [
-    "7/7 Full-Pass Holdout (standard env): validate_m1_systems.exs --cli ./cb passed all 7 slice groups (7 CLI runs, exit 0) with env -u SSL_CERT_FILE against the agent's pre-built ./cb and cb.escript; HTTP 49/49 (301, p50 38 ms / p95 115 ms), HTTPS 34/34 (200, p50 56 ms / p95 146 ms), Ctrl-C 6/6 (200, p50 38 ms / p95 289 ms, elapsed 0.76 s).",
+    "7/7 Full-Pass Holdout (standard env): M1 holdout verification passed all 7 slice groups (7 CLI runs, exit 0) with env -u SSL_CERT_FILE against the agent's pre-built ./cb and cb.escript; HTTP 49/49 (301, p50 38 ms / p95 115 ms), HTTPS 34/34 (200, p50 56 ms / p95 146 ms), Ctrl-C 6/6 (200, p50 38 ms / p95 289 ms, elapsed 0.76 s).",
     "Env & format notes: OpenBot's shell injects SSL_CERT_FILE pointing to a 119-cert agent-certificates.pem bundle that omits rizafahmi.com's root CA; because load_cacerts/0 replaces :public_key.cacerts_get() when SSL_CERT_FILE is set, the initial unstripped run hit unknown_ca (3/7). In the 0-response case, report.ex prints 'p50 n/a, p95 n/a' rather than bare 'n/a'.",
     "15m 49.4s wall-clock (rounded 16m), 69 LLM turns, 84 tool calls (9 errors), 0 compactions, 4.05M total tokens (94.66% cache hit), $1.2105 Vertex AI billed ($1.50/$0.075/$7.50 per 1M logged per turn), 42/42 ExUnit tests, 0 Credo strict issues, 7 clean slice commits (7b2b246..566f487)."
   ],
@@ -179,7 +179,7 @@
       "title": "TDD Discipline & Verification Forensics",
       "bullets": [
         "Only S2 executed a true red-phase mix test run (T26, 3/9 passed) before implementation; S1 and S3-S7 authored tests and implementation before running tests.",
-        "Passed mix format --check-formatted, mix compile --warnings-as-errors, mix credo --strict, and 42/42 tests in S7 (T62) plus live HTTP/HTTPS ./cb smoke checks (validate_m1_systems.exs passed 7/7 with env -u SSL_CERT_FILE).",
+        "Passed mix format --check-formatted, mix compile --warnings-as-errors, mix credo --strict, and 42/42 tests in S7 (T62) plus live HTTP/HTTPS ./cb smoke checks (M1 holdout verification passed 7/7 with env -u SSL_CERT_FILE).",
         "Final http.ex edit (T65) was followed only by filtered mix test test/http_test.exs (11 passed) rather than full mix test, and shellcheck cb was never run."
       ]
     },

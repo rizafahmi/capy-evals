@@ -229,14 +229,14 @@
     }
   ],
   "notes": [
-    "First paid 6/6 full-pass on Capy Bench Scaling v1 (Milestone 2): muse-ember-1.1 (High) on omp v19.8.15 cleared all 6 M2 holdout slice groups (52/52 validate_m2_scaling.exs CLI checks) and 72/72 ExUnit + Credo strict + ShellCheck checks in 26m 19.7s at $0.06 billed ($0.056158 exact; $0.74 uncached counterfactual, 92.4% cache savings).",
+    "First paid 6/6 full-pass on Capy Bench Scaling v1 (Milestone 2): muse-ember-1.1 (High) on omp v19.8.15 cleared all 6 M2 holdout slice groups (52/52 M2 holdout CLI checks) and 72/72 ExUnit + Credo strict + ShellCheck checks in 26m 19.7s at $0.06 billed ($0.056158 exact; $0.74 uncached counterfactual, 92.4% cache savings).",
     "Monotonic 98.64% prefix cache hit rate with zero compactions or prompt resets across all 122 LLM turns (10,416 → 131,018 prompt tokens; 488.6s total LLM inference, 4.01s/turn; 141 tool calls with 97.9% first-try success and 0 edit/write/read errors)."
   ],
   "notesDetails": [
     {
       "title": "Holdout Verification & Platform Scope",
       "bullets": [
-        "Holdout verdict (6/6 full-pass): validate_m2_scaling.exs passed all 6 slice groups (52 built-CLI invocations) covering 1 ms histogram upward rounding and skewed p50 < p95 separation, pre-network exit-2 argument rejections (empty stdout even with --format json), nonblocking c=1 and bounded c=4 peak_in_flight enforcement, keep-alive connection reuse bounded by concurrency, partial-body timeout cancellation, untrusted HTTPS TLS rejection, JSON schema_version=1 semantic agreement, and post-boot foreground PTY Ctrl-C draining (exit 130) in both text and JSON modes.",
+        "Holdout verdict (6/6 full-pass): M2 holdout suite passed all 6 slice groups (52 built-CLI invocations) covering 1 ms histogram upward rounding and skewed p50 < p95 separation, pre-network exit-2 argument rejections (empty stdout even with --format json), nonblocking c=1 and bounded c=4 peak_in_flight enforcement, keep-alive connection reuse bounded by concurrency, partial-body timeout cancellation, untrusted HTTPS TLS rejection, JSON schema_version=1 semantic agreement, and post-boot foreground PTY Ctrl-C draining (exit 130) in both text and JSON modes.",
         "Platform & signal-window caveats: the agent ran on macOS arm64 (Darwin 27.2.0, Elixir 1.20.4 / OTP 28) and verified Linux inside a local Podman applehv VM (docker.io/library/elixir:1.20-otp-28, 72/72 ExUnit tests in 103.6s) before stopping the VM and re-running mix check on the final doc diff (72/72 in 103.7s), though no native Linux host or x86_64 target was tested. Starter test cb_cli_test.exs:104 uses a 1,000 ms :gen_tcp.accept window that can time out on a cold uncompiled escript boot (71/72 on cold compile, 72/72 once compiled), and the inherited starter ./cb wrapper forwards SIGUSR2 without ignoring it during the ~500 ms BEAM VM boot window before :erl_signal_server registers."
       ]
     },

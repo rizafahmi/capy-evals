@@ -137,8 +137,7 @@
     }
   ],
   "notes": [
-    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 22/22 checks in validate_m3_backend.exs + 6/6, 52/52 CLI runs in validate_m2_scaling.exs): Passed PKG (no web/Phoenix deps), S1 (CapyBench.Config.new/2), S2 (Runner.new_cancel/0), S3 (6 live coalesced snapshots + terminal Report), S4 (Application/Registry/Session/RunServer supervision, crash recovery, FIFO history, 121ms shutdown), and S5 (full built-CLI parity with zero progress leakage).",
-    "Validator note: validate_m3_backend.exs gained contract-faithful adapters for Config.uri, Runner.new_cancel/0, and Application.start_link/1 + Session.start_run(session, %Config{}) + {:capy_bench, run_id, event}; no check was relaxed, and both subq-savant-1.5 and reference d55cded passed 6/6 (22/22).",
+    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 22/22 checks in the M3 holdout suite + 6/6, 52/52 CLI runs in the M2 holdout suite): Passed PKG (no web/Phoenix deps), S1 (CapyBench.Config.new/2), S2 (Runner.new_cancel/0), S3 (6 live coalesced snapshots + terminal Report), S4 (Application/Registry/Session/RunServer supervision, crash recovery, FIFO history, 121ms shutdown), and S5 (full built-CLI parity with zero progress leakage).",
     "58m 49s wall-clock across 176 turns with 0 compactions, 97.77% cache hit rate, $2.32 proxy-billed ($2.3222 exact), and 5 clean slice commits (c833c67..07b7dd5).",
     "Independent mix check passed 91/91 tests in 84.4s (Credo strict clean on 24 files, 225 mods/funs; ShellCheck clean)."
   ],

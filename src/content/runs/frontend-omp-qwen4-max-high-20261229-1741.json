@@ -137,7 +137,7 @@
     }
   ],
   "notes": [
-    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 18/18 checks in validate_m4_frontend.exs with zero validator changes): Passed PKG boundary checks, S1 loopback-only bind validation and Host/Origin/CSRF guards, S2 PhoenixTest workload form validation and single-run admission, S3 live telemetry/hydration/cancel/run_failed recovery, S4 bounded history/reload/byte-exact exports with FIFO eviction 404s, and S5 built-CLI parity.",
+    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 18/18 checks in the M4 holdout suite): Passed PKG boundary checks, S1 loopback-only bind validation and Host/Origin/CSRF guards, S2 PhoenixTest workload form validation and single-run admission, S3 live telemetry/hydration/cancel/run_failed recovery, S4 bounded history/reload/byte-exact exports with FIFO eviction 404s, and S5 built-CLI parity.",
     "Clean 5-commit slice history (0f4cff3..ecc7c86) passing dual-package verification: root mix check 86/86 in 81.4s and web/ mix check 27/27 in 22.3s (113/113 total, Credo strict 0 issues on both packages).",
     "57m 26s wall-clock (1,897.7s LLM inference + 1,545.8s tools) across 280 LLM turns, 319 tool calls (5 bash errors), 0 compactions, 98.58% prefix-cache hit rate (26.53M cached / 382.8k uncached), and $3.0718 exact per-turn cost."
   ],

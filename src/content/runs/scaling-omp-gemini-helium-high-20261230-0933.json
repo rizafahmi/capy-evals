@@ -146,7 +146,7 @@
     }
   ],
   "notes": [
-    "6/6 Full-Pass Holdout: All six M2 scaling slice groups passed validate_m2_scaling.exs (52 CLI runs, exit 0) with env -u SSL_CERT_FILE; mix check exited 0 (66/66 ExUnit tests in 93.6s, strict Credo 0 issues across 17 files / 179 mods/funs).",
+    "6/6 Full-Pass Holdout: All six M2 scaling slice groups passed the M2 holdout suite (52 CLI runs, exit 0) with env -u SSL_CERT_FILE; mix check exited 0 (66/66 ExUnit tests in 93.6s, strict Credo 0 issues across 17 files / 179 mods/funs).",
     "Fastest M2 Run So Far (18m 44.7s / rounded 19m): 70 LLM turns, 90 tool calls (0 file-tool errors: read 26/26, edit 19/19, write 11/11; bash 23/34 ok), 0 compactions, 6.09M total tokens (96.18% cache hit), $1.41 Vertex AI billed ($1.4087 at $1.50/$0.075/$7.50 per 1M).",
     "Six Clean Slice Commits (c6cf9ae..8af5c8c on c7ba3a0 init): bounded 1 ms latency histogram, nonblocking load runner, bounded concurrency, failure categories, schema_version 1 JSON output, and S6 experiment docs."
   ],

@@ -125,8 +125,7 @@
     }
   ],
   "notes": [
-    "Holdout Verdict (3/5 slices partial-pass; 4/6 stage groups, 10/22 checks in validate_m3_backend.exs + 6/6, 52/52 CLI runs in validate_m2_scaling.exs): Passed PKG (no web/Phoenix deps), S1 (CapyBench.Config.new/2), S2 (CapyBench.Cancellation.new/0), and S5 (full built-CLI parity). Failed S3 (3/3 checks) and S4 (9/9 checks) because CapyBench.Application and CapyBench.Session were not implemented.",
-    "Validator note: validate_m3_backend.exs gained contract-faithful adapters for CapyBench.Config.new/2, %URI{} target normalization, and CapyBench.Cancellation.{new/0, cancel/1} (none of those names are fixed by README.md); no check was relaxed, and subq-savant-1.5 regressed cleanly at 6/6 (22/22).",
+    "Holdout Verdict (3/5 slices partial-pass; 4/6 stage groups, 10/22 checks in the M3 holdout suite + 6/6, 52/52 CLI runs in the M2 holdout suite): Passed PKG (no web/Phoenix deps), S1 (CapyBench.Config.new/2), S2 (CapyBench.Cancellation.new/0), and S5 (full built-CLI parity). Failed S3 (3/3 checks) and S4 (9/9 checks) because CapyBench.Application and CapyBench.Session were not implemented.",
     "27m 48s wall-clock across 73 turns with 1 compaction (110,088 tokens) and 2 max_tokens length stops (T11, T63 at 17,408 output tokens); 3 commits (80eae23..9497079). Estimated cost $0.15 at catalogued Haiku 5.5 rates ($0.10/$0.01/$0.50 per 1M; crux proxy omitted per-turn cost).",
     "Independent mix check passed 69/70 tests (Credo strict clean on 20 files, ShellCheck clean); test/cb_cli_test.exs:348 hit a transient timeout flake in full suite and passed 1/1 in 8.7s on solo retry."
   ],
@@ -134,7 +133,7 @@
     {
       "title": "Why It Scored 3/5 (Stopped at S3 Partial, Passed CLI Parity)",
       "bullets": [
-        "Holdout verdict (3/5 slices, 4/6 stage groups, 10/22 checks): CapyBench.Config.new/2 (S1), CapyBench.Cancellation.new/0 (S2), packaging (no web/Phoenix deps), and all 5 built-CLI parity checks (S5, plus 6/6 and 52/52 CLI runs in validate_m2_scaling.exs) passed cleanly.",
+        "Holdout verdict (3/5 slices, 4/6 stage groups, 10/22 checks): CapyBench.Config.new/2 (S1), CapyBench.Cancellation.new/0 (S2), packaging (no web/Phoenix deps), and all 5 built-CLI parity checks (S5, plus 6/6 and 52/52 CLI runs in the M2 holdout suite) passed cleanly.",
         "Why S5 passed even though PLAN.md left it unchecked: commit 9497079 already routed CapyBench.CLI through CapyBench.Engine, so after rebuilding cb.escript (deleted by test/cb_cli_test.exs:15 during mix check cleanup) the standalone binary passed HTTP, HTTPS, timeout, JSON/text parity, and PTY Ctrl-C checks with zero progress leakage.",
         "Why S3 and S4 failed (12/12 checks): Haiku stopped before implementing CapyBench.Application or CapyBench.Session, leaving all 3 session-level snapshot checks (S3) and all 9 supervision, isolation, recovery, and FIFO history checks (S4) failing. Haiku itself noted its inline observer could block dispatch with a slow subscriber, so it left S3 unchecked.",
         "Why it stopped after 73 turns (27m 48s): Two output-length truncations (T11 and T63 at 17,408 tokens), one context compaction at 110,088 tokens (with two compaction:handoff calls), and recurring cb.escript cleanup errors during direct test/cb_cli_test.exs runs led to an early handoff at S3 partial."

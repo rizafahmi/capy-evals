@@ -161,7 +161,7 @@
       "bullets": [
         "Every engine and JSON check passed (22/26 holdout checks across 52 CLI runs): bounded concurrency, 1 ms histogram, TLS verification, timeout cancellation, JSON schema_version=1, and PTY Ctrl-C draining all worked cleanly alongside a 79/79 self-suite on macOS and Linux.",
         "The genuine contract miss: the M2 README contract explicitly requires labeling both time units and rate denominators in text output, but qwen4-max printed 'Achieved start rate: 20.00/s' and 'Completed throughput: 19.93/s' without stating start-window vs. elapsed-time denominators (it also printed 'Workload:' instead of 'Config:'/'Configuration:').",
-        "Why one text bug knocked out 4 slices (S1, S3, S4, S5): validate_m2_scaling.exs runs text-output validation on one text probe inside each of S1 (zero-response n/a), S3 (PTY Ctrl-C text), S4 (text labels), and S5 (text-vs-JSON semantic agreement), leaving only S2 and S6 (tested via --format json) passing."
+        "Why one text bug knocked out 4 slices (S1, S3, S4, S5): the M2 holdout suite runs text-output validation on one text probe inside each of S1 (zero-response n/a), S3 (PTY Ctrl-C text), S4 (text labels), and S5 (text-vs-JSON semantic agreement), leaving only S2 and S6 (tested via --format json) passing."
       ]
     },
     {

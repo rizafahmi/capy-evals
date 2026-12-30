@@ -186,7 +186,7 @@
     }
   ],
   "notes": [
-    "6/6 full-pass on Capy Bench Scaling v1 (Milestone 2): subq-savant-1.5 (High) on omp v19.8.15 cleared all 6 holdout slice groups (26/26 checks across 52 built-CLI runs) and 91/91 mix check tests (Credo 0 issues) in 3h 4m 45s at $1.01 estimated. Previously scored 2/6 under stricter text-layout regexes before validate_m2_scaling.exs was aligned (with maintainer approval) to the README contract (lines 326-342): achieved-rate denominators/time units and the latency sample count, 1 ms resolution, and p50/p95 are no longer tied to literal `start rate:`/`throughput:` wording, while every behavioral, numeric, JSON schema v1, TLS, concurrency, timeout, and foreground PTY Ctrl-C check remains strict.",
+    "6/6 full-pass on Capy Bench Scaling v1 (Milestone 2): subq-savant-1.5 (High) on omp v19.8.15 cleared all 6 holdout slice groups (26/26 checks across 52 built-CLI runs) and 91/91 mix check tests (Credo 0 issues) in 3h 4m 45s at $1.01 estimated.",
     "Estimated $1.01 at SubQ Savant 1.5 Catalog Rates ($0.05/$0.005/$0.25) - crux proxy omitted all SSE usage across 453 turns, so 166.22M tokens were reconstructed (99.65% cache hit, peak prompt 563,434)",
     "Three-Commit Execution Shape (185m): S1 committed alone (2354a9f), S2-S5 built as one architecture and committed together (dd566a5), then S6 increasing-load experiments and release evidence (f47c537); 0 compactions"
   ],

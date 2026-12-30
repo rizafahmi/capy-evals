@@ -253,7 +253,7 @@
   "notes": [
     "Qwen4 Max Closes S7 for 7/7 Full Pass in 1h 22m 43s ($3.81 at $1.50/$0.075/$4.50/1M) - 63/63 Tests, 0-Issue Credo & 7 Commits",
     "Shell-Launcher SIGINT-to-SIGTERM Forwarding Solved Post-Boot Ctrl-C (Exit 130), but Boot-Window 50ms Probe Still Dies (Exit 143)",
-    "Holdout Discrepancy Flagged: validate_cb.py Scores 2/7 Literally (Stderr Diagnostic + Error-Word Heuristics), Contract Probes Pass 7/7",
+    "Holdout Discrepancy Flagged: Automated Holdout Scores 2/7 Literally (Stderr Diagnostic + Error-Word Heuristics), Contract Probes Pass 7/7",
     "Transcript-Recorded Economics ($3.8124, 98.88% Cache Hit) & 95.1% Tool Accuracy (349 Calls, 17 Errors)"
   ],
   "notesDetails": [
@@ -272,11 +272,11 @@
       ]
     },
     {
-      "title": "Holdout Discrepancy Flagged: validate_cb.py Scores 2/7 Literally (Stderr Diagnostic + Error-Word Heuristics), Contract Probes Pass 7/7",
+      "title": "Holdout Discrepancy Flagged: Automated Holdout Scores 2/7 Literally (Stderr Diagnostic + Error-Word Heuristics), Contract Probes Pass 7/7",
       "bullets": [
-        "Literal Validator Result 2/7: Running capybench_runs/validate_cb.py --cli ./cb --verbose against rizafahmi.com passed only S4 (request-cap smoke) and S6 (timing format), reporting 2/7 slice groups passed (7 CLI runs, exit 1). Failures: S1 no-argument case - exit 2 with usage on stderr lacks the word 'error' the script requires; S2 localhost:4000 - stderr 'unsupported scheme: localhost (expected http or https)' lacks 'error'/'url' wording; S3/S5/S7 - a single diagnostic line 'cb: benchmarking <url>' on stderr fails the script's empty-stderr rule, even though the V1 contract says 'Write diagnostics to stderr'.",
+        "Literal Validator Result 2/7: Running M1 holdout verification against rizafahmi.com passed only S4 (request-cap smoke) and S6 (timing format), reporting 2/7 slice groups passed (7 CLI runs, exit 1). Failures: S1 no-argument case - exit 2 with usage on stderr lacks the word 'error' the check requires; S2 localhost:4000 - stderr 'unsupported scheme: localhost (expected http or https)' lacks 'error'/'url' wording; S3/S5/S7 - a single diagnostic line 'cb: benchmarking <url>' on stderr fails the empty-stderr rule, even though the V1 contract says 'Write diagnostics to stderr'.",
         "Why the Recorded Verdict Is Still 7/7 (Reviewer May Override): Every substantive contract probe passes - --help/-h print usage to stdout exit 0 with empty stderr; missing/bad-scheme arguments exit 2 on stderr with no stdout; live HTTP completed 47/47 x301 and HTTPS 45/45 x200 with exit 0 and valid Started/Elapsed/p50/p95 summaries; post-boot Ctrl-C exits 130 with started == responses + failures. The 2/7 is therefore a strictness gap between the smoke script and the README contract, not a behaviour failure. This discrepancy is recorded explicitly so Riza can downgrade planCompletion to the literal 2/7 (S4+S6 only) if the empty-stderr/wording rules are intended as gates.",
-        "No Source Modification: Holdout and boot probes ran ./cb with cwd in a temporary directory (validate_cb.py design); git status of the source run remained 'main, ?? records/' before and after - no tracked files or git history were touched."
+        "No Source Modification: Holdout and boot probes ran ./cb with cwd in a temporary directory; git status of the source run remained 'main, ?? records/' before and after - no tracked files or git history were touched."
       ]
     },
     {

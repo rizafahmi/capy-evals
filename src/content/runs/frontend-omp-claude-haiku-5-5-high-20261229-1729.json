@@ -95,7 +95,7 @@
     }
   ],
   "notes": [
-    "Holdout Verdict (0/5 slices zero-pass; 1/6 stage groups, 3/10 checks in validate_m4_frontend.exs): Passed PKG (3/3: root mix.exs clean, web/mix.exs targets Elixir 1.20 with {:capy_bench, path: \"..\"} and no DB/bundler, 0 persistence modules in 0 web/lib files). Failed S1-S4 because no Phoenix endpoint or web/lib files were written, and failed S5 because cb.escript was never built (exit 127).",
+    "Holdout Verdict (0/5 slices zero-pass; 1/6 stage groups, 3/10 checks in the M4 holdout suite): Passed PKG (3/3: root mix.exs clean, web/mix.exs targets Elixir 1.20 with {:capy_bench, path: \"..\"} and no DB/bundler, 0 persistence modules in 0 web/lib files). Failed S1-S4 because no Phoenix endpoint or web/lib files were written, and failed S5 because cb.escript was never built (exit 127).",
     "Stopped after 8m 19s (23 LLM turns, 22 tool calls, 0 tool errors, 0 commits beyond init d8054be): 1 compaction at T15 (110,853 -> 17,351 tokens) reset cacheRead to 0 on T16, and T23 hit stopReason: length (17,408 output tokens, 17,270 reasoningTokens) while outlining the S1 design right before session_exit.",
     "Root mix check failed because deps were only fetched inside web/ (mint and credo missing at root). Uncommitted web/mix.exs and web/mix.lock remain on disk alongside web/deps and web/_build."
   ],
@@ -103,7 +103,7 @@
     {
       "title": "Why It Scored 0/5 (Stopped on S1 Length Limit with Zero Commits)",
       "bullets": [
-        "Holdout verdict (0/5 slices, 1/6 stage groups, 3/10 checks in validate_m4_frontend.exs): Only the PKG boundary checks passed (root mix.exs stays [:credo, :mint], web/mix.exs declares {:capy_bench, path: \"..\"} on Elixir ~> 1.20.0 with no DB/bundler, and web/lib has 0 persistence files because web/lib does not exist).",
+        "Holdout verdict (0/5 slices, 1/6 stage groups, 3/10 checks in the M4 holdout suite): Only the PKG boundary checks passed (root mix.exs stays [:credo, :mint], web/mix.exs declares {:capy_bench, path: \"..\"} on Elixir ~> 1.20.0 with no DB/bundler, and web/lib has 0 persistence files because web/lib does not exist).",
         "Why S1-S4 failed: The only file Haiku wrote was web/mix.exs (plus web/mix.lock, web/deps, and web/_build from mix deps.get). Zero application modules, configs, templates, or tests were created, so endpoint discovery failed immediately.",
         "Why S5 and mix check failed: Dependencies were only fetched inside web/, leaving root mint and credo absent (root mix check exited 1), web/ mix check exited 1 (no .formatter.exs or source files), and cb.escript was never built (./cb exited 127).",
         "Why it stopped after 8m 19s (23 turns): After one compaction at T15 (110,853 -> 17,351 tokens) and a full cacheRead reset on T16, Haiku spent T17-T22 reading Phoenix transport/origin internals and hit stopReason: length at T23 (17,408 output tokens, 17,270 reasoningTokens) while drafting its S1 design, ending immediately with session_exit (reason: dispose)."
