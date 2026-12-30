@@ -1,0 +1,218 @@
+{
+  "category": "frontend",
+  "taskId": "capy-bench-frontend-v1",
+  "timestamp": "2026-12-31T05:07:26+07:00",
+  "codingHarness": "omp",
+  "model": "deepseek-v4-flash",
+  "effort": "High",
+  "provider": "DeepSeek",
+  "durationMinutes": 13,
+  "costUsd": 0.11,
+  "commits": 2,
+  "tests": {
+    "passed": 115,
+    "total": 115,
+    "durationSeconds": 82.9,
+    "details": "Root mix check: 86/86 passed in 79.4s (2.2s async, 77.1s sync; Credo strict: 68 checks on 51 files, 391 mods/funs, 0 issues; format and ShellCheck clean). web/ mix check: 29/29 passed in 3.5s (Credo strict: 68 checks on 23 files, 142 mods/funs, 0 issues; format clean; dev/test compile --warnings-as-errors clean)."
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 5,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "agentSuitePassed": 115,
+    "agentSuiteTotal": 115
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model deepseek/deepseek-v4-flash --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 05:07:26-05:20:04 WIB (12m 38.1s / 758.11s wall-clock in JSONL; pre-run git init a492569 at 05:07:22 WIB excluded from commits) • Session 01a2c8fe-694f-750a-8a64-bc2c04fa8eea (deepseek/deepseek-v4-flash, api: openai-completions, thinkingLevel: high, omp v19.9.0, 83 counted LLM turns (84 assistant messages; 1 zero-usage ECONNRESET error turn at L275 and 1 harness sidecar call at L14 excluded), 101 tool calls, 0 compactions; DeepSeek Off-Peak UTC rates $0.15/$0.003/$0.60 per 1M logged per turn = $0.113106 billed)"
+  },
+  "tokens": {
+    "input": "124.8k",
+    "cachedInput": "8.78M",
+    "output": "113.4k",
+    "thinking": "62.0k",
+    "total": "9.02M",
+    "cacheHitRate": "98.60%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 124775,
+    "cachedInput": 8784512,
+    "output": 113394,
+    "thinking": 62018,
+    "total": 9022681,
+    "cacheHitRatePct": 98.6
+  },
+  "contextWindow": "195.7k peak (13,933 → 195,736 prompt tokens; monotonic growth, 0 resets)",
+  "contextMetrics": {
+    "minTokens": 13933,
+    "avgTokens": 107341,
+    "peakTokens": 195736
+  },
+  "calls": {
+    "llmCalls": 83,
+    "toolCalls": {
+      "total": 101,
+      "done": 96,
+      "error": 5,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 101,
+          "done": 96,
+          "error": 5
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "420eb8b",
+      "relativeTime": "1 minute ago",
+      "author": "Riza Fahmi",
+      "message": "S2-S5: complete LiveView form, telemetry, history, exports, and HTTPS e2e checks"
+    },
+    {
+      "hash": "d573630",
+      "relativeTime": "7 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S1: scaffold loopback-only Phoenix web app with host/origin/CSRF enforcement"
+    },
+    {
+      "hash": "a492569",
+      "relativeTime": "13 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Input (uncached)",
+      "tokens": "124,775",
+      "rate2026": "$0.15 / 1M (Off-Peak)",
+      "cost2026": "$0.018716"
+    },
+    {
+      "component": "Cached (cacheRead)",
+      "tokens": "8,784,512",
+      "rate2026": "$0.003 / 1M (98.0% off)",
+      "cost2026": "$0.026354"
+    },
+    {
+      "component": "Output (51,376 visible + 62,018 reasoning)",
+      "tokens": "113,394",
+      "rate2026": "$0.60 / 1M (Off-Peak)",
+      "cost2026": "$0.068036"
+    },
+    {
+      "component": "Total",
+      "tokens": "9,022,681",
+      "cost2026": "$0.11 ($0.113106)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: scaffold loopback-only Phoenix web app (d573630)",
+      "stepRange": "1–197",
+      "llmCalls": 50,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 25011,
+      "costUsd": 0.05
+    },
+    {
+      "slice": "S2: workload form and start-run admission (420eb8b)",
+      "stepRange": "198–224",
+      "llmCalls": 9,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 8567,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S3: live telemetry, hydration, cancellation (420eb8b)",
+      "stepRange": "225–246",
+      "llmCalls": 6,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 8180,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S4: bounded history, reload, canonical exports (420eb8b)",
+      "stepRange": "247–255",
+      "llmCalls": 3,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 7304,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S5: e2e HTTP/HTTPS verification and docs (420eb8b)",
+      "stepRange": "256–304",
+      "llmCalls": 15,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 12956,
+      "costUsd": 0.03
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 18/18 checks passed in the M4 holdout suite): Passed PKG (3/3 clean root/web boundary and zero persistence modules across 14 web/lib files), S1 (5/5 non-loopback bind rejection, Host allowlist, 403 DNS-rebinding guard, CSRF, and WebSocket check_origin), S2 (3/3 defaults, CapyBench.Config validation, and single-run admission), S3 (3/3 multi-tab hydration, idempotent cancel, crash recovery, HTTP 503 telemetry, and untrusted TLS n/a latency), S4 (2/2 newest-first history, report inspection, reload, byte-exact exports, and FIFO eviction), and S5 (2/2 built CLI help and HTTP JSON parity).",
+    "12m 38.1s wall-clock (rounded 13m), 83 LLM turns, 101 tool calls (5 bash errors; 95.0% success), 0 compactions, 9.02M total tokens (98.60% cache hit, 0 post-Turn-1 evictions), $0.113106 DeepSeek Off-Peak billed ($0.15/$0.003/$0.60 per 1M; $0.226212 Peak equivalent), 2 commits (d573630 for S1 and 420eb8b lumping S2-S5) on a492569 init.",
+    "Independent dual-package mix check passed 115/115 tests (root 86/86 in 79.4s with Credo strict 0 issues on 51 files / 391 mods-funs, format and ShellCheck clean; web/ 29/29 in 3.5s with Credo strict 0 issues on 23 files / 142 mods-funs, format clean; dev/test compile --warnings-as-errors clean)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 5/5 (18/18 Holdout Checks Passed Cleanly)",
+      "bullets": [
+        "Holdout verdict (5/5 slices full-pass, 6/6 stage groups, 18/18 checks passed, 0 failed in the M4 holdout suite): PKG (3/3), S1 (5/5), S2 (3/3), S3 (3/3), S4 (2/2), and S5 (2/2) all passed, with HTTP 503 telemetry and untrusted-TLS n/a latency additionally probed clean.",
+        "Security & boundary checks (PKG + S1): root mix.exs stayed untouched ([:credo, :mint] only), web/mix.exs targets Elixir 1.20 with {:capy_bench, path: \"..\"} and no DB/bundler deps across 14 web/lib files; non-loopback 0.0.0.0 bind raised ArgumentError at Application.start/2; localhost/127.0.0.1/[::1] returned 200 while evil.example and nip.io returned 403; cross-origin WebSocket upgrades returned 403 via {CapyBenchWeb.OriginCheck, :allowed?, []}; and browser CSRF protection was active (POST without token rejected 403).",
+        "LiveView lifecycle, history & CLI parity (S2-S5): M2 defaults (5s, 2s, 10, 1) prefilled cleanly; invalid form changes and submits surfaced inline CapyBench.Config errors with the session left idle; a held active run made form submits show the already-running notice with the start button disabled; multi-tab hydration, idempotent cancel through draining to interrupted, {:run_failed, ...} crash recovery back to idle with a subsequent run allowed, HTTP 503 counting, and untrusted HTTPS TLS (with n/a latency) all passed; newest-first history, full reload, byte-exact .txt/.json exports (404 on missing/evicted), and 2-run FIFO eviction in the probe (50-run default in production config) passed; and built ./cb --help plus HTTP JSON (schema_version 1, completion completed) parity passed against a local server."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Standalone web/ Phoenix 1.8.19 / LiveView 1.2.18 / Bandit 1.16 app consuming {:capy_bench, path: \"..\"} with zero database or JS/CSS bundler dependencies - 1,001 LoC across 14 web/lib files and 1,822 LoC across 9 web/test files, serving Phoenix JS directly from :phoenix/:phoenix_live_view deps alongside local app.css/app.js.",
+        "Layered loopback enforcement: CapyBenchWeb.Application.start/2 validates the endpoint bind configuration before starting children to reject non-loopback binds and invalid ports, Plugs.HostAllowlist runs first in the endpoint before static assets or routing to halt non-loopback Host headers with HTTP 403, FetchSessionAndCSRF enforces session-backed CSRF before the router, and /live WebSocket/longpoll sockets enforce {CapyBenchWeb.OriginCheck, :allowed?, []} against the configured loopback origin and port.",
+        "Clean LiveView & export split: CapyBenchWeb.BenchmarkLive (578 LoC, the largest web module) subscribes on connected mount prior to reading Session.status/1 and Session.list_runs/1, delegates all validation to CapyBench.Config.validate/1, reverses the session's oldest-first history for newest-first display and reconciles evicted selections gracefully, and pairs with ReportExportController (32 LoC) to serve Report.format_text/1 and Report.format_json/1 verbatim; SessionAccess resolves the injectable session server defaulting to CapyBench.Session."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed M4 in 12m 38.1s (758.11s) across 83 counted LLM turns and 0 compactions: 413.31s (54.5%) in LLM inference (avg 4.98s/turn, avg TTFT 0.75s, 19 multi-tool turns up to 2 calls) vs 344.80s (45.5%) in tool execution (root and web/ mix check, mix compile --warnings-as-errors, and live probes).",
+        "Fast per-slice cadence (slice boundaries by transcript phase, since S2-S5 landed in a single lumped commit 420eb8b): 5.25m S1 (d573630, lines 1-197, 50 turns, $0.0492 exact), 2.18m S2 (lines 198-224, 9 turns, $0.0138), 1.03m S3 (lines 225-246, 6 turns, $0.0136), 0.98m S4 (lines 247-255, 3 turns, $0.0124), and 3.20m S5 (lines 256-304, 15 turns, $0.0240).",
+        "Sustained a 98.60% prefix cache hit rate (8,784,512 cacheRead / 8,909,287 prompt tokens; 0 post-Turn-1 evictions among counted turns; monotonic 13,933 to 195,736 prompt tokens) at $0.11 billed ($0.113106 exact, 91.9% savings vs $1.40 uncached counterfactual) in DeepSeek's Wednesday Off-Peak UTC window (22:07 UTC, outside the Mon-Fri 01:00-04:00 & 06:00-10:00 UTC Peak windows; Peak equivalent $0.226212)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "All-bash tool reliability (95.0% across 101 calls: 96/101 bash, the only tool used - files were written via bash heredocs rather than dedicated read/edit/write tools) with only 5 errors: a version/ls probe exit (L25), missing dep metadata.config cats (L46), a grep inspection (L88), a mix format TokenMissingError on config/prod.exs (L172, fixed same-slice), and a LiveView constants grep (L261). One zero-usage ECONNRESET error turn (L275, 5.68s) was excluded from counted turns and recovered on retry.",
+        "Independent dual-package mix check passed 115/115 tests on macOS arm64: root 86/86 in 79.4s (Credo strict 0 issues on 51 files / 391 mods-funs, format and ShellCheck clean) and web/ 29/29 in 3.5s (Credo strict 0 issues on 23 files / 142 mods-funs, format clean, dev/test --warnings-as-errors clean). Holdout probes were run against the live endpoint (raw WebSocket handshakes, held-run cancel/crash, FIFO eviction at max_history 2, byte-exact export comparison) and the run directory was left clean apart from untracked records/.",
+        "Lumped commit history is the main forensic caveat: only 2 agent commits (d573630 for S1, 420eb8b for S2-S5 combined) versus the usual one-commit-per-slice cadence, so S2-S5 slice attribution above follows transcript phase boundaries (first form/telemetry/history/e2e test work) rather than commit boundaries. docs/milestones/milestone-4/PLAN.md records S5 checks on macOS arm64 (Elixir 1.20.5, OTP 29) with Linux not executed in this environment."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "5th 5/5 full-pass in the M4 Frontend (omp/high) cohort at 13m (12m 38s) and $0.11 billed - joining gemini-4-neon (23m, $3.72), muse-ember-1.1 (25m, $0.06), qwen4-max (57m, $3.07), and subq-savant-1.5 (74m, $2.91), while outscoring gemini-4-carbon (66m, $11.59, 4/5), gemini-helium (16m, $1.55, 1/5), and claude-haiku-5-5 (8m, $0.07, 0/5).",
+        "Fastest 5/5 full-pass run in the cohort (1.8x faster than gemini-4-neon at 23m, 4.4x faster than qwen4-max, 5.7x faster than subq-savant-1.5) and 2nd cheapest among full-pass runs behind only muse-ember-1.1 ($0.06) - 26.5x cheaper than subq-savant-1.5 ($2.91), 27.9x cheaper than qwen4-max ($3.07), 33.8x cheaper than gemini-4-neon ($3.72), and 105.4x cheaper than gemini-4-carbon ($11.59) - with the cohort's 2nd-highest prefix cache hit rate (98.60%, behind muse-ember-1.1's 98.90%).",
+        "M1-M4 trajectory for deepseek-v4-flash (omp/high): M1 Systems 6/7 partial-pass (22m, $0.13, 99.41% cache), M2 Scaling 6/6 full-pass (37m, $0.42 Peak, 99.19%), M3 Backend 3/5 partial-pass (29m, $0.16 Off-Peak, 99.20%), then M4 Frontend 5/5 full-pass (13m, $0.11 Off-Peak, 98.60%) - cumulative 20/23 slices in 101 min at $0.82 billed ($0.8234 exact), matching muse-ember-1.1's 20/23 total (80m, $0.23) at higher cost, behind only the 23/23 full-sweep pair gemini-4-neon (114m, $14.49) and subq-savant-1.5 (479m, $5.36), and closing deepseek's only partial-pass gap pattern (S7 in M1, S3/S4 in M3) with its fastest milestone yet."
+      ]
+    }
+  ]
+}
