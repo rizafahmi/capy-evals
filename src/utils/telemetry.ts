@@ -402,7 +402,7 @@ export function analyzeSingleRun(id: string, d: RunRecordData): AnalyzedRun {
   const plan = getPlanStats(d.planCompletion);
   const tokens = extractExactTokens(d);
   const context = extractContextTelemetry(d);
-  const costMetrics = computeCostEconometrics(tokens, d.model, d.costUsd, d.timestamp);
+  const costMetrics = computeCostEconometrics(tokens, d.model, d.costUsd, d.timestamp, d.provider);
 
   const llmCalls =
     d.calls?.llmCalls ??
