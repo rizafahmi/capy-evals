@@ -113,7 +113,7 @@ test('All benchmark run JSONs satisfy token, slice, step-range, and cost conserv
       }
 
       // 4. Pricing catalog consistency: billedCostUsd from pricing catalog matches recorded costUsd within $0.02
-      const econ = computeCostEconometrics(tc, data.model, data.costUsd, data.timestamp);
+      const econ = computeCostEconometrics(tc, data.model, data.costUsd, data.timestamp, data.provider);
       assert.ok(econ.profile, `${run.id}: model "${data.model}" missing from pricing catalog`);
       assert.ok(
         Math.abs(econ.billedCostUsd - data.costUsd) <= 0.02,
@@ -1106,7 +1106,7 @@ test('Categories stay separate: published systems and scaling runs are never mer
   const frontendRuns = filterRunsByCategory(analyzed, 'frontend');
   const designRuns = filterRunsByCategory(analyzed, 'design');
 
-  assert.equal(systemsRuns.length, 31);
+  assert.equal(systemsRuns.length, 32);
   assert.equal(scalingRuns.length, 7);
   assert.equal(backendRuns.length, 3);
   assert.equal(frontendRuns.length, 3);
