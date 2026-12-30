@@ -941,8 +941,27 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   const outPath = getArg('--out');
   if (outPath) {
-    fs.writeFileSync(path.resolve(outPath), `${JSON.stringify(record, null, 2)}\n`, 'utf8');
+    const resolvedOut = path.resolve(outPath);
+    fs.writeFileSync(resolvedOut, `${JSON.stringify(record, null, 2)}\n`, 'utf8');
     console.log(`[ingest-run] Wrote ingested run record to ${outPath}`);
+
+    if (args.includes('--capture-screenshots') && category === 'design' && repoDir) {
+      const runId = path.basename(resolvedOut, '.json');
+      const captureScript = path.resolve(process.cwd(), 'scripts/capture-m5-screenshots.py');
+      execFileSync(
+        'python3',
+        [
+          captureScript,
+          '--run-dir',
+          path.resolve(repoDir),
+          '--run-id',
+          runId,
+          '--update-json',
+          resolvedOut,
+        ],
+        { stdio: 'inherit' }
+      );
+    }
   } else {
     console.log(JSON.stringify(record, null, 2));
   }
