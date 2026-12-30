@@ -8,12 +8,12 @@ web
 
 ## Users
 
-- **Evaluator & Maintainer (Riza Fahmi)**: Runs progressive coding-agent evaluations against the Capy Bench starter repository and publishes verified telemetry, forensic notes, and M5 screenshots.
+- **Evaluator & Maintainer (Riza)**: Runs progressive coding-agent evaluations against the Capy Bench starter repository and publishes verified telemetry, forensic notes, and M5 screenshots.
 - **Developers, Engineering Leads, and AI Practitioners**: Inspect and compare coding harnesses (CLI, Desktop, Web) and language models across five engineering layers (`M1-M5`) to inform tool and model selection.
 
 ## Product Purpose
 
-Capy Bench (`capy.ai.id`, with `eval.rizafahmi.com` as fallback mirror and `preview.capy.ai.id` as `noindex` staging) is Riza Fahmi's personal coding-agent evaluation and technical field-note archive. It tests how coding harnesses and LLMs execute five progressive Outside-In TDD milestones (`M1-M5`) on one Elixir/OTP and Phoenix codebase. Readers compare completion, test rigor, duration, token/cache usage, and real billed cost independently per track - never as a universal ranking of coding agents.
+Capy Bench (`capy.ai.id`, with `eval.rizafahmi.com` as fallback mirror and `preview.capy.ai.id` as `noindex` staging) is Riza's personal coding-agent evaluation and technical field-note archive. It tests how coding harnesses and LLMs execute five progressive Outside-In TDD milestones (`M1-M5`) on one Elixir/OTP and Phoenix codebase. Readers compare completion, test rigor, duration, token/cache usage, and real billed cost independently per track - never as a universal ranking of coding agents.
 
 ## Positioning
 
@@ -49,7 +49,7 @@ Unlike synthetic single-function puzzles or isolated UI mocks, Capy Bench evalua
 
 ## Brand Commitments
 
-- **Identity**: Personal engineering benchmark by Riza Fahmi (`rizafahmi.com`), hosted at `capy.ai.id` under the brand mark `CAPY.BENCH`.
+- **Identity**: Personal engineering benchmark by Riza (`rizafahmi.com`), hosted at `capy.ai.id` under the brand mark `CAPY.BENCH`.
 - **Visual System**: Neo-Acid foundation: dark-first Obsidian/Plaster, Unbounded two-tone headings, Schibsted prose and controls, Martian Mono measurements, square corners (`0px`), 2px/1px borders, zero shadows/gradients.
 - **Voice**: First-person where explaining the evaluator's choices; direct, empirical field notes elsewhere. Plain hyphens only.
 

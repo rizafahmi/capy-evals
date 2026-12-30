@@ -1,6 +1,6 @@
 # Capy Bench (capy.ai.id)
 
-Riza Fahmi's personal coding-agent field notes. Coding agents (model + harness combinations) run five progressive Elixir/OTP and Phoenix milestones built outside-in with TDD, and are compared independently per track on holdout stage completion, elapsed time, LLM turns, exact token usage, and real billed API cost. One stack, one workflow - a personal benchmark, not a universal ranking.
+Riza's personal coding-agent field notes. Coding agents (model + harness combinations) run five progressive Elixir/OTP and Phoenix milestones built outside-in with TDD, and are compared independently per track on holdout stage completion, elapsed time, LLM turns, exact token usage, and real billed API cost. One stack, one workflow - a personal benchmark, not a universal ranking.
 
 ## Tracks (M1-M5)
 

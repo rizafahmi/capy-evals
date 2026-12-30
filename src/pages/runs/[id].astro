@@ -406,7 +406,7 @@ const wallClockMatch = d.interface?.details?.match(
 );
 const wallClockMinutes = wallClockMatch ? Number(wallClockMatch[1] ?? wallClockMatch[2]) : null;
 const contextWindowParts = splitContextWindow(d.contextWindow);
-const runDescription = `Riza Fahmi’s personal Elixir/OTP evaluation: ${displayHarness} / ${d.model} (${displayProvider}), ${plan.completed}/${plan.total} stages, ${formatDuration(d.durationMinutes)}, ${formatCost(d.costUsd)} billed. Other stacks may differ.`;
+const runDescription = `Riza’s personal Elixir/OTP evaluation: ${displayHarness} / ${d.model} (${displayProvider}), ${plan.completed}/${plan.total} stages, ${formatDuration(d.durationMinutes)}, ${formatCost(d.costUsd)} billed. Other stacks may differ.`;
 const peakStageId = telemetry.peakStageId;
 const peakStageStat = peakStageId ? telemetry.stages[peakStageId] : null;
 const peakStageTitle = peakStageId ? stageMap.get(peakStageId) : null;
@@ -505,7 +505,7 @@ const pageSections = [
     description: runDescription,
     datePublished: d.timestamp,
     image: new URL(`/og/runs/${entry.id}.png`, Astro.site ?? 'https://capy.ai.id').toString(),
-    author: { '@type': 'Person', name: 'Riza Fahmi', url: 'https://rizafahmi.com' },
+    author: { '@type': 'Person', name: 'Riza', url: 'https://rizafahmi.com' },
     mainEntityOfPage: new URL(`/runs/${entry.id}/`, Astro.site ?? 'https://capy.ai.id').toString(),
   }}
 >

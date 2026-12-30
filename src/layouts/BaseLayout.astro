@@ -28,7 +28,7 @@ interface Props {
 }
 
 const DEFAULT_DESCRIPTION =
-  'Riza Fahmi’s personal coding-agent field notes across five progressive engineering tracks - Elixir/OTP, outside-in TDD, verified timing, tokens, and real billed cost.';
+  'Riza’s personal coding-agent field notes across five progressive engineering tracks - Elixir/OTP, outside-in TDD, verified timing, tokens, and real billed cost.';
 
 const {
   title,
@@ -38,7 +38,7 @@ const {
   lang = 'en',
   ogType = 'website',
   ogImage = '/og-image.png?v=personal-field-notes',
-  ogImageAlt = 'Capy Bench: One codebase. Five engineering layers. A personal coding-agent evaluation by Riza Fahmi across Elixir/OTP and Phoenix.',
+  ogImageAlt = 'Capy Bench: One codebase. Five engineering layers. A personal coding-agent evaluation by Riza across Elixir/OTP and Phoenix.',
   jsonLd: jsonLdOverride,
 } = Astro.props;
 
@@ -71,7 +71,7 @@ const jsonLd = jsonLdOverride ?? {
   },
   author: {
     '@type': 'Person',
-    name: 'Riza Fahmi',
+    name: 'Riza',
     url: 'https://rizafahmi.com',
   },
 };
@@ -107,7 +107,7 @@ const jsonLd = jsonLdOverride ?? {
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Riza Fahmi" />
+    <meta name="author" content="Riza" />
     <link rel="canonical" href={canonicalUrl} />
     {isPreview && <meta name="robots" content="noindex, nofollow" />}
 
@@ -299,7 +299,7 @@ const jsonLd = jsonLdOverride ?? {
         <div class="reading-footer">
           <p>
             Capy Bench <span aria-hidden="true">·</span> Field notes by{' '}
-            <a href="https://rizafahmi.com">Riza Fahmi</a>{' '}
+            <a href="https://rizafahmi.com">Riza</a>{' '}
             <span aria-hidden="true">·</span>{' '}
             <a href={SITE_LICENSE_URL} target="_blank" rel="noopener noreferrer">MIT License</a>
           </p>

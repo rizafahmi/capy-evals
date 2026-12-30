@@ -40,7 +40,7 @@ const relatedRuns = insight.relatedRunIds
     description: insight.seoDescription ?? insight.description,
     datePublished: insight.date,
     image: new URL(`/og/insight/${entry.id}.png`, Astro.site ?? 'https://capy.ai.id').toString(),
-    author: { '@type': 'Person', name: 'Riza Fahmi', url: 'https://rizafahmi.com' },
+    author: { '@type': 'Person', name: 'Riza', url: 'https://rizafahmi.com' },
     mainEntityOfPage: new URL(`/insight/${entry.id}/`, Astro.site ?? 'https://capy.ai.id').toString(),
   }}
 >
