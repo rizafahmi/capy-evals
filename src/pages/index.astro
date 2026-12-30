@@ -49,7 +49,7 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
     url: new URL('/', Astro.site ?? 'https://capy.ai.id').toString(),
     creator: {
       '@type': 'Person',
-      name: 'Riza Fahmi',
+      name: 'Riza',
       url: 'https://rizafahmi.com',
     },
     isBasedOn: SITE_REPO_URL,
@@ -67,152 +67,12 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
       <p class="atlas-scope-boundary">
         Field notes from my own Elixir/OTP and Phoenix stack - your language, harness, and habits will shift the rankings.
       </p>
-      <div class="atlas-proof-strip" aria-label="Published evaluation summary">
-        <div class="atlas-proof-item">
-          <span class="atlas-proof-val">{activeTrackCount}</span>
-          <span class="atlas-proof-label">engineering tracks (M1-M5)</span>
-        </div>
-        <div class="atlas-proof-item">
-          <span class="atlas-proof-val">{totalPublishedRuns}</span>
-          <span class="atlas-proof-label">published runs (M1-M5)</span>
-        </div>
-        <div class="atlas-proof-item">
-          <span class="atlas-proof-val">{holdoutVerifiedCount}/{totalPublishedRuns}</span>
-          <span class="atlas-proof-label">holdout-verified audits</span>
-        </div>
-      </div>
+      <p class="atlas-proof-strip" aria-label="Published evaluation summary">
+        {activeTrackCount} tracks · {totalPublishedRuns} runs · {holdoutVerifiedCount}/{totalPublishedRuns} holdout-verified
+      </p>
     </section>
 
-    <!-- Band 2: 5-Step Milestone Progression Rail (M1 -> M5) -->
-    <section class="atlas-section" id="milestones" aria-labelledby="milestones-heading">
-      <div class="atlas-section-head">
-        <div>
-          <span class="section-kicker">Five progressive milestones · M1 -&gt; M5</span>
-          <h2 id="milestones-heading">Pick a track</h2>
-          <p class="atlas-section-sub">
-            Each milestone (M1-M5) builds on the last and is ranked on its own - no composite score across tracks.
-          </p>
-        </div>
-        <a href="/about/" class="action-link">Read methodology -&gt;</a>
-      </div>
-
-      <div class="atlas-live-grid">
-        {trackSummaries.map((summary) => (
-          <article
-            class="atlas-track-card"
-            id={`milestone-${summary.category.id}`}
-            data-accent={summary.category.accent}
-          >
-            <div class="atlas-track-card-top">
-              <span class={`hl hl-${summary.category.accent}`}>
-                {summary.category.milestone} {summary.category.label}
-              </span>
-              <span class="atlas-track-counts">
-                {summary.totalRuns} runs · {summary.stageCount} stages
-              </span>
-            </div>
-
-            <div>
-              <h3>{summary.taskTitle}</h3>
-              <p class="atlas-track-blurb">{summary.category.blurb}</p>
-            </div>
-
-            <dl class="atlas-pace-list">
-              {summary.fastestFull &&
-              summary.cheapestPaidFull &&
-              summary.fastestFull.id === summary.cheapestPaidFull.id ? (
-                <div class="atlas-pace-box atlas-pace-box-wide">
-                  <dt>Pace leader (fastest &amp; cheapest)</dt>
-                  <dd>
-                    <a href={`/runs/${summary.fastestFull.id}/`}>
-                      {summary.fastestFull.model} ({summary.fastestFull.harness})
-                    </a>
-                    <span class="atlas-pace-metric">
-                      {summary.fastestFull.completed}/{summary.fastestFull.total} · {formatDuration(summary.fastestFull.durationMinutes)} · {formatCost(summary.fastestFull.costUsd)}
-                    </span>
-                  </dd>
-                </div>
-              ) : (
-                <>
-                  <div class="atlas-pace-box">
-                    <dt>Fastest full pass</dt>
-                    <dd>
-                      {summary.fastestFull ? (
-                        <>
-                          <a href={`/runs/${summary.fastestFull.id}/`}>
-                            {summary.fastestFull.model} ({summary.fastestFull.harness})
-                          </a>
-                          <span class="atlas-pace-metric">
-                            {summary.fastestFull.completed}/{summary.fastestFull.total} · {formatDuration(summary.fastestFull.durationMinutes)} · {formatCost(summary.fastestFull.costUsd)}
-                          </span>
-                        </>
-                      ) : (
-                        <span class="atlas-pace-metric">None yet</span>
-                      )}
-                    </dd>
-                  </div>
-                  <div class="atlas-pace-box">
-                    <dt>Cheapest paid full</dt>
-                    <dd>
-                      {summary.cheapestPaidFull ? (
-                        <>
-                          <a href={`/runs/${summary.cheapestPaidFull.id}/`}>
-                            {summary.cheapestPaidFull.model} ({summary.cheapestPaidFull.harness})
-                          </a>
-                          <span class="atlas-pace-metric">
-                            {summary.cheapestPaidFull.completed}/{summary.cheapestPaidFull.total} · {formatDuration(summary.cheapestPaidFull.durationMinutes)} · {formatCost(summary.cheapestPaidFull.costUsd)}
-                          </span>
-                        </>
-                      ) : (
-                        <span class="atlas-pace-metric">None yet</span>
-                      )}
-                    </dd>
-                  </div>
-                </>
-              )}
-            </dl>
-
-            <div class="atlas-track-actions">
-              <a href={`/${summary.category.id}/`} class="btn">
-                Explore {summary.category.milestone} {summary.category.label} -&gt;
-              </a>
-              <a href={`/${summary.category.id}/frontier/`} class="btn btn-secondary btn-sm">Frontier</a>
-              <a href={`/${summary.category.id}/compare/`} class="btn btn-secondary btn-sm">Compare</a>
-              <a href={`/${summary.category.id}/spec/`} class="btn btn-secondary btn-sm">Spec</a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- Band 3: Latest Forensic Dispatches -->
-    {dispatches.length > 0 && (
-      <section class="atlas-section" id="dispatches" aria-labelledby="dispatches-heading">
-        <div class="atlas-section-head">
-          <div>
-            <span class="section-kicker">Field reports &amp; decks</span>
-            <h2 id="dispatches-heading">Latest forensic dispatches</h2>
-          </div>
-          <a href="/insight/" class="action-link">All insight decks -&gt;</a>
-        </div>
-
-        <div class="atlas-dispatches-grid">
-          {dispatches.map((item) => (
-            <a href={item.href} class="atlas-dispatch-card">
-              <span class={`hl hl-${item.accent}`}>{item.kicker}</span>
-              <h3 class="atlas-dispatch-title">{item.title}</h3>
-              <p class="atlas-dispatch-summary">{item.summary}</p>
-              <div class="atlas-dispatch-meta">
-                <span>{item.meta}</span>
-                <span aria-hidden="true">-&gt;</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- Band 4: Cross-Milestone Cohort Matrix -->
+    <!-- Band 2: Cross-Milestone Cohort Matrix -->
     {crossMilestoneRows.length > 0 && (
       <section class="atlas-section" id="cohort-matrix" aria-labelledby="cohort-heading">
         <div class="atlas-section-head">
@@ -286,7 +146,135 @@ const holdoutVerifiedCount = allAnalyzedRuns.filter((r) => Boolean(r.data.verifi
             </tbody>
           </table>
         </div>
+        <p class="atlas-cohort-note">Showing {crossMilestoneRows.length} multi-track models - <a href="#milestones">explore all {totalPublishedRuns} published runs by track below -&gt;</a></p>
       </section>
     )}
+
+    <!-- Band 3: 5-Step Milestone Progression Rail (M1 -> M5) -->
+    <section class="atlas-section" id="milestones" aria-labelledby="milestones-heading">
+      <div class="atlas-section-head">
+        <div>
+          <span class="section-kicker">Five progressive milestones · M1 -&gt; M5</span>
+          <h2 id="milestones-heading">Pick a track</h2>
+          <p class="atlas-section-sub">
+            Each milestone (M1-M5) builds on the last and is ranked on its own - no composite score across tracks.
+          </p>
+        </div>
+        <a href="/about/" class="action-link">Read methodology -&gt;</a>
+      </div>
+
+      <div class="atlas-live-grid">
+        {trackSummaries.map((summary) => (
+          <article
+            class="atlas-track-card"
+            id={`milestone-${summary.category.id}`}
+            data-accent={summary.category.accent}
+          >
+            <div class="atlas-track-card-top">
+              <span class="atlas-track-badge">
+                {summary.category.milestone} {summary.category.label}
+              </span>
+              <span class="atlas-track-counts">
+                {summary.totalRuns} runs · {summary.stageCount} stages
+              </span>
+            </div>
+
+            <div>
+              <h3>{summary.taskTitle}</h3>
+              <p class="atlas-track-blurb">{summary.category.blurb}</p>
+            </div>
+
+            <dl class="atlas-pace-list">
+              {summary.fastestFull &&
+              summary.cheapestPaidFull &&
+              summary.fastestFull.id === summary.cheapestPaidFull.id ? (
+                <div class="atlas-pace-row">
+                  <dt>Pace leader:</dt>
+                  <dd>
+                    <a href={`/runs/${summary.fastestFull.id}/`}>
+                      {summary.fastestFull.model} ({summary.fastestFull.harness})
+                    </a>
+                    <span class="atlas-pace-metric">
+                      {summary.fastestFull.completed}/{summary.fastestFull.total} · {formatDuration(summary.fastestFull.durationMinutes)} · {formatCost(summary.fastestFull.costUsd)}
+                    </span>
+                  </dd>
+                </div>
+              ) : (
+                <>
+                  <div class="atlas-pace-row">
+                    <dt>Fastest:</dt>
+                    <dd>
+                      {summary.fastestFull ? (
+                        <>
+                          <a href={`/runs/${summary.fastestFull.id}/`}>
+                            {summary.fastestFull.model} ({summary.fastestFull.harness})
+                          </a>
+                          <span class="atlas-pace-metric">
+                            {summary.fastestFull.completed}/{summary.fastestFull.total} · {formatDuration(summary.fastestFull.durationMinutes)} · {formatCost(summary.fastestFull.costUsd)}
+                          </span>
+                        </>
+                      ) : (
+                        <span class="atlas-pace-metric">None yet</span>
+                      )}
+                    </dd>
+                  </div>
+                  <div class="atlas-pace-row">
+                    <dt>Cheapest:</dt>
+                    <dd>
+                      {summary.cheapestPaidFull ? (
+                        <>
+                          <a href={`/runs/${summary.cheapestPaidFull.id}/`}>
+                            {summary.cheapestPaidFull.model} ({summary.cheapestPaidFull.harness})
+                          </a>
+                          <span class="atlas-pace-metric">
+                            {summary.cheapestPaidFull.completed}/{summary.cheapestPaidFull.total} · {formatDuration(summary.cheapestPaidFull.durationMinutes)} · {formatCost(summary.cheapestPaidFull.costUsd)}
+                          </span>
+                        </>
+                      ) : (
+                        <span class="atlas-pace-metric">None yet</span>
+                      )}
+                    </dd>
+                  </div>
+                </>
+              )}
+            </dl>
+
+            <div class="atlas-track-actions">
+              <a href={`/${summary.category.id}/`} class="btn">
+                Explore {summary.category.milestone} {summary.category.label} -&gt;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Band 4: Latest Forensic Dispatches -->
+    {dispatches.length > 0 && (
+      <section class="atlas-section" id="dispatches" aria-labelledby="dispatches-heading">
+        <div class="atlas-section-head">
+          <div>
+            <span class="section-kicker">Field reports &amp; decks</span>
+            <h2 id="dispatches-heading">Latest forensic dispatches</h2>
+          </div>
+          <a href="/insight/" class="action-link">All insight decks -&gt;</a>
+        </div>
+
+        <div class="atlas-dispatches-grid">
+          {dispatches.map((item) => (
+            <a href={item.href} class="atlas-dispatch-card">
+              <span class={`hl hl-${item.accent}`}>{item.kicker}</span>
+              <h3 class="atlas-dispatch-title">{item.title}</h3>
+              <p class="atlas-dispatch-summary">{item.summary}</p>
+              <div class="atlas-dispatch-meta">
+                <span>{item.meta}</span>
+                <span aria-hidden="true">-&gt;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
   </div>
 </BaseLayout>
