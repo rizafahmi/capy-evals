@@ -1,7 +1,7 @@
 {
   "timestamp": "2026-11-11T07:44:57+07:00",
   "codingHarness": "OpenCode",
-  "model": "inkling-2-small-free",
+  "model": "inkling-2-small",
   "effort": "High",
   "provider": "Thinking Machines",
   "durationMinutes": 106,
