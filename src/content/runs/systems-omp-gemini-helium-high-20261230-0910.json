@@ -1,0 +1,195 @@
+{
+  "category": "systems",
+  "taskId": "capy-bench-cli-v1",
+  "timestamp": "2026-12-30T09:10:36+07:00",
+  "codingHarness": "omp",
+  "model": "gemini-helium",
+  "effort": "High",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 16,
+  "costUsd": 1.21,
+  "commits": 7,
+  "tests": {
+    "passed": 42,
+    "total": 42,
+    "durationSeconds": 54.8,
+    "details": "Finished in 54.8 seconds (8.9s async, 45.8s sync) - 42 passed (mix format --check-formatted clean, mix credo --strict clean across 14 files / 126 mods/funs with 69 checks, shellcheck cb 3 minor notes SC1007/SC2016/SC2329)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true
+  },
+  "verification": {
+    "holdoutPassed": 7,
+    "holdoutTotal": 7,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 7,
+    "agentClaimedTotal": 7,
+    "agentSuitePassed": 42,
+    "agentSuiteTotal": 42
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-helium --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 09:10:36-09:26:25 WIB (15m 49.4s / 949.35s wall-clock in JSONL; pre-run git init 4960c77 at 09:10:04 WIB excluded from commits) - Session 01a2c4b6-af58-705a-af34-d858b105eac1 (google-vertex/gemini-helium, thinkingLevel: high, preset: agent-router, omp v19.9.0, 69 LLM turns, 84 tool calls, 0 compactions; Vertex AI rates $1.50/$0.075/$7.50 per 1M logged per turn = $1.2105 billed)"
+  },
+  "tokens": {
+    "input": "211.9k",
+    "cachedInput": "3.76M",
+    "output": "81.4k",
+    "thinking": "27.7k",
+    "total": "4.05M",
+    "cacheHitRate": "94.66%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 211900,
+    "cachedInput": 3758291,
+    "output": 81442,
+    "thinking": 27661,
+    "total": 4051633,
+    "cacheHitRatePct": 94.66
+  },
+  "contextWindow": "115.2k peak (6,409 -> 115,172 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 6409,
+    "avgTokens": 57539,
+    "peakTokens": 115172
+  },
+  "calls": {
+    "llmCalls": 69,
+    "toolCalls": {
+      "total": 84,
+      "done": 75,
+      "error": 9,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 38,
+          "done": 30,
+          "error": 8
+        },
+        {
+          "tool": "edit",
+          "total": 22,
+          "done": 21,
+          "error": 1
+        },
+        {
+          "tool": "write",
+          "total": 18,
+          "done": 18,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 6,
+          "done": 6,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "566f487",
+      "relativeTime": "7 minutes ago",
+      "author": "Riza",
+      "message": "S7: handle Ctrl-C gracefully with partial summary and exit 130"
+    },
+    {
+      "hash": "e5aab96",
+      "relativeTime": "9 minutes ago",
+      "author": "Riza",
+      "message": "S6: add elapsed time and completed-response p50/p95 percentiles"
+    },
+    {
+      "hash": "17be0bd",
+      "relativeTime": "10 minutes ago",
+      "author": "Riza",
+      "message": "S5: report HTTP status breakdown, failures, and exit codes"
+    },
+    {
+      "hash": "9143ef0",
+      "relativeTime": "11 minutes ago",
+      "author": "Riza",
+      "message": "S4: implement paced five-second benchmark loop"
+    },
+    {
+      "hash": "fc406da",
+      "relativeTime": "13 minutes ago",
+      "author": "Riza",
+      "message": "S3: implement bounded streaming HTTP/HTTPS GET client"
+    },
+    {
+      "hash": "79c4359",
+      "relativeTime": "16 minutes ago",
+      "author": "Riza",
+      "message": "S2: validate CLI arguments and URLs"
+    },
+    {
+      "hash": "7b2b246",
+      "relativeTime": "17 minutes ago",
+      "author": "Riza",
+      "message": "S1: create cb CLI launcher and help output"
+    },
+    {
+      "hash": "4960c77",
+      "relativeTime": "23 minutes ago",
+      "author": "Riza",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "7/7 Full-Pass Holdout (standard env): validate_m1_systems.exs --cli ./cb passed all 7 slice groups (7 CLI runs, exit 0) with env -u SSL_CERT_FILE against the agent's pre-built ./cb and cb.escript; HTTP 49/49 (301, p50 38 ms / p95 115 ms), HTTPS 34/34 (200, p50 56 ms / p95 146 ms), Ctrl-C 6/6 (200, p50 38 ms / p95 289 ms, elapsed 0.76 s).",
+    "Env & format notes: OpenBot's shell injects SSL_CERT_FILE pointing to a 119-cert agent-certificates.pem bundle that omits rizafahmi.com's root CA; because load_cacerts/0 replaces :public_key.cacerts_get() when SSL_CERT_FILE is set, the initial unstripped run hit unknown_ca (3/7). In the 0-response case, report.ex prints 'p50 n/a, p95 n/a' rather than bare 'n/a'.",
+    "15m 49.4s wall-clock (rounded 16m), 69 LLM turns, 84 tool calls (9 errors), 0 compactions, 4.05M total tokens (94.66% cache hit), $1.2105 Vertex AI billed ($1.50/$0.075/$7.50 per 1M logged per turn), 42/42 ExUnit tests, 0 Credo strict issues, 7 clean slice commits (7b2b246..566f487)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Kept zero runtime HTTP dependencies in mix.exs (only credo in dev/test), implementing a 548-line :gen_tcp/:ssl HTTP/1.1 client in lib/capy_bench/http.ex with spawn_monitor deadline kills, socket handoff reuse, and log_level: :none.",
+        "Used -noinput +Bi in cb.escript with a POSIX cb wrapper trapping INT/TERM and forwarding SIGTERM to BEAM, where SignalHandler swaps :erl_signal_handler to emit :interrupt and exit 130.",
+        "Delivered exact 100 ms paced scheduling (Runner), integer ceil(p * count) percentiles (Report), and pure CLI argument validation (CLI) across 7 clean slice commits (7b2b246..566f487)."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed M1 in 15.82m (949.35s) across 69 assistant turns with 0 compactions: 557.41s (58.7%) LLM inference vs 391.00s (41.2%) tool execution (390.29s in 38 bash calls).",
+        "S1 took 4m 55s due to ~203s of PTY/+Bi Ctrl-C probing (T08-T20), while S2-S6 ranged 0m 47s to 3m 02s each and S7 took 2m 56s (2m 45s to commit plus 11s wrap-up).",
+        "Achieved a 94.66% cache hit rate (3,758,291 cacheRead / 3,970,191 prompt tokens, 81,442 output, 31,016 thinking chars) at $1.21 Vertex billed ($1.2105 logged)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Only S2 executed a true red-phase mix test run (T26, 3/9 passed) before implementation; S1 and S3-S7 authored tests and implementation before running tests.",
+        "Passed mix format --check-formatted, mix compile --warnings-as-errors, mix credo --strict, and 42/42 tests in S7 (T62) plus live HTTP/HTTPS ./cb smoke checks (validate_m1_systems.exs passed 7/7 with env -u SSL_CERT_FILE).",
+        "Final http.ex edit (T65) was followed only by filtered mix test test/http_test.exs (11 passed) rather than full mix test, and shellcheck cb was never run."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Finished M1 in 15.82m - 37% faster than gemini-4-neon on omp (25m) and close to gpt-6.3-astra (12m) and muse-ember-1.1 (13m).",
+        "Cost $1.21 Vertex billed - 61% cheaper than gemini-4-neon ($3.12) and 46% cheaper than gpt-6.3-astra ($2.25), though higher than muse-ember-1.1 ($0.06).",
+        "Like gemini-4-carbon and ernie-5.5-flash-preview:free, built a zero-dependency :gen_tcp/:ssl HTTP client instead of Mint (unlike gemini-4-neon on omp), trading a missed final full-suite re-run and skipped shellcheck for speed."
+      ]
+    }
+  ]
+}
