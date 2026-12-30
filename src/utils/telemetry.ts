@@ -615,7 +615,9 @@ export function analyzeAndRankRuns(
     const testsB =
       b.data.tests && b.data.tests.total > 0 ? b.data.tests.passed / b.data.tests.total : -1;
     if (testsB !== testsA) return testsB - testsA;
-    return a.data.costUsd - b.data.costUsd;
+    const costA = getEffectiveCostSortKey(a.data.costUsd, a.costMetrics.standardApiCostUsd);
+    const costB = getEffectiveCostSortKey(b.data.costUsd, b.costMetrics.standardApiCostUsd);
+    return compareEffectiveCost(costA, costB, 'asc');
   });
 }
 
@@ -1225,40 +1227,40 @@ export function discoverAblationPresets(
     });
   }
 
-  // 3c. Model Comparison: OpenCode hy4-flash-free vs inkling-2-small-free (High)
+  // 3c. Model Comparison: OpenCode hy4-flash vs inkling-2-small (High)
   const ocHy4 = runs.find(
-    (r) => r.displayHarness === 'OpenCode' && r.data.model === 'hy4-flash-free'
+    (r) => r.displayHarness === 'OpenCode' && r.data.model === 'hy4-flash'
   );
   const ocInkling = runs.find(
-    (r) => r.displayHarness === 'OpenCode' && r.data.model === 'inkling-2-small-free'
+    (r) => r.displayHarness === 'OpenCode' && r.data.model === 'inkling-2-small'
   );
   if (ocHy4 && ocInkling) {
     presets.push({
       id: 'model-opencode-hy4-vs-inkling',
       category: 'model',
       badge: 'MODEL COMPARISON',
-      title: 'OpenCode: hy4-flash-free vs. inkling-2-small-free (High)',
-      subtitle: 'Same OpenCode v2.2.7 harness & 4-tool sandbox — Mint + stty -isig vs. raw :gen_tcp + SIGUSR1',
+      title: 'OpenCode: hy4-flash vs. inkling-2-small (High)',
+      subtitle: 'Same OpenCode v2.2.7 harness & 4-tool sandbox - Mint + stty -isig vs. raw :gen_tcp + SIGUSR1',
       runAId: ocHy4.id,
       runBId: ocInkling.id,
-      findingHeadline: `hy4-flash-free completed 7/7 58% faster (${ocHy4.data.durationMinutes}m vs ${ocInkling.data.durationMinutes}m) in 42% fewer steps (${ocHy4.llmCalls} vs ${ocInkling.llmCalls}) and 73% fewer tokens (${ocHy4.data.tokens?.total ?? '19.95M'} vs ${ocInkling.data.tokens?.total ?? '73.45M'}), both at $0.00 during OpenCode's limited-time free access.`,
+      findingHeadline: `hy4-flash completed 7/7 58% faster (${ocHy4.data.durationMinutes}m vs ${ocInkling.data.durationMinutes}m) in 42% fewer steps (${ocHy4.llmCalls} vs ${ocInkling.llmCalls}) and 73% fewer tokens (${ocHy4.data.tokens?.total ?? '19.95M'} vs ${ocInkling.data.tokens?.total ?? '73.45M'}), both at $0.00 during OpenCode's limited-time free access.`,
     });
   }
 
-  // 3c2. Model Comparison: OpenCode hy4-flash-free vs iceman-free
+  // 3c2. Model Comparison: OpenCode hy4-flash vs iceman
   const ocIceman = runs.find(
-    (r) => r.displayHarness === 'OpenCode' && r.data.model === 'iceman-free'
+    (r) => r.displayHarness === 'OpenCode' && r.data.model === 'iceman'
   );
   if (ocHy4 && ocIceman) {
     presets.push({
       id: 'model-opencode-hy4-vs-iceman',
       category: 'model',
       badge: 'MODEL COMPARISON',
-      title: 'OpenCode: hy4-flash-free vs. iceman-free',
-      subtitle: 'Same OpenCode v2.2.7 harness & Mint HTTP/1.1 — stty -isig + Credo (7/7) vs. SIGUSR1 boot race & no Credo (6/7)',
+      title: 'OpenCode: hy4-flash vs. iceman',
+      subtitle: 'Same OpenCode v2.2.7 harness & Mint HTTP/1.1 - stty -isig + Credo (7/7) vs. SIGUSR1 boot race & no Credo (6/7)',
       runAId: ocHy4.id,
       runBId: ocIceman.id,
-      findingHeadline: `iceman-free used 28% fewer tokens (${ocIceman.data.tokens?.total ?? '14.38M'} vs ${ocHy4.data.tokens?.total ?? '19.95M'}) and 6% fewer turns (${ocIceman.llmCalls} vs ${ocHy4.llmCalls}), but spent 68 turns on S7 and missed holdout S7 (6/7, Received SIGUSR1 BEAM boot race) while hy4-flash-free cleared 7/7 12m faster (${ocHy4.data.durationMinutes}m vs ${ocIceman.data.durationMinutes}m) with 0-issue Credo.`,
+      findingHeadline: `iceman used 28% fewer tokens (${ocIceman.data.tokens?.total ?? '14.38M'} vs ${ocHy4.data.tokens?.total ?? '19.95M'}) and 6% fewer turns (${ocIceman.llmCalls} vs ${ocHy4.llmCalls}), but spent 68 turns on S7 and missed holdout S7 (6/7, Received SIGUSR1 BEAM boot race) while hy4-flash cleared 7/7 12m faster (${ocHy4.data.durationMinutes}m vs ${ocIceman.data.durationMinutes}m) with 0-issue Credo.`,
     });
   }
 
@@ -1425,6 +1427,42 @@ export function getRunLensCost(run: AnalyzedRun, lens: PricingLens): number {
 
 export function isZeroCostPromoRun(run: AnalyzedRun, lens: PricingLens = 'billed'): boolean {
   return getRunLensCost(run, lens) <= 0;
+}
+
+/**
+ * Effective cost key used for fair ranking and cost tiebreakers:
+ * - Uses the active/billed cost when positive.
+ * - For $0 promo runs with a positive Standard API equivalent, ranks by standardCost.
+ * - For unpriced/stealth $0 promos (both billed and standardCost are $0), returns Infinity
+ *   so they never jump ahead of paid or priced runs.
+ */
+export function getEffectiveCostSortKey(
+  billedCost: number,
+  standardCost: number,
+  lensCost?: number
+): number {
+  const active = lensCost !== undefined ? lensCost : billedCost;
+  if (Number.isFinite(active) && active > 0) return active;
+  if (Number.isFinite(billedCost) && billedCost > 0) return billedCost;
+  if (Number.isFinite(standardCost) && standardCost > 0) return standardCost;
+  return Number.POSITIVE_INFINITY;
+}
+
+/**
+ * Compare two effective cost sort keys. Non-finite values (unpriced $0 promos)
+ * always sort after finite priced/paid runs regardless of sort direction.
+ */
+export function compareEffectiveCost(
+  a: number,
+  b: number,
+  dir: 'asc' | 'desc' = 'asc'
+): number {
+  const finiteA = Number.isFinite(a);
+  const finiteB = Number.isFinite(b);
+  if (finiteA !== finiteB) return finiteA ? -1 : 1;
+  if (!finiteA && !finiteB) return 0;
+  if (a === b) return 0;
+  return dir === 'asc' ? a - b : b - a;
 }
 
 export function isOffPeakDiscountRun(run: AnalyzedRun): boolean {
