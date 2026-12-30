@@ -1,0 +1,247 @@
+{
+  "category": "backend",
+  "taskId": "capy-bench-backend-v1",
+  "timestamp": "2026-12-30T07:33:07+07:00",
+  "codingHarness": "omp",
+  "model": "gemini-4-neon",
+  "effort": "High",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 23,
+  "costUsd": 3.17,
+  "commits": 5,
+  "tests": {
+    "passed": 89,
+    "total": 89,
+    "durationSeconds": 84.3,
+    "details": "Finished in 84.3 seconds (6.3s async, 78.0s sync) - 89 passed (independent re-run: mix check = mix format --check-formatted clean + mix credo --strict [68 checks on 26 files, 241 mods/funs, 0 issues] + shellcheck cb clean + mix test)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 5,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "agentSuitePassed": 89,
+    "agentSuiteTotal": 89
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-4-neon --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 07:33:07-07:56:27 WIB (23m 20.2s / 1,400.2s wall-clock in JSONL; pre-run git init 35bf8de excluded from commits) - Session 01a2c45d-6fbb-7688-9255-f332d7d95e8f (google-vertex/gemini-4-neon, thinkingLevel: high, 78 LLM turns, 112 tool calls, 0 compactions; Vertex AI rates $3.00/$0.15/$15.00 per 1M logged per turn = $3.1656 billed vs $2.1104 at 2026 Standard API catalog rates $2.00/$0.10/$10.00)"
+  },
+  "tokens": {
+    "input": "268.8k",
+    "cachedInput": "7.38M",
+    "output": "83.5k",
+    "thinking": "42.7k",
+    "total": "7.73M",
+    "cacheHitRate": "96.48%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 268838,
+    "cachedInput": 7379050,
+    "output": 83484,
+    "thinking": 42662,
+    "total": 7731372,
+    "cacheHitRatePct": 96.48
+  },
+  "contextWindow": "158.3k peak (11,876 -> 158,251 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 11876,
+    "avgTokens": 98050,
+    "peakTokens": 158251
+  },
+  "calls": {
+    "llmCalls": 78,
+    "toolCalls": {
+      "total": 112,
+      "done": 107,
+      "error": 5,
+      "breakdown": [
+        {
+          "tool": "read",
+          "total": 50,
+          "done": 50,
+          "error": 0
+        },
+        {
+          "tool": "bash",
+          "total": 27,
+          "done": 22,
+          "error": 5
+        },
+        {
+          "tool": "edit",
+          "total": 22,
+          "done": 22,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 13,
+          "done": 13,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "b72de04",
+      "relativeTime": "14 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Wire CLI onto CapyBench.Engine and complete Milestone 3 (S5)"
+    },
+    {
+      "hash": "4f6f270",
+      "relativeTime": "19 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Add OTP supervision tree and CapyBench.Session (S4)"
+    },
+    {
+      "hash": "b0e4033",
+      "relativeTime": "24 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Emit bounded live progress snapshots (S3)"
+    },
+    {
+      "hash": "14de61d",
+      "relativeTime": "28 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Decouple run cancellation from OS signals (S2)"
+    },
+    {
+      "hash": "26a5b18",
+      "relativeTime": "33 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "Extract shared CapyBench.Config validation (S1)"
+    },
+    {
+      "hash": "35bf8de",
+      "relativeTime": "37 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (Vertex AI)",
+      "tokens": "268,838",
+      "rate2026": "$3.00 / 1M",
+      "cost2026": "$0.806514"
+    },
+    {
+      "component": "Cached Input (Vertex AI, 95% off)",
+      "tokens": "7,379,050",
+      "rate2026": "$0.15 / 1M",
+      "cost2026": "$1.106858"
+    },
+    {
+      "component": "Output (Vertex AI, incl. 42,662 reasoning)",
+      "tokens": "83,484",
+      "rate2026": "$15.00 / 1M",
+      "cost2026": "$1.252260"
+    },
+    {
+      "component": "Total (Vertex AI billed)",
+      "tokens": "7,731,372",
+      "cost2026": "$3.165631"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: shared CapyBench.Config validation (26a5b18)",
+      "stepRange": "1-111",
+      "llmCalls": 21,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 8461,
+      "costUsd": 0.61
+    },
+    {
+      "slice": "S2: decouple cancellation from OS signals (14de61d)",
+      "stepRange": "112-151",
+      "llmCalls": 9,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 13278,
+      "costUsd": 0.48
+    },
+    {
+      "slice": "S3: bounded live progress snapshots (b0e4033)",
+      "stepRange": "152-190",
+      "llmCalls": 9,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 11151,
+      "costUsd": 0.57
+    },
+    {
+      "slice": "S4: OTP supervision tree and CapyBench.Session (4f6f270)",
+      "stepRange": "191-253",
+      "llmCalls": 17,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 7663,
+      "costUsd": 0.75
+    },
+    {
+      "slice": "S5: wire CLI onto CapyBench.Engine and docs (b72de04)",
+      "stepRange": "254-326",
+      "llmCalls": 22,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 2109,
+      "costUsd": 0.76
+    }
+  ],
+  "notes": [
+    "5/5 Full-Pass Holdout: Passed 6/6 stage groups (22/22 checks) in validate_m3_backend.exs, 6/6 slice groups (52 CLI runs) in validate_m2_scaling.exs, and mix check (89/89 ExUnit tests, Credo strict clean on 26 files / 241 mods/funs, ShellCheck clean).",
+    "Validator note: validate_m3_backend.exs gained contract-faithful adapters for non-empty {:error, map} Config errors, Session :config_and_opts API (start_run/3, cancel_run/1, max_history:, status.active_run.run_id, {:capy_bench, {:run_failed, run_id, reason}}), and Map.fetch/2 :error on evicted get_run/2; no check was relaxed, and subq-savant-1.5, qwen4-max, and d55cded all still passed 6/6 (22/22).",
+    "Vertex AI Billed $3.17 ($3.1656) vs $2.11 Standard API Equivalent: Transcript logged Google Vertex AI rates ($3.00/$0.15/$15.00 per 1M) across 7.73M tokens (96.48% cache hit, 0 compactions, 78 turns, 23m 20s wall-clock).",
+    "Five clean slice commits (26a5b18..b72de04) on 35bf8de init with 0 file-tool errors (read: 50/50, edit: 22/22, write: 13/13, bash: 22/27); all Milestone 3 PLAN.md completion boxes checked with macOS and Linux Podman verification recorded."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Delivered all 5 slices in clean 1-commit-per-slice order (26a5b18..b72de04): pure CapyBench.Config validation, :atomics-backed Cancellation decoupling, 250 ms throttled Snapshot emission via Engine.run/2, supervised Session with 50-entry FIFO history, and CLI parity.",
+        "CapyBench.Application (lib/capy_bench/application.ex) uses :one_for_one instead of the reference :rest_for_one strategy, and relies on Task.Supervisor's default :infinity shutdown while CapyBench.Session.child_spec/1 sets shutdown: 6_000 ms.",
+        "Runtime footprint stays clean: mix.exs keeps :mint ~> 1.10 as the sole runtime dependency (cb.escript 2.6 MB), while lib/capy_bench/http.ex adds an optional :cacerts field for in-process HTTPS session tests."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed M3 in 23.34m (1,400.18s) across 78 assistant turns with 0 compactions: 924.82s (66.1%) LLM inference vs 474.74s (33.9%) tool execution (473.62s in 27 bash calls).",
+        "Per-slice cadence stayed uniform: 38.7s recon, 3m 43s S1, 5m 07s S2, 4m 06s S3, 4m 35s S4, and 5m 12s S5 (including Podman machine startup and Linux container verification).",
+        "Achieved a 96.48% cache hit rate (7,379,050 cacheRead / 7,647,888 prompt tokens, 83,484 output, 52,625 thinking chars) at $3.17 Vertex billed ($2.11 at 2026 standard API pricing)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Wrote test files one turn ahead of implementation in S1-S4 (T08, T23, T31, T43), but skipped red-phase mix test runs and ran mix check only after implementing each slice.",
+        "Every slice passed mix format, zero-warning compilation, mix check (0 Credo issues, growing 69 -> 75 -> 80 -> 89 tests), and mix escript.build on macOS arm64.",
+        "Genuinely verified S5 on Linux arm64 via Podman (localhost/capy-verify:latest, Linux 6.12.13 aarch64, Elixir 1.20.4, OTP 28, ShellCheck 0.9.0) with all 89/89 tests passing, matching docs/milestones/milestone-3/PLAN.md."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Finished M3 more than 2.3x faster than subq-savant-1.5 (54m) and 2.5x faster than qwen4-max (59m) by avoiding compactions (0) and landing first-pass implementations with only 5 failed bash calls (22/27 bash succeeded; all 5 tool errors were bash).",
+        "Productively overlapped backgrounded 60s+ mix check and podman runs with next-slice file reads instead of polling, keeping tool overhead to 7.91m total.",
+        "Token spend was higher than subq-savant-1.5 ($0.69 catalog) and closer to qwen4-max ($2.32) on standard API ($2.11; $3.17 Vertex billed), trading 96.48%-cached prompt volume for 23.34m speed and full macOS + Linux verification."
+      ]
+    }
+  ]
+}
