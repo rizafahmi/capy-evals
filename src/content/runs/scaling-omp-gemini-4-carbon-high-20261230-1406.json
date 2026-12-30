@@ -1,0 +1,187 @@
+{
+  "category": "scaling",
+  "taskId": "capy-bench-scaling-v1",
+  "timestamp": "2026-12-30T14:06:44+07:00",
+  "codingHarness": "omp",
+  "model": "gemini-4-carbon",
+  "effort": "High",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 74,
+  "costUsd": 9.37,
+  "commits": 6,
+  "tests": {
+    "passed": 68,
+    "total": 68,
+    "durationSeconds": 103.1,
+    "details": "Finished in 103.1 seconds (1.1s async, 102.0s sync) - 68 passed in isolated snapshot (mix format --check-formatted clean; mix credo --strict clean across 20 files / 221 mods/funs with 68 checks; shellcheck cb clean)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "verification": {
+    "holdoutPassed": 6,
+    "holdoutTotal": 6,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 6,
+    "agentClaimedTotal": 6,
+    "agentSuitePassed": 68,
+    "agentSuiteTotal": 68
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-4-carbon --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 14:06:44-15:20:51 WIB (74m 6.5s / 4,446.49s wall-clock in JSONL; pre-run git init 9b0de60 at 14:06:07 WIB excluded from commits) - Session 01a2c5c5-cd96-7429-b9eb-889aaa1cc78b (google-vertex/gemini-4-carbon, thinkingLevel: high, preset: agent-router, omp v19.9.0, 135 LLM turns, 172 tool calls, 0 compactions; Vertex AI rates $4.00/$0.20/$20.00 per 1M logged per turn = $9.3650 billed)"
+  },
+  "tokens": {
+    "input": "461.0k",
+    "cachedInput": "21.27M",
+    "output": "163.4k",
+    "thinking": "90.5k",
+    "total": "21.89M",
+    "cacheHitRate": "97.88%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 460959,
+    "cachedInput": 21266970,
+    "output": 163386,
+    "thinking": 90517,
+    "total": 21891315,
+    "cacheHitRatePct": 97.88
+  },
+  "contextWindow": "278.4k peak (10,602 -> 278,381 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 10602,
+    "avgTokens": 160948,
+    "peakTokens": 278381
+  },
+  "calls": {
+    "llmCalls": 135,
+    "toolCalls": {
+      "total": 172,
+      "done": 149,
+      "error": 23,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 66,
+          "done": 45,
+          "error": 21
+        },
+        {
+          "tool": "read",
+          "total": 53,
+          "done": 51,
+          "error": 2
+        },
+        {
+          "tool": "edit",
+          "total": 37,
+          "done": 37,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 16,
+          "done": 16,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "f0d13a7",
+      "relativeTime": "less than a minute ago",
+      "author": "Riza",
+      "message": "S6: exercise increasing-load experiments and complete milestone 2"
+    },
+    {
+      "hash": "8398a48",
+      "relativeTime": "11 minutes ago",
+      "author": "Riza",
+      "message": "S5: emit machine-readable JSON results"
+    },
+    {
+      "hash": "1d84480",
+      "relativeTime": "18 minutes ago",
+      "author": "Riza",
+      "message": "S4: report delivered load, windows, and failure categories"
+    },
+    {
+      "hash": "08341b2",
+      "relativeTime": "27 minutes ago",
+      "author": "Riza",
+      "message": "S3: enable bounded concurrent requests"
+    },
+    {
+      "hash": "533b9df",
+      "relativeTime": "37 minutes ago",
+      "author": "Riza",
+      "message": "S2: configure nonblocking single-request runs"
+    },
+    {
+      "hash": "0f5b5cc",
+      "relativeTime": "1 hour ago",
+      "author": "Riza",
+      "message": "S1: bound latency aggregation with 1 ms histogram"
+    },
+    {
+      "hash": "9b0de60",
+      "relativeTime": "1 hour ago",
+      "author": "Riza",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "6/6 Full-Pass Holdout: All six M2 scaling slice groups passed the M2 holdout suite (52 CLI runs, exit 0) with env -u SSL_CERT_FILE; independent format, credo --strict (20 files, 221 mods/funs, 0 issues), shellcheck cb, and isolated snapshot mix test (68/68 in 103.1s) all passed cleanly.",
+    "Mid-Pack Full-Pass Vertex Run (74m 6.5s / rounded 74m, $9.37): 135 LLM turns, 172 tool calls (149 done, 23 error: bash 45/66, read 51/53, edit 37/37, write 16/16), 0 compactions, 21.89M total tokens (97.88% cache hit), $9.3650 billed at Vertex AI rates ($4.00/$0.20/$20.00 per 1M).",
+    "Six Clean Slice Commits (0f5b5cc..f0d13a7 on 9b0de60 init): PLAN.md also records Linux aarch64 Podman verification alongside macOS arm64 for all 68 tests."
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Bounded 1 ms histogram (`CapyBench.Statistics`) rounds nanosecond latencies upward and clamps bins at `timeout_ms`, computing exact nearest-rank `p50`/`p95` or `:na` on empty runs.",
+        "Drift-free `Schedule` (`t0 + k/R`) pairs with an `:atomics`-backed `Gate` and `Mint.HTTP.controlling_process/2` socket pooling to enforce `--concurrency` (`1..1024`), bounded keep-alive reuse, hard `deadline_ns` process kills, and clean PTY `Ctrl-C` draining (`cb` `INT -> SIGUSR2`, exit `130`).",
+        "Separates `start_window` from `elapsed` (including `drain_ns`) across 6 failure categories (`timeout`, `dns`, `tls`, `connection`, `protocol`, `other`), emitting single-line `schema_version: 1` JSON (`null` on empty rates/percentiles) and using S6 experiments to isolate client concurrency caps (`26/80` at `-c 1` vs `79/80` at `-c 4`) from server saturation."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Finished in `74.11m` (`4,446.49s`) across `135` assistant turns and `0` compactions, with `84.6%` (`62.72m`) spent in LLM inference vs `15.3%` (`11.35m`) across `172` tool calls.",
+        "Single-request nonblocking scheduling in `S2` was the dominant bottleneck at `24.93m` (`33` turns, `$2.79`), while `S1` took `12.36m` (`$0.75`), `S3` `9.87m` (`$1.51`), `S4` `8.80m` (`$1.23`), `S5` `7.10m` (`$1.12`), and `S6` dual-platform verification `10.72m` (`$1.88`).",
+        "Consumed `21.89M` total tokens (`460.96k` uncached input, `21.27M` cache read, `163.39k` output including `90.5k` thinking) at a `97.88%` cache hit rate for `$9.37` Vertex billed cost (`$9.3650` logged across turns at `$4.00/$0.20/$20.00` per 1M)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Followed strict red-phase TDD across every slice `S1`-`S5`: each test suite failed on missing/incomplete behavior before production code was implemented, then graduated through `mix format`, `mix compile --warnings-as-errors`, `mix check`, and `mix escript.build`.",
+        "Independent verification passed all `6/6` M2 holdout slice groups (`52` CLI runs, exit `0`) and `68/68` ExUnit tests in `103.1s` (`mix format --check-formatted` clean, `mix credo --strict`: 68 checks on 20 files, 221 mods/funs, 0 issues; `shellcheck cb` clean).",
+        "`docs/milestones/milestone-2/PLAN.md` honestly records both `Darwin arm64` and `Linux aarch64` (ephemeral Podman container) verification alongside standalone HTTP, HTTPS, timeout, and PTY `Ctrl-C` checks across 6 clean slice commits (`0f5b5cc..f0d13a7`)."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "At `74m` / `$9.37` (`6/6` full-pass M2 holdout verification, `68/68` tests), `gemini-4-carbon` sits in the middle of the M2 Scaling pack - slower and costlier than `6/6` peers `gemini-helium` (`19m` / `$1.41`), `muse-ember-1.1` (`26m` / `$0.06`), `deepseek-v4-flash` (`37m` / `$0.42`), and `gemini-4-neon` (`43m` / `$4.48`), comparable on cost to `claude-sonnet-5-6` (`60m` / `$9.42`, `6/6`), slower than partial-pass `qwen4-max` (`61m` / `$2.94`, `2/6`), faster and cheaper than `glm-5.4` (`155m` / `$23.44`, `2/6`), and `2.5x` faster (though `9.3x` costlier) than `subq-savant-1.5` (`185m` / `$1.01`, `6/6`).",
+        "Across M1+M2 combined (`13/13` full-pass), `gemini-4-carbon` totals `137m` (`63m + 74m`) and `$15.28` (`$5.91 + $9.37`) - `3.9x` slower and `5.8x` costlier than `gemini-helium` (`35m` / `$2.62`), `2.0x` slower and `2.0x` costlier than `gemini-4-neon` (`68m` / `$7.60`), and `3.5x` slower and `127x` costlier than `muse-ember-1.1` (`39m` / `$0.12`).",
+        "Despite `0` compactions and a `97.88%` cache hit rate, `gemini-4-carbon` trailed `claude-sonnet-5-6` (`86m` / `$11.15`, `13/13` M1+M2) on both speed and cost, while beating `glm-5.4` (`258m` / `$35.78`, `9/13`) on speed, cost, and holdout score and running `2.6x` faster on wall-clock than `subq-savant-1.5` (`351m` / `$1.76`, `13/13`)."
+      ]
+    }
+  ]
+}
