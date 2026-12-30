@@ -3,7 +3,7 @@
   "taskId": "capy-bench-scaling-v1",
   "timestamp": "2026-12-28T11:56:42+07:00",
   "codingHarness": "OpenCode",
-  "model": "deepseek-v4.1-flash-free",
+  "model": "deepseek-v4.1-flash",
   "effort": "Default",
   "provider": "DeepSeek",
   "durationMinutes": 44,
