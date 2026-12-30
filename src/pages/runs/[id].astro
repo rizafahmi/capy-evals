@@ -479,7 +479,7 @@ const pageSections = [
       ]
     : []),
   ...(hasSliceBreakdown
-    ? [{ id: 'slice-section', label: `Phases (${d.sliceBreakdown!.length})` }]
+    ? [{ id: 'slice-section', label: `Stages (${d.sliceBreakdown!.length})` }]
     : []),
   ...(hasTokenOrCostSection ? [{ id: 'tokens-cost-section', label: 'Tokens & Cost' }] : []),
   ...(hasCallsSection ? [{ id: 'calls-section', label: 'Calls & Tools' }] : []),
@@ -750,7 +750,7 @@ const pageSections = [
       <div class="telemetry-ribbon" aria-label="Above-the-fold telemetry ribbon">
         <div class="ribbon-panel">
           <div class="ribbon-panel-head">
-            <span class="ribbon-panel-title">Slice effort strip (S1-S{taskStageIds.length})</span>
+            <span class="ribbon-panel-title">Stage effort strip (S1-S{taskStageIds.length})</span>
             <span class="mono" style="font-size: 0.68rem; color: var(--text-muted);">
               {telemetry.peakStageId ? `Peak: ${telemetry.peakStageId}` : 'Pass/Miss'}
             </span>
@@ -1322,7 +1322,7 @@ const pageSections = [
             id="slice-section"
           >
             <summary class="tech-disclosure-summary">
-              <span class="tech-summary-title">Stage / Phase Breakdown</span>
+              <span class="tech-summary-title">Stage Breakdown</span>
               <span class="tech-summary-meta">
                 {d.sliceBreakdown!.length} phases · {totalSliceLlmCalls} LLM calls ·{' '}
                 {formatCost(displaySliceTotalCostUsd)}
@@ -1333,7 +1333,7 @@ const pageSections = [
               <div class="card-title">
                 <div class="card-title-group">
                   <h2 id="slice-breakdown-heading" class="card-heading headline-two-tone">
-                    Stage / Phase Breakdown{' '}
+                    Stage Breakdown{' '}
                     <span class="muted">/ {d.sliceBreakdown!.length} Phases</span>
                   </h2>
                 </div>
@@ -1359,7 +1359,7 @@ const pageSections = [
                   </caption>
                   <thead>
                     <tr>
-                      <th scope="col">Stage / Phase</th>
+                      <th scope="col">Stage</th>
                       <th scope="col">Step Range</th>
                       <th scope="col">LLM Calls</th>
                       {hasTaskPolls && <th scope="col">manage_task Polls</th>}
@@ -1407,7 +1407,7 @@ const pageSections = [
                         }
                         return (
                           <tr id={rowAnchorId} class:list={[{ 'slice-row-peak': isPeakCostSlice }]}>
-                            <th scope="row" data-cell="Stage / Phase">
+                            <th scope="row" data-cell="Stage">
                               <div class="slice-phase-cell">
                                 {stagePassed !== undefined ? (
                                   <span
@@ -1488,7 +1488,7 @@ const pageSections = [
                   </tbody>
                   <tfoot>
                     <tr class="table-row-total">
-                      <th scope="row" data-cell="Stage / Phase">
+                      <th scope="row" data-cell="Stage">
                         <strong>Total ({d.sliceBreakdown!.length} phases)</strong>
                       </th>
                       <td class="mono" data-cell="Step Range">
