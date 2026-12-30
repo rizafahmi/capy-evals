@@ -1,0 +1,262 @@
+{
+  "category": "scaling",
+  "taskId": "capy-bench-scaling-v1",
+  "timestamp": "2026-12-30T06:47:42+07:00",
+  "codingHarness": "omp",
+  "model": "gemini-4-neon",
+  "effort": "High",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 43,
+  "costUsd": 4.48,
+  "commits": 6,
+  "tests": {
+    "passed": 77,
+    "total": 77,
+    "durationSeconds": 100,
+    "details": "Finished in 100.0 seconds (1.1s async, 98.9s sync) - 77 passed (independent re-run: mix check = mix format --check-formatted clean + mix credo --strict [68 checks on 16 files, 201 mods/funs, 0 issues] + shellcheck cb clean + mix test)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "verification": {
+    "holdoutPassed": 6,
+    "holdoutTotal": 6,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 6,
+    "agentClaimedTotal": 6,
+    "agentSuitePassed": 77,
+    "agentSuiteTotal": 77
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-4-neon --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 06:47:42-07:30:43 WIB (43m 0.6s / 2,580.6s wall-clock in JSONL; pre-run git init 9d89cd1 excluded from commits) - Session 01a2c433-db95-7382-894b-11508d32c6a5 (google-vertex/gemini-4-neon, thinkingLevel: high, preset: agent-router, omp v19.9.0, 97 LLM turns, 123 tool calls, 0 compactions; Vertex AI rates $3.00/$0.15/$15.00 per 1M logged per turn = $4.4795 billed vs $2.9863 at 2026 Standard API catalog rates $2.00/$0.10/$10.00)"
+  },
+  "tokens": {
+    "input": "343.7k",
+    "cachedInput": "12.02M",
+    "output": "109.7k",
+    "thinking": "46.5k",
+    "total": "12.47M",
+    "cacheHitRate": "97.22%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 343681,
+    "cachedInput": 12020989,
+    "output": 109684,
+    "thinking": 46513,
+    "total": 12474354,
+    "cacheHitRatePct": 97.22
+  },
+  "contextWindow": "201.9k peak (10,606 -> 201,851 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 10606,
+    "avgTokens": 127471,
+    "peakTokens": 201851
+  },
+  "calls": {
+    "llmCalls": 97,
+    "toolCalls": {
+      "total": 123,
+      "done": 112,
+      "error": 11,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 50,
+          "done": 39,
+          "error": 11
+        },
+        {
+          "tool": "read",
+          "total": 39,
+          "done": 39,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 29,
+          "done": 29,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 5,
+          "done": 5,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "c8eba9b",
+      "relativeTime": "3 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S6: verify increasing-load experiments and update documentation"
+    },
+    {
+      "hash": "08f7645",
+      "relativeTime": "8 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S5: emit machine-readable JSON results via --format json"
+    },
+    {
+      "hash": "2eed02c",
+      "relativeTime": "14 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S4: report delivered load, measurement windows, and failure categories"
+    },
+    {
+      "hash": "1bd9dbb",
+      "relativeTime": "18 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S3: enable bounded concurrent requests with --concurrency"
+    },
+    {
+      "hash": "7618b5c",
+      "relativeTime": "23 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S2: configure nonblocking single-request runs with duration, timeout, and rate"
+    },
+    {
+      "hash": "b913008",
+      "relativeTime": "41 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S1: replace latency sample retention with bounded 1 ms histogram"
+    },
+    {
+      "hash": "9d89cd1",
+      "relativeTime": "46 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (Vertex AI)",
+      "tokens": "343,681",
+      "rate2026": "$3.00 / 1M",
+      "cost2026": "$1.031043"
+    },
+    {
+      "component": "Cached Input (Vertex AI, 95% off)",
+      "tokens": "12,020,989",
+      "rate2026": "$0.15 / 1M",
+      "cost2026": "$1.803148"
+    },
+    {
+      "component": "Output (Vertex AI, incl. 46,513 reasoning)",
+      "tokens": "109,684",
+      "rate2026": "$15.00 / 1M",
+      "cost2026": "$1.645260"
+    },
+    {
+      "component": "Total (Vertex AI billed)",
+      "tokens": "12,474,354",
+      "cost2026": "$4.479451"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: bounded 1 ms latency histogram (b913008)",
+      "stepRange": "1-93",
+      "llmCalls": 15,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 7366,
+      "costUsd": 0.42
+    },
+    {
+      "slice": "S2: nonblocking duration, timeout, and rate options (7618b5c)",
+      "stepRange": "94-181",
+      "llmCalls": 25,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 19534,
+      "costUsd": 1.38
+    },
+    {
+      "slice": "S3: bounded concurrent requests (1bd9dbb)",
+      "stepRange": "182-216",
+      "llmCalls": 11,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4022,
+      "costUsd": 0.51
+    },
+    {
+      "slice": "S4: delivered load, windows, and failure categories (2eed02c)",
+      "stepRange": "217-262",
+      "llmCalls": 13,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4705,
+      "costUsd": 0.63
+    },
+    {
+      "slice": "S5: versioned JSON output (08f7645)",
+      "stepRange": "263-311",
+      "llmCalls": 15,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 6081,
+      "costUsd": 0.68
+    },
+    {
+      "slice": "S6: increasing-load experiments and docs (c8eba9b)",
+      "stepRange": "312-369",
+      "llmCalls": 18,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 4805,
+      "costUsd": 0.86
+    }
+  ],
+  "notes": [
+    "6/6 Full-Pass Holdout: All six M2 scaling slice groups passed validate_m2_scaling.exs (52 CLI runs, exit 0), and mix check passed 77/77 ExUnit tests, format, credo --strict (0 issues), and shellcheck cb",
+    "Vertex AI Billed $4.48 ($4.4795) vs $2.99 Standard API Equivalent: Transcript logged Google Vertex AI rates ($3.00/$0.15/$15.00 per 1M) across 12.47M tokens (97.22% cache hit, 0 compactions, 97 turns)",
+    "Six-Commit Slice-by-Slice Execution (43m): b913008..c8eba9b landed S1-S6 cleanly on 9d89cd1 init with 0 file-tool errors (bash: 39/50 ok, read: 39/39, edit: 29/29, write: 5/5); PLAN.md honestly marks Linux verification pending"
+  ],
+  "notesDetails": [
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Statistics aggregates latencies in 1 ms ceiling bins clamped to timeout_ms with exact 0 preserved, while Schedule uses ceiling due_at_ns math to separate concurrency_skips from scheduler_misses.",
+        "Runner pools idle Mint connections via controlling_process/2 socket handoff, releases provisional reservations on pre-admission interruption, and resolves deadline races using request-side event_at_ns timestamps.",
+        "Report separates start_window_ns vs. elapsed_ns rate denominators, tracks all 6 failure categories, and emits single-line --format json (schema_version: 1) cleanly separated from stderr diagnostics."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "2,580.6s (43m 0.6s) across 97 assistant turns: 1,731.7s (67.1%) in LLM inference vs. 848.5s (32.9%) in 123 tool calls, at $4.4795 Vertex cost with 0 compactions and 97.22% prefix-cache hit rate.",
+        "S2 (nonblocking Config/Schedule/Runner/HTTP refactor) was the dominant bottleneck at 1,110.9s (43.0% of total wall-clock), while S1 and S3-S6 each finished in 260-355s.",
+        "42.4% of output tokens (46,513 of 109,684) were reasoningTokens, keeping S3-S6 single-pass with minimal rework."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Red-phase targeted tests preceded every slice (S1-S6), landing 6 clean commits (b913008..c8eba9b) with only records/ untracked.",
+        "Final macOS arm64 verification passed mix format, --warnings-as-errors, strict Credo, ShellCheck cb, 77/77 tests, escript build, and live multi-route S6 experiments.",
+        "Checked Podman VM status (stopped) and honestly left Linux and final completion checkboxes unchecked in docs/milestones/milestone-2/PLAN.md."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Front-loaded architecture paid off: spent 43% of wall-clock (18m 31s / 1,111s) on the nonblocking Config/Schedule/Runner/HTTP foundation in S2, then finished S3-S6 in 4.4-5.9 min each (265s-355s) with 0 file-tool errors across 97 turns.",
+        "Cross-milestone pace vs. cohort: across M1+M2 (13/13), gemini-4-neon (omp) finished in 1h 8m at $7.60 Vertex billed ($5.07 at standard 2026 Gemini API rates), beating claude-sonnet-5-6 (13/13, 1h 26m, $11.15) while costing more than budget M2 leaders muse-ember-1.1 (26m, $0.06) and deepseek-v4-flash (37m, $0.42).",
+        "Verification honesty: checked podman machine list, saw the VM was stopped, and left both Linux and final completion boxes unchecked in docs/milestones/milestone-2/PLAN.md rather than claiming unrun Linux coverage."
+      ]
+    }
+  ]
+}
