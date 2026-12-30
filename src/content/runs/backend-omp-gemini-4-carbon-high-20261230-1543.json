@@ -1,0 +1,259 @@
+{
+  "category": "backend",
+  "taskId": "capy-bench-backend-v1",
+  "timestamp": "2026-12-30T15:43:33+07:00",
+  "codingHarness": "omp",
+  "model": "gemini-4-carbon",
+  "effort": "High",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 62,
+  "costUsd": 6.7,
+  "commits": 5,
+  "tests": {
+    "passed": 80,
+    "total": 80,
+    "durationSeconds": 79.9,
+    "details": "Finished in 79.9 seconds (2.3s async, 77.6s sync) - 80 passed (independent re-run: mix check = mix format --check-formatted clean + mix credo --strict [68 checks on 22 files, 259 mods/funs, 0 issues] + shellcheck cb clean + mix test)"
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": false,
+    "S4": false,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 3,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "partial-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "unverifiedSlices": [
+      "S3",
+      "S4"
+    ],
+    "agentSuitePassed": 80,
+    "agentSuiteTotal": 80
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-4-carbon --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 15:43:33-16:45:26 WIB (61m 53.1s / 3,713.07s wall-clock in JSONL; pre-run git init 2754c67 at 15:43:29 WIB excluded from commits) - Session 01a2c61e-7040-7482-be7c-de82431624e9 (google-vertex/gemini-4-carbon, thinkingLevel: high, preset: agent-router, omp v19.9.0, 93 LLM turns, 125 tool calls, 0 compactions; Vertex AI rates $4.00/$0.20/$20.00 per 1M logged per turn = $6.6958 billed)"
+  },
+  "tokens": {
+    "input": "510.8k",
+    "cachedInput": "11.41M",
+    "output": "118.5k",
+    "thinking": "64.6k",
+    "total": "12.04M",
+    "cacheHitRate": "95.72%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 510761,
+    "cachedInput": 11414008,
+    "output": 118497,
+    "thinking": 64593,
+    "total": 12043266,
+    "cacheHitRatePct": 95.72
+  },
+  "contextWindow": "215.0k peak (11,876 -> 214,974 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 11876,
+    "avgTokens": 128223,
+    "peakTokens": 214974
+  },
+  "calls": {
+    "llmCalls": 93,
+    "toolCalls": {
+      "total": 125,
+      "done": 106,
+      "error": 19,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 47,
+          "done": 28,
+          "error": 19
+        },
+        {
+          "tool": "read",
+          "total": 36,
+          "done": 36,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 30,
+          "done": 30,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 12,
+          "done": 12,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "7a0cbe2",
+      "relativeTime": "5 minutes ago",
+      "author": "Riza",
+      "message": "Route CLI through supervised session engine and complete Milestone 3"
+    },
+    {
+      "hash": "60dd817",
+      "relativeTime": "16 minutes ago",
+      "author": "Riza",
+      "message": "Add supervised OTP application, session coordinator, and bounded run history"
+    },
+    {
+      "hash": "fc0922e",
+      "relativeTime": "27 minutes ago",
+      "author": "Riza",
+      "message": "Emit bounded live and terminal progress snapshots from runner"
+    },
+    {
+      "hash": "ece81ca",
+      "relativeTime": "41 minutes ago",
+      "author": "Riza",
+      "message": "Decouple runner cancellation from OS signals via explicit cancel handle"
+    },
+    {
+      "hash": "4f48a7d",
+      "relativeTime": "52 minutes ago",
+      "author": "Riza",
+      "message": "Extract CapyBench.Config and route CLI validation through it"
+    },
+    {
+      "hash": "2754c67",
+      "relativeTime": "67 minutes ago",
+      "author": "Riza",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (Vertex AI)",
+      "tokens": "510,761",
+      "rate2026": "$4.00 / 1M",
+      "cost2026": "$2.043044"
+    },
+    {
+      "component": "Cached Input (Vertex AI, 95% off)",
+      "tokens": "11,414,008",
+      "rate2026": "$0.20 / 1M",
+      "cost2026": "$2.282802"
+    },
+    {
+      "component": "Output (Vertex AI, incl. 64,593 reasoning)",
+      "tokens": "118,497",
+      "rate2026": "$20.00 / 1M",
+      "cost2026": "$2.369940"
+    },
+    {
+      "component": "Total (Vertex AI billed)",
+      "tokens": "12,043,266",
+      "cost2026": "$6.695786"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: extract CapyBench.Config validation (4f48a7d)",
+      "stepRange": "1–152",
+      "llmCalls": 30,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 7286,
+      "costUsd": 1.24
+    },
+    {
+      "slice": "S2: decouple runner cancellation via explicit cancel handle (ece81ca)",
+      "stepRange": "153–207",
+      "llmCalls": 17,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 18383,
+      "costUsd": 1.18
+    },
+    {
+      "slice": "S3: emit bounded live progress snapshots (fc0922e)",
+      "stepRange": "208–258",
+      "llmCalls": 16,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 17223,
+      "costUsd": 1.31
+    },
+    {
+      "slice": "S4: supervised OTP session and bounded history (60dd817)",
+      "stepRange": "259–306",
+      "llmCalls": 14,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 15232,
+      "costUsd": 1.9
+    },
+    {
+      "slice": "S5: route CLI through supervised session engine (7a0cbe2)",
+      "stepRange": "307–359",
+      "llmCalls": 16,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 6469,
+      "costUsd": 1.07
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (3/5 slices partial-pass; 4/6 stage groups, 11/22 checks in the M3 holdout suite, 0 failed and 11 skipped): Passed PKG (no web/Phoenix deps), S1 (CapyBench.Config with exact M2 defaults/ranges and structured {:error, errors}), S2 (programmatic cancellation), and S5 (full built-CLI parity). S3 (all 3 snapshot checks) and S4 (8/9 session checks) were skipped, not failed, because the holdout suite could not isolate the supervision tree: Session.start_link requires :registry and :run_supervisor options with no configurable start-tree entry point.",
+    "61m 53.1s wall-clock (rounded 62m), 93 LLM turns, 125 tool calls (19 errors, all bash), 0 compactions, 12.04M total tokens (95.72% cache hit), $6.6958 Vertex AI billed ($4.00/$0.20/$20.00 per 1M logged per turn), 5 commits (4f48a7d..7a0cbe2) on 2754c67 init.",
+    "Independent mix check passed 80/80 tests (Credo strict clean on 22 files, 259 mods/funs, 0 issues; format clean; ShellCheck clean) in 79.9 seconds; agent PLAN.md claims S1-S5 complete on macOS and Linux aarch64 (Podman) with all completion boxes checked."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 3/5 (S3/S4 Unverified, No Failed Checks)",
+      "bullets": [
+        "Holdout verdict (3/5 slices, 4/6 stage groups, 11/22 checks: 11 passed, 0 failed, 11 skipped): PKG, S1, S2, and S5 passed; S3 and S4 were not verified.",
+        "Why S3/S4 were skipped: holdout verification runs session-level checks against an isolated supervision tree, but this codebase exposes no configurable start-tree entry point and Session.start_link/1 requires :registry and :run_supervisor options, so the 3 snapshot checks and 8 of 9 session checks (overlap rejection, idempotent cancel, hydration, subscriber cleanup, crash isolation/recovery, FIFO eviction, shutdown settlement) could not be isolated. Only Application supervision start passed in S4. Unlike gemini-helium, whose Session API shape actively failed checks, this run has zero failed checks - the gap is unverifiable surface, not observed misbehavior, and its own 80-test suite covers those behaviors.",
+        "Why S5 passed: the final commit (7a0cbe2) routed CapyBench.CLI through CapyBench.Session.run/2 with SignalHandler wired to the run cancel handle, so the built ./cb passed --help/bad-args, HTTP text/JSON parity (schema_version 1), HTTPS trusted/untrusted, concurrent timeout, and PTY Ctrl-C exit 130 with zero progress leakage.",
+        "Agent-claimed vs verified: PLAN.md checks S1-S5 and every completion box complete (80/80 own tests on macOS and Linux aarch64 via Podman; Credo strict 0 issues on 22 files / 259 mods/funs), but holdout verification confirms only S1, S2, and S5, leaving S3 and S4 unverified."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Extracted pure CapyBench.Config validation, replaced {:signal, :sigusr2} runner checks with explicit Runner.Cancel handles (SignalHandler translates OS signals onto the handle), and added bounded Snapshot emission (250 ms default, phase-transition plus periodic) enforcing started = http_responses + transport_failures + in_flight live and in_flight = 0 on terminal snapshots.",
+        "Supervised CapyBench.Application / EngineSupervisor with SubscriberRegistry, a run supervisor, and CapyBench.Session enforcing single-active-run ({:error, :already_running}), status/latest-snapshot hydration, subscriber cleanup on exit, and bounded FIFO history; CLI routed through Session.run/2.",
+        "Kept mix.exs free of web/Phoenix deps (:mint sole runtime dependency, :credo dev/test only) and rebuilt cb.escript (2.6 MB) after final test cleanup."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed M3 in 61.89m (3,713.07s) across 93 LLM turns with 0 compactions: 3,059.77s (82.4%) LLM inference, 589.98s (15.9%) tool execution, and 63.32s background wait. Eight turns batched multiple tool calls; two post-first turns read zero cache (cache eviction).",
+        "Per-slice cadence: 14m 47s to S1 commit, 10m 59s S2, 13m 32s S3, 11m 06s S4, and 11m 30s S5 (JSONL lines 1-152, 153-207, 208-258, 259-306, 307-359).",
+        "Achieved a 95.72% cache hit rate (11,414,008 cacheRead / 11,924,769 prompt tokens, 118,497 output, 107,229 thinking chars) at $6.70 Vertex billed, the highest backend token volume in the cohort at 12.04M total tokens."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "All 19 tool errors were bash: mostly deliberate red-phase mix test runs before each slice landed (undefined Config.format_error/1 and Runner.execute/2, then failing Config, Runner, Snapshot, and Session tests), plus initial missing-dependency fetches, a Credo refactoring catch, and one failed Podman connection probe (JSONL lines 77-326). Read, edit, and write were error-free (36/36, 30/30, 12/12).",
+        "Independent re-run passed mix format, zero-warning compilation via mix check, Credo --strict (0 issues), ShellCheck, and 80/80 tests in 79.9 seconds on macOS arm64.",
+        "PLAN.md records full macOS plus Linux aarch64 (Podman, localhost/capy-verify:latest) verification for S5 with all 80 tests passing on both platforms, and every Milestone 3 completion box checked."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Slowest and most expensive M3 backend run in the cohort at 61m 53s and $6.70 Vertex billed - 4.4x slower than gemini-helium (14m, $1.05) and 2.1x the cost of gemini-4-neon ($3.17) - scoring 3/5 partial-pass on holdout verification (11/22 checks, 0 failed, 11 skipped) against 5/5 full-pass for neon, qwen4-max, and subq-savant-1.5, and 2/5 for helium.",
+        "Highest token volume of any backend run (12.04M total, 95.72% cache hit, 93 turns, 0 compactions) driven by 82.4% LLM inference share - the run spent its time thinking, averaging 128,223 prompt tokens per turn up to a 214,974 peak.",
+        "The only backend run with zero failed holdout checks: its partial-pass is an isolation gap (S3 snapshots and S4 session coordination unverifiable without a configurable supervision-tree entry point), not a contract violation, while its built CLI passed full parity including PTY Ctrl-C."
+      ]
+    }
+  ]
+}
