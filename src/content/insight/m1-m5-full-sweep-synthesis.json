@@ -1,0 +1,371 @@
+{
+  "published": true,
+  "order": 16,
+  "part": "Part 16",
+  "date": "2026-12-31",
+  "lang": "en",
+  "title": "8 Models, 5 Milestones, 40 Runs: What Actually Breaks Coding Agents",
+  "subtitle": "The first full M1-M5 multi-milestone synthesis across 8 omp/high sweeps.",
+  "description": "A 7-slide synthesis of 40 Capy Bench runs (8 models across M1 Systems through M5 Design on omp at high effort): the 4-model Pareto frontier, why M3 Backend drops to 70.0%, the 23-slice false-confidence gap, hidden cost multipliers, and a model selection field guide.",
+  "seoTitle": "M1-M5 Sweep: 8 Models, 40 Runs Synthesis",
+  "seoDescription": "7-slide synthesis of 40 M1-M5 runs across 8 models on omp: 4-model Pareto frontier, M3 70% choke point, 23-slice false confidence, and hidden cost drivers.",
+  "brandLabel": "CAPY.AI.ID",
+  "footerLeft": "@rizafahmi · Personal Eval",
+  "defaultRatio": "4:5",
+  "tags": [
+    "M1-M5 Synthesis",
+    "40 Runs",
+    "Pareto Frontier",
+    "omp"
+  ],
+  "tracks": [
+    "systems",
+    "scaling",
+    "backend",
+    "frontend",
+    "design"
+  ],
+  "relatedRunIds": [
+    "design-omp-subq-savant-1-5-high-20261229-1858",
+    "design-omp-gemini-4-neon-high-20261230-0838",
+    "design-omp-muse-ember-1-1-high-20261230-2138",
+    "design-omp-deepseek-v4-flash-high-20261231-0523",
+    "design-omp-gemini-helium-high-20261230-1311",
+    "design-omp-gemini-4-carbon-high-20261230-1828"
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover",
+      "label": "COVER",
+      "filename": "01-m1-m5-cover.png",
+      "badges": [
+        {
+          "text": "M1-M5 SYNTHESIS",
+          "tone": "acid"
+        },
+        {
+          "text": "40 OMP/HIGH RUNS",
+          "tone": "sky"
+        }
+      ],
+      "headlinePrimary": "8 Models. 5 Milestones. 40 Runs.",
+      "headlineMuted": "What actually breaks coding agents across a full build.",
+      "lead": "M1 Systems cleared **98.2%** of slices, M3 Backend fell to **70.0%**, and cost per passed slice spanned **168x** ($0.011 to $1.849).",
+      "stats": [
+        {
+          "label": "M3 Choke Point",
+          "value": "70.0%",
+          "sub": "28/40 slices · only 3/8 full-pass",
+          "accent": true
+        },
+        {
+          "label": "Cost Spread / Slice",
+          "value": "168x",
+          "sub": "$0.011 (Muse) vs $1.849 (Carbon)"
+        },
+        {
+          "label": "False Confidence",
+          "value": "23 slices",
+          "sub": "166/189 claimed passed holdouts"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "pareto-frontier",
+      "kind": "comparison",
+      "label": "FULL BOARD & PARETO FRONTIER",
+      "filename": "02-m1-m5-pareto-frontier.png",
+      "badges": [
+        {
+          "text": "PARETO FRONTIER",
+          "tone": "sky"
+        },
+        {
+          "text": "4 CHAMPIONS · 8 SWEEPS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "4 models own the M1-M5 Pareto frontier.",
+      "headlineMuted": "And Gemini 4 Carbon is strictly dominated on all 3 axes.",
+      "columns": [
+        "Frontier Role",
+        "Model",
+        "Slices / Time",
+        "Total Cost"
+      ],
+      "rows": [
+        {
+          "metric": "Accuracy #1",
+          "primary": "subq-savant-1.5",
+          "baseline": "27/27 · 560m",
+          "delta": "$5.87",
+          "deltaTone": "acid"
+        },
+        {
+          "metric": "Fast High-Acc",
+          "primary": "gemini-4-neon",
+          "baseline": "26/27 · 139m",
+          "delta": "$18.05",
+          "deltaTone": "sky"
+        },
+        {
+          "metric": "Value #1",
+          "primary": "muse-ember-1.1",
+          "baseline": "24/27 · 93m",
+          "delta": "$0.27",
+          "deltaTone": "mint"
+        },
+        {
+          "metric": "Raw Speed #1",
+          "primary": "gemini-helium",
+          "baseline": "20/27 · 82m",
+          "delta": "$6.73",
+          "deltaTone": "violet"
+        }
+      ],
+      "barCompare": {
+        "label": "Verified M1-M5 Slices Passed (Out of 27)",
+        "items": [
+          {
+            "name": "subq-savant-1.5 ($0.217/sl)",
+            "value": "27/27",
+            "widthPct": 100,
+            "accent": true
+          },
+          {
+            "name": "gemini-4-neon ($0.694/sl)",
+            "value": "26/27",
+            "widthPct": 96.3
+          },
+          {
+            "name": "muse-ember-1.1 ($0.011/sl)",
+            "value": "24/27",
+            "widthPct": 88.9
+          },
+          {
+            "name": "gemini-4-carbon ($1.849/sl)",
+            "value": "22/27",
+            "widthPct": 81.5
+          }
+        ]
+      },
+      "footnote": "* Full 8-model board also includes deepseek-v4-flash (24/27, 117m, $0.91), qwen4-max (23/27, 292m, $13.61), gemini-helium (20/27, 82m, $6.73), and claude-haiku-5-5 (14/27, 110m, $0.59). Carbon ($40.67, 317m, 22/27) is strictly dominated on accuracy, speed, and cost by 4 peers.",
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "m3-choke-point",
+      "kind": "steps",
+      "label": "M3 BACKEND CHOKE POINT",
+      "filename": "03-m3-choke-point.png",
+      "badges": [
+        {
+          "text": "CHOKE POINT",
+          "tone": "magenta"
+        },
+        {
+          "text": "M3 BACKEND · 70.0%",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "M3 Backend is the real choke point.",
+      "headlineMuted": "Only 3 of 8 models cleared OTP concurrency and contracts.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Pass rates bottomed out at M3 (70.0%)",
+          "desc": "Across 8 sweeps: **M1 Systems 98.2%** (`55/56`), **M5 Design 90.6%** (`29/32`), **M2 Scaling 79.2%** (`38/48`), **M4 Frontend 75.0%** (`30/40`), and **M3 Backend 70.0%** (`28/40`)."
+        },
+        {
+          "num": "02",
+          "title": "OTP contract drift broke 5 of 8 models",
+          "desc": "Only `subq-savant-1.5`, `gemini-4-neon`, and `qwen4-max` cleared M3 `5/5`. Five peers failed holdouts on event tuple shapes, cancellation settlement, or bounded history caps."
+        },
+        {
+          "num": "03",
+          "title": "Clean baseline resets in M4/M5 artificially heal scores",
+          "desc": "Starting M4 and M5 from reference snapshots let `muse-ember-1.1` (`2/5 -> 5/5 -> 4/4`) and `deepseek-v4-flash` (`3/5 -> 5/5 -> 4/4`) rebound cleanly without carrying broken M3 backends."
+        }
+      ],
+      "callout": {
+        "title": "Benchmark Design Lesson",
+        "body": "Isolated milestone baselines measure each layer cleanly, but **cumulative end-to-end builds** would have compounded M3 OTP failures into M4 and M5.",
+        "tone": "violet"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "false-confidence",
+      "kind": "metrics",
+      "label": "23-SLICE FALSE-CONFIDENCE GAP",
+      "filename": "04-false-confidence-gap.png",
+      "badges": [
+        {
+          "text": "FALSE CONFIDENCE",
+          "tone": "magenta"
+        },
+        {
+          "text": "166 / 189 VERIFIED",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "7 of 8 models claimed 27/27. 23 slices failed.",
+      "headlineMuted": "Only subq-savant-1.5 had zero false confidence.",
+      "splitBar": {
+        "label": "7 Models Claiming 27/27: Holdout Verified vs False-Confidence Gap",
+        "primaryLabel": "VERIFIED PASS: 166/189 (87.8%)",
+        "primaryPct": 87.8,
+        "secondaryLabel": "FALSE CONFIDENCE: 23/189 (12.2%)",
+        "secondaryPct": 12.2
+      },
+      "stats": [
+        {
+          "label": "gemini-helium M4",
+          "value": "1/5 · 118/118",
+          "sub": "Green PhoenixTest (server: false) hid eaddrinuse boot crash",
+          "accent": true
+        },
+        {
+          "label": "qwen4-max M2",
+          "value": "2/6 · 79/79",
+          "sub": "Claimed 6/6; 4 scaling holdouts failed"
+        },
+        {
+          "label": "gemini-4-carbon M5",
+          "value": "2/4 · 112/112",
+          "sub": "Claimed 4/4; missed 2 design slices"
+        },
+        {
+          "label": "gemini-4-neon M5",
+          "value": "3/4 · 114/114",
+          "sub": "Sole miss in its 26/27 full sweep"
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "hidden-cost-multipliers",
+      "kind": "caveats",
+      "label": "HIDDEN COST MULTIPLIERS",
+      "filename": "05-hidden-cost-multipliers.png",
+      "badges": [
+        {
+          "text": "COST FORENSICS",
+          "tone": "acid"
+        },
+        {
+          "text": "4 MULTIPLIERS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "4 hidden multipliers drive real agent bills.",
+      "headlineMuted": "Token volume alone misses half the invoice.",
+      "items": [
+        {
+          "num": "01",
+          "head": "Prefix-cache eviction cliffs",
+          "text": "`gemini-4-carbon` M4 hit **6 cache evictions in S5**, adding **$5.52** to its invoice - nearly half of its entire **$11.59** M4 bill."
+        },
+        {
+          "num": "02",
+          "head": "Peak vs Off-Peak billing windows",
+          "text": "`deepseek-v4-flash` M2 ran during Peak pricing at **$0.42**, accounting for **46%** of its entire 5-milestone **$0.91** spend."
+        },
+        {
+          "num": "03",
+          "head": "Vertex markups dwarf raw token volume",
+          "text": "`gemini-4-carbon` used **90.90M** tokens for **$40.67** on Vertex, while `subq-savant-1.5` used **344.16M** tokens for **$5.87**."
+        },
+        {
+          "num": "04",
+          "head": "Compaction zeroes cacheRead before aborts",
+          "text": "`claude-haiku-5-5` was the sole model to compact; its M4 compaction dropped `cacheRead` to **0** right before a **17,408-token** length abort."
+        }
+      ],
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "workflow-telemetry",
+      "kind": "steps",
+      "label": "WORKFLOW & TELEMETRY SURPRISES",
+      "filename": "06-workflow-telemetry.png",
+      "badges": [
+        {
+          "text": "TELEMETRY",
+          "tone": "violet"
+        },
+        {
+          "text": "40-RUN PATTERNS",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "Wall-clock and tool counts hide how runs actually work.",
+      "headlineMuted": "4 telemetry surprises across the 40 transcripts.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "API stream stalls inflated subq-savant-1.5 M5 by 65%",
+          "desc": "Two OpenAI stream-stall errors consumed **52.6m** of its 81m M5 clock - active engineering took only **~28m**."
+        },
+        {
+          "num": "02",
+          "title": "101 bash calls and 0 file tools won M4 speed",
+          "desc": "`deepseek-v4-flash` M4 cleared **5/5** in **13m** (**$0.11**) using shell commands exclusively, the fastest full-pass in the M4 cohort."
+        },
+        {
+          "num": "03",
+          "title": "Reasoning burn spanned an order of magnitude",
+          "desc": "`subq-savant-1.5` burned **1.16M** thinking tokens in M1+M2 alone vs `gemini-helium`'s **125.8k** total across M1-M5 and Haiku's **92.8%** thinking abort in M4."
+        }
+      ],
+      "callout": {
+        "title": "~$0.05 Visual QA Prevented Real UI Misses",
+        "body": "Adding headless browser / Playwright screenshot checks in M5 cost **~$0.05** and caught real layout, state, and export bugs before completion.",
+        "tone": "sky"
+      },
+      "footerRight": "SWIPE →"
+    },
+    {
+      "id": "field-guide",
+      "kind": "takeaways",
+      "label": "FIELD GUIDE & VERDICT",
+      "filename": "07-m1-m5-field-guide.png",
+      "badges": [
+        {
+          "text": "FIELD GUIDE",
+          "tone": "mint"
+        },
+        {
+          "text": "DECISION MATRIX",
+          "tone": "outline"
+        }
+      ],
+      "headlinePrimary": "Pick the model for your actual constraint.",
+      "headlineMuted": "4 tiers and 3 evaluation rules from 40 runs.",
+      "items": [
+        {
+          "num": "01",
+          "head": "Max reliability vs balanced speed and accuracy",
+          "text": "**Max reliability**: `subq-savant-1.5` (`27/27`, `$5.87`, `560m`). **Balanced**: `gemini-4-neon` (`26/27`, `139m`, `$18.05`)."
+        },
+        {
+          "num": "02",
+          "head": "Ultra-low cost vs raw wall-clock speed",
+          "text": "**Ultra-low cost**: `muse-ember-1.1` (`24/27`, `$0.27`, `93m`) or `deepseek-v4-flash` (`24/27`, `$0.91`, `117m`). **Raw speed**: `gemini-helium` (`82m`, `20/27`, `$6.73`)."
+        },
+        {
+          "num": "03",
+          "head": "Test live runtimes, not self-reported test suites",
+          "text": "Boot real listeners (`server: true`), run independent OTP contract holdouts, and separate cache evictions or API stalls from model capability."
+        }
+      ],
+      "archive": {
+        "label": "EXPLORE THE 3-AXIS PARETO FRONTIER",
+        "body": "Inspect dominance vectors, swap Cost/Time/Slices axes, and explore all 40 M1-M5 runs interactively at `/frontier/`:",
+        "url": "capy.ai.id/frontier/"
+      },
+      "footerRight": "OPEN 3-AXIS FRONTIER →"
+    }
+  ]
+}
