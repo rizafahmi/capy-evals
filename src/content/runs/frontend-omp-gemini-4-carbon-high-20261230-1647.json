@@ -1,0 +1,258 @@
+{
+  "category": "frontend",
+  "taskId": "capy-bench-frontend-v1",
+  "timestamp": "2026-12-30T16:47:42+07:00",
+  "codingHarness": "omp",
+  "model": "gemini-4-carbon",
+  "effort": "High",
+  "provider": "Gemini (Vertex AI)",
+  "durationMinutes": 66,
+  "costUsd": 11.59,
+  "commits": 5,
+  "tests": {
+    "passed": 103,
+    "total": 103,
+    "durationSeconds": 103.3,
+    "details": "Root mix check: 86/86 passed in 94.1s (2.5s async, 91.5s sync; Credo strict: 68 checks on 45 files, 371 mods/funs, 0 issues; format and ShellCheck clean). web/ mix check: 17/17 passed in 9.2s (0.00s async, 9.2s sync; Credo strict: 68 checks on 17 files, 121 mods/funs, 0 issues; format clean)."
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": false,
+    "S4": true,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 4,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "partial-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "unverifiedSlices": [
+      "S3"
+    ],
+    "agentSuitePassed": 103,
+    "agentSuiteTotal": 103
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model google-vertex/gemini-4-carbon --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 16:47:42-17:53:38 WIB (65m 56.1s / 3,956.13s wall-clock in JSONL; pre-run git init 8440cc5 at 16:47:32 WIB excluded from commits) - Session 01a2c659-29fe-768f-b907-5b1470f91069 (google-vertex/gemini-4-carbon, thinkingLevel: high, preset: vertex-agentrouter, omp v19.9.0, 103 LLM turns, 174 tool calls, 0 compactions; Vertex AI rates $4.00/$0.20/$20.00 per 1M logged per turn = $11.5893 billed)"
+  },
+  "tokens": {
+    "input": "1.71M",
+    "cachedInput": "11.96M",
+    "output": "118.4k",
+    "thinking": "57.2k",
+    "total": "13.78M",
+    "cacheHitRate": "87.51%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 1707198,
+    "cachedInput": 11959364,
+    "output": 118433,
+    "thinking": 57230,
+    "total": 13784995,
+    "cacheHitRatePct": 87.51
+  },
+  "contextWindow": "244.1k peak (13,804 -> 244,065 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 13804,
+    "avgTokens": 132685,
+    "peakTokens": 244065
+  },
+  "calls": {
+    "llmCalls": 103,
+    "toolCalls": {
+      "total": 174,
+      "done": 150,
+      "error": 24,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 81,
+          "done": 57,
+          "error": 24
+        },
+        {
+          "tool": "edit",
+          "total": 35,
+          "done": 35,
+          "error": 0
+        },
+        {
+          "tool": "write",
+          "total": 30,
+          "done": 30,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 28,
+          "done": 28,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "94a4143",
+      "relativeTime": "35 minutes ago",
+      "author": "Riza",
+      "message": "m4(s5): add end-to-end HTTP/HTTPS verification, UI polish, and release docs"
+    },
+    {
+      "hash": "467a852",
+      "relativeTime": "57 minutes ago",
+      "author": "Riza",
+      "message": "m4(s4): inspect bounded history, reload configs, and serve canonical exports"
+    },
+    {
+      "hash": "86b3c21",
+      "relativeTime": "1 hour ago",
+      "author": "Riza",
+      "message": "m4(s3): stream live telemetry, multi-tab hydration, cancel, and failure recovery"
+    },
+    {
+      "hash": "3f59605",
+      "relativeTime": "1 hour ago",
+      "author": "Riza",
+      "message": "m4(s2): build workload form validation and start-run admission flow"
+    },
+    {
+      "hash": "1a89534",
+      "relativeTime": "1 hour ago",
+      "author": "Riza",
+      "message": "m4(s1): scaffold web Phoenix app and enforce loopback/origin security"
+    },
+    {
+      "hash": "8440cc5",
+      "relativeTime": "2 hours ago",
+      "author": "Riza",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Uncached Input (Vertex AI)",
+      "tokens": "1,707,198",
+      "rate2026": "$4.00 / 1M",
+      "cost2026": "$6.828792"
+    },
+    {
+      "component": "Cached Input (Vertex AI, 95% off)",
+      "tokens": "11,959,364",
+      "rate2026": "$0.20 / 1M",
+      "cost2026": "$2.391873"
+    },
+    {
+      "component": "Output (Vertex AI, incl. 57,230 reasoning)",
+      "tokens": "118,433",
+      "rate2026": "$20.00 / 1M",
+      "cost2026": "$2.368660"
+    },
+    {
+      "component": "Total (Vertex AI billed)",
+      "tokens": "13,784,995",
+      "cost2026": "$11.589325"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: scaffold web Phoenix app and enforce loopback/origin security (1a89534)",
+      "stepRange": "1–268",
+      "llmCalls": 53,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 30776,
+      "costUsd": 2.54
+    },
+    {
+      "slice": "S2: build workload form validation and start-run admission flow (3f59605)",
+      "stepRange": "269–313",
+      "llmCalls": 11,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 6770,
+      "costUsd": 0.69
+    },
+    {
+      "slice": "S3: stream live telemetry, multi-tab hydration, cancel, and failure recovery (86b3c21)",
+      "stepRange": "314–352",
+      "llmCalls": 9,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 5873,
+      "costUsd": 0.71
+    },
+    {
+      "slice": "S4: inspect bounded history, reload configs, and serve canonical exports (467a852)",
+      "stepRange": "353–390",
+      "llmCalls": 8,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 6948,
+      "costUsd": 0.74
+    },
+    {
+      "slice": "S5: add end-to-end HTTP/HTTPS verification, UI polish, and release docs (94a4143)",
+      "stepRange": "391–465",
+      "llmCalls": 22,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 6863,
+      "costUsd": 6.91
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (4/5 slices partial-pass; 5/6 stage groups, 17/18 checks in the M4 holdout suite): Passed PKG (3/3), S1 (5/5 loopback bind, Host allowlist, CSRF, and WebSocket check_origin), S2 (3/3 workload form defaults, Config validation, and single-run admission), S4 (2/2 live history, report inspection, reload, byte-exact exports, and FIFO eviction), and S5 (2/2 built CLI help and HTTP JSON parity). Only one check failed in S3 (2/3 passed): clicking #cancel-run-btn during the multi-tab hydration and cancel flow raised ArgumentError because the button was disabled.",
+    "65m 56.1s wall-clock (rounded 66m), 103 LLM turns, 174 tool calls (24 errors, all bash; 0 read/edit/write errors), 0 compactions, 13.78M total tokens (87.51% cache hit), $11.5893 Vertex AI billed ($4.00/$0.20/$20.00 per 1M logged per turn), 5 clean slice commits (1a89534..94a4143) on 8440cc5 init.",
+    "Independent dual-package mix check passed 103/103 tests (root 86/86 in 94.1s with Credo strict 0 issues on 45 files and ShellCheck clean; web/ 17/17 in 9.2s with Credo strict 0 issues on 17 files). Six S5 prefix-cache evictions after long macOS/Linux verification runs added $5.52 in uncached input re-reads, accounting for nearly half the total billed cost."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 4/5 (Single S3 Cancel-Button Failure Out of 18 Checks)",
+      "bullets": [
+        "Holdout verdict (4/5 slices, 5/6 stage groups, 17/18 checks in the M4 holdout suite): PKG passed 3/3 (root mix.exs deps [:credo, :mint], web/mix.exs targets Elixir 1.20 with {:capy_bench, path: \"..\"} and no DB/bundler, 0 persistence modules across 11 web/lib files), S1 passed 5/5, S2 passed 3/3, S4 passed 2/2, and S5 passed 2/2.",
+        "What failed in S3 (2/3 checks passed): {:run_failed, ...} crash recovery and HTTP 503 / HTTPS untrusted TLS rendering (with n/a latency) both passed, but the multi-tab hydration, tab-close safety, and idempotent cancel check failed deterministically across two consecutive holdout runs with `ArgumentError: Cannot click element with selector \"#cancel-run-btn\" and text \"Cancel\" because it is disabled.`",
+        "Why it missed the check: `CapyBenchWeb.BenchmarkLive` renders `#cancel-run-btn` with `disabled={@phase not in [:running, :draining]}`, so when the first tab's LiveView state is no longer in `[:running, :draining]` by the time the cancel click fires, the disabled attribute blocks the click. The agent's own 17 `web/` tests passed because they drive `render_click` on `#cancel-run-btn` immediately after a deterministic blocked-request snapshot.",
+        "Agent-claimed vs verified: `docs/milestones/milestone-4/PLAN.md` marks S1-S5 and all completion checks complete (backed by 86/86 root and 17/17 web tests on both macOS arm64 and Linux aarch64 via Podman), while holdout verification confirms 4/5 slices (S1, S2, S4, S5) and leaves S3 unverified."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Standalone `web/` Phoenix 1.8 / LiveView 1.1 / Bandit 1.6 app consuming `{:capy_bench, path: \"..\"}` with zero database or JS/CSS bundler dependencies, serving vendored Phoenix JS and local `app.css`/`app.js` directly via `Plug.Static` while leaving root `mix.exs` (`:mint` runtime, `:credo` dev/test) untouched.",
+        "Defense-in-depth loopback security: `CapyBenchWeb.Endpoint.start_link/1` validates `{127, 0, 0, 1}` bind and `check_origin` via `CapyBenchWeb.Loopback.validate_endpoint_config!/1`, `RequireLoopbackHost` wraps `Endpoint.call/2` at compile time to return `403` on DNS-rebinding `Host` headers before routing, and WebSocket upgrades enforce `Loopback.origin_allowed?/2`.",
+        "Full M4 LiveView and export flow: `BenchmarkLive` subscribes on connected mount before reading `Session.status/1` and `Session.list_runs/1`, validates strictly via `CapyBench.Config.validate/1`, reconciles FIFO-evicted history selections with an inline notice, and pairs with `ExportController` for byte-exact `.txt`/`.json` downloads (`404` when unknown or evicted)."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Finished M4 in `65.94m` (`3,956.13s`) across `103` LLM turns and `0` compactions: `45.67m` (`2,740.32s`, `69.3%`) in LLM inference (avg `26.61s/turn`, avg TTFT `16.44s`, `45` multi-tool turns) vs `20.23m` (`1,213.77s`, `30.7%`) in tool execution across `174` tool calls.",
+        "S2-S4 moved steadily in `6.2m-7.5m` each (`S2` `6.57m` / `$0.69`, `S3` `6.23m` / `$0.71`, `S4` `7.47m` / `$0.74`), while `S1` scaffold/security took `22.58m` (`53` turns, `$2.54`) and `S5` dual-platform macOS + Linux Podman verification took `22.70m` (`22` turns, `$6.91`).",
+        "All six post-Turn-1 prefix-cache evictions occurred in `S5` (Turns `86`, `91`, `94`, `97`, `99`, `102` after `67s-224s` verification gaps, re-sending `206.5k-243.4k` uncached prompt tokens each = `1.38M` tokens / `$5.52`), pulling overall cache hit rate down to `87.51%` and making `S5` `59.6%` of total run cost (`$6.91` of `$11.59`)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "All `24` tool errors were `bash` (`57/81` succeeded; `read` `28/28`, `edit` `35/35`, `write` `30/30` were error-free): deliberate red-phase test runs and compiler/type fixes in `S1`-`S4` (`security_test.exs`, `benchmark_live_test.exs`, `export_controller_test.exs`), initial missing root deps (`mint`/`credo`), and `5` S5 verification iterations while bringing macOS and Podman Linux checks to green.",
+        "Independent re-run passed root `mix check` (`86/86` in `94.1s`, Credo strict `0` issues on `45` files / `371` mods-funs, format and ShellCheck clean) and `web/ mix check` (`17/17` in `9.2s`, Credo strict `0` issues on `17` files / `121` mods-funs, format clean).",
+        "Clean 5-commit slice history (`1a89534..94a4143`) with only untracked `records/` in `git status -sb`; `docs/milestones/milestone-4/PLAN.md` documents full dual-platform verification on macOS arm64 and Linux aarch64 (Podman `localhost/capybench-runtime:pilot`)."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "Scored `4/5` partial-pass (`17/18` checks) in `66m` at `$11.59` Vertex billed - behind `5/5` full-pass M4 peers `gemini-4-neon` (`23m` / `$3.72`), `qwen4-max` (`57m` / `$3.07`), and `subq-savant-1.5` (`74m` / `$2.91`), while outscoring `gemini-helium` (`16m` / `$1.55`, `1/5`) and `claude-haiku-5-5` (`8m` / `$0.07`, `0/5`).",
+        "Most expensive M4 run in the cohort (`3.1x` `gemini-4-neon`, `3.8x` `qwen4-max`, `4.0x` `subq-savant-1.5`, `7.5x` `gemini-helium`), driven primarily by `$5.52` in S5 uncached prompt re-reads across six prefix-cache evictions during macOS + Linux Podman release checks.",
+        "Combined M1-M4 (`omp`) for `gemini-4-carbon`: `265 min` (`63m + 74m + 62m + 66m`) and `$33.57` (`$5.91 + $9.37 + $6.70 + $11.59`), scoring `20/23` (`7/7` systems, `6/6` scaling, `3/5` backend, `4/5` frontend) - `2.3x` slower and `2.3x` costlier than `gemini-4-neon` (`114 min`, `$14.49`, `23/23` full-pass), while leading `gemini-helium` by 4 slices (`16/23` in `65 min` at `$5.22`)."
+      ]
+    }
+  ]
+}
