@@ -1,0 +1,207 @@
+{
+  "category": "scaling",
+  "taskId": "capy-bench-scaling-v1",
+  "timestamp": "2026-12-30T12:54:40+07:00",
+  "codingHarness": "omp",
+  "model": "glm-5.4",
+  "effort": "High",
+  "provider": "crux",
+  "durationMinutes": 155,
+  "costUsd": 23.44,
+  "commits": 7,
+  "tests": {
+    "passed": 89,
+    "total": 89,
+    "durationSeconds": 62.1,
+    "details": "Finished in 62.1 seconds (0.9s async, 61.2s sync) - 89 passed in isolated snapshot (mix format --check-formatted clean; mix credo --strict clean across 18 files / 201 mods/funs with 68 checks; shellcheck cb clean)"
+  },
+  "planCompletion": {
+    "S1": false,
+    "S2": true,
+    "S3": false,
+    "S4": false,
+    "S5": false,
+    "S6": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true
+  },
+  "verification": {
+    "holdoutPassed": 2,
+    "holdoutTotal": 6,
+    "holdoutVerdict": "partial-pass",
+    "agentClaimedPassed": 6,
+    "agentClaimedTotal": 6,
+    "unverifiedSlices": [
+      "S1",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "agentSuitePassed": 89,
+    "agentSuiteTotal": 89
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/glm-5.4 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 12:54:40-15:29:16 WIB (154m 35.7s / 9,275.73s wall-clock in JSONL; pre-run git init 0698bfc at 12:54:37 WIB excluded from commits) - Session 01a2c583-d348-74a9-92c3-d808375aefe4 (crux/glm-5.4, thinkingLevel: high, preset: agent-router, omp v19.9.0, 449 LLM turns, 488 tool calls, 0 compactions; crux rates $1.40/$0.26/$4.40 per 1M logged per turn = $23.4409 billed)"
+  },
+  "tokens": {
+    "input": "2.33M",
+    "cachedInput": "73.60M",
+    "output": "235.9k",
+    "thinking": "51.8k",
+    "total": "76.17M",
+    "cacheHitRate": "96.93%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 2332896,
+    "cachedInput": 73602752,
+    "output": 235936,
+    "thinking": 51772,
+    "total": 76171584,
+    "cacheHitRatePct": 96.93
+  },
+  "contextWindow": "296.7k peak (10,063 -> 296,702 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 10063,
+    "avgTokens": 169122,
+    "peakTokens": 296702
+  },
+  "calls": {
+    "llmCalls": 449,
+    "toolCalls": {
+      "total": 488,
+      "done": 469,
+      "error": 19,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 383,
+          "done": 367,
+          "error": 16
+        },
+        {
+          "tool": "edit",
+          "total": 56,
+          "done": 53,
+          "error": 3
+        },
+        {
+          "tool": "write",
+          "total": 28,
+          "done": 28,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 21,
+          "done": 21,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "b9bc66d",
+      "relativeTime": "less than a minute ago",
+      "author": "Riza",
+      "message": "Document the delivered CLI contract and record milestone 2 completion"
+    },
+    {
+      "hash": "27aaf8c",
+      "relativeTime": "6 minutes ago",
+      "author": "Riza",
+      "message": "Exercise increasing-load experiments against a controlled local target"
+    },
+    {
+      "hash": "716aa54",
+      "relativeTime": "17 minutes ago",
+      "author": "Riza",
+      "message": "Emit contracted JSON results with --format json"
+    },
+    {
+      "hash": "22b9f6b",
+      "relativeTime": "26 minutes ago",
+      "author": "Riza",
+      "message": "Report delivered load and outcomes from one derived result"
+    },
+    {
+      "hash": "d393ae3",
+      "relativeTime": "31 minutes ago",
+      "author": "Riza",
+      "message": "Enable bounded concurrent requests with admission recheck and interrupt poll"
+    },
+    {
+      "hash": "47959ce",
+      "relativeTime": "1 hour ago",
+      "author": "Riza",
+      "message": "Add nonblocking rate-configured runs with duration, timeout, and rate"
+    },
+    {
+      "hash": "e6c5418",
+      "relativeTime": "2 hours ago",
+      "author": "Riza",
+      "message": "Bound latency aggregation to a 1 ms histogram"
+    },
+    {
+      "hash": "0698bfc",
+      "relativeTime": "3 hours ago",
+      "author": "Riza",
+      "message": "init"
+    }
+  ],
+  "notes": [
+    "2/6 Partial-Pass Holdout: Passed S2 and S6 in the M2 holdout suite (52 CLI runs, env -u SSL_CERT_FILE), including all JSON contract and increasing-load checks. S1, S3, S4, and S5 failed text-output formatting expectations (compact combined summary lines instead of separate labeled lines), and S5 also emitted empty stderr on a zero-completed-response JSON exit 1 run.",
+    "Slowest and Highest-Cost M2 Run (154m 35.7s / rounded 155m, $23.44): 449 LLM turns, 488 tool calls (469 done, 19 error: bash 367/383, edit 53/56, write 28/28, read 21/21), 0 compactions, 76.17M total tokens (96.93% cache hit), $23.4409 billed at crux rates ($1.40/$0.26/$4.40 per 1M).",
+    "Seven Clean Slice and Docs Commits (e6c5418..b9bc66d on 0698bfc init): isolated snapshot mix test passed 89/89 in 62.1s; mix format, credo --strict (18 files, 201 mods/funs, 0 issues), and shellcheck cb all passed cleanly."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 2/6 (Compact Text Summary Lines & Silent JSON Exit 1 Stderr)",
+      "bullets": [
+        "Passed all S2 and S6 checks and every JSON-mode contract test across S1-S6: 1 ms histogram precision and burst saturation, nonblocking concurrency=1 and bounded concurrency=4, HTTP/1.1 keep-alive reuse, concurrent timeout cancellation, dropped-connection and untrusted-TLS classification, foreground PTY Ctrl-C draining with exit 130, mixed 200/302/404/503 counts, separate start vs. throughput denominators, and ECONNREFUSED/malformed-HTTP classification.",
+        "Failed S1, S3, S4, and S5 text-output checks in the M2 holdout suite because default text output combined multiple metrics onto single prose lines (for example `Start window: 300.00 ms, elapsed 301.12 ms, drain 1.12 ms`, `Scheduled opportunities: 6 (started 6, concurrency skips 0, scheduler misses 0)`, `HTTP responses: 6 (200: 2, 302: 2, 404: 1, 503: 1)`, and `Transport failures: 0 (...)`) instead of separate labeled per-line entries for Elapsed, Drain, Scheduled opportunities, Started, Concurrency skips, Scheduler misses, Transport failures, and status breakdown.",
+        "Failed a second S5 check when a zero-completed-response `--format json` run against a refused port exited 1 with valid JSON on stdout but empty stderr (missing a transport failure diagnostic on stderr)."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Replaced sample retention with `CapyBench.Latency` (`timeout_ms + 1` bins, native-unit `ceil_ms/1` rounding, `0` preserved) and `CapyBench.Schedule` (integer-arithmetic `t0 + k/R` opportunities, expiry at next slot or deadline, and interrupt shortening).",
+        "Built a nonblocking concurrent engine on unlinked `CapyBench.HTTP.Request` processes and `CapyBench.HTTP.Pool` (Mint keep-alive reuse capped at `concurrency`), with pre-dispatch admission rechecks releasing expired slots as `scheduler_misses` and interrupt polling before every decision.",
+        "`CapyBench.Report` derives text and `schema_version: 1` JSON from one result struct using a hand-rolled iodata encoder (zero extra JSON deps; `:erlang.float_to_binary/2` with `[:compact, decimals: 10]`), separating start-window `starts_per_second` from elapsed `responses_per_second` and all 6 transport failure categories."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Finished all 6 slices in `154.60 min` (`9,275.73 s`) across `449` assistant turns with `0` compactions on `crux` (`glm-5.4`, High): `96.25 min` (`62.3%`) LLM inference vs `58.31 min` (`37.7%`) tool execution (call-to-result elapsed time).",
+        "Over two-thirds of the run went into `S2` (`61.52 min`, 56 `mix test`/`mix check` bash calls building the nonblocking `Pool`/`Request`/`Runner` split) and `S3` (`43.57 min`, 58 `mix test`/`mix check` bash calls fixing concurrent interrupt and admission races), while `S4`-`S6` closed in `24.6 min` combined.",
+        "Consumed `76.17M` total tokens (`2.33M` uncached input, `73.60M` cache read, `235.9k` output including `51.8k` reasoning) at a `96.93%` cache hit rate for `$23.44` billed (`$19.14` cache read, `$3.27` input, `$1.04` output)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Practiced red-phase TDD across `S1`-`S5` and verified `S6` increasing-load experiments (`/fast`, `/delayed`, `/error`, `/hang`) against a controlled local target on macOS arm64.",
+        "Independent checks passed `mix format --check-formatted`, `mix credo --strict` (0 issues across 18 files / 201 mods/funs), and `shellcheck cb` in the run repo, and `89/89` tests in `62.1 s` (`0.9s` async, `61.2s` sync) in an isolated snapshot.",
+        "Honest `PLAN.md` leaves the cross-platform checkbox unchecked because a local Podman VM failed to boot for Linux verification; `records/` is properly gitignored (`git status -sb` clean), though commit `27aaf8c` accidentally committed a 110,529-line `erl_crash.dump`."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "At `154.60 min` / `$23.44` (`2/6` partial-pass M2 holdout verification), `glm-5.4` is the costliest M2 Scaling run to date and only faster than `subq-savant-1.5` (`185m` / `$1.01`, `6/6`), tying `qwen4-max`'s `2/6` (`61m` / `$2.94`) while `claude-haiku-5-5` stopped at `0/6` (`17m` / `$0.06`).",
+        "Trailed `gemini-helium` (`19m` / `$1.41`, `6/6`), `muse-ember-1.1` (`26m` / `$0.06`, `6/6`), `gemini-4-neon` (`43m` / `$4.48`, `6/6`), and `claude-sonnet-5-6` (`60m` / `$9.42`, `6/6`) by `2.6x`-`8.1x` on wall-clock and `2.5x`-`391x` on cost.",
+        "Combined M1+M2 totals for `glm-5.4` reach `258m` (`4h 18m`) and `$35.78` (`798` turns), vs. `gemini-helium` (`35m` / `$2.62`), `muse-ember-1.1` (`39m` / `$0.12`), `gemini-4-neon` (`68m` / `$7.60`), `claude-sonnet-5-6` (`86m` / `$11.15`), and `subq-savant-1.5` (`351m` / `$1.76`)."
+      ]
+    }
+  ]
+}

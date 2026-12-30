@@ -1109,7 +1109,7 @@ test('Categories stay separate: published systems and scaling runs are never mer
   const designRuns = filterRunsByCategory(analyzed, 'design');
 
   assert.equal(systemsRuns.length, 34);
-  assert.equal(scalingRuns.length, 9);
+  assert.equal(scalingRuns.length, 10);
   assert.equal(backendRuns.length, 5);
   assert.equal(frontendRuns.length, 5);
   assert.equal(designRuns.length, 5);
