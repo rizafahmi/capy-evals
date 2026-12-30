@@ -568,6 +568,28 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
       outputPerMillionUsd: 15.0,
     },
   },
+  'gemini-helium': {
+    modelKey: 'gemini-helium',
+    displayName: 'gemini-helium',
+    provider: 'Gemini (Vertex AI)',
+    billedTier: {
+      label: 'Google Vertex AI (95% cache off)',
+      inputPerMillionUsd: 1.5,
+      cachedInputPerMillionUsd: 0.075,
+      outputPerMillionUsd: 7.5,
+      notes: 'Exact Vertex AI rates logged per turn in JSONL ($1.50/$0.075/$7.50 per 1M)',
+    },
+    standardApiTier: {
+      label: 'Google Vertex AI (logged)',
+      inputPerMillionUsd: 1.5,
+      cachedInputPerMillionUsd: 0.075,
+      outputPerMillionUsd: 7.5,
+      notes: 'Uses exact transcript-logged Vertex AI rates; separate catalog tier not published in repo',
+    },
+    pricingBadge: 'Vertex ($1.50/$0.075/$7.50)',
+    pricingStatusNote:
+      'Transcript-logged Google Vertex AI rates ($1.50/$0.075/$7.50 per 1M, 95% cache off; $1.2105 total in JSONL)',
+  },
   'hy4-flash': {
     modelKey: 'hy4-flash',
     displayName: 'hy4-flash',
