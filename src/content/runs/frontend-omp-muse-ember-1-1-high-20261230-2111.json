@@ -1,0 +1,254 @@
+{
+  "category": "frontend",
+  "taskId": "capy-bench-frontend-v1",
+  "timestamp": "2026-12-30T21:11:17+07:00",
+  "codingHarness": "omp",
+  "model": "muse-ember-1.1",
+  "effort": "High",
+  "provider": "Meta",
+  "durationMinutes": 25,
+  "costUsd": 0.06,
+  "commits": 5,
+  "tests": {
+    "passed": 117,
+    "total": 117,
+    "durationSeconds": 94.7,
+    "details": "Root mix check: 86/86 passed in 79.5s (2.2s async, 77.2s sync; Credo strict: 68 checks on 55 files, 413 mods/funs, 0 issues; format and ShellCheck clean). web/ mix check: 31/31 passed in 15.2s (0.07s async, 15.1s sync; Credo strict: 68 checks on 27 files, 163 mods/funs, 0 issues; format clean)."
+  },
+  "planCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 5,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "full-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "agentSuitePassed": 117,
+    "agentSuiteTotal": 117
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model meta/muse-ember-1.1 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 21:11:17–21:35:50 WIB (24m 32.9s / 1,472.86s wall-clock in JSONL; pre-run git init 8bbbc72 at 21:11:14 WIB excluded from commits) • Session 01a2c74a-7cec-7132-889a-cd03bd50caba (meta/muse-ember-1.1, thinkingLevel: high, preset: vertex-agentrouter, omp v19.9.0, 162 LLM turns, 185 tool calls, 0 compactions; Meta API rates $0.07/$0.002/$0.35 per 1M logged per turn = $0.064723 billed)"
+  },
+  "tokens": {
+    "input": "160.7k",
+    "cachedInput": "14.48M",
+    "output": "70.0k",
+    "thinking": "26.6k",
+    "total": "14.71M",
+    "cacheHitRate": "98.90%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 160671,
+    "cachedInput": 14482804,
+    "output": 70031,
+    "thinking": 26556,
+    "total": 14713506,
+    "cacheHitRatePct": 98.9
+  },
+  "contextWindow": "150.1k peak (13,432 → 150,134 prompt tokens)",
+  "contextMetrics": {
+    "minTokens": 13432,
+    "avgTokens": 90392,
+    "peakTokens": 150134
+  },
+  "calls": {
+    "llmCalls": 162,
+    "toolCalls": {
+      "total": 185,
+      "done": 178,
+      "error": 7,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 91,
+          "done": 87,
+          "error": 4
+        },
+        {
+          "tool": "edit",
+          "total": 47,
+          "done": 45,
+          "error": 2
+        },
+        {
+          "tool": "write",
+          "total": 32,
+          "done": 32,
+          "error": 0
+        },
+        {
+          "tool": "read",
+          "total": 15,
+          "done": 14,
+          "error": 1
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "9c611f7",
+      "relativeTime": "3 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S5: e2e HTTP/HTTPS verification and docs"
+    },
+    {
+      "hash": "d26ef69",
+      "relativeTime": "6 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S4: bounded history, reload, canonical exports"
+    },
+    {
+      "hash": "c1156b9",
+      "relativeTime": "13 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S3: live telemetry, hydration, cancellation"
+    },
+    {
+      "hash": "137f4d5",
+      "relativeTime": "17 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S2: workload form and start-run admission"
+    },
+    {
+      "hash": "28b4c8b",
+      "relativeTime": "21 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "S1: scaffold loopback-only web app"
+    },
+    {
+      "hash": "8bbbc72",
+      "relativeTime": "27 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Input (uncached)",
+      "tokens": "160,671",
+      "rate2026": "$0.07 / 1M",
+      "cost2026": "$0.011247"
+    },
+    {
+      "component": "Cached (cacheRead)",
+      "tokens": "14,482,804",
+      "rate2026": "$0.002 / 1M (97.1% off)",
+      "cost2026": "$0.028966"
+    },
+    {
+      "component": "Output (incl. 26,556 reasoning)",
+      "tokens": "70,031",
+      "rate2026": "$0.35 / 1M",
+      "cost2026": "$0.024511"
+    },
+    {
+      "component": "Total",
+      "tokens": "14,713,506",
+      "cost2026": "$0.06 ($0.064723)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: scaffold loopback-only web app (28b4c8b)",
+      "stepRange": "1–229",
+      "llmCalls": 60,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 7194,
+      "costUsd": 0.02
+    },
+    {
+      "slice": "S2: workload form and start-run admission (137f4d5)",
+      "stepRange": "230–301",
+      "llmCalls": 22,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 6913,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S3: live telemetry, hydration, cancellation (c1156b9)",
+      "stepRange": "302–360",
+      "llmCalls": 19,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 3297,
+      "costUsd": 0.01
+    },
+    {
+      "slice": "S4: bounded history, reload, canonical exports (d26ef69)",
+      "stepRange": "361–488",
+      "llmCalls": 40,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 5527,
+      "costUsd": 0.02
+    },
+    {
+      "slice": "S5: e2e HTTP/HTTPS verification and docs (9c611f7)",
+      "stepRange": "489–556",
+      "llmCalls": 21,
+      "manageTaskPolls": 0,
+      "thinkingTokens": 3625,
+      "costUsd": 0.01
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (5/5 slices full-pass; 6/6 stage groups, 18/18 checks passed in the M4 holdout suite): Passed PKG (3/3 clean root/web boundary and zero persistence modules across 13 web/lib files), S1 (5/5 non-loopback bind rejection, Host allowlist, 403 DNS-rebinding guard, CSRF, and WebSocket check_origin), S2 (3/3 defaults, CapyBench.Config validation, and single-run admission), S3 (3/3 multi-tab hydration, idempotent cancel, crash recovery, HTTP 503, and untrusted TLS n/a latency), S4 (2/2 newest-first history, report inspection, reload, byte-exact exports, and FIFO eviction), and S5 (2/2 built CLI help and HTTP JSON parity).",
+    "24m 32.9s wall-clock (rounded 25m), 162 LLM turns, 185 tool calls (7 errors: 4 bash, 2 edit, 1 read; 96.2% success), 0 compactions, 14.71M total tokens (98.90% cache hit, 0 post-Turn-1 evictions), $0.064723 Meta API billed ($0.07/$0.002/$0.35 per 1M), 5 clean slice commits (28b4c8b..9c611f7) on 8bbbc72 init.",
+    "Independent dual-package mix check passed 117/117 tests (root 86/86 in 79.5s with Credo strict 0 issues on 55 files / 413 mods-funs, format and ShellCheck clean; web/ 31/31 in 15.2s with Credo strict 0 issues on 27 files / 163 mods-funs, format clean)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 5/5 (18/18 Holdout Checks Passed Cleanly)",
+      "bullets": [
+        "Holdout verdict (5/5 slices full-pass, 6/6 stage groups, 18/18 checks passed, 0 failed in the M4 holdout suite): PKG (3/3), S1 (5/5), S2 (3/3), S3 (3/3), S4 (2/2), and S5 (2/2) all passed on the first run.",
+        "Security & boundary checks (PKG + S1): root mix.exs stayed untouched ([:credo, :mint]), web/mix.exs targets Elixir 1.20 with {:capy_bench, path: \"..\"} and no DB/bundler deps across 13 web/lib files; non-loopback 0.0.0.0 bind raised ArgumentError at Application.start/2; localhost/127.0.0.1/[::1] returned 200 while evil.example and nip.io returned 403; cross-origin WebSocket upgrades returned 403 via {CapyBenchWeb.Loopback, :allowed_origin?, []}; and browser CSRF protection was active.",
+        "LiveView lifecycle, history & CLI parity (S2–S5): M2 defaults (5s, 2s, 10, 1) prefilled cleanly; invalid form changes and submits surfaced inline CapyBench.Config errors with zero network hits; valid submit disabled overlapping starts and handled :already_running races; multi-tab hydration, tab-close safety, idempotent cancel, {:run_failed, ...} crash recovery, HTTP 503, and untrusted HTTPS TLS (with n/a latency) all passed; newest-first history, full reload, byte-exact .txt/.json exports (404 on missing/evicted), and 50-run FIFO eviction passed; and built ./cb --help and HTTP JSON (schema_version 1) parity passed."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Compact standalone web/ Phoenix 1.8 / LiveView 1.2 / Bandit 1.5 app consuming {:capy_bench, path: \"..\"} with zero database or JS/CSS bundler dependencies — 977 LoC across 13 web/lib files and 791 LoC across 10 web/test files, serving Phoenix JS directly from :phoenix/:phoenix_live_view deps alongside minimal local app.css/app.js.",
+        "Layered loopback enforcement: CapyBenchWeb.Application.start/2 calls Loopback.validate_application_config!/0 before starting children to reject non-{127,0,0,1} binds and check_origin: false, LoopbackHostPlug runs first in Endpoint before static assets or routing to halt non-loopback Host headers with HTTP 403, and /live WebSocket/longpoll sockets enforce {CapyBenchWeb.Loopback, :allowed_origin?, []}.",
+        "Clean LiveView & export split: CapyBenchWeb.BenchmarkLive (452 LoC) subscribes on connected mount prior to reading Session.status/1 and Session.list_runs/1, delegates all validation to CapyBench.Config.validate/1, reconciles evicted history selections gracefully, and pairs with RunExportController (46 LoC) to serve Report.format_text/1 and Report.format_json/1 verbatim."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed M4 in 24m 32.9s (1,472.86s) across 162 LLM turns and 0 compactions: 9m 37.1s (577.11s, 39.2%) in LLM inference (avg 3.56s/turn, avg TTFT 2.91s, 13 multi-tool turns up to 5 calls) vs 14m 55.8s (895.75s, 60.8%) in tool execution (root and web/ mix check, mix compile --warnings-as-errors, and live server smoke tests).",
+        "Balanced per-slice cadence: 5.85m S1 (28b4c8b, 60 turns, $0.0183), 3.68m S2 (137f4d5, 22 turns, $0.0097), 3.98m S3 (c1156b9, 19 turns, $0.0083), 6.98m S4 (d26ef69, 40 turns, $0.0177), and 4.05m S5 (9c611f7, 21 turns, $0.0107).",
+        "Sustained a 98.90% prefix cache hit rate (14,482,804 cacheRead / 14,643,475 prompt tokens; 0 post-Turn-1 cache evictions; 13,432 → 150,134 prompt tokens) at $0.06 billed ($0.064723 exact, 93.8% savings vs $1.05 uncached counterfactual)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "High tool reliability (96.2% across 185 calls: 87/91 bash, 45/47 edit, 32/32 write, 14/15 read) with only 7 errors: 4 bash (check_origin compile check, sed delimiter typo, zero-match credo grep, openssl inspection), 2 edit patch mismatches in benchmark_live.ex, and 1 read on write-only proc://webui/kill during the live mix phx.server smoke check.",
+        "Independent dual-package mix check passed 117/117 tests on macOS arm64: root 86/86 in 79.5s (Credo strict 0 issues on 55 files / 413 mods-funs, format and ShellCheck clean) and web/ 31/31 in 15.2s (Credo strict 0 issues on 27 files / 163 mods-funs, format clean).",
+        "Clean 5-commit slice history (28b4c8b..9c611f7) with root mix.exs untouched; docs/milestones/milestone-4/PLAN.md candidly notes that S5 dual-package checks and the live mix phx.server smoke test ran on macOS arm64 while Linux was not executed in this environment."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "4th 5/5 full-pass in the M4 Frontend (omp/high) cohort at 25m (24m 33s) and $0.06 billed — matching 5/5 peers gemini-4-neon (23m, $3.72), qwen4-max (57m, $3.07), and subq-savant-1.5 (74m, $2.91), while outscoring gemini-4-carbon (66m, $11.59, 4/5), gemini-helium (16m, $1.55, 1/5), and claude-haiku-5-5 (8m, $0.07, 0/5).",
+        "Cheapest M4 Frontend run overall — 48.5x cheaper than subq-savant-1.5 ($2.91), 51.2x cheaper than qwen4-max ($3.07), 62.0x cheaper than gemini-4-neon ($3.72), and 193.2x cheaper than gemini-4-carbon ($11.59) — while ranking 2nd fastest among 5/5 full-pass runs (2.3x faster than qwen4-max, 3.0x faster than subq-savant-1.5) with the cohort's highest prefix cache hit rate (98.90%).",
+        "M1–M4 trajectory for meta/muse-ember-1.1 (omp/high): bounced back from its sole partial-pass in M3 Backend (2/5, 16m, $0.05) to sweep M4 Frontend (5/5, 25m, $0.06), bringing cumulative M1–M4 totals to 20/23 slices (7/7 systems, 6/6 scaling, 2/5 backend, 5/5 frontend) in 80 min (79m 25s exact) at $0.23 billed ($0.2306 exact) — matching gemini-4-carbon's 20/23 total in 3.3x less time at 146x lower cost, behind only the 23/23 full-sweep pair gemini-4-neon (114m, $14.49) and subq-savant-1.5 (479m, $5.36)."
+      ]
+    }
+  ]
+}
