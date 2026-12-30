@@ -102,25 +102,25 @@
     {
       "hash": "9497079",
       "relativeTime": "66 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add engine with bounded live snapshots shared by CLI runs (S3 partial)"
     },
     {
       "hash": "fc98bbc",
       "relativeTime": "74 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Decouple run cancellation from OS signals via an explicit handle (S2)"
     },
     {
       "hash": "80eae23",
       "relativeTime": "80 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Extract shared config validation into CapyBench.Config (S1)"
     },
     {
       "hash": "6989251",
       "relativeTime": "2 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

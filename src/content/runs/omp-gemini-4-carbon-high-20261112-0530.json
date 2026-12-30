@@ -98,49 +98,49 @@
     {
       "hash": "697039e",
       "relativeTime": "5 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle foreground Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "703b76e",
       "relativeTime": "6 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed duration and completed-response p50/p95 latency"
     },
     {
       "hash": "fcbb774",
       "relativeTime": "6 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report HTTP status breakdown, transport failures, and exit codes"
     },
     {
       "hash": "5625e6b",
       "relativeTime": "6 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: implement paced five-second loop with single-in-flight cancellation"
     },
     {
       "hash": "f56698a",
       "relativeTime": "6 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: implement bounded HTTP/HTTPS GET with TLS verification and streaming discard"
     },
     {
       "hash": "afbb412",
       "relativeTime": "6 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments and reject invalid inputs before network IO"
     },
     {
       "hash": "74f830c",
       "relativeTime": "6 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI with help output and Ctrl-C signal bridge"
     },
     {
       "hash": "79f9a85",
       "relativeTime": "6 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Initialize repository with V1 contract and plan"
     }
   ],

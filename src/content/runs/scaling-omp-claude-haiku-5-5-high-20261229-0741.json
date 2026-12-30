@@ -107,13 +107,13 @@
     {
       "hash": "bd28785",
       "relativeTime": "18 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Bound latency aggregation with a 1 ms histogram"
     },
     {
       "hash": "0d8d453",
       "relativeTime": "34 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

@@ -96,55 +96,55 @@
     {
       "hash": "2d0faf7",
       "relativeTime": "62 seconds",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Fix CLI moduledoc run arity"
     },
     {
       "hash": "00a7dff",
       "relativeTime": "3 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: graceful Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "a940aa7",
       "relativeTime": "19 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95"
     },
     {
       "hash": "4bb3a69",
       "relativeTime": "23 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcomes by status with exit 0 on any response"
     },
     {
       "hash": "6d59b36",
       "relativeTime": "26 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second loop with single in-flight request"
     },
     {
       "hash": "07d54d0",
       "relativeTime": "35 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: bounded single GET with verified TLS, total timeout, no redirects or retries"
     },
     {
       "hash": "6e40c00",
       "relativeTime": "45 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments with stderr errors and exit 2"
     },
     {
       "hash": "9a2f0f9",
       "relativeTime": "47 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch CLI with help, escript plus signal-forwarding wrapper"
     },
     {
       "hash": "4546fac",
       "relativeTime": "9 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

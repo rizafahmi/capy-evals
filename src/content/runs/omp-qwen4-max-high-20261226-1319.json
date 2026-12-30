@@ -105,49 +105,49 @@
     {
       "hash": "4e9cc22",
       "relativeTime": "63 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: graceful Ctrl-C with partial summary and exit 130; release verification recorded"
     },
     {
       "hash": "878f818",
       "relativeTime": "70 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95 with nearest-rank selection"
     },
     {
       "hash": "712c241",
       "relativeTime": "73 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: pin outcome counting and exit codes with CLI tests"
     },
     {
       "hash": "2378567",
       "relativeTime": "75 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second loop with cancel-before-next and final settle"
     },
     {
       "hash": "2f9f716",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: bounded streaming GET on gen_tcp/ssl with TLS verification and no redirects/retries"
     },
     {
       "hash": "0c042d5",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate URL argument and flags with stderr errors and exit 2"
     },
     {
       "hash": "e3432f9",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI with help, SIGINT-capable launcher, lint setup"
     },
     {
       "hash": "6c26aa4",
       "relativeTime": "3 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

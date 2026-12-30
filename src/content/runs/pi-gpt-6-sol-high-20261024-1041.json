@@ -96,49 +96,49 @@
     {
       "hash": "686de69",
       "relativeTime": "6 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Verify terminal Ctrl-C and release checks"
     },
     {
       "hash": "7a7bd5b",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Verify response latencies and elapsed time"
     },
     {
       "hash": "aea5130",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Verify status accounting and exit codes"
     },
     {
       "hash": "d97a971",
       "relativeTime": "9 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Verify paced dispatch and deadline boundaries"
     },
     {
       "hash": "c9f2cfb",
       "relativeTime": "10 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Verify streamed HTTP and trusted TLS requests"
     },
     {
       "hash": "db2dc87",
       "relativeTime": "10 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Verify argument errors and reject malformed URLs"
     },
     {
       "hash": "35084a9",
       "relativeTime": "10 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Launch executable CLI with bounded OTP request engine"
     },
     {
       "hash": "8414289",
       "relativeTime": "10 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Document V1 benchmark contract and preparation"
     }
   ],

@@ -105,49 +105,49 @@
     {
       "hash": "4b8fdbc",
       "relativeTime": "11 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Stop dispatch on terminal Ctrl-C and report settled partial results"
     },
     {
       "hash": "5b68168",
       "relativeTime": "14 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Measure elapsed time and completed-response percentile ranks"
     },
     {
       "hash": "f1179f3",
       "relativeTime": "15 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report completed statuses and transport failures separately"
     },
     {
       "hash": "f025d07",
       "relativeTime": "16 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Pace sequential GETs against a monotonic five-second window"
     },
     {
       "hash": "df6e73e",
       "relativeTime": "17 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Stream one verified GET under a single cancellable deadline"
     },
     {
       "hash": "373eb28",
       "relativeTime": "21 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Reject invalid arguments before connecting"
     },
     {
       "hash": "f425ce9",
       "relativeTime": "21 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Launch cb with help, linting and a terminal signal relay"
     },
     {
       "hash": "0b15508",
       "relativeTime": "23 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

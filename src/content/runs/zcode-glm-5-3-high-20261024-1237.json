@@ -119,49 +119,49 @@
     {
       "hash": "284c325",
       "relativeTime": "7 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Release verification: all checks green, Linux untested"
     },
     {
       "hash": "4aa1f78",
       "relativeTime": "11 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: orderly Ctrl-C via pty-tested signal path with exit 130"
     },
     {
       "hash": "dda95cd",
       "relativeTime": "25 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: elapsed time and latency percentiles with exact ranks"
     },
     {
       "hash": "77782e1",
       "relativeTime": "32 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: outcome counts by status, failures, and exit codes"
     },
     {
       "hash": "b26fae5",
       "relativeTime": "41 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second loop with deterministic scheduler"
     },
     {
       "hash": "d5598a1",
       "relativeTime": "55 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: bounded GET via stdlib HTTP client with exact deadlines"
     },
     {
       "hash": "b1ff44c",
       "relativeTime": "79 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate cb arguments with exit 2 and stderr errors"
     },
     {
       "hash": "2cc1106",
       "relativeTime": "85 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI via wrapper + escript with help flags"
     }
   ],

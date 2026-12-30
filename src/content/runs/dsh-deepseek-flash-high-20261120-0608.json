@@ -110,61 +110,61 @@
     {
       "hash": "9ee659a",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Use portable kill syntax in launcher"
     },
     {
       "hash": "411a4c9",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Verify V1 release"
     },
     {
       "hash": "04899b1",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with partial summary"
     },
     {
       "hash": "eda03c8",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report timing"
     },
     {
       "hash": "e86634d",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcomes and exit codes"
     },
     {
       "hash": "91f30fe",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: run paced five-second loop"
     },
     {
       "hash": "b610c85",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send bounded GET requests"
     },
     {
       "hash": "d25e80f",
       "relativeTime": "3 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments"
     },
     {
       "hash": "7ba7562",
       "relativeTime": "3 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI"
     },
     {
       "hash": "b95a4fe",
       "relativeTime": "3 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

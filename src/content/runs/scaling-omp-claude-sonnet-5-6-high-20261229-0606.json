@@ -104,43 +104,43 @@
     {
       "hash": "4c61581",
       "relativeTime": "33 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete milestone 2: load experiments, mint 1.12, docs"
     },
     {
       "hash": "c126813",
       "relativeTime": "52 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add versioned JSON results"
     },
     {
       "hash": "4128f9e",
       "relativeTime": "61 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report delivered load and failure categories"
     },
     {
       "hash": "3766288",
       "relativeTime": "68 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add bounded concurrent requests"
     },
     {
       "hash": "6b0d321",
       "relativeTime": "74 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add duration, timeout, and rate options with nonblocking dispatch"
     },
     {
       "hash": "0afadab",
       "relativeTime": "86 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Bound latency aggregation with a 1 ms histogram"
     },
     {
       "hash": "b9fa834",
       "relativeTime": "2 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

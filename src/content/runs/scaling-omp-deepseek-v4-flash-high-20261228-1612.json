@@ -105,43 +105,43 @@
     {
       "hash": "05190f7",
       "relativeTime": "1 minute ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Document Milestone 2 delivery and record verification"
     },
     {
       "hash": "f215b15",
       "relativeTime": "8 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Emit machine-readable Capy Bench results"
     },
     {
       "hash": "48c2b43",
       "relativeTime": "11 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report delivered load, throughput, and failure categories"
     },
     {
       "hash": "9b2ad8a",
       "relativeTime": "21 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Support bounded concurrent request dispatch and shutdown"
     },
     {
       "hash": "7c89fb5",
       "relativeTime": "25 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add configured nonblocking single-request load runs"
     },
     {
       "hash": "76bbdef",
       "relativeTime": "32 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Bound completed-response latency with 1 ms histogram"
     },
     {
       "hash": "c20bab8",
       "relativeTime": "38 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

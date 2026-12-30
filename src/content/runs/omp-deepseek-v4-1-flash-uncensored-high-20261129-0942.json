@@ -93,49 +93,49 @@
     {
       "hash": "76fa938",
       "relativeTime": "3 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Document connection reuse policy and verify cross-host redirects"
     },
     {
       "hash": "f42324d",
       "relativeTime": "10 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle terminal Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "bf9722a",
       "relativeTime": "16 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: verify outcome counts and exit codes"
     },
     {
       "hash": "2688b58",
       "relativeTime": "17 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: run a paced five-second request loop"
     },
     {
       "hash": "284308c",
       "relativeTime": "23 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded, verified GET over HTTP or HTTPS"
     },
     {
       "hash": "8b5e913",
       "relativeTime": "25 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments before any request"
     },
     {
       "hash": "d6b43a5",
       "relativeTime": "25 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: add cb launcher with help output"
     },
     {
       "hash": "860b254",
       "relativeTime": "28 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

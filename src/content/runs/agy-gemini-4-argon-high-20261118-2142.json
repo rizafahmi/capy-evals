@@ -98,49 +98,49 @@
     {
       "hash": "e4b6b84",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle foreground Ctrl-C interruption with partial summary and exit 130"
     },
     {
       "hash": "98585e0",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and p50/p95 latency percentiles"
     },
     {
       "hash": "c8122ee",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report HTTP status outcomes, transport failures, and exit codes"
     },
     {
       "hash": "a7a17e2",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: implement paced five-second benchmark loop"
     },
     {
       "hash": "4649b8e",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: implement bounded HTTP/HTTPS GET client with streaming and TLS verification"
     },
     {
       "hash": "30f7776",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments and URLs"
     },
     {
       "hash": "2f50a35",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI with help flags and lint setup"
     },
     {
       "hash": "aea16f6",
       "relativeTime": "8 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

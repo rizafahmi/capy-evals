@@ -106,55 +106,55 @@
     {
       "hash": "8f873f7",
       "relativeTime": "9 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Release verification: fork nothing before the launcher's traps"
     },
     {
       "hash": "8af2627",
       "relativeTime": "9 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: stop on Ctrl-C with a partial summary and exit 130"
     },
     {
       "hash": "0f0feb3",
       "relativeTime": "9 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and response latency percentiles"
     },
     {
       "hash": "4b4b6cf",
       "relativeTime": "9 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report response statuses, transport failures, and exit codes"
     },
     {
       "hash": "25f7070",
       "relativeTime": "9 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: run a paced five-second request loop"
     },
     {
       "hash": "90332da",
       "relativeTime": "9 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded GET over HTTP and verified HTTPS"
     },
     {
       "hash": "97fd69c",
       "relativeTime": "9 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: reject invalid arguments before any request"
     },
     {
       "hash": "0bfb7ba",
       "relativeTime": "9 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch the cb CLI with help and a Ctrl-C forwarding launcher"
     },
     {
       "hash": "24112bd",
       "relativeTime": "9 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

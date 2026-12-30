@@ -105,43 +105,43 @@
     {
       "hash": "c8eba9b",
       "relativeTime": "3 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: verify increasing-load experiments and update documentation"
     },
     {
       "hash": "08f7645",
       "relativeTime": "8 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: emit machine-readable JSON results via --format json"
     },
     {
       "hash": "2eed02c",
       "relativeTime": "14 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: report delivered load, measurement windows, and failure categories"
     },
     {
       "hash": "1bd9dbb",
       "relativeTime": "18 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: enable bounded concurrent requests with --concurrency"
     },
     {
       "hash": "7618b5c",
       "relativeTime": "23 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: configure nonblocking single-request runs with duration, timeout, and rate"
     },
     {
       "hash": "b913008",
       "relativeTime": "41 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: replace latency sample retention with bounded 1 ms histogram"
     },
     {
       "hash": "9d89cd1",
       "relativeTime": "46 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

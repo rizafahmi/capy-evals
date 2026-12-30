@@ -108,43 +108,43 @@
     {
       "hash": "f266fb6",
       "relativeTime": "10 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S7: handle terminal Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "a3d65e9",
       "relativeTime": "19 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S6: report elapsed time and latency percentiles"
     },
     {
       "hash": "3d122a2",
       "relativeTime": "22 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S5: report HTTP outcomes and exit codes"
     },
     {
       "hash": "ebafcbc",
       "relativeTime": "25 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S4: paced 5-second loop with rate limiting and timeout cancellation"
     },
     {
       "hash": "55c2577",
       "relativeTime": "29 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S3: send bounded GET with streaming, TLS verification, and 2s timeout"
     },
     {
       "hash": "5b9b145",
       "relativeTime": "36 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S2: validate CLI arguments with exit code 2 on errors"
     },
     {
       "hash": "911df8a",
       "relativeTime": "38 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S1: launch CLI with help and resolved entry point"
     }
   ],

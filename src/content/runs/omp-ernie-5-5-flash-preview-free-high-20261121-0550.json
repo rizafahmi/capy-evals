@@ -105,55 +105,55 @@
     {
       "hash": "bdc4c80",
       "relativeTime": "6 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Handle Ctrl-C with a partial summary and exit 130"
     },
     {
       "hash": "891d942",
       "relativeTime": "5 days",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report elapsed time and completed-response p50/p95"
     },
     {
       "hash": "95570a3",
       "relativeTime": "5 days",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report outcomes by status and verify exit codes"
     },
     {
       "hash": "75b2fce",
       "relativeTime": "5 days",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Run a paced five-second loop with deterministic pacing tests"
     },
     {
       "hash": "57af68b",
       "relativeTime": "5 days",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Mark S3 complete with verification"
     },
     {
       "hash": "39415be",
       "relativeTime": "6 days",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Send one bounded GET with timeout and TLS verification"
     },
     {
       "hash": "6a550a9",
       "relativeTime": "9 days",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Validate command-line arguments before any request"
     },
     {
       "hash": "7467dcf",
       "relativeTime": "9 days",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Launch the Capy Bench CLI"
     },
     {
       "hash": "89f23cd",
       "relativeTime": "10 days",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

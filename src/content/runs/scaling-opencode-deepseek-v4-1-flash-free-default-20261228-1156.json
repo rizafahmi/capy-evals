@@ -107,43 +107,43 @@
     {
       "hash": "c709e5b",
       "relativeTime": "26 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Record increasing-load experiments and complete Milestone 2"
     },
     {
       "hash": "899b6b1",
       "relativeTime": "37 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add contracted JSON output and machine-readable results"
     },
     {
       "hash": "37312a8",
       "relativeTime": "41 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report delivered load, rates, outcomes, and failure categories"
     },
     {
       "hash": "3eccd6e",
       "relativeTime": "44 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Enable bounded concurrent requests and verify race accounting"
     },
     {
       "hash": "e6a1c5b",
       "relativeTime": "52 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add configurable nonblocking single-request load engine"
     },
     {
       "hash": "b7a02b4",
       "relativeTime": "63 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Bound latency aggregation with 1 ms histogram"
     },
     {
       "hash": "fc205a8",
       "relativeTime": "74 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

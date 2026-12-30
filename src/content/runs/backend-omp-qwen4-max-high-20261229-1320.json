@@ -102,37 +102,37 @@
     {
       "hash": "07b7dd5",
       "relativeTime": "15 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: share Engine.execute between CLI and session runs; verify macOS/Linux parity"
     },
     {
       "hash": "58b3475",
       "relativeTime": "28 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: supervised session engine with single-active-run coordination and bounded history"
     },
     {
       "hash": "559b090",
       "relativeTime": "46 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: emit bounded coalescing live progress snapshots from the runner"
     },
     {
       "hash": "fae2e83",
       "relativeTime": "52 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: replace mailbox SIGUSR2 checks with programmatic cancellation handle"
     },
     {
       "hash": "c833c67",
       "relativeTime": "56 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: extract shared CapyBench.Config validation for CLI and session API"
     },
     {
       "hash": "d64d836",
       "relativeTime": "74 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

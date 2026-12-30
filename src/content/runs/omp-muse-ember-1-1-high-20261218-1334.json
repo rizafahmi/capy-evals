@@ -105,55 +105,55 @@
     {
       "hash": "a1760a8",
       "relativeTime": "3 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Release verification: honour SSL_CERT_FILE, silence OTP notices"
     },
     {
       "hash": "65f87c0",
       "relativeTime": "5 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle terminal Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "c963099",
       "relativeTime": "6 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response percentiles"
     },
     {
       "hash": "2cc86d5",
       "relativeTime": "6 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: count outcomes by status and exit by completion"
     },
     {
       "hash": "40db464",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second loop with at most 50 starts"
     },
     {
       "hash": "029a821",
       "relativeTime": "10 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: one bounded GET with total timeout and verified TLS"
     },
     {
       "hash": "d20eef5",
       "relativeTime": "12 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments before any request"
     },
     {
       "hash": "b655429",
       "relativeTime": "13 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI with help and Ctrl-C launcher"
     },
     {
       "hash": "d00a4d3",
       "relativeTime": "18 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

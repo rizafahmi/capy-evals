@@ -102,37 +102,37 @@
     {
       "hash": "ecc7c86",
       "relativeTime": "6 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "M4 S5: end-to-end HTTP/HTTPS verification, UI polish, docs, completion checks"
     },
     {
       "hash": "16789e6",
       "relativeTime": "11 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "M4 S4: bounded history inspection, config reload, canonical report exports"
     },
     {
       "hash": "4245270",
       "relativeTime": "23 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "M4 S3: live telemetry streaming, hydration, cancellation, failure recovery"
     },
     {
       "hash": "6a3f141",
       "relativeTime": "35 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "M4 S2: workload form, Config-backed validation, start admission, CSRF join test"
     },
     {
       "hash": "0f4cff3",
       "relativeTime": "52 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "M4 S1: scaffold web/ Phoenix app with loopback and origin security"
     },
     {
       "hash": "ce8a6af",
       "relativeTime": "63 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

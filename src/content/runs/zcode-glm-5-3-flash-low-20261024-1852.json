@@ -114,49 +114,49 @@
     {
       "hash": "644cc85",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Release verification: record verified checks and failure diagnostics"
     },
     {
       "hash": "faaa62c",
       "relativeTime": "12 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C via wrapper SIGTERM relay with partial summary and exit 130"
     },
     {
       "hash": "31c83ba",
       "relativeTime": "23 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95"
     },
     {
       "hash": "c70ac56",
       "relativeTime": "31 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcome counts and exit 0/1 by completions"
     },
     {
       "hash": "96908f5",
       "relativeTime": "37 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second loop with timeout cancellation"
     },
     {
       "hash": "24c538b",
       "relativeTime": "45 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: bounded streaming GET with TLS verification, timeouts, no redirects or retries"
     },
     {
       "hash": "fe53347",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments before any request"
     },
     {
       "hash": "8e68e2a",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch CLI with cb escript wrapper and help output"
     }
   ],

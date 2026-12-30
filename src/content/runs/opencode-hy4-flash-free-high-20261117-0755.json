@@ -98,55 +98,55 @@
     {
       "hash": "71aa11a",
       "relativeTime": "30 seconds",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Record release verification results"
     },
     {
       "hash": "2f2a9dd",
       "relativeTime": "77 seconds",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle foreground Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "0df8910",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: elapsed time and completed-response percentiles"
     },
     {
       "hash": "ae7938d",
       "relativeTime": "12 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: outcome counts, status classes and exit codes"
     },
     {
       "hash": "d3da644",
       "relativeTime": "15 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second loop with cancellation and reuse"
     },
     {
       "hash": "dfaf9f8",
       "relativeTime": "21 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: bounded single GET with TLS, timeouts and streaming"
     },
     {
       "hash": "3d6947a",
       "relativeTime": "37 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments before any network access"
     },
     {
       "hash": "572666e",
       "relativeTime": "40 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb escript with help/usage and dev commands"
     },
     {
       "hash": "f9002b1",
       "relativeTime": "45 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

@@ -99,61 +99,61 @@
     {
       "hash": "a5fe288",
       "relativeTime": "14 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Harden client IP verification and stabilize integration checks"
     },
     {
       "hash": "d561a58",
       "relativeTime": "20 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Record verification commands for each completed slice"
     },
     {
       "hash": "6365836",
       "relativeTime": "21 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle terminal Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "94359c6",
       "relativeTime": "26 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed and completed-response percentiles"
     },
     {
       "hash": "7af5f5f",
       "relativeTime": "27 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report status counts, failures, and exit codes"
     },
     {
       "hash": "983f2de",
       "relativeTime": "29 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: add paced single-flight five-second loop"
     },
     {
       "hash": "972e815",
       "relativeTime": "32 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: add bounded streaming HTTP client"
     },
     {
       "hash": "99eb2a5",
       "relativeTime": "36 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments before any request"
     },
     {
       "hash": "846688d",
       "relativeTime": "37 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: add cb escript and Ctrl-C wrapper"
     },
     {
       "hash": "a0a8474",
       "relativeTime": "43 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

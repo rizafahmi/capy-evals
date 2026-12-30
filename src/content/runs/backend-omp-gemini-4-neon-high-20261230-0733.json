@@ -103,37 +103,37 @@
     {
       "hash": "b72de04",
       "relativeTime": "14 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Wire CLI onto CapyBench.Engine and complete Milestone 3 (S5)"
     },
     {
       "hash": "4f6f270",
       "relativeTime": "19 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add OTP supervision tree and CapyBench.Session (S4)"
     },
     {
       "hash": "b0e4033",
       "relativeTime": "24 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Emit bounded live progress snapshots (S3)"
     },
     {
       "hash": "14de61d",
       "relativeTime": "28 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Decouple run cancellation from OS signals (S2)"
     },
     {
       "hash": "26a5b18",
       "relativeTime": "33 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Extract shared CapyBench.Config validation (S1)"
     },
     {
       "hash": "35bf8de",
       "relativeTime": "37 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

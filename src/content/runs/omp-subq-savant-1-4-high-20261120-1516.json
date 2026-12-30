@@ -110,55 +110,55 @@
     {
       "hash": "75f0126",
       "relativeTime": "47 seconds",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report unknown flags as such; record slice verification in the plan"
     },
     {
       "hash": "da5edea",
       "relativeTime": "2 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: graceful interruption with partial summary and exit 130"
     },
     {
       "hash": "92f2421",
       "relativeTime": "6 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95"
     },
     {
       "hash": "eb057cb",
       "relativeTime": "7 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcomes by status and exit codes"
     },
     {
       "hash": "02a5e42",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second run loop with one request in flight"
     },
     {
       "hash": "dc473d8",
       "relativeTime": "9 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded GET with deadline, TLS verification, no redirects or retries"
     },
     {
       "hash": "4952737",
       "relativeTime": "13 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate arguments with stderr errors and exit 2"
     },
     {
       "hash": "02ca421",
       "relativeTime": "13 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch the CLI with cb escript and help output"
     },
     {
       "hash": "a80e59c",
       "relativeTime": "15 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

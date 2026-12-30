@@ -100,49 +100,49 @@
     {
       "hash": "b5e502f",
       "relativeTime": "36 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with a partial summary and exit 130"
     },
     {
       "hash": "5ba1046",
       "relativeTime": "39 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and latency percentiles"
     },
     {
       "hash": "68629cd",
       "relativeTime": "41 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcomes and exit codes"
     },
     {
       "hash": "00d065b",
       "relativeTime": "42 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: run a paced five-second request loop"
     },
     {
       "hash": "ca95e38",
       "relativeTime": "45 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded GET over HTTP and HTTPS"
     },
     {
       "hash": "c1054d2",
       "relativeTime": "49 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate arguments"
     },
     {
       "hash": "9111e83",
       "relativeTime": "51 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch the cb CLI with help"
     },
     {
       "hash": "f501413",
       "relativeTime": "57 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

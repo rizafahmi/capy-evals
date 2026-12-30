@@ -113,49 +113,49 @@
     {
       "hash": "6f110bb",
       "relativeTime": "4 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S7: handle foreground Ctrl-C with partial summaries and exit 130"
     },
     {
       "hash": "e483004",
       "relativeTime": "13 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S6: report elapsed time and completed-response p50/p95 latencies"
     },
     {
       "hash": "09f04fd",
       "relativeTime": "17 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S5: report HTTP status breakdown, transport failures, and exit codes"
     },
     {
       "hash": "34ba779",
       "relativeTime": "20 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S4: run paced 5-second GET loop with connection reuse"
     },
     {
       "hash": "6e3cf03",
       "relativeTime": "27 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S3: send one bounded HTTP/HTTPS GET with streaming and TLS verification"
     },
     {
       "hash": "48d8345",
       "relativeTime": "41 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S2: validate CLI arguments and URLs before network requests"
     },
     {
       "hash": "8c5699e",
       "relativeTime": "46 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Complete S1: launch cb CLI with help output and Ctrl-C entry-point"
     },
     {
       "hash": "5fcf4b0",
       "relativeTime": "62 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

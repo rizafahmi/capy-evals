@@ -100,31 +100,31 @@
     {
       "hash": "4510b42",
       "relativeTime": "2 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Polish history selection, inspector close, and row exports"
     },
     {
       "hash": "cced208",
       "relativeTime": "14 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Upgrade live telemetry with window progress and generator health"
     },
     {
       "hash": "01ff3a3",
       "relativeTime": "20 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add rate steppers and duration presets to workload form"
     },
     {
       "hash": "c465f7f",
       "relativeTime": "24 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Replace default.css with telemetry console shell"
     },
     {
       "hash": "facea76",
       "relativeTime": "38 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

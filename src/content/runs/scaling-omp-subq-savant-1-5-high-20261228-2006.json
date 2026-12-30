@@ -104,25 +104,25 @@
     {
       "hash": "f47c537",
       "relativeTime": "8 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: record increasing-load experiments and milestone 2 verification evidence"
     },
     {
       "hash": "dd566a5",
       "relativeTime": "8 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2-S5: constant-rate scheduling, concurrency, reporting, and JSON output"
     },
     {
       "hash": "2354a9f",
       "relativeTime": "10 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: bound completed-response latency aggregation with a 1 ms histogram"
     },
     {
       "hash": "8b4ea2a",
       "relativeTime": "11 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

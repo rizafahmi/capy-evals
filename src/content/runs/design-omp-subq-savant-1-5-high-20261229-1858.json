@@ -99,31 +99,31 @@
     {
       "hash": "5d08653",
       "relativeTime": "3 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "web: polish history selection, dismissible inspector, row exports, and complete Milestone 5"
     },
     {
       "hash": "2201cef",
       "relativeTime": "66 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "web: upgrade live telemetry with window progress, occupancy, KPI cards, and generator health"
     },
     {
       "hash": "0414f87",
       "relativeTime": "72 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "web: add stepped-rate controls and duration presets to workload rail"
     },
     {
       "hash": "de43b56",
       "relativeTime": "76 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "web: replace default.css with layered telemetry console design system and two-pane shell"
     },
     {
       "hash": "ba0d17e",
       "relativeTime": "84 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

@@ -102,55 +102,55 @@
     {
       "hash": "8bef753",
       "relativeTime": "15 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add CLI HTTPS coverage for release verification"
     },
     {
       "hash": "3ce7b56",
       "relativeTime": "16 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with a partial summary and exit 130"
     },
     {
       "hash": "cee46b4",
       "relativeTime": "20 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response percentiles"
     },
     {
       "hash": "98bd536",
       "relativeTime": "23 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: summarize outcomes and set exit codes"
     },
     {
       "hash": "8d3210f",
       "relativeTime": "24 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: pace dispatches across a five-second run window"
     },
     {
       "hash": "78a8693",
       "relativeTime": "29 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded GET with timeouts and TLS verification"
     },
     {
       "hash": "0e4aaa9",
       "relativeTime": "33 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate URL arguments before requesting"
     },
     {
       "hash": "3b52444",
       "relativeTime": "34 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch CLI with help and Ctrl-C forwarding"
     },
     {
       "hash": "9e7830c",
       "relativeTime": "38 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

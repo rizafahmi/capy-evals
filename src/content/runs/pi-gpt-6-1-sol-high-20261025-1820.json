@@ -95,55 +95,55 @@
     {
       "hash": "93ff29f",
       "relativeTime": "2 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "fix: support IPv6 literal benchmark targets"
     },
     {
       "hash": "30167d1",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: print partial summaries on terminal interruption"
     },
     {
       "hash": "243ce83",
       "relativeTime": "14 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: report elapsed time and completed-response percentiles"
     },
     {
       "hash": "107c650",
       "relativeTime": "19 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: report HTTP outcomes and transport failures"
     },
     {
       "hash": "63b3248",
       "relativeTime": "22 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: pace bounded requests over a five-second window"
     },
     {
       "hash": "1d97da5",
       "relativeTime": "28 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: send bounded streaming GET requests with verified TLS"
     },
     {
       "hash": "6c3c203",
       "relativeTime": "33 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: validate benchmark arguments before networking"
     },
     {
       "hash": "ccb623b",
       "relativeTime": "34 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: launch CLI with terminal signal handling"
     },
     {
       "hash": "c90bc0c",
       "relativeTime": "43 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

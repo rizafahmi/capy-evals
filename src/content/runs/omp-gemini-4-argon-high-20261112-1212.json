@@ -98,49 +98,49 @@
     {
       "hash": "07c2441",
       "relativeTime": "4 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle foreground Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "bb53a3a",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95 latencies"
     },
     {
       "hash": "e62f749",
       "relativeTime": "12 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report HTTP response counts, transport failures, and exit codes"
     },
     {
       "hash": "4dc76a6",
       "relativeTime": "16 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: run paced five-second loop with connection reuse"
     },
     {
       "hash": "7d33d0d",
       "relativeTime": "25 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded HTTP/HTTPS GET with streaming and timeouts"
     },
     {
       "hash": "8736a83",
       "relativeTime": "37 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments before network requests"
     },
     {
       "hash": "7ac4b25",
       "relativeTime": "42 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch CLI and print help"
     },
     {
       "hash": "47c2ba8",
       "relativeTime": "55 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

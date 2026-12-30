@@ -104,49 +104,49 @@
     {
       "hash": "5407aa3",
       "relativeTime": "12 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with graceful partial summary"
     },
     {
       "hash": "041c434",
       "relativeTime": "12 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report timing with percentiles and elapsed time"
     },
     {
       "hash": "392c0b7",
       "relativeTime": "12 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcomes and exit codes"
     },
     {
       "hash": "4a53f8a",
       "relativeTime": "12 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second loop with dispatch scheduling"
     },
     {
       "hash": "228071f",
       "relativeTime": "13 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send bounded GET with HTTPS verification and timeout handling"
     },
     {
       "hash": "5cf634e",
       "relativeTime": "13 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments and reject invalid URLs"
     },
     {
       "hash": "52aff16",
       "relativeTime": "13 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch CLI with help flags and escript entry point"
     },
     {
       "hash": "35880d3",
       "relativeTime": "13 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

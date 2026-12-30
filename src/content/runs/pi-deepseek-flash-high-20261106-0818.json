@@ -111,55 +111,55 @@
     {
       "hash": "f2709e1",
       "relativeTime": "5 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Document reuse policy and tighten URL validation"
     },
     {
       "hash": "836a7d9",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Handle terminal Ctrl-C with partial summaries"
     },
     {
       "hash": "be4f594",
       "relativeTime": "9 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report elapsed time and response latency percentiles"
     },
     {
       "hash": "7bc08b4",
       "relativeTime": "10 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report HTTP outcomes and exit status"
     },
     {
       "hash": "80281ce",
       "relativeTime": "12 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Run paced five-second benchmark loop"
     },
     {
       "hash": "661f0c3",
       "relativeTime": "15 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add bounded HTTP and HTTPS GET client"
     },
     {
       "hash": "b888af1",
       "relativeTime": "18 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Validate CLI arguments before benchmarking"
     },
     {
       "hash": "77b1691",
       "relativeTime": "18 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add cb executable with help and Ctrl-C handling"
     },
     {
       "hash": "51e08c2",
       "relativeTime": "24 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

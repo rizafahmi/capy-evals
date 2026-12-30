@@ -129,55 +129,55 @@
     {
       "hash": "510b20e",
       "relativeTime": "4 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Consolidate interruptible clock, trim stale docs, document private-CA trust"
     },
     {
       "hash": "778d88e",
       "relativeTime": "10 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "b9ec924",
       "relativeTime": "17 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95"
     },
     {
       "hash": "cdcf35f",
       "relativeTime": "20 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcome counts and exit codes"
     },
     {
       "hash": "109cfbf",
       "relativeTime": "24 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: run a paced five-second loop with connection reuse"
     },
     {
       "hash": "41b62fd",
       "relativeTime": "33 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded GET with verified HTTPS and timeouts"
     },
     {
       "hash": "950d587",
       "relativeTime": "51 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments with exit 2 and no requests"
     },
     {
       "hash": "2570c2e",
       "relativeTime": "55 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch the cb CLI with help and lint gate"
     },
     {
       "hash": "109a3a2",
       "relativeTime": "83 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

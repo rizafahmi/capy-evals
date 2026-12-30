@@ -105,13 +105,13 @@
     {
       "hash": "ea0e345",
       "relativeTime": "20 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Implement Capy Bench V1 CLI with paced HTTP benchmark, summaries and Ctrl-C handling"
     },
     {
       "hash": "f84bd1d",
       "relativeTime": "3 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

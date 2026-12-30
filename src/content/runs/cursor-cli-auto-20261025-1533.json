@@ -128,13 +128,13 @@
     {
       "hash": "c121d94",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: launch cb escript with help and SIGINT handling"
     },
     {
       "hash": "fb4689b",
       "relativeTime": "2 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

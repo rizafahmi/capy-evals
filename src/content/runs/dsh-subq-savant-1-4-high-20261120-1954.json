@@ -126,49 +126,49 @@
     {
       "hash": "fffc6b4",
       "relativeTime": "66 seconds",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with a launcher that forwards INT as TERM"
     },
     {
       "hash": "9e9a6dd",
       "relativeTime": "23 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95"
     },
     {
       "hash": "ac48698",
       "relativeTime": "24 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcome counts and exit codes"
     },
     {
       "hash": "a7c2308",
       "relativeTime": "26 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: run a paced five-second loop with one request in flight"
     },
     {
       "hash": "3fe1432",
       "relativeTime": "29 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded, streamed GET with Mint over reusable connections"
     },
     {
       "hash": "4d6b31a",
       "relativeTime": "34 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate the target URL and arguments before any request"
     },
     {
       "hash": "1712f4b",
       "relativeTime": "34 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch the CLI with help output and escript entry point"
     },
     {
       "hash": "7dcfd4e",
       "relativeTime": "53 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

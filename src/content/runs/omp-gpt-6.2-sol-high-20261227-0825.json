@@ -105,49 +105,49 @@
     {
       "hash": "ac3df2e",
       "relativeTime": "18 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Finish in-flight requests and report partial results on Ctrl-C"
     },
     {
       "hash": "a8a97f8",
       "relativeTime": "24 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Measure elapsed time and completed-response percentiles"
     },
     {
       "hash": "d13099a",
       "relativeTime": "27 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Report response status counts and transport failures"
     },
     {
       "hash": "6759113",
       "relativeTime": "28 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Pace sequential GETs across a five-second start window"
     },
     {
       "hash": "f4ba926",
       "relativeTime": "32 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Stream a bounded GET with verified TLS and no retries"
     },
     {
       "hash": "8a64d9d",
       "relativeTime": "37 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Validate CLI arguments before opening connections"
     },
     {
       "hash": "f785193",
       "relativeTime": "38 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Launch cb from a signal-aware escript launcher"
     },
     {
       "hash": "231c241",
       "relativeTime": "40 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

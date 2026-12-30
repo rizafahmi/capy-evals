@@ -95,19 +95,19 @@
     {
       "hash": "347834f",
       "relativeTime": "50 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Build LiveView benchmark UI for workload runs, live telemetry, history, and exports"
     },
     {
       "hash": "c906318",
       "relativeTime": "2 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Add local-only Phoenix LiveView web scaffold with loopback host and origin enforcement"
     },
     {
       "hash": "f6b37d3",
       "relativeTime": "2 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

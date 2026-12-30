@@ -104,55 +104,55 @@
     {
       "hash": "f44348e",
       "relativeTime": "18 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Record release verification results"
     },
     {
       "hash": "329422a",
       "relativeTime": "19 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with partial summaries and exit 130"
     },
     {
       "hash": "c258199",
       "relativeTime": "24 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and latency percentiles"
     },
     {
       "hash": "884e940",
       "relativeTime": "26 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: verify outcome counts and exit codes"
     },
     {
       "hash": "3bd21b5",
       "relativeTime": "27 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second runner with cancellation"
     },
     {
       "hash": "fbe1ee7",
       "relativeTime": "31 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: bounded streaming GET client with verified TLS"
     },
     {
       "hash": "6cdfe0a",
       "relativeTime": "42 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments before any request"
     },
     {
       "hash": "e3cd628",
       "relativeTime": "46 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI with Ctrl-C-safe wrapper entry point"
     },
     {
       "hash": "e6a8176",
       "relativeTime": "59 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

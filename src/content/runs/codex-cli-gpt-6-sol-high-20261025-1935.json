@@ -85,55 +85,55 @@
     {
       "hash": "7f3844f",
       "relativeTime": "3 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "docs: record release verification results"
     },
     {
       "hash": "0c6ae9e",
       "relativeTime": "4 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: finish interrupted runs with partial summaries"
     },
     {
       "hash": "5082363",
       "relativeTime": "8 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: report elapsed time and response percentiles"
     },
     {
       "hash": "9fc637e",
       "relativeTime": "11 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: report HTTP outcomes and transport failures"
     },
     {
       "hash": "cbe15ec",
       "relativeTime": "14 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: pace requests through a five-second window"
     },
     {
       "hash": "c6fccb6",
       "relativeTime": "19 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: stream bounded GET requests with TLS verification"
     },
     {
       "hash": "2144368",
       "relativeTime": "24 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: reject invalid CLI arguments before dispatch"
     },
     {
       "hash": "384aa03",
       "relativeTime": "25 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "feat: launch Capy Bench CLI with interrupt forwarding"
     },
     {
       "hash": "9a4732d",
       "relativeTime": "28 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

@@ -98,67 +98,67 @@
     {
       "hash": "2f73c81",
       "relativeTime": "41 seconds",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "PLAN: record release verification results and unverified checks"
     },
     {
       "hash": "32c0acd",
       "relativeTime": "51 seconds",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Release verification: route logger output to stderr"
     },
     {
       "hash": "a066cbf",
       "relativeTime": "7 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "PLAN: mark S7 complete with verification notes"
     },
     {
       "hash": "68b7170",
       "relativeTime": "7 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "70a8566",
       "relativeTime": "36 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95"
     },
     {
       "hash": "bdd3ad7",
       "relativeTime": "41 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcomes and exit codes"
     },
     {
       "hash": "df4f6ee",
       "relativeTime": "51 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second benchmark loop"
     },
     {
       "hash": "839ca54",
       "relativeTime": "68 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: one bounded GET with absolute deadline, no redirects or retries"
     },
     {
       "hash": "eba5776",
       "relativeTime": "82 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate arguments through the CLI"
     },
     {
       "hash": "2a36b6b",
       "relativeTime": "84 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI with Ctrl-C-safe entry point"
     },
     {
       "hash": "f8bdd93",
       "relativeTime": "124 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

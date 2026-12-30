@@ -105,43 +105,43 @@
     {
       "hash": "f2faea5",
       "relativeTime": "16 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: record increasing-load experiments and complete milestone 2"
     },
     {
       "hash": "175cc89",
       "relativeTime": "23 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: emit contracted JSON results"
     },
     {
       "hash": "c75e744",
       "relativeTime": "26 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: report delivered load, outcomes, and failure categories"
     },
     {
       "hash": "03ee803",
       "relativeTime": "29 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: bounded concurrent requests with a connection pool"
     },
     {
       "hash": "23adc2e",
       "relativeTime": "32 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: nonblocking configured runs over an opportunity scheduler"
     },
     {
       "hash": "19f9fbb",
       "relativeTime": "39 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: bound latency aggregation in a 1ms histogram"
     },
     {
       "hash": "3fc8588",
       "relativeTime": "42 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

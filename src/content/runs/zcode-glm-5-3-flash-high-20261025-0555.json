@@ -101,43 +101,43 @@
     {
       "hash": "c0fc519",
       "relativeTime": "63 seconds",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with graceful interruption, partial summary, and exit 130"
     },
     {
       "hash": "abb791a",
       "relativeTime": "15 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response latency percentiles"
     },
     {
       "hash": "fa5bbd5",
       "relativeTime": "19 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report outcomes by status with separate transport failures and exit codes"
     },
     {
       "hash": "a73effb",
       "relativeTime": "22 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: run paced five-second loop with deadline, gap, and cancellation guarantees"
     },
     {
       "hash": "f6897b9",
       "relativeTime": "37 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded GET with streaming, verification, and no redirects/retries"
     },
     {
       "hash": "713c714",
       "relativeTime": "49 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate arguments with stderr errors and exit 2"
     },
     {
       "hash": "105181e",
       "relativeTime": "56 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch the cb CLI with help output and Ctrl-C-safe entry point"
     }
   ],

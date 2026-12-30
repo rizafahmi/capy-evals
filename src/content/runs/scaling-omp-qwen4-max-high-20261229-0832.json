@@ -110,43 +110,43 @@
     {
       "hash": "c12a938",
       "relativeTime": "34 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: record increasing-load experiments on macOS and Linux; close milestone 2"
     },
     {
       "hash": "bddc610",
       "relativeTime": "40 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: emit contracted JSON results with schema version 1"
     },
     {
       "hash": "5dbc7f9",
       "relativeTime": "42 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: report delivered load, failure categories, and measurement windows"
     },
     {
       "hash": "9945532",
       "relativeTime": "44 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: verify bounded concurrent requests, deadline races, and concurrent shutdown"
     },
     {
       "hash": "9768b5a",
       "relativeTime": "49 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: configure nonblocking single-request runs with constant-rate scheduling"
     },
     {
       "hash": "8ebef96",
       "relativeTime": "83 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: bound latency aggregation with a 1 ms histogram"
     },
     {
       "hash": "839f3a1",
       "relativeTime": "2 hours ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

@@ -136,49 +136,49 @@
     {
       "hash": "b9b3d3e",
       "relativeTime": "30 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Release verification: quiet TLS alert logging, README reuse policy and CB_CAFILE docs"
     },
     {
       "hash": "d643c2b",
       "relativeTime": "36 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: Ctrl-C stops dispatching, waits for the in-flight request, partial summary, exit 130"
     },
     {
       "hash": "4670b2e",
       "relativeTime": "50 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: elapsed time and completed-response p50/p95 percentiles"
     },
     {
       "hash": "a1248b5",
       "relativeTime": "56 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: outcome counting by status, transport failures, exit codes"
     },
     {
       "hash": "75f4d4e",
       "relativeTime": "57 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: paced five-second single-flight loop with 100ms spacing, 50-start cap, no catch-up"
     },
     {
       "hash": "57619b8",
       "relativeTime": "69 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: one bounded GET over HTTP/HTTPS with verification, streaming, and total timeout"
     },
     {
       "hash": "e187e20",
       "relativeTime": "4 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments (stderr errors, exit 2)"
     },
     {
       "hash": "4fee183",
       "relativeTime": "4 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: minimal Elixir project with executable cb launcher"
     }
   ],

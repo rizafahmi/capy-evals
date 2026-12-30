@@ -108,37 +108,37 @@
     {
       "hash": "7145727",
       "relativeTime": "32 seconds",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle Ctrl-C with a partial summary and exit 130"
     },
     {
       "hash": "8103af1",
       "relativeTime": "5 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4-S6: paced loop, outcome tallies, and timing report"
     },
     {
       "hash": "77cea0d",
       "relativeTime": "27 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: bounded single GET with verified TLS and no retries"
     },
     {
       "hash": "b5e5bfb",
       "relativeTime": "36 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments before dispatch"
     },
     {
       "hash": "cbc470c",
       "relativeTime": "39 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch CLI with help flags and Ctrl-C wrapper"
     },
     {
       "hash": "c5ec125",
       "relativeTime": "78 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

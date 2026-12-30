@@ -117,55 +117,55 @@
     {
       "hash": "b9a133a",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Harden foreground Ctrl-C handshake during early VM startup"
     },
     {
       "hash": "3a2f478",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle terminal Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "4a2ccfc",
       "relativeTime": "7 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95 latency"
     },
     {
       "hash": "9e625e3",
       "relativeTime": "8 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report HTTP status counts, transport failures, and exit codes"
     },
     {
       "hash": "3a51fd9",
       "relativeTime": "8 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: run paced five-second loop with bounded cancellation and connection reuse"
     },
     {
       "hash": "4c95ec8",
       "relativeTime": "8 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send bounded GET with TLS verification and stream cancellation"
     },
     {
       "hash": "bfbfa74",
       "relativeTime": "8 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments and URLs before network access"
     },
     {
       "hash": "8924a0b",
       "relativeTime": "8 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI with help output and foreground signal handling"
     },
     {
       "hash": "f0e3bb0",
       "relativeTime": "8 hours",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

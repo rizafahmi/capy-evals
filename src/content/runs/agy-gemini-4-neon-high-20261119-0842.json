@@ -98,49 +98,49 @@
     {
       "hash": "e45c8df",
       "relativeTime": "18 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S7: handle foreground Ctrl-C with partial summary and exit 130"
     },
     {
       "hash": "3710c8b",
       "relativeTime": "22 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S6: report elapsed time and completed-response p50/p95 latencies"
     },
     {
       "hash": "7293431",
       "relativeTime": "26 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S5: report HTTP status breakdown, transport failures, and exit codes"
     },
     {
       "hash": "951d771",
       "relativeTime": "29 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S4: add paced five-second benchmark loop and CLI integration tests"
     },
     {
       "hash": "ab02e30",
       "relativeTime": "36 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S3: send one bounded streaming GET with TLS verification and cancellation"
     },
     {
       "hash": "09e4fa6",
       "relativeTime": "45 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S2: validate CLI arguments and URLs with exit 2 on stderr"
     },
     {
       "hash": "d5eb513",
       "relativeTime": "52 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "S1: launch cb CLI with help flags and Ctrl-C wrapper"
     },
     {
       "hash": "70a03a4",
       "relativeTime": "61 minutes",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],

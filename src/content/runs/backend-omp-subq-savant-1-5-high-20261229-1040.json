@@ -101,43 +101,43 @@
     {
       "hash": "d46bf7a",
       "relativeTime": "31 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Record milestone 3 completion checks and evidence"
     },
     {
       "hash": "a7e7f36",
       "relativeTime": "32 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Record S5 CLI parity and packaging verification"
     },
     {
       "hash": "11c4516",
       "relativeTime": "32 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Supervise benchmark runs and manage bounded session history"
     },
     {
       "hash": "bc88677",
       "relativeTime": "43 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Emit bounded live progress snapshots from the benchmark engine"
     },
     {
       "hash": "c6a59da",
       "relativeTime": "57 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Decouple runner cancellation from OS signals via CapyBench.Cancel"
     },
     {
       "hash": "253de3b",
       "relativeTime": "61 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "Extract shared configuration and validation into CapyBench.Config"
     },
     {
       "hash": "d125f4b",
       "relativeTime": "85 minutes ago",
-      "author": "Riza Fahmi",
+      "author": "Riza",
       "message": "init"
     }
   ],
