@@ -66,7 +66,7 @@ const activeTrackCards = ACTIVE_BENCHMARK_CATEGORIES.map((cat) => {
       </p>
       <ul style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.45rem;">
         <li><strong>Self-suite:</strong> What the agent's own <code>mix check</code> / <code>mix test</code> suite reported, plus which slices it marked <code>[x]</code> in <code>PLAN.md</code>.</li>
-        <li><strong>Holdout audit:</strong> An external harness tailored to each layer - compiled <code>./cb</code> binary checks for HTTP, TLS, timeout, concurrency, and PTY Ctrl-C (M1-M2); OTP supervision, <code>CapyBench.Session</code>, and bounded FIFO history probes (M3); and Phoenix LiveView, loopback/CSRF/Origin security guards, byte-exact exports, and bundler-free <code>@layer</code> CSS checks (M4-M5). Any slice where the agent claimed pass and the holdout disagreed is flagged explicitly as divergent.</li>
+        <li><strong>Holdout audit:</strong> An external harness tailored to each milestone (M1-M5) - compiled <code>./cb</code> binary checks for HTTP, TLS, timeout, concurrency, and PTY Ctrl-C (M1-M2); OTP supervision, <code>CapyBench.Session</code>, and bounded FIFO history probes (M3); and Phoenix LiveView, loopback/CSRF/Origin security guards, byte-exact exports, and bundler-free <code>@layer</code> CSS checks (M4-M5). Any slice where the agent claimed pass and the holdout disagreed is flagged explicitly as divergent.</li>
       </ul>
     </section>
 
