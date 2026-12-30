@@ -370,34 +370,6 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'Legacy alias for deepseek-flash (DeepSeek-V4.1-Flash-1017), billed at Off-Peak rates (50% off Peak; ¥0.84 on CNY dashboard)',
   },
-  'deepseek-v4.1-flash-free': {
-    modelKey: 'deepseek-v4.1-flash-free',
-    displayName: 'deepseek-v4.1-flash-free',
-    provider: 'DeepSeek',
-    billedTier: {
-      label: 'OpenCode Limited-Time Free Tier',
-      inputPerMillionUsd: 0,
-      cachedInputPerMillionUsd: 0,
-      outputPerMillionUsd: 0,
-      notes:
-        'Billed $0.00 on OpenCode free tier (opencode/deepseek-v4.1-flash-free, Dec 2026; 200k context / 32k output cap)',
-    },
-    standardApiTier: {
-      label: '2026 DeepSeek V4.1 Flash API — Peak (98% cache off)',
-      inputPerMillionUsd: 0.3,
-      cachedInputPerMillionUsd: 0.006,
-      outputPerMillionUsd: 1.2,
-    },
-    comparisonTier: {
-      label: '2026 DeepSeek V4.1 Flash API — Off-Peak (50% off)',
-      inputPerMillionUsd: 0.15,
-      cachedInputPerMillionUsd: 0.003,
-      outputPerMillionUsd: 0.6,
-    },
-    pricingBadge: 'free (limited time)',
-    pricingStatusNote:
-      'Billed $0.00 via OpenCode limited-time free access (Dec 2026); canonical deepseek/deepseek-v4.1-flash API equivalent is $0.30/$0.006/$1.20 Peak ($0.15/$0.003/$0.60 Off-Peak)',
-  },
   'deepseek-v4.1-flash': {
     modelKey: 'deepseek-v4.1-flash',
     displayName: 'deepseek-v4.1-flash',
@@ -479,9 +451,9 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'Transcript-logged TeraRouter rates ($0.65/$0.05/$1.40 per 1M; session terminated at Turn 427 with HTTP 402 Wallet empty at $2.83)',
   },
-  'inkling-2-small-free': {
-    modelKey: 'inkling-2-small-free',
-    displayName: 'inkling-2-small-free',
+  'inkling-2-small': {
+    modelKey: 'inkling-2-small',
+    displayName: 'inkling-2-small',
     provider: 'Thinking Machines',
     billedTier: {
       label: 'OpenCode Limited-Time Free Tier',
@@ -596,9 +568,9 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
       outputPerMillionUsd: 15.0,
     },
   },
-  'hy4-flash-free': {
-    modelKey: 'hy4-flash-free',
-    displayName: 'hy4-flash-free',
+  'hy4-flash': {
+    modelKey: 'hy4-flash',
+    displayName: 'hy4-flash',
     provider: 'Tencent',
     billedTier: {
       label: 'OpenCode Limited-Time Free Tier',
@@ -617,9 +589,9 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'Billed $0.00 during OpenCode limited-time free access (Nov 2026); permanent API pricing TBD',
   },
-  'iceman-free': {
-    modelKey: 'iceman-free',
-    displayName: 'iceman-free',
+  'iceman': {
+    modelKey: 'iceman',
+    displayName: 'iceman',
     provider: 'OpenCode',
     billedTier: {
       label: 'OpenCode Limited-Time Free Tier',
@@ -823,6 +795,38 @@ export function getModelPricingProfile(
           pricingBadge: 'Vertex ($3/$0.15/$15)',
           pricingStatusNote:
             'Transcript-logged Google Vertex AI rates ($3.00/$0.15/$15.00 per 1M) vs 2026 Standard API ($2.00/$0.10/$10.00 per 1M)',
+        };
+      }
+      if (
+        profile.modelKey === 'deepseek-v4.1-flash' &&
+        provider?.trim().toLowerCase() === 'deepseek'
+      ) {
+        return {
+          ...profile,
+          provider: 'DeepSeek',
+          billedTier: {
+            label: 'OpenCode Limited-Time Free Tier',
+            inputPerMillionUsd: 0,
+            cachedInputPerMillionUsd: 0,
+            outputPerMillionUsd: 0,
+            notes:
+              'Billed $0.00 on OpenCode free tier (opencode/deepseek-v4.1-flash-free, Dec 2026; 200k context / 32k output cap)',
+          },
+          standardApiTier: {
+            label: '2026 DeepSeek V4.1 Flash API - Peak (98% cache off)',
+            inputPerMillionUsd: 0.3,
+            cachedInputPerMillionUsd: 0.006,
+            outputPerMillionUsd: 1.2,
+          },
+          comparisonTier: {
+            label: '2026 DeepSeek V4.1 Flash API - Off-Peak (50% off)',
+            inputPerMillionUsd: 0.15,
+            cachedInputPerMillionUsd: 0.003,
+            outputPerMillionUsd: 0.6,
+          },
+          pricingBadge: 'free (limited time)',
+          pricingStatusNote:
+            'Billed $0.00 via OpenCode limited-time free access (Dec 2026); canonical deepseek/deepseek-v4.1-flash API equivalent is $0.30/$0.006/$1.20 Peak ($0.15/$0.003/$0.60 Off-Peak)',
         };
       }
       if (
