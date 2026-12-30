@@ -1,7 +1,7 @@
 {
   "timestamp": "2026-11-24T17:51:14+07:00",
   "codingHarness": "OpenCode",
-  "model": "iceman-free",
+  "model": "iceman",
   "effort": "Default",
   "provider": "OpenCode",
   "durationMinutes": 57,
