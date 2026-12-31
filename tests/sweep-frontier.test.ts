@@ -22,13 +22,13 @@ function loadAllAnalyzedRuns(): AnalyzedRun[] {
   return analyzeAndRankRuns(entries.filter((e) => e.data.published !== false));
 }
 
-test('3D M1-M5 Sweep Pareto frontier identifies exact 4 leaders and 4 dominated sweeps on published runs', () => {
+test('3D M1-M5 Sweep Pareto frontier identifies exact 4 leaders and 5 dominated sweeps on published runs', () => {
   const allRuns = loadAllAnalyzedRuns();
   const analysis = computeSweepAnalysis(allRuns, 'billed');
 
-  assert.equal(analysis.sweeps.length, 8);
+  assert.equal(analysis.sweeps.length, 9);
   assert.equal(analysis.frontierSweeps.length, 4);
-  assert.equal(analysis.dominatedSweeps.length, 4);
+  assert.equal(analysis.dominatedSweeps.length, 5);
 
   const frontierModels = new Set(analysis.frontierSweeps.map((s) => s.model));
   assert.deepEqual(
@@ -39,7 +39,7 @@ test('3D M1-M5 Sweep Pareto frontier identifies exact 4 leaders and 4 dominated 
   const dominatedModels = new Set(analysis.dominatedSweeps.map((s) => s.model));
   assert.deepEqual(
     dominatedModels,
-    new Set(['deepseek-v4-flash', 'qwen4-max', 'gemini-4-carbon', 'claude-haiku-5-5'])
+    new Set(['deepseek-v4-flash', 'qwen4-max', 'gemini-4-carbon', 'claude-haiku-5-5', 'glm-5.4'])
   );
 
   // gemini-4-carbon is strictly dominated by 4 peers: muse-ember-1.1, gemini-4-neon, deepseek-v4-flash, qwen4-max
@@ -75,7 +75,7 @@ test('2D active-plane stepped envelopes stay monotonic (no backward zig-zag) acr
 
   for (const view of ['cost-slices', 'duration-slices', 'cost-duration'] as const) {
     const plot = buildSweepPlotModel(analysis, view);
-    assert.equal(plot.points.length, 8);
+    assert.equal(plot.points.length, 9);
     assert.ok(plot.envelopeIds.length >= 2);
     assert.ok(plot.envelopeStepPath.startsWith('M '));
 
