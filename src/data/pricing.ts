@@ -472,6 +472,28 @@ export const MODEL_PRICING_CATALOG: Record<string, ModelPricingProfile> = {
     pricingStatusNote:
       'Transcript-logged TeraRouter rates ($0.65/$0.05/$1.40 per 1M; session terminated at Turn 427 with HTTP 402 Wallet empty at $2.83)',
   },
+  'qwen4-35b-a3b:free': {
+    modelKey: 'qwen4-35b-a3b:free',
+    displayName: 'qwen4-35b-a3b:free',
+    provider: 'TeraRouter',
+    billedTier: {
+      label: '2026 TeraRouter Official API',
+      inputPerMillionUsd: 0.02,
+      cachedInputPerMillionUsd: 0.02,
+      outputPerMillionUsd: 0.15,
+      notes:
+        'TeraRouter lists the :free route at $0 with a wallet-balance eligibility requirement; official model pricing is $0.02 input / $0.15 output per 1M. No cached-input discount is published.',
+    },
+    standardApiTier: {
+      label: '2026 TeraRouter Official API',
+      inputPerMillionUsd: 0.02,
+      cachedInputPerMillionUsd: 0.02,
+      outputPerMillionUsd: 0.15,
+    },
+    pricingBadge: 'official ($0.02/$0.15)',
+    pricingStatusNote:
+      'Priced at TeraRouter official rates ($0.02 input / $0.15 output per 1M) instead of the $0 :free tier; no cache discount published',
+  },
   'inkling-2-small': {
     modelKey: 'inkling-2-small',
     displayName: 'inkling-2-small',
