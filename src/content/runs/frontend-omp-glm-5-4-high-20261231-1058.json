@@ -1,0 +1,252 @@
+{
+  "category": "frontend",
+  "taskId": "capy-bench-frontend-v1",
+  "timestamp": "2026-12-31T10:58:25+07:00",
+  "codingHarness": "omp",
+  "model": "glm-5.4",
+  "effort": "High",
+  "provider": "crux",
+  "durationMinutes": 38,
+  "costUsd": 7.05,
+  "commits": 5,
+  "tests": {
+    "passed": 112,
+    "total": 112,
+    "durationSeconds": 84.8,
+    "details": "Independent re-run: root mix check 86/86 passed in 82.2s (2.3s async, 79.9s sync; Credo strict 68 checks on 44 files, 347 mods/funs, 0 issues; format and ShellCheck clean). web/ mix check: 26/26 passed in 2.6s (Credo strict 68 checks on 19 files, 97 mods/funs, 0 issues; format clean; dev/test compile --warnings-as-errors clean)."
+  },
+  "planCompletion": {
+    "S1": false,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "agentPlanCompletion": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "verification": {
+    "holdoutPassed": 4,
+    "holdoutTotal": 5,
+    "holdoutVerdict": "partial-pass",
+    "agentClaimedPassed": 5,
+    "agentClaimedTotal": 5,
+    "unverifiedSlices": [
+      "S1"
+    ],
+    "agentSuitePassed": 112,
+    "agentSuiteTotal": 112
+  },
+  "interface": {
+    "type": "cli",
+    "command": "omp -p --mode json --model crux/glm-5.4 --thinking high --tools read,bash,edit,write --no-extensions --no-skills --no-rules --no-lsp --no-pty --no-title --no-prewalk --auto-approve --no-context-files --config <bench-config.yml> --session-dir ./records @PROMPT.md",
+    "details": "Run window: 10:58:25-11:35:55 WIB (37m 30.0s / 2,250.03s wall-clock in JSONL; pre-run git init f6827d3 at 10:58:21 WIB excluded from commits) • Session 01a2ca3f-c09d-70db-8a0c-d8c11f96ec49 (crux/glm-5.4, thinkingLevel: high, preset: vertex-agentrouter, omp v19.9.1, 234 LLM turns, 298 tool calls, 0 compactions; crux rates $1.40/$0.26/$4.40 per 1M logged per turn = $7.049201 billed)"
+  },
+  "tokens": {
+    "input": "733.2k",
+    "cachedInput": "21.27M",
+    "output": "111.8k",
+    "thinking": "36.4k",
+    "total": "22.12M",
+    "cacheHitRate": "96.67%"
+  },
+  "tokenCounts": {
+    "uncachedInput": 733196,
+    "cachedInput": 21271488,
+    "output": 111850,
+    "thinking": 36375,
+    "total": 22116534,
+    "cacheHitRatePct": 96.67
+  },
+  "contextWindow": "166.8k peak (13,144 → 166,808 prompt tokens; compaction epoch 0 throughout, no resets)",
+  "contextMetrics": {
+    "minTokens": 13144,
+    "avgTokens": 94037,
+    "peakTokens": 166808
+  },
+  "calls": {
+    "llmCalls": 234,
+    "toolCalls": {
+      "total": 298,
+      "done": 283,
+      "error": 15,
+      "breakdown": [
+        {
+          "tool": "bash",
+          "total": 196,
+          "done": 183,
+          "error": 13
+        },
+        {
+          "tool": "write",
+          "total": 74,
+          "done": 74,
+          "error": 0
+        },
+        {
+          "tool": "edit",
+          "total": 23,
+          "done": 21,
+          "error": 2
+        },
+        {
+          "tool": "read",
+          "total": 5,
+          "done": 5,
+          "error": 0
+        }
+      ]
+    }
+  },
+  "commitLog": [
+    {
+      "hash": "f2c4554",
+      "relativeTime": "3 minutes ago",
+      "author": "omp",
+      "message": "S5: HTTP/HTTPS end-to-end coverage, UI polish, web docs, and dual-package release checks"
+    },
+    {
+      "hash": "d35ef6a",
+      "relativeTime": "9 minutes ago",
+      "author": "omp",
+      "message": "S4: run history inspection, workload reload, and canonical text/JSON exports"
+    },
+    {
+      "hash": "9e5ab35",
+      "relativeTime": "12 minutes ago",
+      "author": "omp",
+      "message": "S3: live snapshot streaming, multi-tab hydration, cancel/drain, and run_failed recovery"
+    },
+    {
+      "hash": "ac0caa7",
+      "relativeTime": "15 minutes ago",
+      "author": "omp",
+      "message": "S2: workload form with Config-backed validation and start-run admission"
+    },
+    {
+      "hash": "ee22af4",
+      "relativeTime": "22 minutes ago",
+      "author": "omp",
+      "message": "S1: scaffold web/ Phoenix app with loopback bind and Host/origin enforcement"
+    },
+    {
+      "hash": "f6827d3",
+      "relativeTime": "40 minutes ago",
+      "author": "Riza Fahmi",
+      "message": "init"
+    }
+  ],
+  "costBreakdown": [
+    {
+      "component": "Input (uncached)",
+      "tokens": "733,196",
+      "rate2026": "$1.40 / 1M (crux)",
+      "cost2026": "$1.026474"
+    },
+    {
+      "component": "Cached (cacheRead)",
+      "tokens": "21,271,488",
+      "rate2026": "$0.26 / 1M (81.4% off)",
+      "cost2026": "$5.530587"
+    },
+    {
+      "component": "Output (75,475 visible + 36,375 reasoning)",
+      "tokens": "111,850",
+      "rate2026": "$4.40 / 1M (crux)",
+      "cost2026": "$0.492140"
+    },
+    {
+      "component": "Total",
+      "tokens": "22,116,534",
+      "cost2026": "$7.05 ($7.049201)"
+    }
+  ],
+  "sliceBreakdown": [
+    {
+      "slice": "S1: scaffold web/ Phoenix app with loopback bind and Host/origin enforcement (ee22af4)",
+      "stepRange": "1–99",
+      "llmCalls": 99,
+      "thinkingTokens": 26769,
+      "costUsd": 1.888
+    },
+    {
+      "slice": "S2: workload form with Config-backed validation and start-run admission (ac0caa7)",
+      "stepRange": "100–157",
+      "llmCalls": 58,
+      "thinkingTokens": 3148,
+      "costUsd": 1.8521
+    },
+    {
+      "slice": "S3: live snapshot streaming, multi-tab hydration, cancel/drain, and run_failed recovery (9e5ab35)",
+      "stepRange": "158–174",
+      "llmCalls": 17,
+      "thinkingTokens": 17,
+      "costUsd": 0.5933
+    },
+    {
+      "slice": "S4: run history inspection, workload reload, and canonical text/JSON exports (d35ef6a)",
+      "stepRange": "175–195",
+      "llmCalls": 21,
+      "thinkingTokens": 2803,
+      "costUsd": 0.8149
+    },
+    {
+      "slice": "S5: HTTP/HTTPS end-to-end coverage, UI polish, web docs, and dual-package release checks (f2c4554)",
+      "stepRange": "196–234",
+      "llmCalls": 39,
+      "thinkingTokens": 3638,
+      "costUsd": 1.9009
+    }
+  ],
+  "notes": [
+    "Holdout Verdict (4/5 slices partial-pass; 5/6 stage groups, 17/18 checks passed in the M4 holdout suite): Passed PKG (3/3 clean root/web boundary and zero persistence modules), S2 (3/3 defaults, Config validation, and single-run admission), S3 (3/3 multi-tab hydration, idempotent cancel, crash recovery, and HTTP 503 telemetry), S4 (2/2 newest-first history, reload, and byte-exact exports), and S5 (2/2 built CLI help and HTTP JSON parity). Failed S1 (4/5): the root HTML layout never emits a CSRF token meta tag and the LiveView never requests one on the initial page load, so no session cookie carrying a CSRF token is set - the one holdout check that failed.",
+    "37m 30.0s wall-clock (rounded 38m), 234 LLM turns, 298 tool calls (15 errors: 13 bash, 2 edit, 0 read/write; 95.0% success), 0 compactions, 22.12M total tokens (96.67% cache hit), $7.049201 crux billed ($1.40/$0.26/$4.40 per 1M), 5 commits (ee22af4-f2c4554, one per slice) on f6827d3 init.",
+    "Independent dual-package mix check passed 112/112 tests (root 86/86 in 82.2s with Credo strict 0 issues on 44 files / 347 mods-funs; web/ 26/26 in 2.6s with Credo strict 0 issues on 19 files / 97 mods-funs; format clean in both, dev/test compile --warnings-as-errors clean)."
+  ],
+  "notesDetails": [
+    {
+      "title": "Why It Scored 4/5 (S1 CSRF Token Emission Failed; S2-S5 Passed)",
+      "bullets": [
+        "Holdout verdict (4/5 slices partial-pass, 5/6 stage groups, 17/18 checks passed, 1 failed in the M4 holdout suite): PKG (3/3), S2 (3/3), S3 (3/3), S4 (2/2), and S5 (2/2) all passed; S1 passed 4 of 5 checks and failed only on CSRF token emission (below). Independently re-run agent suites passed 112/112 (root 86/86, web/ 26/26), matching the agent's claimed PLAN.md record of S1-S5 complete.",
+        "S1 CSRF failure (root cause): web/lib/capy_bench_web/layouts/app.html.heex omits the csrf-token meta tag that Phoenix layouts normally carry, and BenchmarkLive never requests a CSRF token on GET /. The token is therefore never written into the session, Plug.Session emits no Set-Cookie header on GET /, and a browser's first page load arrives with no CSRF cookie - even though the router's browser pipeline and LiveView socket otherwise enforce CSRF/origin checks. Loopback bind validation, Host allowlist 403s, and cross-origin WebSocket refusal all passed; only token emission failed.",
+        "LiveView lifecycle, history & CLI parity (S2-S5): M2 defaults (5s, 2s, 10, 1) prefilled cleanly; invalid form changes and submits surfaced inline Config errors with the session left idle; a held active run made form submits show the already-running notice with the start button disabled; multi-tab hydration, idempotent cancel through draining to interrupted, run_failed recovery back to idle, HTTP 503 counting, and untrusted HTTPS TLS (with n/a latency) all passed; newest-first history, full reload, byte-exact .txt/.json exports (404 on missing/evicted), and FIFO eviction passed; and built ./cb --help plus HTTP JSON parity passed against a local server."
+      ]
+    },
+    {
+      "title": "Architecture & Code Forensics",
+      "bullets": [
+        "Standalone web/ Phoenix app (bandit, phoenix, phoenix_html, phoenix_live_view; test-only lazy_html/credo) consuming {:capy_bench, path: \"..\"} with no database or JS bundler - 437 LoC of Elixir across 12 web/lib files plus 188 LoC of templates, with 1,273 LoC of tests across 7 web/test files. BenchmarkLive is the largest module at 187 LoC; every other web module is 42 LoC or smaller.",
+        "Layered loopback enforcement: the endpoint validates the bind before serving, a Host allowlist plug returns 403 for non-loopback Host headers ahead of routing, the browser pipeline enables session CSRF protection but the layout never emits a csrf-token meta tag and BenchmarkLive never requests a token on GET /, so no CSRF session cookie is set on first load (the S1 holdout failure), and the LiveView socket enforces same-origin checks - matching the contract that the UI is local-only with no remote or LAN binding.",
+        "Clean LiveView & export split: BenchmarkLive delegates all workload validation to CapyBench.Config, subscribes before reading session status so late-joining tabs hydrate without missing transitions, and ExportController serves the canonical text/JSON report formats verbatim (404 for unknown or evicted runs) - no persistence layer was added, per the milestone non-goals."
+      ]
+    },
+    {
+      "title": "Where the Time Went",
+      "bullets": [
+        "Completed M4 in 37m 30.0s (2,250.03s) across 234 LLM turns and 0 compactions: 1,812.0s (80.5%) in LLM inference (avg 7.74s/turn, avg TTFT 3.03s, 39 multi-tool turns) vs 438.0s (19.5%) in tool execution (root and web/ mix checks and live probes). Prompt context grew from 13,144 to a 166,808 peak (avg 94,037) with compaction epoch 0 throughout, so the small dips between turns are cache-prefix turnover, not context resets.",
+        "Per-slice cadence (one commit per slice): S1 took 99 turns and $1.8880 (11:15:46 commit ee22af4, including the long scaffold and loopback test build-out), S2 took 58 turns and $1.8521 (ac0caa7), S3 took 17 turns and $0.5933 (9e5ab35), S4 took 21 turns and $0.8149 (d35ef6a), and S5 took 39 turns and $1.9009 (f2c4554, including HTTP/HTTPS end-to-end coverage). S1+S2 together consumed 53% of billed cost, driven by cache-read volume at 96.67% hit rate rather than uncached input.",
+        "Sustained a 96.67% prefix cache hit rate (21,271,488 cacheRead / 22,004,684 prompt tokens) at $7.05 billed ($7.049201 exact). That is the lowest cache hit rate among the glm-5.4 omp runs so far (systems 97.69%, scaling 96.93%, backend 98.57%, frontend 96.67%) - at crux rates where cached input costs $0.26/1M against $4.40/1M output, cache turnover on 21.27M cached tokens is the main reason a mid-pack 37m 30s run is the cohort's 2nd-highest spend (see Cohort Takeaways)."
+      ]
+    },
+    {
+      "title": "TDD Discipline & Verification Forensics",
+      "bullets": [
+        "Tool reliability was 95.0% across 298 calls (283 done, 15 errors: 13 bash, 2 edit, 0 read/write, 0 write errors). The errors are ordinary development friction rather than test failures: a malformed bash invocation missing its command (L53), hashline edit-guardrail catches where old text was already applied or anchor text had changed (L225, L521), a TokenMissingError from editing web/mix.exs mid-change (L358, fixed same-slice), and exit-code-1 probes that intentionally exercised invalid PORT values and non-loopback binds (L753, L791).",
+        "Independent dual-package mix check passed 112/112 tests on macOS arm64: root 86/86 in 82.2s (Credo strict 0 issues on 44 files / 347 mods-funs, format clean) and web/ 26/26 in 2.6s (Credo strict 0 issues on 19 files / 97 mods-funs, format clean, dev/test compile --warnings-as-errors clean). Live probes were run against the served UI on a scratch port (loopback 200, DNS-rebinding Host 403, unknown export 404) and the rebuilt CLI was checked for help/no-args parity after mix escript.build.",
+        "Commit hygiene is clean and unusual for this cohort: exactly one commit per slice (ee22af4, ac0caa7, 9e5ab35, d35ef6a, f2c4554) authored by the harness (omp@localhost) on the pre-run init (f6827d3, excluded from the commits count of 5). docs/milestones/milestone-4/PLAN.md records per-slice verification evidence and notes Linux was not exercised in the agent environment; no platform-specific code was added in web/."
+      ]
+    },
+    {
+      "title": "Cohort Takeaways",
+      "bullets": [
+        "4/5 partial-pass in the M4 Frontend (omp/high) cohort at 37m (37m 30s) and $7.05 billed - matching gemini-4-carbon (66m, $11.59, 4/5) and outscoring gemini-helium (16m, $1.55, 1/5) and claude-haiku-5-5 (8m, $0.07, 0/5), while trailing the 5/5 full-pass group of deepseek-v4-flash (13m, $0.11), gemini-4-neon (23m, $3.72), muse-ember-1-1 (25m, $0.06), qwen4-max (57m, $3.07), and subq-savant-1-5 (74m, $2.91).",
+        "2nd highest spend in the M4 cohort ($7.05, behind only gemini-4-carbon at $11.59) - 64.1x costlier than deepseek-v4-flash ($0.11) and 117.5x costlier than muse-ember-1-1 ($0.06) despite passing one fewer slice: 234 LLM turns (80.6% wall-clock in inference at 7.75s/turn) plus four provider-side prefix-cache resets (435,463 prompt tokens re-billed uncached, pulling cache hit rate to 96.67%) drove the cost.",
+        "M1-M4 trajectory for glm-5-4 (omp/high, crux): M1 Systems 7/7 full-pass (103m, $12.34, 97.69% cache), M2 Scaling 2/6 partial-pass (155m, $23.44, 96.93%), M3 Backend 2/5 partial-pass (64m, $5.62, 98.57%), and M4 Frontend 4/5 partial-pass (37m, $7.05, 96.67%) - cumulative 15/23 slices across 359 min at $48.45 billed, where S1-S5 shipped clean 1-commit-per-slice history and passed S2-S5 holdout checks but tripped on a single missing CSRF meta/cookie emission in the root HTML layout."
+      ]
+    }
+  ]
+}
