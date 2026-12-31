@@ -26,6 +26,7 @@ import {
 } from '../../data/benchmark';
 import { analyzeAndRankRuns, filterRunsByTask } from '../../utils/telemetry';
 import { findCrossTrackRuns } from '../../utils/atlas';
+import { getProviderReferral } from '../../data/referrals';
 
 const neoAcidCodeTheme = createCssVariablesTheme({
   name: 'neo-acid',
@@ -394,8 +395,8 @@ const primaryFailureDiagHref =
 
 const displayHarness = formatHarnessName(d.codingHarness);
 const displayProvider = formatProviderName(d.provider);
-const metaSpecSummary = [
-  displayProvider,
+const providerReferral = getProviderReferral(d.provider);
+const metaSpecRest = [
   d.effort ? `${d.effort} effort` : null,
   d.interface?.type ? d.interface.type.toUpperCase() : null,
 ]
@@ -589,7 +590,25 @@ const pageSections = [
               Rank <strong class="mono">#{rank}</strong> of <span class="mono">{totalRuns}</span>
             </span>
             <span class="detail-meta-sep" aria-hidden="true">·</span>
-            <span class="detail-meta-text">{metaSpecSummary}</span>
+            {providerReferral ? (
+              <a
+                class="detail-meta-text prose-link"
+                href={providerReferral.url}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                title={`${providerReferral.name} referral link`}
+              >
+                {displayProvider} (referral)
+              </a>
+            ) : (
+              <span class="detail-meta-text">{displayProvider}</span>
+            )}
+            {metaSpecRest && (
+              <>
+                <span class="detail-meta-sep" aria-hidden="true">·</span>
+                <span class="detail-meta-text">{metaSpecRest}</span>
+              </>
+            )}
             <span class="detail-meta-sep" aria-hidden="true">·</span>
             <span class="detail-meta-text">
               <time class="mono" datetime={d.timestamp}>{formatTimestamp(d.timestamp)}</time>

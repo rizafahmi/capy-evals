@@ -7,6 +7,7 @@ import {
 } from '../data/benchmark';
 import { analyzeAndRankRuns, filterRunsByCategory } from '../utils/telemetry';
 import { SITE_LICENSE_URL, SITE_REPO_SLUG, SITE_REPO_URL } from '../data/site';
+import { PROVIDER_REFERRALS } from '../data/referrals';
 
 const allRuns = await getCollection('runs', ({ data }) => data.published !== false);
 const analyzedRuns = analyzeAndRankRuns(
@@ -93,6 +94,27 @@ const activeTrackCards = ACTIVE_BENCHMARK_CATEGORIES.map((cat) => {
             </span>
             <strong>{task.title} ({stageCount} stages) -&gt;</strong>
             <span>{category.blurb}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="methodology-section" id="referrals" aria-labelledby="referrals-heading">
+      <h2 id="referrals-heading">Support Capy Bench - Provider Referrals</h2>
+      <p>
+        Some eval runs route through third-party API gateways. Referral credits help fund more
+        evals; benchmark scores, verdicts, and rankings are never affected.
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        {Object.values(PROVIDER_REFERRALS).map((referral) => (
+          <a
+            href={referral.url}
+            class="methodology-track-link"
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+          >
+            <strong>{referral.name} -></strong>
+            <span>{referral.description}</span>
           </a>
         ))}
       </div>
